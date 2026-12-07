@@ -2,14 +2,16 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A linha de base é o **PS4 Download Manager 0.1.16 b17**, validado em PS4 12.52 com Hen Loader LP v1.0 / GoldHEN 2.4b18.7. O nome técnico dos executáveis históricos foi preservado. A importação inicial foi solicitada pelo responsável pelo projeto; futuras publicações exigem seus testes e aprovação explícita.
+A versão atual é o **Caramelo PKG 0.1.18 b19**, com navegação nativa na TV e controle do PS4 testados e aprovados pelo usuário em 7 de dezembro de 2026. Ambiente de campo: PS4 12.52 com Hen Loader LP v1.0 / GoldHEN 2.4b18.7. A imagem ainda foi relatada como pixelada; o refinamento visual ficou para uma etapa posterior. O nome técnico interno e os artefatos históricos preservam PS4 Download Manager.
+
+<img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
 ## Consulte a memória do projeto
 
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b17](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b19](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -24,7 +26,11 @@ A linha de base é o **PS4 Download Manager 0.1.16 b17**, validado em PS4 12.52 
 
 Downloads HTTP/HTTPS, quatro conexões simultâneas nos testes, pausa/retomada, recuperação após reabrir, espaço livre, metadados e operações básicas de arquivos foram validados. A integridade dos arquivos foi conferida por SHA-256, e um certificado inválido foi recusado.
 
-A interface no próprio PS4 é a próxima etapa e aguarda a imagem de referência do usuário. USB, extração, instalação de outros PKGs e execução em segundo plano continuam no roteiro. O aplicativo atual serve a página pela rede e ainda não apresenta interface na TV.
+A partir do b19, o aplicativo desenha a interface na própria TV e lê o DualShock 4. A página de rede continua disponível, e o botão “Enviar lista ao PS4” acrescenta os links do navegador ao catálogo persistido no console. O teclado próprio permite adicionar URLs na TV; adicionar um link exige confirmação separada para iniciar o download.
+
+A navegação física do b19 foi confirmada pelo usuário. Os testes nativos de teclado, início de download e pausa/retomada passaram no computador com adaptadores simulados; não há confirmação de reteste completo dessas operações no console após a integração gráfica. A lista de arquivos baixados não equivale a uma lista de PKGs instalados.
+
+**Próxima etapa: armazenamento externo**, inicialmente um HD configurado como armazenamento estendido do PS4. O suporte ainda não está implementado/publicado. Extração, instalação de outros PKGs e execução em segundo plano continuam pendentes. [Registro do b19 e aprovação](docs/versoes/b19.md).
 
 ## Regra de publicação
 

@@ -23,8 +23,8 @@ for name in ('README.md','LICENSE','Makefile','.gitignore','AGENTS.md','CHANGELO
     shutil.copy2(ROOT / name, dest / name)
 
 def sanitize(text):
-    text = text.replace('/home/bruno/Área de trabalho/Projeto PS4','/workspace/Caramelo-PKG')
-    text = text.replace('/home/bruno/Downloads','/arquivos-de-referencia')
+    text = text.replace(str(ROOT), '/workspace/Caramelo-PKG')
+    text = text.replace(str(Path.home() / 'Downloads'), '/arquivos-de-referencia')
     text = re.sub(r'/home/[^/\s"\\]+', '/home/usuario', text)
     text = re.sub(r'192\.168\.\d+\.(\d+)', lambda m: '192.0.2.' + m[1], text)
     return text

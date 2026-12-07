@@ -1,4 +1,6 @@
 #include "dl.h"
+#include "catalog.h"
+#include "native_display.h"
 #include "fs.h"
 #include "history.h"
 #include "http.h"
@@ -108,6 +110,7 @@ int main(void)
     fs_set_busy_check(dl_busy_path);
     fs_set_changed(path_changed);
     settings_init(state);
+    catalog_init(state);
     history_init(state);
     if (!dl_init(state)) {
         notify_ps5("PS4 Download Manager: falha ao iniciar downloads. Consulte o log");
@@ -125,13 +128,28 @@ int main(void)
     char ip[64] = "";
     if (local_ipv4(ip, sizeof(ip))) notify_ps5("PS4 Download Manager: http://%s:%d", ip, PSDM_PORT);
     else notify_ps5("PS4 Download Manager: porta 8130. Verifique o IP do console");
+    char ui_address[128];
+    snprintf(ui_address, sizeof(ui_address), "http://%s:%d", ip[0] ? ip : "IP-do-console", PSDM_PORT);
+#ifdef PS4DM_ORBIS
+    if (!native_display_init(roots[0], ui_address))
+        notify_ps5("Caramelo PKG: video nao iniciou. Consulte native_ui na API e o log");
+    else notify_ps5("Caramelo PKG: interface nativa iniciada. Use o direcional e X");
+#else
+    (void)ui_address;
+#endif
     long long last = now_ms();
     while (running && !web_exit_requested()) {
+#ifdef PS4DM_ORBIS
+        native_display_tick();
+        sleep_ms(16);
+#else
         sleep_ms(250);
+#endif
         long long now = now_ms();
         if (now - last > 3000) log_line("main: execution interrupted for %lld ms", now - last);
         last = now;
     }
+    native_display_stop();
     web_cleanup();
     dl_stop();
     fs_stop();

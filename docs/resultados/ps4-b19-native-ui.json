@@ -1,0 +1,13 @@
+{
+  "version": "0.1.18",
+  "build": 19,
+  "platform": "ps4",
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 1037,
+    "buttons": 0,
+    "page": 0
+  }
+}

@@ -35,8 +35,8 @@ def main():
         STAGE = BUILD / "package"
         TITLE_ID = "PSDM00005"
         CONTENT_ID = f"IV0000-{TITLE_ID}_00-PS4DMBOOTPROBE00"
-    label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"PS4 Download Manager Test b{build_number}"
-    sfo_version = "0.02" if args.diagnostic else "0.26"
+    label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"Caramelo PKG Test b{build_number}"
+    sfo_version = "0.02" if args.diagnostic else "0.28"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -49,7 +49,7 @@ def main():
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "sce_sys").mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
-    sources = ["boot_probe"] if args.diagnostic else "util log json ui_text http path fs history settings resolve dl web main permissions storage".split()
+    sources = ["boot_probe"] if args.diagnostic else "util log json ui_text http path fs history settings resolve dl web main permissions storage catalog native_ui native_display".split()
     objects = []
     abi_flags = [] if args.diagnostic else ["-include", ROOT / "src/orbis_abi.h"]
     for name in sources:
@@ -68,7 +68,7 @@ def main():
     elf = BUILD / "ps4dm.elf"
     libraries = ["-lc", "-lkernel"]
     if not args.diagnostic:
-        libraries += ["-lSceNet", "-lSceNetCtl", "-lSceHttp", "-lSceSsl", "-lSceSysmodule"]
+        libraries += ["-lSceNet", "-lSceNetCtl", "-lSceHttp", "-lSceSsl", "-lSceSysmodule", "-lSceVideoOut", "-lScePad", "-lSceUserService"]
     run([ld, "-m", "elf_x86_64", "-pie", "--script", SDK / "link.x", "--eh-frame-hdr",
          "-L", SDK / "lib", SDK / "lib/crt1.o", *objects, *libraries, "-o", elf])
     run([SDK / "bin/linux/create-fself", f"-in={elf}", f"-out={BUILD / 'ps4dm.oelf'}",
@@ -102,7 +102,8 @@ def main():
     (STAGE / "sce_sys/third-party.txt").write_text(
         (ROOT / "docs/THIRD_PARTY.md").read_text() + "\n\n" +
         (ROOT / "licenses/musl-COPYRIGHT").read_text() + "\n\n" +
-        (ROOT / "third_party/goldhen-sdk/LICENSE").read_text(), encoding="utf-8")
+        (ROOT / "third_party/goldhen-sdk/LICENSE").read_text() + "\n\n" +
+        (ROOT / "licenses/DejaVu-fonts.txt").read_text(), encoding="utf-8")
     run([SDK / "bin/linux/create-gp4", "-out", "pkg.gp4", f"--content-id={CONTENT_ID}",
          "--files", "eboot.bin sce_sys/param.sfo sce_sys/icon0.png sce_sys/about/right.sprx sce_module/libc.prx sce_module/libSceFios2.prx sce_sys/license.txt sce_sys/third-party.txt"], cwd=STAGE)
     run([sys.executable, ROOT / "tools/validate_ps4.py", BUILD / "ps4dm.oelf", STAGE])
@@ -111,7 +112,7 @@ def main():
     if not generated.is_file():
         sys.exit("O empacotador terminou sem gerar o PKG esperado.")
     output = DIST / (f"PS4DM-Boot-Probe-b{build_number}.pkg" if args.diagnostic else
-                     f"PS4-Download-Manager-{version}-b{build_number}-test.pkg")
+                     f"Caramelo-PKG-{version}-b{build_number}-test.pkg")
     generated.replace(output)
     run([pkgtool, "pkg_validate", output])
     print(f"PKG de teste: {output}. Compatibilidade no console ainda precisa ser validada.")

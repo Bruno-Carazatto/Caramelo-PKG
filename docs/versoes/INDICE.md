@@ -1,9 +1,11 @@
 # Histórico de versões
 
-Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relatórios de teste. A sequência representa builds reais; não são commits Git retroativos. “Validado no console” não significa aprovação de lançamento pelo usuário.
+Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relatórios de teste. A sequência representa builds reais; não são commits Git retroativos. “Validado no console” não significa aprovação de lançamento pelo usuário. A partir do b19, há confirmação e autorização expressas registradas na página correspondente.
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b19](b19.md) | 0.1.18 | Interface nativa | Usuário confirmou navegação no PS4 e aprovou publicação; imagem pixelada conhecida. Armazenamento externo é a próxima etapa. |
+| [b18](b18.md) | 0.1.17 | Tela Início web, capa e logo | Acesso web confirmado; TV ainda preta por ausência de renderizador nativo. |
 | [b1](b01.md) | 0.1.0 | Instalação inicial | Testes locais e empacotamento não comprovam execução no console. Abertura falhou; sem notificação ou código CE informado. |
 | [b2](b02.md) | 0.1.1 | Diagnóstico mínimo de abertura | Gerenciador e diagnóstico mínimo falharam na abertura. A hipótese de right.sprx como causa não foi confirmada. |
 | [b3](b03.md) | 0.1.2 | Runtime necessário no pacote | Diagnóstico abriu; gerenciador serviu a página pela rede. Relógio e espaço ainda apresentavam valores incorretos. |

@@ -1,4 +1,6 @@
 #include "web.h"
+#include "catalog.h"
+#include "native_display.h"
 #include "dl.h"
 #include "fs.h"
 #include "history.h"
@@ -9,6 +11,7 @@
 #include "ui_text.h"
 #include "util.h"
 #include "version.h"
+#include "brand_logo.h" /* supplied logo, embedded independently of the HTML */
 #include "web_index.h"  /* generated from web/index.html by tools/embed_web.py */
 
 #include <errno.h>
@@ -139,6 +142,8 @@ static void send_state(int fd, const char *head)
               "host"
 #endif
     );
+    jb_printf(&b, ",");
+    native_display_json(&b);
     jb_printf(&b, "}");
     respond_json(fd, 200, &b);
     jb_free(&b);
@@ -394,6 +399,8 @@ static void handle(int fd)
         respond(fd, 403, "text/plain", NULL, "only the page itself may use the API", 36);
     } else if (!strcmp(target, "/") || !strcmp(target, "/index.html")) {
         respond(fd, 200, "text/html; charset=utf-8", NULL, HTML_INDEX, HTML_INDEX_LEN);
+    } else if (!strcmp(target, "/assets/logo.png")) {
+        respond(fd, 200, "image/png", NULL, BRAND_LOGO, BRAND_LOGO_LEN);
     } else if (!strcmp(target, "/ping")) {
         respond(fd, 200, "text/plain", "Access-Control-Allow-Origin: *\r\n", "ps4dm-ok", 8);
     } else if (!strcmp(target, "/api/state")) {
@@ -412,6 +419,10 @@ static void handle(int fd)
         respond_result(fd, history_remove(atoi(target + 13)), "no such record");
     } else if (!strncmp(target, "/api/fs/", 8)) {
         api_fs(fd, method, target + 8, query, body);
+    } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "GET")) {
+        jb_t b; jb_init(&b); catalog_json(&b); respond_json(fd,200,&b); jb_free(&b);
+    } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "POST")) {
+        char err[192]=""; int ok=catalog_import(body,err,sizeof(err)); respond_result(fd,ok,err);
     } else if (!strcmp(target, "/api/settings") && !strcmp(method, "POST")) {
         int ok = json_get(body, "limit") != NULL;
         if (ok) settings_set_limit(json_num(body, "limit", 0));

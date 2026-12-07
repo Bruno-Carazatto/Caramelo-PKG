@@ -18,3 +18,10 @@ Referências usadas na investigação e preservadas nos documentos originais. A 
 | Arte satírica | [Créditos das imagens](../assets/caramelos/CREDITOS.md) | Os três links fornecidos pelo usuário |
 
 Os demais links de código, estudos de PKG e evidências permanecem em [Estudo PS4](ESTUDO_PS4.md), [atribuições](THIRD_PARTY.md) e [Validação](VALIDACAO.md). Consultas futuras devem usar o [modelo de investigação](modelos/INVESTIGACAO.md).
+
+## Interface nativa b19
+
+- [Exemplo público de vídeo OpenOrbis](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/master/samples/_common/graphics.cpp): sequência de alocação, buffers e VideoOut. Compilação conferida contra os headers da distribuição 0.5.4.
+- [Exemplo de controle OpenOrbis](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/master/samples/input/input/controller.cpp): Pad e usuário inicial.
+- [NULL_store](https://github.com/lastrowcritic/null-store-ps4): estudo de arquitetura nativa; sem incorporar seus binários ou catálogos.
+- [FPKGi](https://github.com/ItsJokerZz/FPKGi), [Infinitykkj](https://github.com/infinitykkj/Infinitykkj-STORE-PS4) e [Remote PKG Installer](https://github.com/flatz/ps4_remote_pkg_installer): [estudo e limites de correspondência](ESTUDO_INTERFACES_PKGS.md).

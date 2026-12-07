@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c
+CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -11,16 +11,24 @@ $(GEN)/web_index.h: web/index.html tools/embed_web.py
 	@mkdir -p $(GEN)
 	python3 tools/embed_web.py $< $@ HTML_INDEX
 
+$(GEN)/brand_logo.h: assets/brand/logo.png tools/embed_web.py
+	@mkdir -p $(GEN)
+	python3 tools/embed_web.py $< $@ BRAND_LOGO
+
+$(GEN)/native_assets.h: assets/native-ui.bin tools/embed_web.py
+	@mkdir -p $(GEN)
+	python3 tools/embed_web.py $< $@ NATIVE_ASSETS
+
 $(GEN)/certs_pem.h: certs/mozilla-roots.pem tools/embed_web.py
 	@mkdir -p $(GEN)
 	python3 tools/embed_web.py $< $@ CERTS_PEM
 
 host: $(BUILD)/ps4dm
-$(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(wildcard src/*.h) $(GEN)/web_index.h
+$(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(wildcard src/*.h) $(GEN)/web_index.h $(GEN)/brand_logo.h
 	@mkdir -p $(BUILD)
 	$(CC_HOST) $(HOST_FLAGS) $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $@
 
-test: host
+test: host $(GEN)/native_assets.h
 	$(CC_HOST) $(HOST_FLAGS) src/json.c src/http.c src/log.c tests/test_parse.c -pthread -o $(BUILD)/test_parse
 	$(BUILD)/test_parse
 	$(CC_HOST) $(HOST_FLAGS) src/http.c src/log.c src/resolve.c tests/test_resolve.c -pthread -o $(BUILD)/test_resolve
@@ -52,7 +60,14 @@ test: host
 	$(CC_HOST) $(HOST_FLAGS) src/storage.c src/path.c tests/test_storage.c -pthread -o $(BUILD)/test_storage
 	$(BUILD)/test_storage
 
-ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h
+	$(CC_HOST) $(HOST_FLAGS) src/catalog.c src/json.c src/http.c src/log.c tests/test_catalog.c -pthread -o $(BUILD)/test_catalog
+	$(BUILD)/test_catalog
+	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -o $(BUILD)/test_native_ui
+	$(BUILD)/test_native_ui
+	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_NATIVE_DISPLAY src/native_display.c src/json.c tests/test_native_display.c -pthread -o $(BUILD)/test_native_display
+	$(BUILD)/test_native_display
+
+ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py
 
 clean:

@@ -23,3 +23,15 @@ Progresso de 100% e tamanho correto não bastaram para declarar integridade. A l
 ## Preservar testes e decisões
 
 Cada versão deve registrar o problema, a hipótese, a alteração, o teste, o resultado e a regressão. A próxima interface deve partir da referência visual do usuário. Publicação futura exige teste e aprovação explícita dele.
+
+## A página web não é a tela do aplicativo
+
+B18 já tinha a composição aprovada e servia os recursos, mas não inicializava uma superfície de vídeo. B19 acrescentou VideoOut/Pad/UserService, renderização própria e controle; o usuário confirmou navegação física. Testar DOM ou envio de quadros não substitui ver a TV e usar o controle.
+
+## Diagnóstico e acabamento têm evidências distintas
+
+B19 registrou falhas de vídeo/controle sem bloquear o servidor e passou em testes simulados. A imagem pixelada foi detectada pelo usuário no hardware. Não converter isso em causa comprovada de escala da TV ou do atlas sem isolar as variáveis. O usuário aprovou o avanço funcional e adiou o acabamento.
+
+## Identificar a fonte certa e preservar limites de estudo
+
+O nome de um arquivo PKG não basta para certificar sua versão ou motor. A inspeção de cópias confirmou componentes de Unity, SDL e Piglet em referências distintas. Uma falha do leitor PFS não prova que o aplicativo esteja corrompido. A presença de strings é evidência de componentes, não de todo o fluxo de execução.

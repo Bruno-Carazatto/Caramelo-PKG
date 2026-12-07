@@ -14,6 +14,8 @@ Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para
 | E08 | Certificado confiável é recusado após mudar contexto | b13–b15 | Ordem de inicialização e IDs não bastaram; perfil 1 do b17 preservou o contexto do aplicativo e manteve CAs acessíveis. | [b17](versoes/b17.md) |
 | E09 | Chroot retorna EPERM | b16 | A tentativa foi recusada; restauração completa funcionou. O b17 usa somente quadros capturados da SDK. | [b16](versoes/b16.md) |
 | E10 | Extração do PKG de referência falha no leitor | Estudo PS4 Xplorer | A inspeção ficou incompleta. Não foi comprovado se o problema era arquivo ou compatibilidade da ferramenta; não declarar o app corrompido. | [b08](versoes/b08.md) |
+| E11 | Tela preta com web funcionando | b18 | O build não inicializava vídeo/controle. B19 acrescentou renderizador; navegação confirmada pelo usuário. | [b18](versoes/b18.md), [b19](versoes/b19.md) |
+| E12 | Imagem nativa um pouco pixelada | b19 | Relato do usuário; causa física não isolada. Polimento adiado; navegação e publicação aprovadas com essa limitação. | [b19](versoes/b19.md) |
 
 ## Como registrar um novo erro
 

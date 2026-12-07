@@ -1,0 +1,604 @@
+#include "native_ui.h"
+#include "catalog.h"
+#include "dl.h"
+#include "fs.h"
+#include "json.h"
+#include "native_assets.h"
+#include "version.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define WHITE 0xffffffu
+#define MUTED 0xa9adb8u
+#define BLUE 0x0070e0u
+#define FOCUS 0x57b5ffu
+#define PANEL 0x101116u
+static uint32_t *fb;
+static int page, content, selected, modal, key, selected_dl;
+static char root[FS_PATH_MAX], directory[FS_PATH_MAX], address[128], input[HTTP_URL_MAX], notice[256];
+static char dl_state[24], chosen_path[FS_PATH_MAX];
+static catalog_entry_t chosen;
+static const unsigned char *data;
+static const char keys[] =
+    "1234567890-_abcdefghijklmnopqrstuvwxyz.:/?=&%#+@ABCDEFGHIJKLMNOPQRSTUVWXYZ!$'()*,;~[]^`{}|<>\\\"";
+static const char *tabs[] = {"Início", "PKGs Baixados", "Downloads", "Configurações"};
+
+static uint32_t blend(uint32_t dst, uint32_t color, unsigned a)
+{
+    unsigned r = (((color >> 16) & 255) * a + ((dst >> 16) & 255) * (255 - a)) / 255;
+    unsigned g = (((color >> 8) & 255) * a + ((dst >> 8) & 255) * (255 - a)) / 255;
+    unsigned b = ((color & 255) * a + (dst & 255) * (255 - a)) / 255;
+    return 0xff000000u | (r << 16) | (g << 8) | b;
+}
+static void rect(int x, int y, int w, int h, uint32_t color)
+{
+    int x0 = x < 0 ? 0 : x, y0 = y < 0 ? 0 : y, x1 = x + w > NATIVE_WIDTH ? NATIVE_WIDTH : x + w,
+        y1 = y + h > NATIVE_HEIGHT ? NATIVE_HEIGHT : y + h;
+    for (int j = y0; j < y1; j++)
+        for (int i = x0; i < x1; i++)
+            fb[j * NATIVE_WIDTH + i] = 0xff000000u | color;
+}
+static void border(int x, int y, int w, int h, uint32_t c)
+{
+    rect(x, y, w, 3, c);
+    rect(x, y + h - 3, w, 3, c);
+    rect(x, y, 3, h, c);
+    rect(x + w - 3, y, 3, h, c);
+}
+static unsigned cp_next(const unsigned char **p)
+{
+    unsigned c = *(*p)++;
+    if ((c == 0xc2 || c == 0xc3) && **p >= 0x80 && **p < 0xc0)
+    {
+        c = ((c & 31) << 6) | (*(*p)++ & 63);
+    }
+    else if (c >= 128)
+        c = '?';
+    if (c < 32 || c > 255)
+        c = '?';
+    return c;
+}
+static int text(int x, int y, int size, uint32_t color, const char *s, int maxwidth)
+{
+    int origin = x;
+    const unsigned char *p = (const unsigned char *)(s ? s : "");
+    while (*p)
+    {
+        unsigned cp = cp_next(&p), index = cp - 32;
+        unsigned advance = data[4 + index * 2] | ((unsigned)data[5 + index * 2] << 8);
+        int step = (int)advance * size / 40;
+        if (step < 1)
+            step = 1;
+        if (x + step > origin + maxwidth)
+            break;
+        int w = 56 * size / 40, h = 64 * size / 40;
+        const unsigned char *atlas = data + 452;
+        for (int dy = 0; dy < h && y + dy < NATIVE_HEIGHT; dy++)
+            for (int dx = 0; dx < w && x + dx < NATIVE_WIDTH; dx++)
+            {
+                int sy = dy * 40 / size, sx = dx * 40 / size;
+                unsigned a = atlas[((int)index / 16 * 64 + sy) * 896 + (int)index % 16 * 56 + sx];
+                int px = x + dx - 4 * size / 40;
+                if (a && px >= 0 && px < NATIVE_WIDTH && y + dy >= 0)
+                {
+                    int pos = (y + dy) * NATIVE_WIDTH + px;
+                    fb[pos] = blend(fb[pos], color, a);
+                }
+            }
+        x += step;
+    }
+    return x - origin;
+}
+static void logo(int x, int y, int size)
+{
+    const unsigned char *rgba = data + 452 + 896 * 896;
+    for (int dy = 0; dy < size; dy++)
+        for (int dx = 0; dx < size; dx++)
+        {
+            int px = x + dx, py = y + dy;
+            if (px < 0 || py < 0 || px >= NATIVE_WIDTH || py >= NATIVE_HEIGHT)
+                continue;
+            const unsigned char *p = rgba + 4 * ((dy * 512 / size) * 512 + dx * 512 / size);
+            if (p[3])
+            {
+                int pos = py * NATIVE_WIDTH + px;
+                fb[pos] = blend(fb[pos], ((unsigned)p[0] << 16) | ((unsigned)p[1] << 8) | p[2], p[3]);
+            }
+        }
+}
+static void button(int x, int y, int w, const char *label, int active)
+{
+    rect(x, y, w, 62, active ? BLUE : PANEL);
+    if (active)
+        border(x - 5, y - 5, w + 10, 72, FOCUS);
+    text(x + 20, y + 10, 27, WHITE, label, w - 35);
+}
+static void size_text(char *out, size_t n, long long amount)
+{
+    if (amount < 0)
+    {
+        snprintf(out, n, "Indisponível");
+        return;
+    }
+    double value = (double)amount;
+    int i = 0;
+    const char *units[] = {"B", "KiB", "MiB", "GiB", "TiB"};
+    while (value >= 1024 && i < 4)
+    {
+        value /= 1024;
+        i++;
+    }
+    snprintf(out, n, "%.1f %s", value, units[i]);
+}
+static int dl_snapshot(jb_t *b)
+{
+    jb_init(b);
+    jb_printf(b, "{");
+    dl_state_json(b);
+    jb_printf(b, "}");
+    return !b->failed;
+}
+static const char *state_label(const char *s)
+{
+    if (!strcmp(s, "running"))
+        return "Baixando";
+    if (!strcmp(s, "done"))
+        return "Concluído";
+    if (!strcmp(s, "paused"))
+        return "Pausado";
+    if (!strcmp(s, "failed"))
+        return "Falhou";
+    return "Na fila";
+}
+int native_ui_init(const char *path, const char *url)
+{
+    if (NATIVE_ASSETS_LEN != 1851844u || memcmp(NATIVE_ASSETS, "CUI1", 4))
+        return 0;
+    data = (const unsigned char *)NATIVE_ASSETS;
+    page = content = selected = modal = key = 0;
+    snprintf(root, sizeof(root), "%s", path);
+    snprintf(directory, sizeof(directory), "%s", path);
+    snprintf(address, sizeof(address), "%s", url);
+    notice[0] = 0;
+    return 1;
+}
+int native_ui_page(void)
+{
+    return page;
+}
+void native_ui_input(uint32_t b)
+{
+    if (modal == 1)
+    {
+        int total = (int)strlen(keys);
+        if (b & UI_CIRCLE)
+        {
+            modal = 0;
+            return;
+        }
+        if (b & UI_LEFT)
+            key = (key + total - 1) % total;
+        if (b & UI_RIGHT)
+            key = (key + 1) % total;
+        if (b & UI_UP)
+            key = (key + total - 12) % total;
+        if (b & UI_DOWN)
+            key = (key + 12) % total;
+        size_t len = strlen(input);
+        if ((b & UI_SQUARE) && len)
+            input[len - 1] = 0;
+        if ((b & UI_CROSS) && len + 1 < sizeof(input))
+        {
+            input[len] = keys[key];
+            input[len + 1] = 0;
+        }
+        if (b & UI_OPTIONS)
+        {
+            char err[192] = "";
+            if (catalog_add(input, "", err, sizeof(err)))
+            {
+                modal = 0;
+                content = 1;
+                selected = catalog_count() - 1;
+                snprintf(notice, sizeof(notice), "Link salvo no PS4. Selecione para preparar o download.");
+            }
+            else
+                snprintf(notice, sizeof(notice), "%s", err);
+        }
+        return;
+    }
+    if (modal == 2)
+    {
+        if (b & UI_CIRCLE)
+        {
+            modal = 0;
+            return;
+        }
+        if (b & UI_CROSS)
+        {
+            char err[192] = "";
+            int id = dl_add(chosen.url, root, "", 8, 0, NULL, err, sizeof(err));
+            if (id)
+            {
+                modal = 0;
+                page = 2;
+                selected = 0;
+                content = 1;
+                snprintf(notice, sizeof(notice), "Download adicionado à fila.");
+            }
+            else
+                snprintf(notice, sizeof(notice), "%s", err);
+        }
+        return;
+    }
+    if (b & UI_CIRCLE)
+    {
+        if (page == 1 && content && strcmp(directory, root))
+        {
+            char *slash = strrchr(directory, '/');
+            if (slash)
+                *slash = 0;
+            selected = 0;
+        }
+        else
+            content = 0;
+        return;
+    }
+    if (b & (UI_L1 | UI_R1))
+    {
+        page = (page + ((b & UI_L1) ? 3 : 1)) % 4;
+        selected = 0;
+        content = 0;
+        notice[0] = 0;
+        return;
+    }
+    if (!content)
+    {
+        if (b & UI_LEFT)
+        {
+            page = (page + 3) % 4;
+            selected = 0;
+        }
+        if (b & UI_RIGHT)
+        {
+            page = (page + 1) % 4;
+            selected = 0;
+        }
+        if (b & (UI_DOWN | UI_CROSS))
+            content = 1;
+    }
+    else
+    {
+        if (page == 0)
+        {
+            if (b & UI_UP)
+                content = 0;
+            int count = catalog_count();
+            if (b & UI_LEFT)
+                selected = selected ? selected - 1 : count;
+            if (b & UI_RIGHT)
+                selected = (selected + 1) % (count + 1);
+            if (b & UI_CROSS)
+            {
+                if (selected >= count)
+                {
+                    modal = 1;
+                    key = 0;
+                    snprintf(input, sizeof(input), "https://");
+                    notice[0] = 0;
+                }
+                else if (catalog_get(selected, &chosen))
+                {
+                    modal = 2;
+                    notice[0] = 0;
+                }
+            }
+        }
+        else if (page == 1 || page == 2)
+        {
+            if (b & UI_UP)
+            {
+                if (selected)
+                    selected--;
+                else
+                    content = 0;
+            }
+            if (b & UI_DOWN)
+                selected++;
+            if (b & UI_CROSS)
+            {
+                jb_t snapshot;
+                jb_init(&snapshot);
+                char error[192] = "";
+                int ok = page == 1 ? fs_list_json(directory, &snapshot, error, sizeof(error)) : 0;
+                if (page == 2)
+                {
+                    jb_free(&snapshot);
+                    ok = dl_snapshot(&snapshot);
+                }
+                const char *p = ok ? json_get(snapshot.buf, page == 1 ? "entries" : "downloads") : NULL,
+                           *item;
+                int at = 0;
+                while ((p = json_next(p, &item)) != NULL)
+                {
+                    if (at++ != selected)
+                        continue;
+                    if (page == 1 && json_bool(item, "dir", 0))
+                    {
+                        char name[FS_PATH_MAX], next[FS_PATH_MAX];
+                        if (json_str(item, "name", name, sizeof(name)))
+                        {
+                            size_t a = strlen(directory), z = strlen(name);
+                            if (a + z + 2 < sizeof(next))
+                            {
+                                memcpy(next, directory, a);
+                                next[a] = '/';
+                                memcpy(next + a + 1, name, z + 1);
+                                snprintf(directory, sizeof(directory), "%s", next);
+                                selected = 0;
+                            }
+                        }
+                    }
+                    else if (page == 2)
+                    {
+                        int id = (int)json_num(item, "id", 0);
+                        char status[24] = "";
+                        json_str(item, "state", status, sizeof(status));
+                        if (!strcmp(status, "paused"))
+                            dl_resume(id);
+                        else if (!strcmp(status, "failed"))
+                            dl_retry(id, -1);
+                        else if (!strcmp(status, "running") || !strcmp(status, "queued"))
+                            dl_pause(id);
+                    }
+                    break;
+                }
+                jb_free(&snapshot);
+            }
+        }
+        else if (b & UI_UP)
+            content = 0;
+    }
+    if ((b & UI_TRIANGLE) && page == 0)
+    {
+        modal = 1;
+        key = 0;
+        snprintf(input, sizeof(input), "https://");
+        notice[0] = 0;
+    }
+}
+static void home(void)
+{
+    int count = catalog_count();
+    if (selected > count)
+        selected = count;
+    catalog_entry_t entry;
+    int has = selected < count && catalog_get(selected, &entry);
+    text(96, 175, 26, FOCUS, has ? "Link selecionado" : "Catálogo de downloads", 900);
+    if (has)
+    {
+        text(96, 242, 55, WHITE, entry.name, 890);
+        text(96, 345, 27, MUTED, "Baixe diretamente para a pasta do PS4.", 900);
+    }
+    else
+    {
+        text(96, 242, 66, WHITE, "Sua biblioteca", 900);
+        text(96, 325, 66, WHITE, "começa com um link.", 900);
+        text(96, 427, 27, MUTED, "Adicione um link ou envie a lista pela página web.", 930);
+    }
+    button(96, 505, has ? 350 : 290, has ? "Preparar download" : "Adicionar link", content);
+    text(96, 585, 22, MUTED, "HTTP / HTTPS / Certificados verificados", 900);
+    rect(1110, 190, 650, 420, 0x080d16);
+    logo(1220, 200, 400);
+    text(96, 675, 32, WHITE, "Seus links de PKGs", 800);
+    char amount[48];
+    snprintf(amount, sizeof(amount), "%d links", count);
+    text(440, 683, 22, MUTED, amount, 200);
+    int start = selected > 5 ? selected - 5 : 0;
+    for (int slot = 0; slot < 7 && start + slot <= count; slot++)
+    {
+        int i = start + slot, x = 96 + slot * 245;
+        uint32_t c = content && selected == i ? FOCUS : 0x26364d;
+        rect(x, 738, 214, 165, i == count ? PANEL : 0x0b1e39);
+        border(x, 738, 214, 165, c);
+        if (i == count)
+            text(x + 80, 775, 56, FOCUS, "+", 100);
+        else
+        {
+            text(x + 55, 765, 46, FOCUS, ".pkg", 150);
+        }
+        char name[CATALOG_NAME] = "Adicionar link";
+        if (i < count && catalog_get(i, &entry))
+            snprintf(name, sizeof(name), "%s", entry.name);
+        text(x, 922, 22, WHITE, name, 220);
+    }
+}
+static void downloads(void)
+{
+    text(96, 180, 48, WHITE, "Downloads", 1000);
+    text(96, 252, 24, MUTED, "X pausa, retoma ou tenta novamente o item selecionado.", 1500);
+    jb_t b;
+    int count = 0;
+    selected_dl = 0;
+    if (dl_snapshot(&b))
+    {
+        const char *p = json_get(b.buf, "downloads"), *item;
+        /* Count before layout, so selection is clamped after remote changes. */
+        const char *scan = p;
+        while ((scan = json_next(scan, &item)) != NULL)
+            count++;
+        if (selected >= count)
+            selected = count ? count - 1 : 0;
+        int i = 0;
+        while ((p = json_next(p, &item)) != NULL)
+        {
+            if (i == selected)
+            {
+                selected_dl = (int)json_num(item, "id", 0);
+                json_str(item, "state", dl_state, sizeof(dl_state));
+            }
+            int visible = i - selected + ((selected > 4) ? 4 : selected);
+            if (visible >= 0 && visible < 6)
+            {
+                int y = 320 + visible * 100;
+                char name[256] = "", state[24] = "", done[48], total[48], meta[160];
+                json_str(item, "name", name, sizeof(name));
+                json_str(item, "state", state, sizeof(state));
+                size_text(done, sizeof(done), json_num(item, "done", 0));
+                size_text(total, sizeof(total), json_num(item, "size", -1));
+                if (i == selected && content)
+                {
+                    rect(90, y - 5, 1740, 94, PANEL);
+                    border(90, y - 5, 1740, 94, FOCUS);
+                }
+                text(112, y, 28, WHITE, name[0] ? name : "Verificando arquivo...", 1200);
+                snprintf(meta, sizeof(meta), "%s / %s   %s", done, total, state_label(state));
+                text(112, y + 43, 22, MUTED, meta, 1700);
+            }
+            i++;
+        }
+    }
+    jb_free(&b);
+    if (!count)
+        text(96, 355, 30, MUTED, "Nenhum download na fila. Volte ao Início para adicionar um link.", 1700);
+}
+static void files(void)
+{
+    text(96, 180, 48, WHITE, "PKGs Baixados", 1200);
+    text(96, 250, 22, MUTED, directory, 1700);
+    jb_t b;
+    jb_init(&b);
+    char err[192] = "";
+    chosen_path[0] = 0;
+    if (!fs_list_json(directory, &b, err, sizeof(err)))
+    {
+        text(96, 345, 26, MUTED, err, 1700);
+        jb_free(&b);
+        return;
+    }
+    const char *p = json_get(b.buf, "entries"), *item, *scan = p;
+    int count = 0, i = 0;
+    while ((scan = json_next(scan, &item)) != NULL)
+        count++;
+    if (selected >= count)
+        selected = count ? count - 1 : 0;
+    while ((p = json_next(p, &item)) != NULL)
+    {
+        char name[FS_PATH_MAX] = "";
+        json_str(item, "name", name, sizeof(name));
+        int dir = json_bool(item, "dir", 0);
+        if (i == selected && dir)
+        {
+            size_t a = strlen(directory), len = strlen(name);
+            if (a + len + 2 < sizeof(chosen_path))
+            {
+                memcpy(chosen_path, directory, a);
+                chosen_path[a] = '/';
+                memcpy(chosen_path + a + 1, name, len + 1);
+            }
+        }
+        int visible = i - selected + ((selected > 5) ? 5 : selected);
+        if (visible >= 0 && visible < 7)
+        {
+            int y = 325 + visible * 82;
+            if (i == selected && content)
+            {
+                rect(90, y - 5, 1740, 75, PANEL);
+                border(90, y - 5, 1740, 75, FOCUS);
+            }
+            text(112, y, 26, WHITE, name, 1350);
+            char size[48];
+            size_text(size, sizeof(size), json_num(item, "size", 0));
+            text(1510, y, 23, MUTED, dir ? "Pasta /" : size, 280);
+        }
+        i++;
+    }
+    if (!count)
+        text(96, 355, 30, MUTED, "Esta pasta está vazia.", 1600);
+    text(96, 940, 21, MUTED,
+         "X abre pastas / O volta / Os arquivos exibidos ainda não representam PKGs instalados.", 1700);
+    jb_free(&b);
+}
+static void settings(void)
+{
+    text(96, 180, 48, WHITE, "Configurações", 1500);
+    char version[128];
+    snprintf(version, sizeof(version), "Caramelo PKG %s / build %d", PSDM_VERSION, PSDM_BUILD);
+    text(96, 300, 34, WHITE, version, 1600);
+    text(96, 385, 27, MUTED, "Pasta dos downloads", 1600);
+    text(96, 435, 28, WHITE, root, 1650);
+    text(96, 540, 27, MUTED, "Acesso pelo computador e smartphone", 1600);
+    text(96, 590, 30, FOCUS, address, 1600);
+    text(96, 735, 25, MUTED, "Instalação de PKGs, extração e outros destinos continuam em desenvolvimento.",
+         1650);
+}
+void native_ui_draw(uint32_t *pixels)
+{
+    fb = pixels;
+    rect(0, 0, NATIVE_WIDTH, NATIVE_HEIGHT, 0);
+    logo(96, 34, 58);
+    text(170, 44, 28, WHITE, "Caramelo PKG", 340);
+    text(170, 85, 18, MUTED, "Seu gerenciador no PS4", 360);
+    const int xpos[] = {560, 735, 1045, 1290}, widths[] = {125, 250, 200, 280};
+    for (int i = 0; i < 4; i++)
+    {
+        text(xpos[i], 58, 26, i == page ? WHITE : MUTED, tabs[i], 300);
+        if (i == page)
+            rect(xpos[i], 108, widths[i] - 10, 4, BLUE);
+    }
+    if (!content)
+        border(xpos[page] - 12, 43, widths[page], 75, FOCUS);
+    char version[80];
+    snprintf(version, sizeof(version), "%s / b%d", PSDM_VERSION, PSDM_BUILD);
+    text(1625, 65, 20, MUTED, version, 230);
+    if (page == 0)
+        home();
+    else if (page == 1)
+        files();
+    else if (page == 2)
+        downloads();
+    else
+        settings();
+    if (notice[0])
+        text(96, 972, 21, FOCUS, notice, 1700);
+    rect(96, 1012, 1728, 1, 0x292c35);
+    text(96, 1028, 20, MUTED, "Direcional: navegar     X: selecionar     O: voltar     L1 / R1: menu", 1270);
+    char space[100], amount[48];
+    long long free_bytes = fs_free_bytes(root);
+    size_text(amount, sizeof(amount), free_bytes);
+    snprintf(space, sizeof(space), free_bytes >= 0 ? "%s livres" : "Espaço %s", amount);
+    text(1510, 1028, 20, MUTED, space, 330);
+    if (modal)
+    {
+        rect(175, 155, 1570, 800, 0x0c1018);
+        border(175, 155, 1570, 800, FOCUS);
+        if (modal == 1)
+        {
+            text(225, 185, 40, WHITE, "Adicionar link ao PS4", 1400);
+            size_t len = strlen(input);
+            const char *tail = input + (len > 95 ? len - 95 : 0);
+            text(225, 270, 25, FOCUS, tail, 1400);
+            int total = (int)strlen(keys);
+            for (int i = 0; i < total; i++)
+            {
+                int x = 225 + (i % 12) * 120, y = 345 + (i / 12) * 65;
+                char c[2] = {keys[i], 0};
+                rect(x, y, 105, 56, i == key ? BLUE : PANEL);
+                text(x + 35, y + 3, 30, WHITE, c, 70);
+            }
+            text(225, 870, 24, MUTED, "X digita / Quadrado apaga / OPTIONS salva / O cancela", 1420);
+        }
+        else
+        {
+            text(225, 210, 44, WHITE, "Confirmar download", 1400);
+            text(225, 325, 32, WHITE, chosen.name, 1400);
+            text(225, 405, 22, MUTED, root, 1400);
+            text(225, 490, 26, MUTED, "8 conexões / Verificação de certificado HTTPS ativada", 1400);
+            button(225, 665, 450, "X   Iniciar download", 1);
+            text(225, 780, 26, MUTED, "O   Cancelar", 1400);
+        }
+        if (notice[0])
+            text(225, 913, 19, FOCUS, notice, 1400);
+    }
+}

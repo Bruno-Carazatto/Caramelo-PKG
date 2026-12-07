@@ -2,18 +2,192 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PS4 Download Manager</title>
+<title>Caramelo PKG</title>
 <style>
-:root{color-scheme:dark;--navy:#001d46;--blue:#0057b17;--sky:#71c9ff;--white:#f6f9ff;--muted:#b1c6e2;--line:#40618a;--panel:#082c57;--error:#ffd0c9}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font:18px/1.5 "Trebuchet MS",Arial,sans-serif}header{background:var(--blue);padding:28px max(5vw,20px)}header div{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}h1{margin:0;font-size:30px;line-height:1.2;font-weight:normal}h1 strong{font-weight:bold}header span{font-size:14px}main{max-width:1160px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:12px;margin:18px 0 30px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--white);padding:10px 18px;min-height:48px}button:hover{background:#174674}button:disabled{opacity:.55;cursor:wait}button.primary,button[aria-pressed=true]{background:var(--white);color:var(--navy);border-color:var(--white)}:focus{outline:3px solid var(--sky);outline-offset:4px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:#001635;color:var(--white);min-height:50px}label{display:block;margin:0 0 8px}h2{font-size:24px;font-weight:normal;margin:0 0 18px}p{max-width:75ch}small,.muted{color:var(--muted)}#connection{margin:0 0 8px;color:var(--muted)}#message{padding:12px 16px;border-left:4px solid var(--sky);background:var(--panel);margin-bottom:20px;white-space:pre-wrap}#message.error{border-color:var(--error);color:var(--error)}.form{padding:24px;background:var(--panel);border-radius:6px}.formrow{display:flex;gap:20px;margin-top:18px;align-items:flex-end}.formrow>div{flex:1}.formrow .connections{flex:0 0 170px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px}.sectionhead h2{margin:0}.download{border-top:1px solid var(--line);padding:22px 0}.download h3{overflow-wrap:anywhere;margin:0 0 6px;font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}progress{display:block;width:100%;height:12px;margin:14px 0;accent-color:var(--sky)}.metadata{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted)}.empty{padding:30px 0;color:var(--muted)}.files-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#path{overflow-wrap:anywhere}.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 0}.file-name{flex:1;overflow-wrap:anywhere}.file .actions{margin:0}.file small{display:block}footer{border-top:1px solid var(--line);padding-top:24px;margin-top:40px;font-size:15px;color:var(--muted)}footer button{font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}[hidden]{display:none!important}@media(max-width:680px){body{font-size:16px}header div{display:block}header span{display:block;margin-top:12px}h1{font-size:26px}.formrow{display:block}.formrow>div,.formrow button{margin-top:16px}.formrow .connections{width:100%}.formrow button{width:100%}.file{align-items:flex-start;flex-wrap:wrap}.file .actions{width:100%}button{padding:10px 14px}.form{padding:18px}}
+:root{color-scheme:dark;--navy:#000;--blue:#0070e0;--sky:#57b5ff;--white:#fff;--muted:#a9adb8;--line:#292c35;--panel:#101116;--error:#ffb8b0}
+
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font:18px/1.5 "Trebuchet MS",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;color:#fff;background:#15171d;border:1px solid #343844;border-radius:5px;padding:12px 22px;min-height:48px}
+button:hover{background:#212632}
+button:disabled{opacity:.5;cursor:default}
+button.primary{background:#0070e0;border-color:#0070e0;color:white}
+button.primary:hover{background:#1382ef}
+:focus{outline:3px solid #57b5ff;outline-offset:5px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:28px;line-height:1.2}
+small,.muted{color:var(--muted)}
+header{padding:32px 5vw 0}
+header>.topbar{display:flex;align-items:center;max-width:1760px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.1;white-space:nowrap}
+.brand b{display:block}
+.brand small{font-size:12px;color:#9aa0ad;font-weight:normal}
+.brand-mark{display:block;width:52px;height:52px;object-fit:contain;flex-shrink:0}
+nav{display:flex;align-items:center;gap:28px;margin-left:55px;flex:1}
+nav button{position:relative;border:0;background:none;padding:17px 0;border-radius:0;font-size:18px;color:#a9adb8;white-space:nowrap}
+nav button:hover{background:none;color:white}
+nav button[aria-pressed=true]{color:#fff}
+nav button[aria-pressed=true]:after{content:"";position:absolute;height:3px;bottom:2px;left:0;right:0;background:#0070e0}
+kbd{display:inline-flex;align-items:center;justify-content:center;border:1px solid #535969;border-radius:4px;min-width:31px;height:27px;padding:0 6px;font:13px Arial,sans-serif;color:#d6d9e2}
+.shoulder{margin:0 0 0 30px}
+.right-shoulder{margin:0 22px 0 0}
+.system{display:flex;align-items:center;gap:18px;font-size:16px;white-space:nowrap}
+.version{padding:5px 10px;border:1px solid #292c35;border-radius:4px;color:#a9adb8;font-size:13px}
+main{max-width:1920px;margin:auto;padding:0 5vw 30px}
+#connection{font-size:13px;color:#9299a8;margin:15px 0 0;min-height:20px}
+#message{background:#101116;border-left:3px solid #57b5ff;padding:12px 18px;margin-top:16px;white-space:pre-wrap}
+#message.error{color:#ffb8b0;border-color:#ffb8b0}
+.hero{display:flex;align-items:center;min-height:445px;gap:6%;padding:40px 0 26px}
+.hero-copy{width:54%;max-width:850px}
+.category{color:#57b5ff;font-size:17px;margin-bottom:18px}
+h1{font-size:clamp(36px,4.1vw,76px);line-height:1.08;letter-spacing:-2px;margin-bottom:22px;overflow-wrap:anywhere;font-weight:bold}
+#hero-description{font-size:19px;color:#b6bbc7;max-width:43ch;margin-bottom:23px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{margin-top:20px;font-size:14px;color:#858d9e}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;width:40%;height:350px;overflow:hidden;border:1px solid #1b2e48;border-radius:14px;background:radial-gradient(ellipse at 50% 90%,#003a7c 0,#06172c 42%,#06080d 80%)}
+.hero-logo{width:100%;height:100%;object-fit:contain}
+.art-caption{position:absolute;left:23px;bottom:15px;color:#7e9bc3;font-size:12px}
+.library-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0 21px;gap:12px}
+.library-heading>div{display:flex;gap:15px;align-items:baseline}
+.library-heading h2{font-size:24px;margin:0}
+.library-heading span{font-size:14px;color:#a9adb8}
+.text-button{border:0;background:none;padding:6px 0;min-height:36px;color:#57b5ff;font-size:15px}
+.text-button:hover{background:none;color:#fff}
+.rail{display:flex;gap:22px;overflow-x:auto;padding:8px 7px 24px;margin:0 -7px;scrollbar-color:#2c3e58 #080a10;scrollbar-width:thin}
+.pkg-card{flex:0 0 184px;text-align:left;border:0;padding:0;background:none;border-radius:10px;min-height:240px}
+.pkg-card:hover{background:none}
+.cover{height:176px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;background:#0b1e39;border:1px solid #163a66;border-radius:10px;color:#57b5ff;margin-bottom:13px;font-size:46px}
+.pkg-card[aria-pressed=true] .cover{border:2px solid #57b5ff;box-shadow:0 0 0 3px #003468}
+.cover small{font-size:12px;color:#9ebcdf}
+.pkg-card b{font-size:16px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 3px}
+.pkg-card>small{display:block;font-size:13px;padding:3px}
+.add-card .cover{background:#08090c;border:1px dashed #353a46;color:#b1b8c7;font-weight:normal;font-size:42px}
+.empty-guide{padding:18px 0;max-width:38ch;color:#a9adb8;font-size:17px;align-self:center}
+.empty-guide strong{display:block;color:#fff;margin-bottom:9px;font-size:21px}
+.console-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #20232a;padding-top:19px;margin-top:17px;color:#9299a8;font-size:13px}
+.hints{display:flex;gap:24px;flex-wrap:wrap}
+.hints span{display:flex;align-items:center;gap:8px}
+.connection-dot{display:inline-block;background:#57b5ff;width:6px;height:6px;border-radius:50%;margin-right:7px}
+.work-panel{padding-top:45px;min-height:530px}
+label{display:block;margin-bottom:8px}
+input,select,textarea{width:100%;background:#08090c;border:1px solid #383c49;border-radius:4px;min-height:50px;padding:12px;color:#fff}
+textarea{resize:vertical;min-height:180px}
+.form{padding:24px;background:#101116;border-radius:6px}
+.formrow{display:flex;gap:20px;margin-top:18px;align-items:flex-end}
+.formrow>div{flex:1}
+.formrow .connections{flex:0 0 150px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-top:32px}
+.sectionhead h2{margin:0}
+.download{border-top:1px solid #292c35;padding:22px 0}
+.download h3{overflow-wrap:anywhere;margin:0 0 6px;font-size:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+progress{display:block;width:100%;height:12px;margin:14px 0;accent-color:#0070e0}
+.metadata{display:flex;gap:18px;flex-wrap:wrap;color:#a9adb8}
+.empty{padding:30px 0;color:#a9adb8}
+.files-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#path{overflow-wrap:anywhere}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #292c35;padding:14px 0}
+.file-name{flex:1;overflow-wrap:anywhere}
+.file .actions{margin:0}
+.file small{display:block}
+.service-tools{border-top:1px solid #292c35;padding-top:24px;margin-top:40px;font-size:15px;color:#a9adb8}
+.service-tools button{font-size:15px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.overlay{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:25px}
+.dialog{width:620px;max-width:100%;max-height:90vh;overflow-y:auto;border:1px solid #354359;background:#101116;border-radius:10px;padding:32px}
+.dialog h2{margin-bottom:12px}
+.dialog p{font-size:15px;color:#a9adb8}
+.dialog input{margin-bottom:18px}
+.dialog .actions{justify-content:flex-end}
+.dialog-error{color:#ffb8b0!important;white-space:pre-wrap}
+#space-note{display:block;font-size:14px}
+.settings-note{max-width:55ch;color:#a9adb8}
+
+@media(min-width:1600px){.hero{min-height:460px}
+.hero-art{height:370px}
+.pkg-card{flex-basis:195px}
+.cover{height:180px}
+.console-footer{margin-top:22px}
+}
+
+@media(max-width:1150px){.brand small{display:none}
+nav{gap:20px;margin-left:25px}
+.shoulder,.right-shoulder{display:none}
+.system{gap:8px}
+.hero{min-height:410px}
+.hero-art{height:290px}
+.hero-copy{width:57%}
+.hero-art{width:37%}
+nav button{font-size:16px}
+.brand{font-size:18px}
+.version{font-size:11px}
+#clock{display:none}
+}
+
+@media(max-width:760px){header{padding-top:22px}
+.topbar{flex-wrap:wrap}
+.brand{flex:1}
+.brand small{display:block}
+.system{margin-left:auto}
+nav{order:3;flex-basis:100%;margin:20px 0 0;gap:0;justify-content:space-between}
+nav button{font-size:14px;padding:12px 0}
+.hero{gap:0;min-height:0;padding:36px 0 24px}
+.hero-copy{width:100%;max-width:none}
+.hero-art{display:none}
+h1{font-size:42px;letter-spacing:-1px}
+#hero-description{font-size:17px}
+.hero-meta{font-size:12px}
+.hero-actions button{padding:11px 17px}
+.library-heading h2{font-size:20px}
+.library-heading>div{gap:9px}
+.library-heading span{font-size:12px}
+.pkg-card{flex-basis:155px;min-height:210px}
+.cover{height:150px}
+.console-footer{align-items:flex-start;flex-direction:column}
+.hints{gap:15px}
+.hints .gamepad-only{display:none}
+.formrow{display:block}
+.formrow>div,.formrow button{margin-top:16px}
+.formrow button{width:100%}
+.file{align-items:flex-start;flex-wrap:wrap}
+.file .actions{width:100%}
+.dialog{padding:22px}
+.work-panel{padding-top:30px}
+.empty-guide{font-size:14px;min-width:145px;max-width:20ch}
+.empty-guide strong{font-size:17px}
+body{font-size:16px}
+}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
-<header><div><h1><strong>PS4</strong> Download Manager</h1><span>Versão de teste 0.1.7 b17</span></div></header>
+<header><div class="topbar">
+<div class="brand"><img class="brand-mark" src="/assets/logo.png" alt=""><div><b>Caramelo PKG</b><small>Seu gerenciador no PS4</small></div></div>
+<kbd class="shoulder" aria-hidden="true">L1</kbd>
+<nav aria-label="Seções"><button id="home-tab" aria-pressed="true">Início</button><button id="files-tab" aria-pressed="false">PKGs Baixados</button><button id="downloads-tab" aria-pressed="false">Downloads</button><button id="settings-tab" aria-pressed="false">Configurações</button></nav>
+<kbd class="right-shoulder" aria-hidden="true">R1</kbd><div class="system"><time id="clock"></time><span id="app-version" class="version">Interface em teste</span></div>
+</div></header>
 <main>
-<p id="connection" role="status">Conectando ao gerenciador…</p>
-<div id="message" role="alert" hidden></div>
-<nav aria-label="Seções"><button id="downloads-tab" aria-pressed="true">Downloads</button><button id="files-tab" aria-pressed="false">Arquivos</button></nav>
-<section id="downloads-panel">
+<p id="connection" role="status">Conectando ao gerenciador…</p><div id="message" role="alert" hidden></div>
+<section id="home-panel" aria-label="Início">
+<div class="hero"><div class="hero-copy"><p class="category" id="hero-category">Catálogo de downloads</p>
+<h1 id="hero-title">Sua biblioteca<br>começa com um link.</h1>
+<p id="hero-description">Reúna seus links de PKGs e escolha o próximo arquivo para baixar no console.</p>
+<div class="hero-actions"><button id="hero-primary" class="primary">Adicionar link</button><button id="import-links">Importar lista</button></div>
+<p class="hero-meta" id="hero-meta">Links diretos HTTP e HTTPS</p></div>
+<div class="hero-art" aria-hidden="true">
+<img class="hero-logo" src="/assets/logo.png" alt="">
+</div></div>
+<div class="library-heading"><div><h2>Seus links de PKGs</h2><span id="catalog-count">0 links</span></div><div><button id="sync-links" class="text-button">Enviar lista ao PS4</button>　<button id="add-link" class="text-button">+ Adicionar</button></div></div>
+<div id="catalog" class="rail" aria-label="Links de PKGs"></div>
+<div class="console-footer"><div class="hints"><span><kbd>← →</kbd> Explorar</span><span class="gamepad-only"><kbd>✕</kbd> Selecionar</span><span><kbd>Enter</kbd> Abrir</span><span class="gamepad-only"><kbd>L1 / R1</kbd> Menu</span></div><span id="home-storage">Consultando armazenamento…</span></div>
+</section>
+<section id="downloads-panel" class="work-panel" hidden>
 <h2>Baixar direto para o console</h2>
 <form id="download-form" class="form">
 <label for="url">Link direto do arquivo</label><input id="url" type="url" placeholder="https://servidor/arquivo.pkg" required autocomplete="off">
@@ -22,13 +196,19 @@
 </form>
 <div class="sectionhead"><h2>Fila de downloads</h2><span id="count" class="muted"></span></div><div id="queue"><p class="empty">Cole um link acima para começar.</p></div>
 </section>
-<section id="files-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
-<footer><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
+<section id="files-panel" class="work-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
+<section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p class="settings-note">Nesta etapa, estamos preparando a tela Início. As opções de configuração serão desenvolvidas na próxima tela.</p><p id="settings-version" class="muted"></p></section>
+<footer class="service-tools" id="service-tools" hidden><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
 </main>
+<div id="link-overlay" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="link-title">
+<h2 id="link-title">Adicionar link</h2><p id="link-help">Os links ficam salvos somente neste navegador. Adicionar um link não inicia o download.</p>
+<form id="link-form"><div id="single-link"><label for="pkg-name">Nome do PKG (opcional)</label><input id="pkg-name" maxlength="120" placeholder="Nome que aparecerá no catálogo"><label for="pkg-url">Link direto do PKG</label><input id="pkg-url" type="url" placeholder="https://servidor/arquivo.pkg" autocomplete="off"></div>
+<div id="multiple-links" hidden><label for="pkg-list">Um link direto por linha</label><textarea id="pkg-list" placeholder="https://servidor/primeiro.pkg&#10;https://servidor/segundo.pkg"></textarea></div><p id="link-error" class="dialog-error" role="alert" hidden></p><div class="actions"><button id="link-cancel" type="button">Cancelar</button><button type="submit" class="primary">Salvar no catálogo</button></div></form>
+</div></div>
 <script>
 (function () {
 'use strict';
-var folder = '', parent = '', polling = false, currentPanel = 'downloads', rootList = [], busy = false, pendingFiles = false;
+var folder = '', parent = '', polling = false, currentPanel = 'home', rootList = [], busy = false, pendingFiles = false;
 var labels = {queued:'Na fila',waiting:'Na fila',running:'Baixando',paused:'Pausado',done:'Concluído',failed:'Falhou',cancelled:'Cancelado',probing:'Verificando link'};
 function $(id) { return document.getElementById(id); }
 function node(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
@@ -70,6 +250,7 @@ function poll() {
  if(polling)return Promise.resolve(); polling=true;
  return api('GET','/api/state').then(function(s){
   $('connection').textContent=(s.platform==='host'?'Modo de desenvolvimento no computador. HTTP disponível; HTTPS requer o PS4.':'Conectado ao PS4.')+(s.address?' '+s.address:'');
+  $('app-version').textContent='v'+s.version+' · b'+s.build;$('settings-version').textContent='Gerenciador '+s.version+' / build '+s.build;
   drawQueue(s.downloads || []);var wasBusy=busy;busy=!!(s.job && s.job.state==='running');$('job').textContent=s.job ? (s.job.error || ((s.job.state==='running'?'Operação em andamento: ':'Operação: ')+s.job.state)) : '';
   if((wasBusy || pendingFiles)&&!busy&&currentPanel==='files'){pendingFiles=false;loadFiles().catch(fail);}
  }).catch(function(e){$('connection').textContent=e.message;}).then(function(){polling=false;});
@@ -81,7 +262,7 @@ function updateSpaceNote() {
 }
 $('folder').onchange=updateSpaceNote;
 function loadRoots() {
- return api('GET','/api/fs/roots').then(function(s){rootList=s.roots || [];$('folder').textContent='';rootList.forEach(function(r){var o=node('option',r.path+' ('+(r.free>=0?bytes(r.free)+' livres':'espaço indisponível')+')');o.value=r.path;$('folder').appendChild(o);});if(!folder&&rootList.length)folder=rootList[0].path;updateSpaceNote();if(!rootList.length)message('Nenhuma pasta disponível para gravação.',true);});
+ return api('GET','/api/fs/roots').then(function(s){rootList=s.roots || [];$('folder').textContent='';rootList.forEach(function(r){var o=node('option',r.path+' ('+(r.free>=0?bytes(r.free)+' livres':'espaço indisponível')+')');o.value=r.path;$('folder').appendChild(o);});if(!folder&&rootList.length)folder=rootList[0].path;updateSpaceNote();$('home-storage').textContent=rootList.length && rootList[0].free>=0 ? bytes(rootList[0].free)+' livres' : 'Espaço indisponível';if(!rootList.length)message('Nenhuma pasta disponível para gravação.',true);});
 }
 function loadFiles(path) {
  if(path)folder=path;if(!folder)return Promise.resolve();
@@ -95,14 +276,61 @@ function loadFiles(path) {
   });
  });
 }
-function panel(which) { currentPanel=which;$('downloads-panel').hidden=which!=='downloads';$('files-panel').hidden=which!=='files';$('downloads-tab').setAttribute('aria-pressed',which==='downloads'?'true':'false');$('files-tab').setAttribute('aria-pressed',which==='files'?'true':'false');if(which==='files')loadFiles().catch(fail); }
-$('downloads-tab').onclick=function(){panel('downloads');};$('files-tab').onclick=function(){panel('files');};
+function panel(which) {
+ currentPanel=which;
+ ['home','files','downloads','settings'].forEach(function(p){$(p+'-panel').hidden=p!==which;$(p+'-tab').setAttribute('aria-pressed',p===which?'true':'false');});
+ $('service-tools').hidden=which==='home';
+ if(which==='files')loadFiles().catch(fail);
+}
+['home','files','downloads','settings'].forEach(function(p){$(p+'-tab').onclick=function(){panel(p);};});
 $('download-form').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button[type=submit]');b.disabled=true;api('POST','/api/downloads',{url:$('url').value.trim(),dir:$('folder').value,connections:parseInt($('conns').value,10),insecure:false}).then(function(){$('url').value='';message('Download adicionado à fila.');return poll();}).catch(fail).then(function(){b.disabled=false;});};
 $('up').onclick=function(){if(parent)loadFiles(parent).catch(fail);};$('refresh').onclick=function(){loadFiles().catch(fail);};
 $('mkdir').onclick=function(){var name=window.prompt('Nome da nova pasta:');if(name)api('POST','/api/fs/mkdir',{path:folder+'/'+name}).then(function(){return loadFiles();}).catch(fail);};
 $('use-folder').onclick=function(){var options=$('folder').options,found=false;for(var i=0;i<options.length;i++)if(options[i].value===folder)found=true;if(!found){var o=node('option',folder);o.value=folder;$('folder').appendChild(o);}$('folder').value=folder;updateSpaceNote();panel('downloads');message('Pasta de destino selecionada.');};
 $('log-button').onclick=function(){var x=new XMLHttpRequest();x.open('GET','/api/log');x.onload=function(){$('log').textContent=x.responseText;$('log').hidden=false;};x.send();};
 $('exit-button').onclick=function(){if(window.confirm('Salvar a fila e encerrar o gerenciador?'))api('POST','/api/exit',{}).then(function(){message('Encerrando. A fila será retomada ao abrir o aplicativo.');clearInterval(timer);}).catch(fail);};
+var catalog=[], selected=-1, importMode=false, lastFocus=null, storageKey='caramelo-pkg-links-v1';
+function directUrl(value) {
+ var a=document.createElement('a');a.href=value;
+ if(!/^https?:\/\//i.test(value)||!a.hostname||a.username||a.password)return false;
+ return true;
+}
+function pkgName(url) {var clean=url.split('?')[0].split('#')[0], name=clean.slice(clean.lastIndexOf('/')+1);try{name=decodeURIComponent(name);}catch(e){}return name || 'PKG sem nome';}
+try {var saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))saved.slice(0,200).forEach(function(p){if(p&&typeof p.url==='string'&&directUrl(p.url))catalog.push({url:p.url,name:typeof p.name==='string'?p.name.slice(0,120):pkgName(p.url)});});}catch(e){}
+function selectPkg(index) {
+ selected=index;var p=catalog[index];
+ if(p){$('hero-category').textContent='Link selecionado';$('hero-title').textContent=p.name;$('hero-description').textContent='Baixe este arquivo diretamente para a pasta escolhida no PS4.';$('hero-primary').textContent='Preparar download';var a=document.createElement('a');a.href=p.url;$('hero-meta').textContent=a.hostname+' / Link direto';}
+ else {$('hero-category').textContent='Catálogo de downloads';$('hero-title').textContent='Sua biblioteca começa com um link.';$('hero-description').textContent='Reúna seus links de PKGs e escolha o próximo arquivo para baixar no console.';$('hero-primary').textContent='Adicionar link';$('hero-meta').textContent='Links diretos HTTP e HTTPS';}
+ var cards=$('catalog').querySelectorAll('[data-index]');for(var i=0;i<cards.length;i++)cards[i].setAttribute('aria-pressed',parseInt(cards[i].getAttribute('data-index'),10)===index?'true':'false');
+}
+function drawCatalog() {
+ $('catalog').textContent='';$('catalog-count').textContent=catalog.length+' '+(catalog.length===1?'link':'links');
+ catalog.forEach(function(p,i){var b=node('button',undefined,'pkg-card');b.type='button';b.setAttribute('data-index',i);b.setAttribute('aria-pressed',i===selected?'true':'false');var cover=node('span',undefined,'cover');cover.setAttribute('aria-hidden','true');cover.appendChild(node('span','↓'));cover.appendChild(node('small','.pkg'));b.appendChild(cover);b.appendChild(node('b',p.name));var a=document.createElement('a');a.href=p.url;b.appendChild(node('small',a.hostname));b.onfocus=function(){selectPkg(i);};b.onclick=function(){selectPkg(i);prepareDownload();};$('catalog').appendChild(b);});
+ var add=node('button',undefined,'pkg-card add-card');add.type='button';var cover=node('span','+','cover');cover.setAttribute('aria-hidden','true');add.appendChild(cover);add.appendChild(node('b','Adicionar link'));add.appendChild(node('small','Expandir seu catálogo'));add.onclick=function(){openLinks(false);};$('catalog').appendChild(add);
+ if(!catalog.length){var guide=node('div',undefined,'empty-guide');guide.appendChild(node('strong','Seu catálogo, do seu jeito.'));guide.appendChild(node('span','Adicione um link ou importe uma lista. Seus PKGs aparecerão aqui.'));$('catalog').appendChild(guide);}
+}
+function prepareDownload(){if(selected<0){openLinks(false);return;}panel('downloads');$('url').value=catalog[selected].url;$('url').focus();message('Confira a pasta e as conexões antes de iniciar o download.');}
+function openLinks(multiple){lastFocus=document.activeElement;importMode=multiple;$('link-title').textContent=multiple?'Importar lista':'Adicionar link';$('single-link').hidden=multiple;$('multiple-links').hidden=!multiple;$('link-overlay').hidden=false;$('link-error').hidden=true;$(multiple?'pkg-list':'pkg-url').focus();}
+function closeLinks(){$('link-overlay').hidden=true;if(lastFocus)lastFocus.focus();}
+$('sync-links').onclick=function(){if(!catalog.length){message('Adicione links antes de enviar a lista ao PS4.',true);return;}var b=this;b.disabled=true;api('POST','/api/catalog',{items:catalog}).then(function(){message('Lista salva no PS4. Os links já podem ser selecionados na TV.');}).catch(fail).then(function(){b.disabled=false;});};
+$('hero-primary').onclick=prepareDownload;$('add-link').onclick=function(){openLinks(false);};$('import-links').onclick=function(){openLinks(true);};$('link-cancel').onclick=closeLinks;
+$('link-form').onsubmit=function(e){e.preventDefault();var urls=importMode?$('pkg-list').value.split(/\r?\n/):[$('pkg-url').value], next=catalog.slice(), added=0, invalid=0;
+ urls.forEach(function(url){url=url.trim();if(!url)return;if(!directUrl(url)){invalid++;return;}if(next.some(function(p){return p.url===url;}))return;next.push({url:url,name:!importMode&&$('pkg-name').value.trim()?$('pkg-name').value.trim():pkgName(url)});added++;});
+ if(invalid||!added||next.length>200){$('link-error').textContent=invalid?'Use apenas links diretos HTTP ou HTTPS, sem usuário ou senha.':next.length>200?'O catálogo aceita até 200 links.':'Nenhum link novo. Preencha um link ou confira se já está no catálogo.';$('link-error').hidden=false;return;}
+ try{localStorage.setItem(storageKey,JSON.stringify(next));}catch(err){$('link-error').textContent='Não foi possível salvar. Verifique se o navegador permite armazenamento local.';$('link-error').hidden=false;return;}
+ catalog=next;selected=catalog.length-added;closeLinks();drawCatalog();selectPkg(selected);$('pkg-url').value='';$('pkg-name').value='';$('pkg-list').value='';message(added===1?'Link salvo no catálogo.':added+' links salvos no catálogo.');
+};
+function visibleButtons(){var scope=$('link-overlay').hidden?document:$('link-overlay');return Array.prototype.filter.call(scope.querySelectorAll('button,input,select,textarea'),function(b){return !b.disabled&&b.offsetWidth>0&&b.offsetHeight>0;});}
+function navigate(key){var active=document.activeElement;if(key==='Escape'){if(!$('link-overlay').hidden)closeLinks();return;}
+ if(/INPUT|TEXTAREA|SELECT/.test(active.tagName))return;
+ var buttons=visibleButtons(),i=buttons.indexOf(active);if(key==='ArrowRight'||key==='ArrowDown'){buttons[(i+1)%buttons.length].focus();}else if(key==='ArrowLeft'||key==='ArrowUp'){buttons[(i-1+buttons.length)%buttons.length].focus();}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){navigate(e.key);return;}if(e.key==='Tab'&&!$('link-overlay').hidden){var b=visibleButtons(),i=b.indexOf(document.activeElement);if(e.shiftKey&&i===0){e.preventDefault();b[b.length-1].focus();}else if(!e.shiftKey&&i===b.length-1){e.preventDefault();b[0].focus();}return;}if(/^Arrow/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();navigate(e.key);}});
+var previousPad=[],lastPadTime=0;
+function padTick(){if(navigator.getGamepads){var pads=navigator.getGamepads(),pad=null;for(var p=0;p<pads.length;p++)if(pads[p]&&pads[p].mapping==='standard'){pad=pads[p];break;}if(pad){var now=Date.now(),pressed=pad.buttons.map(function(b){return b.pressed;});for(var i=0;i<pressed.length;i++){if(!pressed[i]||previousPad[i])continue;if(i===0&&document.activeElement&&document.activeElement.click)document.activeElement.click();if(i===1)navigate('Escape');if(i===4||i===5){if($('link-overlay').hidden){var order=['home','files','downloads','settings'],index=order.indexOf(currentPanel);index=(index+(i===4?3:1))%4;panel(order[index]);$(order[index]+'-tab').focus();}}if(i>=12&&i<=15){navigate(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'][i-12]);lastPadTime=now;}}
+ if(now-lastPadTime>170){if(pressed[12]||pressed[13]||pressed[14]||pressed[15]){navigate(pressed[12]?'ArrowUp':pressed[13]?'ArrowDown':pressed[14]?'ArrowLeft':'ArrowRight');lastPadTime=now;}}previousPad=pressed;}else previousPad=[];}if(window.requestAnimationFrame)window.requestAnimationFrame(padTick);}
+function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+if(catalog.length)selected=0;drawCatalog();if(selected>=0)selectPkg(selected);clock();setInterval(clock,30000);if(window.requestAnimationFrame)window.requestAnimationFrame(padTick);
 loadRoots().then(poll).catch(fail);var timer=setInterval(poll,1500);
 }());
 </script>

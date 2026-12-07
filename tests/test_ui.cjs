@@ -27,10 +27,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
     assert.match(await page.locator('#connection').textContent(), /Modo de desenvolvimento/);
     fs.mkdirSync('build/screenshots', { recursive: true });
     await page.screenshot({ path: 'build/screenshots/downloads-desktop.png', fullPage: true });
+    await page.getByRole('button', { name: 'Downloads', exact: true }).click();
     await page.locator('#url').fill(`http://127.0.0.1:${source.address().port}/browser-test.bin`);
     await page.getByRole('button', { name: 'Iniciar download', exact: true }).click();
     await page.getByText('Concluído', { exact: true }).waitFor({ timeout: 15000 });
-    await page.getByRole('button', { name: 'Arquivos', exact: true }).click();
+    await page.getByRole('button', { name: 'PKGs Baixados', exact: true }).click();
     await page.locator('#entries').getByText('browser-test.bin', { exact: true }).waitFor();
     page.once('dialog', d => d.accept('pasta-do-teste'));
     await page.getByRole('button', { name: 'Nova pasta', exact: true }).click();
@@ -42,7 +43,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
     await page.setViewportSize({ width: 390, height: 844 });
     await page.screenshot({ path: 'build/screenshots/downloads-mobile.png', fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-    await page.getByRole('button', { name: 'Arquivos', exact: true }).click();
+    await page.getByRole('button', { name: 'PKGs Baixados', exact: true }).click();
     await page.getByRole('button', { name: 'Pasta anterior', exact: true }).click();
     await page.locator('#entries').getByText('browser-test.bin', { exact: true }).waitFor();
     const file = page.locator('.file').filter({ hasText: 'browser-test.bin' });
@@ -57,6 +58,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       body: JSON.stringify({ roots: [{ path: '/data/ps4dm/downloads', free: -1, total: -1, space_error: 'permission_denied' }] }),
     }));
     await spacePage.goto('http://127.0.0.1:8130');
+    await spacePage.getByRole('button', { name: 'Downloads', exact: true }).click();
     await spacePage.getByText('O console não permitiu consultar o espaço.', { exact: false }).waitFor();
     assert.match(await spacePage.locator('#folder option').first().textContent(), /espaço indisponível/);
     assert.equal(await spacePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);

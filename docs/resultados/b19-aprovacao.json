@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "version": "0.1.18",
+  "build": 19,
+  "source": "Mensagem explícita do usuário neste chat",
+  "validated_by_user": [
+    "Navegação na interface nativa do PS4"
+  ],
+  "known_limitations": [
+    "Imagem relatada como um pouco pixelada; polimento adiado"
+  ],
+  "publication_approved": true,
+  "approval_quote": "Codex deu certo, conseguimos navegar no nosso ps4. Tivemos um grande avanço, pode fazer a atualização no nosso git!",
+  "next_step": "Armazenamento externo: HD configurado como armazenamento estendido do PS4",
+  "new_external_storage_changes_approved_for_publication": false
+}

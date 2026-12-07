@@ -11,7 +11,7 @@ DIST.mkdir(exist_ok=True)
 version_header = (ROOT / "src/version.h").read_text()
 version = re.search(r'#define PSDM_VERSION "([^"]+)"', version_header).group(1)
 build = re.search(r'#define PSDM_BUILD (\d+)', version_header).group(1)
-label = f"PS4-Download-Manager-{version}-b{build}"
+label = f"Caramelo-PKG-{version}-b{build}"
 archive = DIST / f"{label}-source.zip"
 files = [ROOT / p for p in ("README.md", "LICENSE", "Makefile", ".gitignore")]
 for folder in ("src", "web", "certs", "assets", "tools", "tests", "docs", "licenses", "third_party"):

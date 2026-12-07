@@ -4,6 +4,22 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.18 b19 — navegação nativa aprovada
+
+- Renderizador próprio em C com VideoOut 1920 × 1080, dois buffers, DualShock 4 por Pad/UserService, menu, teclado para URLs e confirmação separada de download.
+- Catálogo persistente no console; botão web para enviar os links já salvos no navegador. Diagnósticos de vídeo/controle em `/api/state`.
+- Testes de regressão, renderizador, catálogo, falhas de vídeo e ASan/UBSan passaram no computador; PKG compilado e validado.
+- Usuário confirmou navegação no PS4 e aprovou a publicação em 7/12/2026. Relatou imagem pixelada e adiou o polimento visual. Não foi registrado reteste físico de cada operação de download/arquivo após a integração nativa.
+- Próxima etapa: HD configurado como armazenamento estendido do PS4; suporte ainda pendente.
+- [Registro e aprovação](docs/versoes/b19.md)
+
+## 0.1.17 b18 — identidade visual e página aprovada
+
+- Tela Início web com catálogo local, importação de links, seleção/preparação de downloads e tema preto/branco/azul; capa/ícone e logo fornecidos pelo usuário.
+- Usuário confirmou instalação e acesso pela rede; a TV permaneceu preta porque ainda não havia renderizador nativo.
+- Registro incorporado ao histórico da atualização b19; sem aprovação individual retroativa de release.
+- [Registro completo](docs/versoes/b18.md)
+
 ## 0.1.16 b17
 
 - Alteração: Configurações montadas a partir dos backups original e concedido da SDK.

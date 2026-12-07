@@ -327,3 +327,13 @@ Foi usado o endpoint público `https://self-signed.badssl.com/`, listado no [pro
 Como a biblioteca tenta também carregar as raízes em DER em uma falha de confiança, foi executado outro HTTPS válido depois da recusa. O ID 8 concluiu com 32458 bytes e hash correto. O nome pedido já existia; o downloader escolheu `ps4dm-teste-b17-https-LICENSE (1).txt`. A leitura FTP dos dois arquivos confirmou conteúdo integral e original preservado. A consulta de espaço continuou válida. Evidência: `docs/resultados/ps4-b17-https-after-invalid.json`.
 
 A conferência final encontrou todos os sete downloads restantes concluídos, listagem acessível e consulta de espaço sem erro. O aplicativo foi deixado aberto, sem gerar outro build. Evidência: `docs/resultados/ps4-b17-final.json`. Os problemas de armazenamento e TLS tratados nesta etapa estão resolvidos nesses testes físicos. Isso não valida USB, extração, instalação de outros PKGs, interface nativa ou execução em segundo plano, que permanecem no roteiro de desenvolvimento.
+
+## B18: identidade visual e acesso web
+
+A prévia da tela Início foi aprovada e as imagens enviadas pelo usuário foram aplicadas à página/ícone. O usuário confirmou instalação e acesso por computador/smartphone, mas a TV ficou preta. O b18 ainda não inicializava um renderizador. Essa implementação visual web não foi apresentada como prova de interface na TV. [Registro b18](versoes/b18.md).
+
+## B19: navegação física confirmada e publicação autorizada
+
+Em 7 de dezembro de 2026, o usuário informou que conseguiu navegar no PS4 e autorizou a atualização do GitHub. Relatou imagem um pouco pixelada e adiou seu refinamento. A consulta de diagnóstico confirmou 0.1.18/build19/plataforma ps4, interface disponível e erros de vídeo/controle iguais a zero; o relato físico do usuário é a confirmação da TV, não o contador de quadros. [Aprovação e alcance dos testes](versoes/b19.md).
+
+O próximo passo solicitado é armazenamento externo. O usuário especificou HD configurado como armazenamento estendido do PS4. Essa etapa não está incluída como concluída ou aprovada no b19.

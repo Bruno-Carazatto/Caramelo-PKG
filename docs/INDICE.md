@@ -3,11 +3,12 @@
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
 - [Estado atual e próximos passos](ESTADO_ATUAL.md)
-- [Histórico b1–b17](versoes/INDICE.md)
+- [Histórico b1–b19](versoes/INDICE.md)
 - [Changelog](../CHANGELOG.md)
 - [Erros e regressões](ERROS_E_REGRESSOES.md)
 - [Aprendizados](APRENDIZADOS.md)
 - [Fontes e consultas](FONTES.md)
+- [Estudo das seis referências de interface](ESTUDO_INTERFACES_PKGS.md)
 - [Relato cronológico completo](VALIDACAO.md)
 - [Relatórios de evidência](resultados/README.md)
 - [Política de testes e aprovação](POLITICA_DE_ATUALIZACOES.md)

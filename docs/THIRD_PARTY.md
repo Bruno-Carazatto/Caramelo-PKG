@@ -16,6 +16,8 @@ A partir do pacote b3, também são incluídos os módulos abertos `sce_module/l
 
 O b6 utiliza declarações e o adaptador de syscall da [GoldHEN Plugins SDK](https://github.com/GoldHEN/GoldHEN_Plugins_SDK), revisão `bcea3c7ef01dac6d7f9f49ebf9e90fe66d86f5f7`, sob MIT, Copyright (c) 2022 GoldHEN. A licença está em `third_party/goldhen-sdk/LICENSE` e é incluída no PKG. Foram preservados `GoldHEN.h` e `Syscall.h`; em `Syscall.c`, a inclusão de `Common.h` foi substituída por `Syscall.h` e as funções auxiliares de carregamento de PRX foram removidas. O aplicativo usa somente consulta de versão da SDK, solicitação de permissões do próprio processo e restauração das credenciais. Não compila funcionalidades de leitura de outros processos, injeção de PRX ou patches.
 
-O ícone do aplicativo foi desenhado localmente para este projeto. A tipografia usa as fontes disponíveis no navegador.
+O ícone inicial foi desenhado localmente. A partir do b18, capa e logo foram fornecidas pelo usuário; os originais estão em `assets/brand` e suas versões mecânicas em `assets/icon0.png` e `assets/brand/logo.png`. Não foi inferida uma licença de terceiros nem relicenciamento pela GPL para essas artes. A tipografia web usa as fontes disponíveis no navegador.
+
+A interface nativa do b19 incorpora um atlas raster gerado a partir de `assets/fonts/DejaVuSans.ttf`. A licença Bitstream Vera e a informação de alterações DejaVu estão em `licenses/DejaVu-fonts.txt` e são incluídas no PKG. O atlas usa o nome interno Caramelo UI; o TTF original DejaVu é preservado. Não há dependência de um serviço remoto de fontes.
 
 As três fotografias de cães em `assets/caramelos` foram indicadas pelo usuário para a apresentação satírica do repositório. Seus links e hashes estão em `assets/caramelos/CREDITOS.md` e `origens.json`. Não foram incorporadas ao executável nem relicenciadas pela GPL do código.

@@ -1,0 +1,92 @@
+[
+  {
+    "file": "2-FPKGi.pkg",
+    "size": 85458944,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "01.00",
+      "CATEGORY": "gd",
+      "CONTENT_ID": "ED1633-PKGI13337_00-0000000000000000",
+      "SYSTEM_VER": 74448896,
+      "TITLE": "FPKGi",
+      "TITLE_ID": "PKGI13337",
+      "VERSION": "01.10"
+    },
+    "sha256": "d40f016345b56257da674357bf68fcc2833aa113154445cde530a5c2b4e9e52f"
+  },
+  {
+    "file": "4-DiPlay.pkg",
+    "size": 63832064,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "01.00",
+      "CATEGORY": "gde",
+      "CONTENT_ID": "IV0001-DPLY00121_00-DPLY001210100000",
+      "SYSTEM_VER": 1020,
+      "TITLE": "Diplay Games",
+      "TITLE_ID": "DPLY00121",
+      "VERSION": "01.00"
+    },
+    "sha256": "bb4b206474e7973b3e8ae24fbceacd2c4f4425ffca93be43f1bff8b9ebf5c7de"
+  },
+  {
+    "file": "6-Infinitykkj-STORE-0.0.12-PS4-Beta-PKG.pkg",
+    "size": 73269248,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "0.12",
+      "CATEGORY": "gd",
+      "CONTENT_ID": "IV0000-INFI25120_00-KKJSTOREEE000000",
+      "SYSTEM_VER": 0,
+      "TITLE": "Infinitykkj STORE [Beta]",
+      "TITLE_ID": "INFI25120",
+      "VERSION": "0.12"
+    },
+    "sha256": "725467e63b766babb573f7541ff2cfb71fff14a1b576fb2a4bc78c6a24df63ca"
+  },
+  {
+    "file": "NULL_store-PS4-1.0.pkg",
+    "size": 149291008,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "1.00",
+      "CATEGORY": "gd",
+      "CONTENT_ID": "IV0000-NULL00001_00-NULLSTOR00000000",
+      "SYSTEM_VER": 0,
+      "TITLE": "NULL_store",
+      "TITLE_ID": "NULL00001",
+      "VERSION": "1.00"
+    },
+    "sha256": "f396db53e72a1818d7a49a231d5031613ccdc8a82faf7fd5988c2bf64463c111"
+  },
+  {
+    "file": "PS4_FLTZ00003_v1.02.pkg",
+    "size": 4259840,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "01.00",
+      "CATEGORY": "gde",
+      "CONTENT_ID": "UP9000-FLTZ00003_00-REMOTEPKGINSTALL",
+      "SYSTEM_VER": 16777216,
+      "TITLE": "Remote PKG installer",
+      "TITLE_ID": "FLTZ00003",
+      "VERSION": "01.00"
+    },
+    "sha256": "5a940daa69d04ac3286d42903df0547846b641e6f4d3f6b02b605828990f9b3c"
+  },
+  {
+    "file": "Sandro_Store_Games_Final-1.10.pkg",
+    "size": 185597952,
+    "list_ok": true,
+    "sfo": {
+      "APP_VER": "01.00",
+      "CATEGORY": "gd",
+      "CONTENT_ID": "SG0001-SAND00001_00-0000000000000000",
+      "SYSTEM_VER": 134250496,
+      "TITLE": "Sandro Store Games™ Premium 1.10",
+      "TITLE_ID": "SAND00001",
+      "VERSION": "01.10"
+    },
+    "sha256": "dbc146ca71bce30b34a2bd8db290144f7a8e3920d8232b14e92ba91f34fcc778"
+  }
+]

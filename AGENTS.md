@@ -13,9 +13,11 @@ O usuário determinou em 7 de dezembro de 2026 que o repositório oficial só re
 - Preservar falhas e regressões históricas. Não apresentar uma hipótese como causa comprovada nem compilação bem-sucedida como execução confirmada no PS4.
 - A criação e a importação inicial do repositório foram expressamente solicitadas pelo usuário em 7 de dezembro de 2026. Essa autorização inicial não libera futuras atualizações.
 
-## Escopo da próxima etapa
+## Escopo e aprovação mais recentes
 
-A próxima etapa é a interface no próprio PS4. Aguardar a imagem de referência que o usuário informou que enviará antes de iniciar esse desenho. O nome do repositório não autoriza alterar silenciosamente nome do executável, title ID ou comportamento do PKG b17.
+O usuário testou a navegação nativa do build 0.1.18/b19 no PS4 e autorizou expressamente a atualização oficial em 7 de dezembro de 2026: “Codex deu certo, conseguimos navegar no nosso ps4. Tivemos um grande avanço, pode fazer a atualização no nosso git!”. A imagem pixelada foi relatada e o usuário adiou seu polimento. Não registrar teste de todas as operações nativas como concluído a partir dessa confirmação geral de navegação.
+
+Depois dessa publicação, a próxima etapa autorizada é armazenamento externo. O usuário especificou HD configurado como armazenamento estendido do PS4. Consultar montagens e permissões reais antes de escolher caminhos; manter os dados gerenciados pelo sistema isolados dos diretórios do aplicativo. As alterações dessa nova etapa ainda não têm aprovação para publicação. Preservar TITLE_ID e o contexto funcional de permissões/TLS/escrita, salvo justificativa técnica revisável.
 
 ## Fontes e evidências
 

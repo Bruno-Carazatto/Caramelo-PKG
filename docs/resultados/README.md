@@ -5,3 +5,9 @@ Os arquivos JSON registram respostas da API, requisições de origem, resultados
 A cópia pública é sanitizada: endereços da rede local foram substituídos por endereços de exemplo e caminhos pessoais por caminhos genéricos. Status, tamanhos, erros, nomes dos arquivos de teste e hashes foram preservados. Os registros locais originais permanecem no espaço de trabalho.
 
 Os relatórios de falha são parte do histórico, inclusive erros TLS intencionais e tentativas que não resolveram o problema. Consulte a versão e o resultado esperado antes de interpretar um campo failed. A evidência não substitui aprovação explícita do usuário para uma nova publicação.
+
+## Atualização b19
+
+- `b19-aprovacao.json`: relato, limitação visual e autorização explícita do usuário para esta atualização.
+- `ps4-b19-native-ui.json`: diagnóstico de vídeo/controle consultado na API do console, sem endereços ou fila de downloads.
+- `b19-estudo-metadados.json` e `b19-estudo-payload.json`: identidades, hashes e evidências selecionadas das referências; nenhum pacote ou módulo de terceiros foi incorporado.
