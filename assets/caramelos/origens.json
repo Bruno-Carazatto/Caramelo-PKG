@@ -1,0 +1,23 @@
+[
+  {
+    "arquivo": "caramelo-01.jpg",
+    "origem": "https://s2-oglobo.glbimg.com/y7TYhNX0RPm4Ci1BA9ZAotTE064=/0x0:6000x4000/888x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2026/X/9/uAAIDPTEGDFboM90QyjA/pexels-natalia-aparecida-2643126-37315211.jpg",
+    "sha256": "b0f9670d0a85e8aa177d086d31c0553b6cf804cd3feb98760c35788de5cd8ccc",
+    "bytes": 111829,
+    "tipo": "image/jpeg"
+  },
+  {
+    "arquivo": "caramelo-02.jpeg",
+    "origem": "https://fotos.amomeupet.org/uploads/fotos/1568662041_5d7fe2197c1ad_hd.jpeg",
+    "sha256": "064f6ce9c63f1ea40c8801942e6160f5a2df8c12387a98378db45f83c75a6698",
+    "bytes": 187515,
+    "tipo": "image/jpeg"
+  },
+  {
+    "arquivo": "caramelo-03.jpg",
+    "origem": "https://i0.statig.com.br/bancodeimagens/2f/ym/i8/2fymi85z5vo5pcl5rsnsr3xgi.jpg",
+    "sha256": "c101a0668a55efa9df8d01f079b4aed066a5435bd5a845a7a47c423bfe9da3ad",
+    "bytes": 57160,
+    "tipo": "image/jpeg"
+  }
+]

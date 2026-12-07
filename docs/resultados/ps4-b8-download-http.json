@@ -1,0 +1,53 @@
+{
+  "file": "ps4dm-teste-b8-16MiB.bin",
+  "bytes": 16777216,
+  "source_sha256": "341aacac661ccb210720bedaa9ead5d668fe5ea41a73532fc147c71e34040df1",
+  "requests": [
+    {
+      "method": "GET",
+      "range": "bytes=0-0",
+      "start": 0,
+      "end": 0
+    }
+  ],
+  "created": {
+    "ok": true,
+    "id": 1
+  },
+  "download": {
+    "id": 1,
+    "name": "ps4dm-teste-b8-16MiB.bin",
+    "host": "192.0.2.9:8131",
+    "dir": "/data/ps4dm/downloads",
+    "state": "failed",
+    "size": 16777216,
+    "done": 0,
+    "speed": 0,
+    "avg": 0,
+    "eta": -1,
+    "conns": 4,
+    "active": 0,
+    "accepted": 0,
+    "refused": 0,
+    "ranges": true,
+    "insecure": false,
+    "cert_error": false,
+    "page_error": false,
+    "error": "cannot create the file (Permission denied)"
+  },
+  "listing": {
+    "path": "/data/ps4dm/downloads",
+    "root": true,
+    "entries": []
+  },
+  "roots": {
+    "roots": [
+      {
+        "path": "/data/ps4dm/downloads",
+        "free": 387828137984,
+        "total": 444006027264,
+        "space_error": null
+      }
+    ]
+  }
+}

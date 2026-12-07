@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 Download Manager</title>
+<style>
+:root{color-scheme:dark;--navy:#001d46;--blue:#0057b17;--sky:#71c9ff;--white:#f6f9ff;--muted:#b1c6e2;--line:#40618a;--panel:#082c57;--error:#ffd0c9}*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--white);font:18px/1.5 "Trebuchet MS",Arial,sans-serif}header{background:var(--blue);padding:28px max(5vw,20px)}header div{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}h1{margin:0;font-size:30px;line-height:1.2;font-weight:normal}h1 strong{font-weight:bold}header span{font-size:14px}main{max-width:1160px;margin:auto;padding:28px 20px 64px}nav{display:flex;gap:12px;margin:18px 0 30px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--white);padding:10px 18px;min-height:48px}button:hover{background:#174674}button:disabled{opacity:.55;cursor:wait}button.primary,button[aria-pressed=true]{background:var(--white);color:var(--navy);border-color:var(--white)}:focus{outline:3px solid var(--sky);outline-offset:4px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:4px;background:#001635;color:var(--white);min-height:50px}label{display:block;margin:0 0 8px}h2{font-size:24px;font-weight:normal;margin:0 0 18px}p{max-width:75ch}small,.muted{color:var(--muted)}#connection{margin:0 0 8px;color:var(--muted)}#message{padding:12px 16px;border-left:4px solid var(--sky);background:var(--panel);margin-bottom:20px;white-space:pre-wrap}#message.error{border-color:var(--error);color:var(--error)}.form{padding:24px;background:var(--panel);border-radius:6px}.formrow{display:flex;gap:20px;margin-top:18px;align-items:flex-end}.formrow>div{flex:1}.formrow .connections{flex:0 0 170px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:32px}.sectionhead h2{margin:0}.download{border-top:1px solid var(--line);padding:22px 0}.download h3{overflow-wrap:anywhere;margin:0 0 6px;font-size:20px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}progress{display:block;width:100%;height:12px;margin:14px 0;accent-color:var(--sky)}.metadata{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted)}.empty{padding:30px 0;color:var(--muted)}.files-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}#path{overflow-wrap:anywhere}.file{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:14px 0}.file-name{flex:1;overflow-wrap:anywhere}.file .actions{margin:0}.file small{display:block}footer{border-top:1px solid var(--line);padding-top:24px;margin-top:40px;font-size:15px;color:var(--muted)}footer button{font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}[hidden]{display:none!important}@media(max-width:680px){body{font-size:16px}header div{display:block}header span{display:block;margin-top:12px}h1{font-size:26px}.formrow{display:block}.formrow>div,.formrow button{margin-top:16px}.formrow .connections{width:100%}.formrow button{width:100%}.file{align-items:flex-start;flex-wrap:wrap}.file .actions{width:100%}button{padding:10px 14px}.form{padding:18px}}
+</style>
+</head>
+<body>
+<header><div><h1><strong>PS4</strong> Download Manager</h1><span>Versão de teste 0.1.7 b17</span></div></header>
+<main>
+<p id="connection" role="status">Conectando ao gerenciador…</p>
+<div id="message" role="alert" hidden></div>
+<nav aria-label="Seções"><button id="downloads-tab" aria-pressed="true">Downloads</button><button id="files-tab" aria-pressed="false">Arquivos</button></nav>
+<section id="downloads-panel">
+<h2>Baixar direto para o console</h2>
+<form id="download-form" class="form">
+<label for="url">Link direto do arquivo</label><input id="url" type="url" placeholder="https://servidor/arquivo.pkg" required autocomplete="off">
+<div class="formrow"><div><label for="folder">Salvar em</label><select id="folder" required></select><small id="space-note" role="status"></small></div><div class="connections"><label for="conns">Conexões</label><select id="conns"><option>1</option><option>4</option><option selected>8</option><option>16</option></select></div><button class="primary" type="submit">Iniciar download</button></div>
+<p><small>Use um link HTTP ou HTTPS que entregue o arquivo. Você pode adicionar outros links enquanto um download está em andamento.</small></p>
+</form>
+<div class="sectionhead"><h2>Fila de downloads</h2><span id="count" class="muted"></span></div><div id="queue"><p class="empty">Cole um link acima para começar.</p></div>
+</section>
+<section id="files-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
+<footer><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
+</main>
+<script>
+(function () {
+'use strict';
+var folder = '', parent = '', polling = false, currentPanel = 'downloads', rootList = [], busy = false, pendingFiles = false;
+var labels = {queued:'Na fila',waiting:'Na fila',running:'Baixando',paused:'Pausado',done:'Concluído',failed:'Falhou',cancelled:'Cancelado',probing:'Verificando link'};
+function $(id) { return document.getElementById(id); }
+function node(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+function message(text, error) { $('message').hidden = !text; $('message').textContent = text; $('message').className = error ? 'error' : ''; }
+function api(method, path, data) {
+ return new Promise(function (resolve, reject) {
+  var x = new XMLHttpRequest(); x.open(method, path); x.timeout = 15000;
+  if (data !== undefined) x.setRequestHeader('Content-Type','application/json');
+  x.onload = function () { var value; try { value = JSON.parse(x.responseText); } catch (e) { reject(new Error('Resposta inválida do gerenciador.')); return; } if (x.status < 200 || x.status >= 300 || value.ok === false) reject(new Error(value.error || 'Não foi possível concluir a operação.')); else resolve(value); };
+  x.onerror = function () { reject(new Error('Sem conexão. Verifique se o aplicativo continua aberto no PS4.')); };
+  x.ontimeout = function () { reject(new Error('O gerenciador demorou para responder.')); };
+  x.send(data === undefined ? null : JSON.stringify(data));
+ });
+}
+function fail(e) { message(e.message, true); }
+function bytes(n) { if (!(n >= 0)) return 'Tamanho desconhecido'; var units = ['B','KiB','MiB','GiB','TiB'], i=0; while(n>=1024 && i<4){n/=1024;i++;} return n.toFixed(i ? 1 : 0)+' '+units[i]; }
+function action(parentNode, text, fn) { var b=node('button',text); b.type='button'; b.onclick=function(){ Promise.resolve().then(fn).catch(fail); };parentNode.appendChild(b);return b; }
+function requestAction(id, op) { return api(op === 'cancel' ? 'DELETE':'POST','/api/downloads/'+id+(op === 'cancel' ? '':'/'+op),{}).then(poll); }
+function drawQueue(downloads) {
+ var focus=document.activeElement, key=focus && focus.getAttribute('data-key');
+ $('queue').textContent=''; $('count').textContent=downloads.length ? downloads.length+' arquivo(s)' : '';
+ if (!downloads.length) {$('queue').appendChild(node('p','Cole um link acima para começar.','empty'));return;}
+ downloads.forEach(function(d){
+  var row=node('article',undefined,'download');row.appendChild(node('h3',d.name || 'Verificando arquivo…'));row.appendChild(node('small',d.folder || d.dir || ''));
+  var p=node('progress');p.max=d.size>0?d.size:1;p.value=d.size>0?d.done:0;p.setAttribute('aria-label','Progresso do download');row.appendChild(p);
+  var meta=node('div',undefined,'metadata');[labels[d.state] || d.state,bytes(d.done || 0)+' / '+bytes(d.size),bytes(d.speed || 0)+'/s',(d.active || 0)+' conexões ativas'].forEach(function(t){meta.appendChild(node('span',t));});row.appendChild(meta);
+  if(d.error)row.appendChild(node('p',d.error));
+  var controls=node('div',undefined,'actions');
+  function control(text,op){var b=action(controls,text,function(){return requestAction(d.id,op);});b.setAttribute('data-key',d.id+'-'+op);}
+  if(d.state==='running'||d.state==='queued')control('Pausar','pause');
+  if(d.state==='paused')control('Retomar','resume');
+  if(d.state==='failed')control('Tentar novamente','retry');
+  if(d.state!=='done') {var b=action(controls,'Cancelar',function(){if(window.confirm('Cancelar este download e excluir as partes já baixadas?'))return requestAction(d.id,'cancel');});b.setAttribute('data-key',d.id+'-cancel');}
+  row.appendChild(controls);$('queue').appendChild(row);
+ });
+ if(key){var buttons=$('queue').querySelectorAll('button');for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('data-key')===key)buttons[i].focus();}
+}
+function poll() {
+ if(polling)return Promise.resolve(); polling=true;
+ return api('GET','/api/state').then(function(s){
+  $('connection').textContent=(s.platform==='host'?'Modo de desenvolvimento no computador. HTTP disponível; HTTPS requer o PS4.':'Conectado ao PS4.')+(s.address?' '+s.address:'');
+  drawQueue(s.downloads || []);var wasBusy=busy;busy=!!(s.job && s.job.state==='running');$('job').textContent=s.job ? (s.job.error || ((s.job.state==='running'?'Operação em andamento: ':'Operação: ')+s.job.state)) : '';
+  if((wasBusy || pendingFiles)&&!busy&&currentPanel==='files'){pendingFiles=false;loadFiles().catch(fail);}
+ }).catch(function(e){$('connection').textContent=e.message;}).then(function(){polling=false;});
+}
+function updateSpaceNote() {
+ var chosen=$('folder').value, root=null;
+ rootList.forEach(function(r){if(chosen===r.path || chosen.indexOf(r.path+'/')===0)root=r;});
+ $('space-note').textContent=root&&root.free<0 ? (root.space_error==='permission_denied'?'O console não permitiu consultar o espaço.':'O espaço disponível não pôde ser consultado.')+' Confira o armazenamento nas configurações do PS4 antes de baixar.' : '';
+}
+$('folder').onchange=updateSpaceNote;
+function loadRoots() {
+ return api('GET','/api/fs/roots').then(function(s){rootList=s.roots || [];$('folder').textContent='';rootList.forEach(function(r){var o=node('option',r.path+' ('+(r.free>=0?bytes(r.free)+' livres':'espaço indisponível')+')');o.value=r.path;$('folder').appendChild(o);});if(!folder&&rootList.length)folder=rootList[0].path;updateSpaceNote();if(!rootList.length)message('Nenhuma pasta disponível para gravação.',true);});
+}
+function loadFiles(path) {
+ if(path)folder=path;if(!folder)return Promise.resolve();
+ return api('GET','/api/fs/list?path='+encodeURIComponent(folder)).then(function(s){folder=s.path;parent=s.root ? '' : folder.slice(0,folder.lastIndexOf('/')); $('path').textContent=folder;$('up').disabled=!parent;$('entries').textContent='';
+  if(!s.entries.length)$('entries').appendChild(node('p','Esta pasta está vazia.','empty'));
+  s.entries.forEach(function(f){var path=folder+'/'+f.name,row=node('div',undefined,'file'),name=node('div',undefined,'file-name');if(f.dir)action(name,f.name+' /',function(){return loadFiles(path);});else name.appendChild(node('span',f.name));name.appendChild(node('small',f.dir?'Pasta':bytes(f.size)));row.appendChild(name);var a=node('div',undefined,'actions');
+   action(a,'Renomear',function(){var next=window.prompt('Novo nome:',f.name);if(next&&next!==f.name)return api('POST','/api/fs/rename',{path:path,name:next}).then(function(){return loadFiles();});});
+   ['copy','move'].forEach(function(op){action(a,op==='copy'?'Copiar':'Mover',function(){var to=window.prompt('Pasta de destino:',folder);if(to)return api('POST','/api/fs/paste',{op:op,from:[path],to:to}).then(function(){pendingFiles=true;message('Operação iniciada. Acompanhe o estado acima.');return poll();});});});
+   action(a,'Excluir',function(){if(window.confirm('Excluir permanentemente '+f.name+(f.dir?' e todo o conteúdo?':'?')))return api('POST','/api/fs/delete',{paths:[path]}).then(function(){pendingFiles=true;return poll();});});
+   row.appendChild(a);$('entries').appendChild(row);
+  });
+ });
+}
+function panel(which) { currentPanel=which;$('downloads-panel').hidden=which!=='downloads';$('files-panel').hidden=which!=='files';$('downloads-tab').setAttribute('aria-pressed',which==='downloads'?'true':'false');$('files-tab').setAttribute('aria-pressed',which==='files'?'true':'false');if(which==='files')loadFiles().catch(fail); }
+$('downloads-tab').onclick=function(){panel('downloads');};$('files-tab').onclick=function(){panel('files');};
+$('download-form').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button[type=submit]');b.disabled=true;api('POST','/api/downloads',{url:$('url').value.trim(),dir:$('folder').value,connections:parseInt($('conns').value,10),insecure:false}).then(function(){$('url').value='';message('Download adicionado à fila.');return poll();}).catch(fail).then(function(){b.disabled=false;});};
+$('up').onclick=function(){if(parent)loadFiles(parent).catch(fail);};$('refresh').onclick=function(){loadFiles().catch(fail);};
+$('mkdir').onclick=function(){var name=window.prompt('Nome da nova pasta:');if(name)api('POST','/api/fs/mkdir',{path:folder+'/'+name}).then(function(){return loadFiles();}).catch(fail);};
+$('use-folder').onclick=function(){var options=$('folder').options,found=false;for(var i=0;i<options.length;i++)if(options[i].value===folder)found=true;if(!found){var o=node('option',folder);o.value=folder;$('folder').appendChild(o);}$('folder').value=folder;updateSpaceNote();panel('downloads');message('Pasta de destino selecionada.');};
+$('log-button').onclick=function(){var x=new XMLHttpRequest();x.open('GET','/api/log');x.onload=function(){$('log').textContent=x.responseText;$('log').hidden=false;};x.send();};
+$('exit-button').onclick=function(){if(window.confirm('Salvar a fila e encerrar o gerenciador?'))api('POST','/api/exit',{}).then(function(){message('Encerrando. A fila será retomada ao abrir o aplicativo.');clearInterval(timer);}).catch(fail);};
+loadRoots().then(poll).catch(fail);var timer=setInterval(poll,1500);
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/build/
+/dist/
+/.tools/
+__pycache__/
+*.pyc
+
+/.publicacao/
+/rascunhos-locais/

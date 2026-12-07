@@ -1,0 +1,23 @@
+# Histórico de versões
+
+Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relatórios de teste. A sequência representa builds reais; não são commits Git retroativos. “Validado no console” não significa aprovação de lançamento pelo usuário.
+
+| Build | Versão técnica | Foco | Resultado e regressão |
+| --- | --- | --- | --- |
+| [b1](b01.md) | 0.1.0 | Instalação inicial | Testes locais e empacotamento não comprovam execução no console. Abertura falhou; sem notificação ou código CE informado. |
+| [b2](b02.md) | 0.1.1 | Diagnóstico mínimo de abertura | Gerenciador e diagnóstico mínimo falharam na abertura. A hipótese de right.sprx como causa não foi confirmada. |
+| [b3](b03.md) | 0.1.2 | Runtime necessário no pacote | Diagnóstico abriu; gerenciador serviu a página pela rede. Relógio e espaço ainda apresentavam valores incorretos. |
+| [b4](b04.md) | 0.1.3 | Relógio e consulta nativa de espaço | Relógio avançou; a consulta de espaço permaneceu indisponível. Foi preciso investigar o erro de acesso ao volume. |
+| [b5](b05.md) | 0.1.4 | Diagnóstico da recusa de espaço | EPERM foi confirmado no PS4. Não se deve exibir valor desconhecido como disco cheio. |
+| [b6](b06.md) | 0.1.5 | Integração da API GoldHEN | A versão retornou -1 com errno 256 e foi recusada conservadoramente. A concessão não foi tentada com ABI não reconhecida. |
+| [b7](b07.md) | 0.1.6 | Compatibilidade da consulta da SDK | Permissões e espaço foram confirmados; listagem posteriormente retornou 409. realpath da libc não era utilizável nesse backend. |
+| [b8](b08.md) | 0.1.7 | Resolução nativa de caminhos | Listagem passou; download encontrou arquivo e intervalos. Criação do arquivo e persistência da fila falharam com Permission denied. |
+| [b9](b09.md) | 0.1.8 | Verificação e restauração da escrita | A mudança de credenciais removeu escrita; restaurar o backup recuperou I/O. Com o contexto original, a listagem voltou a ser recusada. |
+| [b10](b10.md) | 0.1.9 | Inspeção do tipo antes de ler links | Resolução retornou EPERM com as credenciais originais. A chamada nativa também precisava de alternativa compatível com o contexto. |
+| [b11](b11.md) | 0.1.10 | Metadados por descritor sem seguir links | Primeiro download de 16 MiB concluiu com quatro conexões. Listagem exibiu 32832 bytes; a ABI dos metadados ainda estava desalinhada. |
+| [b12](b12.md) | 0.1.11 | Correção da ABI de struct stat | Tamanho de 16 MiB, I/O, operações de arquivos, pausa, HTTPS e hashes passaram. Espaço permaneceu recusado com as credenciais totalmente originais. |
+| [b13](b13.md) | 0.1.12 | Usuário efetivo original no contexto concedido | Espaço e escrita passaram juntos; retomada após reabrir concluiu com hash correto. HTTPS regrediu: certificado não confiável e lista de CAs inacessível. |
+| [b14](b14.md) | 0.1.13 | Inicialização TLS antes das permissões | CAs disponíveis antes da mudança; espaço e escrita mantidos. HTTPS continuou falhando; mudar somente a ordem não resolveu. |
+| [b15](b15.md) | 0.1.14 | Restauração dos IDs POSIX completos | IDs originais, espaço e escrita confirmados. HTTPS ainda falhou; GetCaList retornou 0x80020002/ENOENT. |
+| [b16](b16.md) | 0.1.15 | Tentativa de recuperar a visão de arquivos | chroot foi recusado; fallback recuperou HTTPS e hash. Espaço ficou indisponível no fallback; os três requisitos não coexistiam. |
+| [b17](b17.md) | 0.1.16 | Seleção verificada do contexto | Perfil 1 passou em escrita, espaço e 168 CAs; HTTPS/hash e recusa de certificado inválido passaram. Interface na TV, USB, extração, instalação e segundo plano continuam fora desta etapa. |

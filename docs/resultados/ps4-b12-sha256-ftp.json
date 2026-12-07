@@ -1,0 +1,39 @@
+{
+  "host": "192.0.2.10",
+  "port": 2121,
+  "operation": "read-only RETR of known test files",
+  "files": [
+    {
+      "path": "/data/ps4dm/downloads/ps4dm-teste-b11-16MiB.bin",
+      "expected_bytes": 16777216,
+      "read_bytes": 16777216,
+      "expected_sha256": "01c65c8d6d336a8f1e9acf8bbfe807f7c1d0ec666ff41bc2db9f679849f03c03",
+      "console_sha256": "01c65c8d6d336a8f1e9acf8bbfe807f7c1d0ec666ff41bc2db9f679849f03c03",
+      "ftp_response": "226 Closing data connection. Requested file action successful.",
+      "elapsed_seconds": 0.145,
+      "passed": true
+    },
+    {
+      "path": "/data/ps4dm/downloads/ps4dm-teste-b12-retomada-16MiB.bin",
+      "expected_bytes": 16777216,
+      "read_bytes": 16777216,
+      "expected_sha256": "15a1f2b36d36782b21bc98dc4475c673927f2ac135fa6701ed137fccb4531e3a",
+      "console_sha256": "15a1f2b36d36782b21bc98dc4475c673927f2ac135fa6701ed137fccb4531e3a",
+      "ftp_response": "226 Closing data connection. Requested file action successful.",
+      "elapsed_seconds": 0.145,
+      "passed": true
+    },
+    {
+      "path": "/data/ps4dm/downloads/ps4dm-teste-b12-https-LICENSE.txt",
+      "expected_bytes": 32458,
+      "read_bytes": 32458,
+      "expected_sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5",
+      "console_sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5",
+      "ftp_response": "226 Closing data connection. Requested file action successful.",
+      "elapsed_seconds": 0.042,
+      "passed": true
+    }
+  ],
+  "welcome": "220 GoldHEN FTP server v2.2",
+  "passed": true
+}

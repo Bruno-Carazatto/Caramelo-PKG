@@ -1,0 +1,20 @@
+# Erros e regressões
+
+Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para o ambiente registrado; não são uma garantia de compatibilidade com todo firmware ou desbloqueio.
+
+| ID | Sintoma | Onde ocorreu | Resultado ou tratamento | Registro |
+| --- | --- | --- | --- | --- |
+| E01 | Aplicativo acusa dados corrompidos | b1–b2 | Faltavam módulos de runtime abertos exigidos pelo pacote de exemplo; o b3 abriu ao incluí-los. | [b03](versoes/b03.md) |
+| E02 | Uptime permanece em zero | b3 | A adaptação passou a usar o relógio nativo sceKernelGetProcessTime. | [b04](versoes/b04.md) |
+| E03 | Espaço zerado ou indisponível | b3–b7 | statvfs não preenchia a saída; a consulta nativa revelou EPERM. | [b05](versoes/b05.md) |
+| E04 | Versão da SDK parece indisponível | b6 | Somente a consulta de versão admite o retorno -1/errno 0x100 conhecido. | [b07](versoes/b07.md) |
+| E05 | Folder outside the allowed drives | b7, b9–b10 | Alternativas para realpath/readlink/lstat foram necessárias; erros continuam bloqueando acesso. | [b11](versoes/b11.md) |
+| E06 | Permission denied ao criar arquivo/fila | b8–b16 | A concessão alterou credenciais; perfis do b17 passaram em escrita, espaço e CAs juntos. | [b17](versoes/b17.md) |
+| E07 | 16 MiB aparecem como 32832 bytes | b11 | Corrigida a ABI de struct stat; tamanho conhecido e dados físicos conferidos. | [b12](versoes/b12.md) |
+| E08 | Certificado confiável é recusado após mudar contexto | b13–b15 | Ordem de inicialização e IDs não bastaram; perfil 1 do b17 preservou o contexto do aplicativo e manteve CAs acessíveis. | [b17](versoes/b17.md) |
+| E09 | Chroot retorna EPERM | b16 | A tentativa foi recusada; restauração completa funcionou. O b17 usa somente quadros capturados da SDK. | [b16](versoes/b16.md) |
+| E10 | Extração do PKG de referência falha no leitor | Estudo PS4 Xplorer | A inspeção ficou incompleta. Não foi comprovado se o problema era arquivo ou compatibilidade da ferramenta; não declarar o app corrompido. | [b08](versoes/b08.md) |
+
+## Como registrar um novo erro
+
+Anote a versão exata, o ambiente, o gatilho, o texto/código literal, os passos para reproduzir, a hipótese, o teste que a confirma ou refuta e o resultado depois do ajuste. Preserve a regressão mesmo depois de corrigi-la. Use o [modelo de investigação](modelos/INVESTIGACAO.md).

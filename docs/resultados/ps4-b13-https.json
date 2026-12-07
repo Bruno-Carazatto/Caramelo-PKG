@@ -1,0 +1,45 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/jpemendonca/PS5-Download-Manager/4a0e0d3d561e73e96cd0e37d6515cdf06c4726b9/LICENSE",
+    "status": 200,
+    "bytes": 32458,
+    "source_sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5"
+  },
+  "insecure": false,
+  "created": {
+    "ok": true,
+    "id": 5
+  },
+  "download": {
+    "id": 5,
+    "name": "ps4dm-teste-b13-https-LICENSE.txt",
+    "host": "raw.githubusercontent.com",
+    "dir": "/data/ps4dm/downloads",
+    "state": "failed",
+    "size": -1,
+    "done": 0,
+    "speed": 0,
+    "avg": 0,
+    "eta": -1,
+    "conns": 1,
+    "active": 0,
+    "accepted": 0,
+    "refused": 0,
+    "ranges": false,
+    "insecure": false,
+    "cert_error": true,
+    "page_error": false,
+    "error": "raw.githubusercontent.com: certificate not trusted (ssl 0x8095f00a, detail 0x20)"
+  },
+  "passed": false,
+  "roots": {
+    "roots": [
+      {
+        "path": "/data/ps4dm/downloads",
+        "free": 387777622016,
+        "total": 444006027264,
+        "space_error": null
+      }
+    ]
+  }
+}

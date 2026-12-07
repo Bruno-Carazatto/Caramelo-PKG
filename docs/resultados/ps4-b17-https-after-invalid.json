@@ -1,0 +1,59 @@
+{
+  "purpose": "valid TLS after invalid certificate; existing filename preservation",
+  "source": {
+    "url": "https://raw.githubusercontent.com/jpemendonca/PS5-Download-Manager/4a0e0d3d561e73e96cd0e37d6515cdf06c4726b9/LICENSE",
+    "status": 200,
+    "bytes": 32458,
+    "source_sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5"
+  },
+  "created": {
+    "ok": true,
+    "id": 8
+  },
+  "download": {
+    "id": 8,
+    "name": "ps4dm-teste-b17-https-LICENSE (1).txt",
+    "host": "raw.githubusercontent.com",
+    "dir": "/data/ps4dm/downloads",
+    "state": "done",
+    "size": 32458,
+    "done": 32458,
+    "speed": 0,
+    "avg": 95185,
+    "eta": -1,
+    "conns": 1,
+    "active": 0,
+    "accepted": 1,
+    "refused": 0,
+    "ranges": true,
+    "insecure": false,
+    "cert_error": false,
+    "page_error": false,
+    "error": ""
+  },
+  "files": [
+    {
+      "name": "ps4dm-teste-b17-https-LICENSE.txt",
+      "bytes": 32458,
+      "sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5",
+      "passed": true
+    },
+    {
+      "name": "ps4dm-teste-b17-https-LICENSE (1).txt",
+      "bytes": 32458,
+      "sha256": "3984580d3f23156e3e30e1df6ad47e40a48351d5c727bda7a6c5bbc55dccabf5",
+      "passed": true
+    }
+  ],
+  "roots": {
+    "roots": [
+      {
+        "path": "/data/ps4dm/downloads",
+        "free": 387777441792,
+        "total": 444006027264,
+        "space_error": null
+      }
+    ]
+  },
+  "passed": true
+}

@@ -1,0 +1,124 @@
+# Histórico de mudanças
+
+A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositório é Caramelo PKG; o executável e os PKGs históricos ainda usam PS4 Download Manager. Esta organização documental não altera o comportamento do aplicativo.
+
+O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
+
+## 0.1.16 b17
+
+- Alteração: Configurações montadas a partir dos backups original e concedido da SDK.
+- Resultado: Perfil 1 passou em escrita, espaço e 168 CAs; HTTPS/hash e recusa de certificado inválido passaram.
+- Falha ou pendência: Interface na TV, USB, extração, instalação e segundo plano continuam fora desta etapa.
+- [Registro completo](docs/versoes/b17.md)
+
+## 0.1.15 b16
+
+- Alteração: Descritor da raiz original e tentativa pública de fchdir/chroot.
+- Resultado: chroot foi recusado; fallback recuperou HTTPS e hash.
+- Falha ou pendência: Espaço ficou indisponível no fallback; os três requisitos não coexistiam.
+- [Registro completo](docs/versoes/b16.md)
+
+## 0.1.14 b15
+
+- Alteração: setregid/setreuid e conferência dos quatro IDs; erro de CAs detalhado.
+- Resultado: IDs originais, espaço e escrita confirmados.
+- Falha ou pendência: HTTPS ainda falhou; GetCaList retornou 0x80020002/ENOENT.
+- [Registro completo](docs/versoes/b15.md)
+
+## 0.1.13 b14
+
+- Alteração: Rede e certificados inicializados antes da seleção de armazenamento.
+- Resultado: CAs disponíveis antes da mudança; espaço e escrita mantidos.
+- Falha ou pendência: HTTPS continuou falhando; mudar somente a ordem não resolveu.
+- [Registro completo](docs/versoes/b14.md)
+
+## 0.1.12 b13
+
+- Alteração: seteuid recupera o euid salvo e exige novamente os testes de escrita.
+- Resultado: Espaço e escrita passaram juntos; retomada após reabrir concluiu com hash correto.
+- Falha ou pendência: HTTPS regrediu: certificado não confiável e lista de CAs inacessível.
+- [Registro completo](docs/versoes/b13.md)
+
+## 0.1.11 b12
+
+- Alteração: Compatibilidade de mode_t/nlink_t e asserções dos offsets nativos.
+- Resultado: Tamanho de 16 MiB, I/O, operações de arquivos, pausa, HTTPS e hashes passaram.
+- Falha ou pendência: Espaço permaneceu recusado com as credenciais totalmente originais.
+- [Registro completo](docs/versoes/b12.md)
+
+## 0.1.10 b11
+
+- Alteração: Fallback por open(O_NOFOLLOW) e fstat para arquivos comuns/diretórios.
+- Resultado: Primeiro download de 16 MiB concluiu com quatro conexões.
+- Falha ou pendência: Listagem exibiu 32832 bytes; a ABI dos metadados ainda estava desalinhada.
+- [Registro completo](docs/versoes/b11.md)
+
+## 0.1.9 b10
+
+- Alteração: lstat nativo e readlink apenas para links simbólicos.
+- Resultado: Resolução retornou EPERM com as credenciais originais.
+- Falha ou pendência: A chamada nativa também precisava de alternativa compatível com o contexto.
+- [Registro completo](docs/versoes/b10.md)
+
+## 0.1.8 b9
+
+- Alteração: Comparação de I/O antes/depois da concessão e restauração automática.
+- Resultado: A mudança de credenciais removeu escrita; restaurar o backup recuperou I/O.
+- Falha ou pendência: Com o contexto original, a listagem voltou a ser recusada.
+- [Registro completo](docs/versoes/b09.md)
+
+## 0.1.7 b8
+
+- Alteração: Resolvedor de componentes com syscall readlink e confinamento de raiz.
+- Resultado: Listagem passou; download encontrou arquivo e intervalos.
+- Falha ou pendência: Criação do arquivo e persistência da fila falharam com Permission denied.
+- [Registro completo](docs/versoes/b08.md)
+
+## 0.1.6 b7
+
+- Alteração: Tratamento da combinação exata -1/errno 0x100 apenas na leitura de versão.
+- Resultado: Permissões e espaço foram confirmados; listagem posteriormente retornou 409.
+- Falha ou pendência: realpath da libc não era utilizável nesse backend.
+- [Registro completo](docs/versoes/b07.md)
+
+## 0.1.5 b6
+
+- Alteração: Consulta da SDK, backup, concessão e restauração de permissões.
+- Resultado: A versão retornou -1 com errno 256 e foi recusada conservadoramente.
+- Falha ou pendência: A concessão não foi tentada com ABI não reconhecida.
+- [Registro completo](docs/versoes/b06.md)
+
+## 0.1.4 b5
+
+- Alteração: Erros da consulta passaram a ser observáveis no log e na página.
+- Resultado: EPERM foi confirmado no PS4.
+- Falha ou pendência: Não se deve exibir valor desconhecido como disco cheio.
+- [Registro completo](docs/versoes/b05.md)
+
+## 0.1.3 b4
+
+- Alteração: Uso de sceKernelGetProcessTime e fstatfs em diretório aberto.
+- Resultado: Relógio avançou; a consulta de espaço permaneceu indisponível.
+- Falha ou pendência: Foi preciso investigar o erro de acesso ao volume.
+- [Registro completo](docs/versoes/b04.md)
+
+## 0.1.2 b3
+
+- Alteração: Incluídos os stubs abertos libc.prx e libSceFios2.prx do exemplo OpenOrbis.
+- Resultado: Diagnóstico abriu; gerenciador serviu a página pela rede.
+- Falha ou pendência: Relógio e espaço ainda apresentavam valores incorretos.
+- [Registro completo](docs/versoes/b03.md)
+
+## 0.1.1 b2
+
+- Alteração: Inclusão de right.sprx e notificações; criado Boot Probe separado.
+- Resultado: Gerenciador e diagnóstico mínimo falharam na abertura.
+- Falha ou pendência: A hipótese de right.sprx como causa não foi confirmada.
+- [Registro completo](docs/versoes/b02.md)
+
+## 0.1.0 b1
+
+- Alteração: PKG instala, mas a abertura acusa dados corrompidos.
+- Resultado: Testes locais e empacotamento não comprovam execução no console.
+- Falha ou pendência: Abertura falhou; sem notificação ou código CE informado.
+- [Registro completo](docs/versoes/b01.md)

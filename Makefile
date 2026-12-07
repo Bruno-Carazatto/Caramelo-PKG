@@ -1,0 +1,59 @@
+CC_HOST ?= cc
+BUILD := build/host
+GEN := build/gen
+CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c
+HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
+
+.PHONY: all host test ps4 clean
+all: host
+
+$(GEN)/web_index.h: web/index.html tools/embed_web.py
+	@mkdir -p $(GEN)
+	python3 tools/embed_web.py $< $@ HTML_INDEX
+
+$(GEN)/certs_pem.h: certs/mozilla-roots.pem tools/embed_web.py
+	@mkdir -p $(GEN)
+	python3 tools/embed_web.py $< $@ CERTS_PEM
+
+host: $(BUILD)/ps4dm
+$(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(wildcard src/*.h) $(GEN)/web_index.h
+	@mkdir -p $(BUILD)
+	$(CC_HOST) $(HOST_FLAGS) $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $@
+
+test: host
+	$(CC_HOST) $(HOST_FLAGS) src/json.c src/http.c src/log.c tests/test_parse.c -pthread -o $(BUILD)/test_parse
+	$(BUILD)/test_parse
+	$(CC_HOST) $(HOST_FLAGS) src/http.c src/log.c src/resolve.c tests/test_resolve.c -pthread -o $(BUILD)/test_resolve
+	$(BUILD)/test_resolve
+	$(CC_HOST) $(HOST_FLAGS) src/util.c src/log.c src/json.c src/path.c src/fs.c tests/test_fs.c -pthread -o $(BUILD)/test_fs
+	$(BUILD)/test_fs > $(BUILD)/test_fs.log
+	@tail -1 $(BUILD)/test_fs.log
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH src/path.c tests/test_path.c -o $(BUILD)/test_path
+	$(BUILD)/test_path
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH -DPS4DM_TEST_READLINK_DENIED src/path.c tests/test_path_denied.c -o $(BUILD)/test_path_denied
+	$(BUILD)/test_path_denied
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH -DPS4DM_TEST_LSTAT_DENIED src/path.c tests/test_path_metadata.c -o $(BUILD)/test_path_metadata
+	$(BUILD)/test_path_metadata
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH src/util.c src/log.c src/json.c src/path.c src/fs.c tests/test_fs.c -pthread -o $(BUILD)/test_fs_native_path
+	$(BUILD)/test_fs_native_path > $(BUILD)/test_fs_native_path.log
+	@tail -1 $(BUILD)/test_fs_native_path.log
+	$(CC_HOST) $(HOST_FLAGS) $(CORE) tests/test_dl_local.c -pthread -o $(BUILD)/test_dl_local
+	$(BUILD)/test_dl_local > $(BUILD)/test_dl_local.log
+	@tail -1 $(BUILD)/test_dl_local.log
+	$(CC_HOST) $(HOST_FLAGS) src/util.c src/log.c src/json.c src/path.c src/fs.c src/settings.c tests/test_settings.c -pthread -o $(BUILD)/test_settings
+	$(BUILD)/test_settings
+	python3 tests/test_api.py
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $(BUILD)/ps4dm_native_path
+	PS4DM_TEST_BINARY="$(CURDIR)/$(BUILD)/ps4dm_native_path" python3 tests/test_api.py
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_PATH -DPS4DM_TEST_READLINK_DENIED -DPS4DM_TEST_LSTAT_DENIED $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $(BUILD)/ps4dm_readlink_denied
+	PS4DM_TEST_BINARY="$(CURDIR)/$(BUILD)/ps4dm_readlink_denied" python3 tests/test_api.py
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_GOLDHEN -Ithird_party/goldhen-sdk/include src/permissions.c tests/test_permissions.c -o $(BUILD)/test_permissions
+	$(BUILD)/test_permissions
+	$(CC_HOST) $(HOST_FLAGS) src/storage.c src/path.c tests/test_storage.c -pthread -o $(BUILD)/test_storage
+	$(BUILD)/test_storage
+
+ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h
+	python3 tools/build_ps4.py
+
+clean:
+	rm -rf build

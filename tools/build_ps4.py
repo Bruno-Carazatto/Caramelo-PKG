@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Build a PS4 test application with the public OpenOrbis toolchain."""
+import os
+import argparse
+import re
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent.parent
+SDK = Path(os.environ.get("OO_PS4_TOOLCHAIN", "/opt/OpenOrbis/PS4Toolchain"))
+BUILD = ROOT / "build/ps4"
+STAGE = BUILD / "package"
+DIST = ROOT / "dist"
+TITLE_ID = "PSDM00004"
+CONTENT_ID = f"IV0000-{TITLE_ID}_00-PS4DOWNLOADMGR00"
+
+
+def run(args, cwd=ROOT):
+    print("+", " ".join(str(a) for a in args), flush=True)
+    subprocess.run([str(a) for a in args], cwd=cwd, check=True)
+
+
+def main():
+    global BUILD, STAGE, TITLE_ID, CONTENT_ID
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--diagnostic", action="store_true", help="Build only the launch notification probe")
+    args = parser.parse_args()
+    version_header = (ROOT / "src/version.h").read_text()
+    version = re.search(r'#define PSDM_VERSION "([^"]+)"', version_header).group(1)
+    build_number = int(re.search(r'#define PSDM_BUILD (\d+)', version_header).group(1))
+    if args.diagnostic:
+        BUILD = ROOT / "build/ps4-boot-probe"
+        STAGE = BUILD / "package"
+        TITLE_ID = "PSDM00005"
+        CONTENT_ID = f"IV0000-{TITLE_ID}_00-PS4DMBOOTPROBE00"
+    label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"PS4 Download Manager Test b{build_number}"
+    sfo_version = "0.02" if args.diagnostic else "0.26"
+    if not (SDK / "lib/crt1.o").is_file():
+        sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
+    cc = os.environ.get("CC_PS4", "clang")
+    ld = os.environ.get("LD_PS4", "ld.lld")
+    for tool in (cc, ld):
+        if not shutil.which(tool):
+            sys.exit(f"Ferramenta ausente: {tool}")
+    os.environ.setdefault("DOTNET_BUNDLE_EXTRACT_BASE_DIR", str(BUILD / "dotnet"))
+    os.environ.setdefault("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "1")
+    STAGE.mkdir(parents=True, exist_ok=True)
+    (STAGE / "sce_sys").mkdir(exist_ok=True)
+    DIST.mkdir(exist_ok=True)
+    sources = ["boot_probe"] if args.diagnostic else "util log json ui_text http path fs history settings resolve dl web main permissions storage".split()
+    objects = []
+    abi_flags = [] if args.diagnostic else ["-include", ROOT / "src/orbis_abi.h"]
+    for name in sources:
+        obj = BUILD / f"{name}.o"
+        run([cc, "--target=x86_64-pc-freebsd12-elf", "-fPIC", "-funwind-tables", "-std=c11",
+             "-D_DEFAULT_SOURCE", "-DPS4DM_ORBIS", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-isysroot", SDK, "-isystem", SDK / "include", "-Isrc", "-Ibuild/gen",
+             "-Ithird_party/goldhen-sdk/include", *abi_flags, "-c", f"src/{name}.c", "-o", obj])
+        objects.append(obj)
+    if not args.diagnostic:
+        obj = BUILD / "goldhen_syscall.o"
+        run([cc, "--target=x86_64-pc-freebsd12-elf", "-fPIC", "-Wall", "-Wextra", "-Werror", "-O2",
+             "-isysroot", SDK, "-isystem", SDK / "include", "-Ithird_party/goldhen-sdk/include", "-c",
+             ROOT / "third_party/goldhen-sdk/source/Syscall.c", "-o", obj])
+        objects.append(obj)
+    elf = BUILD / "ps4dm.elf"
+    libraries = ["-lc", "-lkernel"]
+    if not args.diagnostic:
+        libraries += ["-lSceNet", "-lSceNetCtl", "-lSceHttp", "-lSceSsl", "-lSceSysmodule"]
+    run([ld, "-m", "elf_x86_64", "-pie", "--script", SDK / "link.x", "--eh-frame-hdr",
+         "-L", SDK / "lib", SDK / "lib/crt1.o", *objects, *libraries, "-o", elf])
+    run([SDK / "bin/linux/create-fself", f"-in={elf}", f"-out={BUILD / 'ps4dm.oelf'}",
+         "--eboot", STAGE / "eboot.bin", "--paid", "0x3800000000000011"])
+    pkgtool = SDK / "bin/linux/PkgTool.Core"
+    sfo = STAGE / "sce_sys/param.sfo"
+    run([pkgtool, "sfo_new", sfo])
+    entries = {
+        "APP_TYPE": ("Integer", 4, "1"), "APP_VER": ("Utf8", 8, sfo_version),
+        "ATTRIBUTE": ("Integer", 4, "0"), "CATEGORY": ("Utf8", 4, "gd"),
+        "CONTENT_ID": ("Utf8", 48, CONTENT_ID), "DOWNLOAD_DATA_SIZE": ("Integer", 4, "0"),
+        "SYSTEM_VER": ("Integer", 4, "0"), "TITLE": ("Utf8", 128, label),
+        "TITLE_ID": ("Utf8", 12, TITLE_ID), "VERSION": ("Utf8", 8, sfo_version),
+    }
+    for key, (kind, size, value) in entries.items():
+        run([pkgtool, "sfo_setentry", sfo, key, "--type", kind, "--maxsize", size, "--value", value])
+    shutil.copy2(ROOT / "assets/icon0.png", STAGE / "sce_sys/icon0.png")
+    right_module = SDK / "samples/hello_world/sce_sys/about/right.sprx"
+    if not right_module.is_file():
+        sys.exit(f"Modulo do exemplo OpenOrbis ausente: {right_module}")
+    (STAGE / "sce_sys/about").mkdir(exist_ok=True)
+    shutil.copy2(right_module, STAGE / "sce_sys/about/right.sprx")
+    # Match the official sample's complete runtime, including its startup stubs.
+    (STAGE / "sce_module").mkdir(exist_ok=True)
+    for module in ("libc.prx", "libSceFios2.prx"):
+        source = SDK / "samples/hello_world/sce_module" / module
+        if not source.is_file():
+            sys.exit(f"Modulo de runtime OpenOrbis ausente: {source}")
+        shutil.copy2(source, STAGE / "sce_module" / module)
+    shutil.copy2(ROOT / "LICENSE", STAGE / "sce_sys/license.txt")
+    (STAGE / "sce_sys/third-party.txt").write_text(
+        (ROOT / "docs/THIRD_PARTY.md").read_text() + "\n\n" +
+        (ROOT / "licenses/musl-COPYRIGHT").read_text() + "\n\n" +
+        (ROOT / "third_party/goldhen-sdk/LICENSE").read_text(), encoding="utf-8")
+    run([SDK / "bin/linux/create-gp4", "-out", "pkg.gp4", f"--content-id={CONTENT_ID}",
+         "--files", "eboot.bin sce_sys/param.sfo sce_sys/icon0.png sce_sys/about/right.sprx sce_module/libc.prx sce_module/libSceFios2.prx sce_sys/license.txt sce_sys/third-party.txt"], cwd=STAGE)
+    run([sys.executable, ROOT / "tools/validate_ps4.py", BUILD / "ps4dm.oelf", STAGE])
+    run([pkgtool, "pkg_build", "pkg.gp4", DIST], cwd=STAGE)
+    generated = DIST / f"{CONTENT_ID}.pkg"
+    if not generated.is_file():
+        sys.exit("O empacotador terminou sem gerar o PKG esperado.")
+    output = DIST / (f"PS4DM-Boot-Probe-b{build_number}.pkg" if args.diagnostic else
+                     f"PS4-Download-Manager-{version}-b{build_number}-test.pkg")
+    generated.replace(output)
+    run([pkgtool, "pkg_validate", output])
+    print(f"PKG de teste: {output}. Compatibilidade no console ainda precisa ser validada.")
+
+
+if __name__ == "__main__":
+    main()

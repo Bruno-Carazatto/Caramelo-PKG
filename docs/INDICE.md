@@ -1,0 +1,21 @@
+# Memória do Caramelo PKG
+
+Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
+
+- [Estado atual e próximos passos](ESTADO_ATUAL.md)
+- [Histórico b1–b17](versoes/INDICE.md)
+- [Changelog](../CHANGELOG.md)
+- [Erros e regressões](ERROS_E_REGRESSOES.md)
+- [Aprendizados](APRENDIZADOS.md)
+- [Fontes e consultas](FONTES.md)
+- [Relato cronológico completo](VALIDACAO.md)
+- [Relatórios de evidência](resultados/README.md)
+- [Política de testes e aprovação](POLITICA_DE_ATUALIZACOES.md)
+- [Roteiro de teste no PS4](TESTE_PS4.md)
+- [Compilação e execução](COMPILACAO.md)
+- [Estudo inicial](ESTUDO_PS4.md)
+- [Licenças e atribuições](THIRD_PARTY.md)
+- [Modelo de versão](modelos/VERSAO.md)
+- [Modelo de investigação](modelos/INVESTIGACAO.md)
+
+Os textos históricos preservam hipóteses e pendências da época. A situação vigente está em Estado atual; uma pendência descrita no início do relato pode ter sido resolvida em um registro posterior.

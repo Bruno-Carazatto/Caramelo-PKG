@@ -1,0 +1,46 @@
+{
+  "state": {
+    "status": 200,
+    "body": {
+      "version": "0.1.9",
+      "build": 10,
+      "lang": "en",
+      "uptime": 275,
+      "roots_loaded": 121,
+      "phone": false,
+      "address": "http://192.0.2.10:8130",
+      "downloads": [],
+      "settings": {
+        "limit": 0,
+        "favorites": []
+      },
+      "job": null,
+      "capabilities": {
+        "extract": false,
+        "install": false
+      },
+      "platform": "ps4"
+    }
+  },
+  "listing": {
+    "status": 409,
+    "body": {
+      "ok": false,
+      "error": "folder outside the allowed drives"
+    }
+  },
+  "roots": {
+    "status": 200,
+    "body": {
+      "roots": [
+        {
+          "path": "/data/ps4dm/downloads",
+          "free": -1,
+          "total": -1,
+          "space_error": "permission_denied"
+        }
+      ]
+    }
+  },
+  "log": "[23:29:41.381] main | PS4 Download Manager 0.1.9 test build 10\n[23:29:41.381] main | storage: before permissions libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.382] main | storage: before permissions libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.382] main | storage: before permissions resolve path=/data/ps4dm/downloads ok=0 errno=1\n[23:29:41.382] main | storage: before permissions resolve path=/data/ps4dm/state ok=0 errno=1\n[23:29:41.382] main | storage: before permissions native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.382] main | storage: before permissions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.382] main | storage: before permissions uid=1 euid=1\n[23:29:41.383] storage-check | storage: before permissions libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.383] storage-check | storage: before permissions libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.383] storage-check | storage: before permissions resolve path=/data/ps4dm/downloads ok=0 errno=1\n[23:29:41.383] storage-check | storage: before permissions resolve path=/data/ps4dm/state ok=0 errno=1\n[23:29:41.383] storage-check | storage: before permissions native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.383] storage-check | storage: before permissions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.383] storage-check | storage: before permissions uid=1 euid=1\n[23:29:41.384] main | permissions: GoldHEN SDK 1.00 version received through errno=256\n[23:29:41.384] main | permissions: GoldHEN SDK 1.00 process permissions active; filesystem roots remain restricted\n[23:29:41.384] main | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13\n[23:29:41.384] main | storage: after permissions libc path=/data/ps4dm/state create failed errno=13\n[23:29:41.384] main | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0\n[23:29:41.384] main | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0\n[23:29:41.384] main | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13\n[23:29:41.384] main | storage: after permissions native path=/data/ps4dm/state create failed errno=13\n[23:29:41.384] main | storage: after permissions uid=0 euid=0\n[23:29:41.384] storage-check | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13\n[23:29:41.384] storage-check | storage: after permissions libc path=/data/ps4dm/state create failed errno=13\n[23:29:41.384] storage-check | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0\n[23:29:41.384] storage-check | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0\n[23:29:41.384] storage-check | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13\n[23:29:41.384] storage-check | storage: after permissions native path=/data/ps4dm/state create failed errno=13\n[23:29:41.385] storage-check | storage: after permissions uid=0 euid=0\n[23:29:41.385] main | storage: credential change removed verified write access; restoring before workers start\n[23:29:41.385] main | permissions: original credentials restored\n[23:29:41.385] main | storage: after restore libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.385] main | storage: after restore libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.385] main | storage: after restore resolve path=/data/ps4dm/downloads ok=0 errno=1\n[23:29:41.385] main | storage: after restore resolve path=/data/ps4dm/state ok=0 errno=1\n[23:29:41.386] main | storage: after restore native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.386] main | storage: after restore native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.386] main | storage: after restore uid=1 euid=1\n[23:29:41.387] storage-check | storage: after restore libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.387] storage-check | storage: after restore libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.387] storage-check | storage: after restore resolve path=/data/ps4dm/downloads ok=0 errno=1\n[23:29:41.387] storage-check | storage: after restore resolve path=/data/ps4dm/state ok=0 errno=1\n[23:29:41.387] storage-check | storage: after restore native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.387] storage-check | storage: after restore native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0\n[23:29:41.387] storage-check | storage: after restore uid=1 euid=1\n[23:29:41.387] main | settings: limit 0 bytes/s, 0 favourite folder(s)\n[23:29:41.388] main | history: 0 record(s)\n[23:29:41.408] main | http: library ready (context 2); system CA list: 47\n[23:29:41.439] main | http: 121 roots loaded as PEM in one call\n[23:29:41.476] main | http: the library now lists 168 CA certificate(s)\n[23:29:41.477] main | web: page on port 8130\n[23:29:41.477] main | notify: PS4 Download Manager: http://192.0.2.10:8130\n[23:30:17.451] web | fs: space path=/data/ps4dm/downloads fd=18 result=-1 errno=1 version=0 block_size=0 blocks=0 free=0 available=0\n[23:31:44.211] web | fs: space path=/data/ps4dm/downloads fd=18 result=-1 errno=1 version=0 block_size=0 blocks=0 free=0 available=0\n[23:34:16.635] web | fs: space path=/data/ps4dm/downloads fd=18 result=-1 errno=1 version=0 block_size=0 blocks=0 free=0 available=0\n"
+}

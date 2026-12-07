@@ -1,0 +1,56 @@
+{
+  "id": 4,
+  "file": "ps4dm-teste-reabertura-16MiB.bin",
+  "api_state": {
+    "id": 4,
+    "name": "ps4dm-teste-reabertura-16MiB.bin",
+    "host": "192.0.2.9:8131",
+    "dir": "/data/ps4dm/downloads",
+    "state": "paused",
+    "size": 16777216,
+    "done": 4194304,
+    "speed": 0,
+    "avg": 2381774,
+    "eta": -1,
+    "conns": 4,
+    "active": 0,
+    "accepted": 4,
+    "refused": 0,
+    "ranges": true,
+    "insecure": false,
+    "cert_error": false,
+    "page_error": false,
+    "error": ""
+  },
+  "queue_file_read": "FTP 550; state folder protected; no permissions changed",
+  "part": {
+    "size": 16777216,
+    "ranges": 1,
+    "etag": "\"ps4dm-restart-v1\"",
+    "lastmod": "",
+    "segs": [
+      [
+        0,
+        1048576,
+        4194303
+      ],
+      [
+        4194304,
+        5242880,
+        8388607
+      ],
+      [
+        8388608,
+        9437184,
+        12582911
+      ],
+      [
+        12582912,
+        13631488,
+        16777215
+      ]
+    ]
+  },
+  "segment_progress": 4194304,
+  "source_sha256": "b6d8ced11063b949bc4b250e7a8345aede449434899172e95843a1c3ad0828e4"
+}

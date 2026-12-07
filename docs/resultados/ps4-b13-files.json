@@ -1,0 +1,387 @@
+{
+  "source": "/data/ps4dm/downloads/ps4dm-teste-b11-16MiB.bin",
+  "temporary_folder": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+  "steps": [
+    {
+      "listing": {
+        "path": "/data/ps4dm/downloads",
+        "root": true,
+        "entries": [
+          {
+            "name": "ps4dm-teste-b11-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796514001
+          },
+          {
+            "name": "ps4dm-teste-b12-https-LICENSE.txt",
+            "dir": false,
+            "size": 32458,
+            "mtime": 1796514838
+          },
+          {
+            "name": "ps4dm-teste-b12-retomada-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796514806
+          },
+          {
+            "name": "ps4dm-teste-reabertura-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796515881
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/api/fs/mkdir",
+      "request": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "endpoint": "/api/fs/paste",
+      "request": {
+        "op": "copy",
+        "from": [
+          "/data/ps4dm/downloads/ps4dm-teste-b11-16MiB.bin"
+        ],
+        "to": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "job": {
+        "op": "copy",
+        "state": "done",
+        "count": 1,
+        "total": 16777216,
+        "done": 16777216,
+        "current": "",
+        "to": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b11-16MiB.bin",
+        "code": "",
+        "error": ""
+      }
+    },
+    {
+      "listing": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+        "root": false,
+        "entries": [
+          {
+            "name": "ps4dm-teste-b11-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796515914
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/api/fs/rename",
+      "request": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/ps4dm-teste-b11-16MiB.bin",
+        "name": "checagem-renomeada.bin"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "listing": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+        "root": false,
+        "entries": [
+          {
+            "name": "checagem-renomeada.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796515914
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/api/fs/mkdir",
+      "request": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/destino"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "endpoint": "/api/fs/paste",
+      "request": {
+        "op": "move",
+        "from": [
+          "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/checagem-renomeada.bin"
+        ],
+        "to": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/destino"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "job": {
+        "op": "move",
+        "state": "done",
+        "count": 1,
+        "total": 16777216,
+        "done": 16777216,
+        "current": "",
+        "to": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/destino",
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/checagem-renomeada.bin",
+        "code": "",
+        "error": ""
+      }
+    },
+    {
+      "listing": {
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891/destino",
+        "root": false,
+        "entries": [
+          {
+            "name": "checagem-renomeada.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796515914
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/api/fs/delete",
+      "request": {
+        "paths": [
+          "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891"
+        ]
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "job": {
+        "op": "delete",
+        "state": "done",
+        "count": 1,
+        "total": 3,
+        "done": 3,
+        "current": "",
+        "to": "",
+        "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+        "code": "",
+        "error": ""
+      }
+    },
+    {
+      "listing": {
+        "path": "/data/ps4dm/downloads",
+        "root": true,
+        "entries": [
+          {
+            "name": "ps4dm-teste-b11-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796514001
+          },
+          {
+            "name": "ps4dm-teste-b12-https-LICENSE.txt",
+            "dir": false,
+            "size": 32458,
+            "mtime": 1796514838
+          },
+          {
+            "name": "ps4dm-teste-b12-retomada-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796514806
+          },
+          {
+            "name": "ps4dm-teste-reabertura-16MiB.bin",
+            "dir": false,
+            "size": 16777216,
+            "mtime": 1796515881
+          }
+        ]
+      }
+    }
+  ],
+  "passed": true,
+  "final_state": {
+    "version": "0.1.12",
+    "build": 13,
+    "lang": "en",
+    "uptime": 142,
+    "roots_loaded": 121,
+    "phone": false,
+    "address": "http://192.0.2.10:8130",
+    "downloads": [
+      {
+        "id": 1,
+        "name": "ps4dm-teste-b11-16MiB.bin",
+        "host": "192.0.2.9:8131",
+        "dir": "/data/ps4dm/downloads",
+        "state": "done",
+        "size": 16777216,
+        "done": 16777216,
+        "speed": 0,
+        "avg": 0,
+        "eta": -1,
+        "conns": 4,
+        "active": 0,
+        "accepted": 0,
+        "refused": 0,
+        "ranges": false,
+        "insecure": false,
+        "cert_error": false,
+        "page_error": false,
+        "error": ""
+      },
+      {
+        "id": 2,
+        "name": "ps4dm-teste-b12-retomada-16MiB.bin",
+        "host": "192.0.2.9:8131",
+        "dir": "/data/ps4dm/downloads",
+        "state": "done",
+        "size": 16777216,
+        "done": 16777216,
+        "speed": 0,
+        "avg": 0,
+        "eta": -1,
+        "conns": 4,
+        "active": 0,
+        "accepted": 0,
+        "refused": 0,
+        "ranges": false,
+        "insecure": false,
+        "cert_error": false,
+        "page_error": false,
+        "error": ""
+      },
+      {
+        "id": 3,
+        "name": "ps4dm-teste-b12-https-LICENSE.txt",
+        "host": "raw.githubusercontent.com",
+        "dir": "/data/ps4dm/downloads",
+        "state": "done",
+        "size": 32458,
+        "done": 32458,
+        "speed": 0,
+        "avg": 0,
+        "eta": -1,
+        "conns": 1,
+        "active": 0,
+        "accepted": 0,
+        "refused": 0,
+        "ranges": false,
+        "insecure": false,
+        "cert_error": false,
+        "page_error": false,
+        "error": ""
+      },
+      {
+        "id": 4,
+        "name": "ps4dm-teste-reabertura-16MiB.bin",
+        "host": "192.0.2.9:8131",
+        "dir": "/data/ps4dm/downloads",
+        "state": "done",
+        "size": 16777216,
+        "done": 16777216,
+        "speed": 0,
+        "avg": 3130856,
+        "eta": -1,
+        "conns": 4,
+        "active": 0,
+        "accepted": 4,
+        "refused": 0,
+        "ranges": true,
+        "insecure": false,
+        "cert_error": false,
+        "page_error": false,
+        "error": ""
+      },
+      {
+        "id": 5,
+        "name": "ps4dm-teste-b13-https-LICENSE.txt",
+        "host": "raw.githubusercontent.com",
+        "dir": "/data/ps4dm/downloads",
+        "state": "failed",
+        "size": -1,
+        "done": 0,
+        "speed": 0,
+        "avg": 0,
+        "eta": -1,
+        "conns": 1,
+        "active": 0,
+        "accepted": 0,
+        "refused": 0,
+        "ranges": false,
+        "insecure": false,
+        "cert_error": true,
+        "page_error": false,
+        "error": "raw.githubusercontent.com: certificate not trusted (ssl 0x8095f00a, detail 0x20)"
+      }
+    ],
+    "settings": {
+      "limit": 0,
+      "favorites": []
+    },
+    "job": {
+      "op": "delete",
+      "state": "done",
+      "count": 1,
+      "total": 3,
+      "done": 3,
+      "current": "",
+      "to": "",
+      "path": "/data/ps4dm/downloads/ps4dm-teste-b13-1796515891",
+      "code": "",
+      "error": ""
+    },
+    "capabilities": {
+      "extract": false,
+      "install": false
+    },
+    "platform": "ps4"
+  },
+  "final_listing": {
+    "path": "/data/ps4dm/downloads",
+    "root": true,
+    "entries": [
+      {
+        "name": "ps4dm-teste-b11-16MiB.bin",
+        "dir": false,
+        "size": 16777216,
+        "mtime": 1796514001
+      },
+      {
+        "name": "ps4dm-teste-b12-https-LICENSE.txt",
+        "dir": false,
+        "size": 32458,
+        "mtime": 1796514838
+      },
+      {
+        "name": "ps4dm-teste-b12-retomada-16MiB.bin",
+        "dir": false,
+        "size": 16777216,
+        "mtime": 1796514806
+      },
+      {
+        "name": "ps4dm-teste-reabertura-16MiB.bin",
+        "dir": false,
+        "size": 16777216,
+        "mtime": 1796515881
+      }
+    ]
+  }
+}

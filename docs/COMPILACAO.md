@@ -1,0 +1,41 @@
+# Compilação e execução
+
+## Executar e testar no computador
+
+Requisitos: compilador C, `make`, Python 3 e Node.js para verificar o JavaScript. O backend de desenvolvimento aceita downloads HTTP; o HTTPS usa as bibliotecas do console no build PS4.
+
+```bash
+make host
+PS4DM_HOME=/tmp/ps4dm-dev ./build/host/ps4dm
+```
+
+Abra `http://127.0.0.1:8130`. Os downloads ficam em `/tmp/ps4dm-dev/downloads`.
+
+```bash
+make test
+```
+
+Os testes usam servidores HTTP locais e diretórios temporários. Não execute um segundo gerenciador na porta 8130 durante a integração.
+
+## Compilar o PKG
+
+Requisitos: OpenOrbis PS4 Toolchain 0.5.4, Clang 18, LLD 18 e Python 3. Defina `OO_PS4_TOOLCHAIN` para a raiz da distribuição extraída, onde existem `lib/crt1.o` e `bin/linux/create-fself`.
+
+```bash
+export OO_PS4_TOOLCHAIN=/caminho/para/OpenOrbis/PS4Toolchain
+export CC_PS4=clang-18
+export LD_PS4=ld.lld-18
+make ps4
+```
+
+O script gera `eboot.bin`, `param.sfo`, o projeto GP4 e o PKG, e executa `pkg_validate`. O `PkgTool.Core` desta distribuição depende de OpenSSL 1.1 no computador. Em sistemas atuais, essa biblioteca pode ser extraída em uma pasta separada e exposta ao processo por `LD_LIBRARY_PATH`. Os ajustes de extração do runtime .NET e de globalização já estão no script de build. Essa dependência do empacotador não é incluída no aplicativo PS4.
+
+O build usa o título `PSDM00004` e o Content ID `IV0000-PSDM00004_00-PS4DOWNLOADMGR00`. O `APP_VER` do SFO é `0.26`, enquanto a versão do projeto é `0.1.16`. A inclusão de `sce_sys/about/right.sprx` segue o exemplo oficial OpenOrbis; esse módulo atende à tela de informações e não é, por si só, uma causa comprovada do erro ao abrir.
+
+Para gerar o diagnóstico, execute `python3 tools/build_ps4.py --diagnostic` com o mesmo ambiente de compilação. O diagnóstico b3 mantém o executável do b2 byte a byte para isolar a correção do pacote. Ele usa outro título, `PSDM00005`, não acessa arquivos nem rede e deve mostrar uma notificação de abertura. Antes do empacotamento, `tools/validate_ps4.py` verifica os arquivos do manifesto, os segmentos de memória, o ponto de entrada e a correspondência entre SELF e OELF. A validação no computador não substitui o teste de execução no PS4.
+
+## Origem e licença
+
+Derivado do PS5 Download Manager, sob GPL-3.0. Consulte [LICENSE](../LICENSE) e [atribuições](THIRD_PARTY.md). A distribuição de teste acompanha um ZIP do código correspondente.
+
+O estudo, as dependências de plataforma e os critérios de validação estão em [docs/ESTUDO_PS4.md](ESTUDO_PS4.md).

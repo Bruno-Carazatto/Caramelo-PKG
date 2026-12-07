@@ -1,0 +1,28 @@
+{
+  "download_before_shutdown": {
+    "id": 4,
+    "name": "ps4dm-teste-reabertura-16MiB.bin",
+    "host": "192.0.2.9:8131",
+    "dir": "/data/ps4dm/downloads",
+    "state": "paused",
+    "size": 16777216,
+    "done": 4194304,
+    "speed": 0,
+    "avg": 2381774,
+    "eta": -1,
+    "conns": 4,
+    "active": 0,
+    "accepted": 4,
+    "refused": 0,
+    "ranges": true,
+    "insecure": false,
+    "cert_error": false,
+    "page_error": false,
+    "error": ""
+  },
+  "shutdown_response": {
+    "ok": true
+  },
+  "service_stopped": true,
+  "probe_error": "URLError"
+}

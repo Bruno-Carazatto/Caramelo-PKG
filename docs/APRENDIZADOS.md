@@ -1,0 +1,25 @@
+# Aprendizados do projeto
+
+## Validar em camadas
+
+Compilar e passar em pkg_validate não comprovou a abertura no console. A sequência útil foi pacote, executável mínimo, notificação, servidor, metadados, escrita, download, retomada e comparação de bytes. O diagnóstico b3 manteve o mesmo executável para isolar a mudança de empacotamento.
+
+## Manter hipóteses separadas de resultados
+
+right.sprx, ordem de inicialização TLS, troca isolada de euid e restauração dos quatro IDs não resolveram todos os sintomas. Esses ajustes permanecem registrados como tentativas, sem reescrever o histórico como se sempre tivessem funcionado.
+
+## Conferir a ABI e as implementações reais
+
+statvfs retornava sem preencher os dados; realpath dependia de mecanismos indisponíveis; o primeiro typedef de mode_t deslocava struct stat. Conferir cabeçalhos, código da libc, offsets e um arquivo de tamanho conhecido foi mais útil do que confiar apenas no retorno de sucesso.
+
+## Permissões adicionais podem causar regressões
+
+O contexto concedido pelo GoldHEN removeu escrita e acesso à lista de CAs em combinações anteriores. O b17 preserva os campos originais e seleciona uma configuração somente quando escrita, espaço e enumeração de CAs passam juntos. No console, o perfil 1 usou as capacidades concedidas e preservou os demais campos originais.
+
+## Medir integridade e segurança de verdade
+
+Progresso de 100% e tamanho correto não bastaram para declarar integridade. A leitura independente pelo FTP confirmou SHA-256. A recusa de certificado autoassinado e um HTTPS válido posterior confirmaram o comportamento de TLS sem ignorar certificados.
+
+## Preservar testes e decisões
+
+Cada versão deve registrar o problema, a hipótese, a alteração, o teste, o resultado e a regressão. A próxima interface deve partir da referência visual do usuário. Publicação futura exige teste e aprovação explícita dele.
