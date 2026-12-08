@@ -13,6 +13,62 @@
 #include "Syscall.h"
 #endif
 
+#ifdef PS4DM_TEST_NATIVE_AT
+int path_test_native_openat(int parent, const char *name, int flags, mode_t mode);
+#endif
+static int relative_open(int parent, const char *name, int flags, mode_t mode)
+{
+#ifdef PS4DM_ORBIS
+    return orbis_syscall(SYS_openat, parent, name, flags, mode);
+#elif defined(PS4DM_TEST_NATIVE_AT)
+    return path_test_native_openat(parent, name, flags, mode);
+#else
+    return openat(parent, name, flags, mode);
+#endif
+}
+int path_openat(int parent, const char *name, int flags, mode_t mode, int *compatibility_errno)
+{
+    if (compatibility_errno)
+        *compatibility_errno = 0;
+    if (parent < 0)
+    {
+        errno = EBADF;
+        return -1;
+    }
+    if (!name || !*name || strchr(name, '/') || !strcmp(name, ".") || !strcmp(name, "..") ||
+        strlen(name) > 255 || (flags & O_TRUNC) || ((flags & O_CREAT) && !(flags & O_EXCL)))
+    {
+        errno = EINVAL;
+        return -1;
+    }
+    flags |= O_NOFOLLOW | O_NONBLOCK;
+    int directory = !!(flags & O_DIRECTORY);
+    int fd = relative_open(parent, name, flags, mode);
+#if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_NATIVE_AT)
+    if (fd < 0 && errno == EINVAL && directory)
+    {
+        if (compatibility_errno)
+            *compatibility_errno = EINVAL;
+        fd = relative_open(parent, name, flags & ~O_DIRECTORY, mode);
+    }
+#endif
+    if (fd < 0)
+        return -1;
+    if (directory)
+    {
+        struct stat st;
+        int r = fstat(fd, &st);
+        if (r != 0 || !S_ISDIR(st.st_mode))
+        {
+            int e = r != 0 ? errno : ENOTDIR;
+            close(fd);
+            errno = e;
+            return -1;
+        }
+    }
+    return fd;
+}
+
 int path_lstat(const char *path, struct stat *entry)
 {
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_LSTAT_DENIED)

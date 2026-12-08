@@ -337,3 +337,10 @@ A prévia da tela Início foi aprovada e as imagens enviadas pelo usuário foram
 Em 7 de dezembro de 2026, o usuário informou que conseguiu navegar no PS4 e autorizou a atualização do GitHub. Relatou imagem um pouco pixelada e adiou seu refinamento. A consulta de diagnóstico confirmou 0.1.18/build19/plataforma ps4, interface disponível e erros de vídeo/controle iguais a zero; o relato físico do usuário é a confirmação da TV, não o contador de quadros. [Aprovação e alcance dos testes](versoes/b19.md).
 
 O próximo passo solicitado é armazenamento externo. O usuário especificou HD configurado como armazenamento estendido do PS4. Essa etapa não está incluída como concluída ou aprovada no b19.
+
+
+## Consolidação b20–b23 e aprovação — 8/12/2026
+
+Os registros [b20](versoes/b20.md), [b21](versoes/b21.md), [b22](versoes/b22.md) e [b23](versoes/b23.md) preservam as tentativas de acesso ao armazenamento estendido. b20 falhou em ENOENT; b21 preservou /mnt mas a operação relativa retornou EINVAL; b22 não resolveu com chamada nativa/compatibilidade de flag. No b23 a captura absoluta inicial do HD e os contadores funcionaram, confirmados pelo usuário e pela API. Controle interno também retornou EINVAL na abertura relativa. A causa exata não foi comprovada.
+
+O usuário confirmou HD 1/capacidade e a mensagem de escrita ainda não validada. Informou que não possui um segundo HD: o cartão HD 2 é posição fixa de sondagem, com classificação inadequada da ausência. Em 8/12/2026 autorizou a atualização do Git e a continuação. Esta publicação registra o estado parcial b23; escrita/downloads externos e alterações posteriores continuam pendentes.

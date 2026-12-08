@@ -4,6 +4,10 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b23](b23.md) | 0.1.22 | Consulta do HD por descritor preservado | Capacidade do HD confirmada pelo usuário; publicação aprovada. Escrita ainda bloqueada. |
+| [b22](b22.md) | 0.1.21 | Chamada nativa e compatibilidade do flag | Chamada nativa e compatibilidade de flag não resolveram. |
+| [b21](b21.md) | 0.1.20 | Descritor preservado de /mnt | Captura do pai funcionou; abertura relativa EINVAL. |
+| [b20](b20.md) | 0.1.19 | Consulta e teste explícito de volume | Falhou em open/ENOENT no console. |
 | [b19](b19.md) | 0.1.18 | Interface nativa | Usuário confirmou navegação no PS4 e aprovou publicação; imagem pixelada conhecida. Armazenamento externo é a próxima etapa. |
 | [b18](b18.md) | 0.1.17 | Tela Início web, capa e logo | Acesso web confirmado; TV ainda preta por ausência de renderizador nativo. |
 | [b1](b01.md) | 0.1.0 | Instalação inicial | Testes locais e empacotamento não comprovam execução no console. Abertura falhou; sem notificação ou código CE informado. |

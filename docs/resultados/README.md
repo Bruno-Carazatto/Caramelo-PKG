@@ -11,3 +11,6 @@ Os relatórios de falha são parte do histórico, inclusive erros TLS intenciona
 - `b19-aprovacao.json`: relato, limitação visual e autorização explícita do usuário para esta atualização.
 - `ps4-b19-native-ui.json`: diagnóstico de vídeo/controle consultado na API do console, sem endereços ou fila de downloads.
 - `b19-estudo-metadados.json` e `b19-estudo-payload.json`: identidades, hashes e evidências selecionadas das referências; nenhum pacote ou módulo de terceiros foi incorporado.
+
+
+Evidências b20–b23 incorporadas na publicação autorizada em 8/12/2026. Rede e caminhos pessoais são sanitizados na cópia pública; bytes, erros e contadores técnicos preservados. A leitura do HD no b23 não valida escrita externa.

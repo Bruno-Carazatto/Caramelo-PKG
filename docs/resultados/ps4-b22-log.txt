@@ -1,0 +1,298 @@
+issions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.899] main | storage: before permissions uid=1 euid=1
+[06:47:39.899] storage-check | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.899] storage-check | storage: before permissions libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.900] storage-check | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.900] storage-check | storage: before permissions libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.900] storage-check | storage: before permissions view path=/app0 result=0 errno=0
+[06:47:39.900] storage-check | storage: before permissions view path=/common result=-1 errno=2
+[06:47:39.900] storage-check | storage: before permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.900] storage-check | storage: before permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.900] storage-check | storage: before permissions metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[06:47:39.900] storage-check | storage: before permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.900] storage-check | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.901] storage-check | storage: before permissions native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.901] storage-check | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.901] storage-check | storage: before permissions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.901] storage-check | storage: before permissions uid=1 euid=1
+[06:47:39.901] main | permissions: GoldHEN SDK 1.00 version received through errno=256
+[06:47:39.901] main | permissions: granted mount-view descriptor preserved fd=17 device=2264989444 inode=2
+[06:47:39.901] main | permissions: granted mount-view ext0 native-openat fd=-1 errno=22 compatibility_errno=22
+[06:47:39.901] main | permissions: granted mount-view ext1 native-openat fd=-1 errno=22 compatibility_errno=22
+[06:47:39.901] main | permissions: GoldHEN SDK 1.00 process permissions active; filesystem roots remain restricted
+[06:47:39.901] main | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13
+[06:47:39.901] main | storage: after permissions libc path=/data/ps4dm/state create failed errno=13
+[06:47:39.901] main | storage: after permissions view path=/app0 result=-1 errno=2
+[06:47:39.902] main | storage: after permissions view path=/common result=-1 errno=2
+[06:47:39.902] main | storage: after permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.902] main | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.902] main | storage: after permissions metadata path=/data/ps4dm/state open_errno=13 fstat_result=-1 errno=13
+[06:47:39.902] main | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.902] main | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13
+[06:47:39.902] main | storage: after permissions native path=/data/ps4dm/state create failed errno=13
+[06:47:39.902] main | storage: after permissions uid=0 euid=0
+[06:47:39.902] storage-check | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13
+[06:47:39.902] storage-check | storage: after permissions libc path=/data/ps4dm/state create failed errno=13
+[06:47:39.902] storage-check | storage: after permissions view path=/app0 result=-1 errno=2
+[06:47:39.903] storage-check | storage: after permissions view path=/common result=-1 errno=2
+[06:47:39.903] storage-check | storage: after permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.903] storage-check | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.903] storage-check | storage: after permissions metadata path=/data/ps4dm/state open_errno=13 fstat_result=-1 errno=13
+[06:47:39.903] storage-check | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.903] storage-check | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13
+[06:47:39.903] storage-check | storage: after permissions native path=/data/ps4dm/state create failed errno=13
+[06:47:39.903] storage-check | storage: after permissions uid=0 euid=0
+[06:47:39.903] main | storage: baseline write access before=1 granted=0
+[06:47:39.903] main | permissions: profile 0 applied with original filesystem view and POSIX IDs (prison=original caps=original authority=original)
+[06:47:39.903] main | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.903] main | storage: application profile 0 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.904] main | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.904] main | storage: application profile 0 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.904] main | storage: application profile 0 view path=/app0 result=0 errno=0
+[06:47:39.904] main | storage: application profile 0 view path=/common result=-1 errno=2
+[06:47:39.904] main | storage: application profile 0 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.904] main | storage: application profile 0 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.904] main | storage: application profile 0 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[06:47:39.904] main | storage: application profile 0 resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.904] main | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.904] main | storage: application profile 0 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.905] main | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.905] main | storage: application profile 0 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.905] main | storage: application profile 0 uid=1 euid=1
+[06:47:39.905] storage-check | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.905] storage-check | storage: application profile 0 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.905] storage-check | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.906] storage-check | storage: application profile 0 view path=/app0 result=0 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 view path=/common result=-1 errno=2
+[06:47:39.906] storage-check | storage: application profile 0 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.906] storage-check | storage: application profile 0 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.907] storage-check | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.907] storage-check | storage: application profile 0 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.907] storage-check | storage: application profile 0 uid=1 euid=1
+[06:47:39.907] main | fs: space path=/data/ps4dm/downloads fd=18 result=-1 errno=1 version=0 block_size=0 blocks=0 free=0 available=0
+[06:47:39.943] main | storage: profile 0 write=1 free=-1 CA_count=168
+[06:47:39.943] main | permissions: profile 1 applied with original filesystem view and POSIX IDs (prison=original caps=granted authority=original)
+[06:47:39.943] main | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.943] main | storage: application profile 1 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.944] main | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.944] main | storage: application profile 1 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.944] main | storage: application profile 1 view path=/app0 result=0 errno=0
+[06:47:39.944] main | storage: application profile 1 view path=/common result=-1 errno=2
+[06:47:39.944] main | storage: application profile 1 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.944] main | storage: application profile 1 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.944] main | storage: application profile 1 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[06:47:39.944] main | storage: application profile 1 resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.944] main | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.944] main | storage: application profile 1 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.944] main | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.945] main | storage: application profile 1 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.945] main | storage: application profile 1 uid=1 euid=1
+[06:47:39.945] storage-check | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.945] storage-check | storage: application profile 1 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.945] storage-check | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.945] storage-check | storage: application profile 1 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.945] storage-check | storage: application profile 1 view path=/app0 result=0 errno=0
+[06:47:39.945] storage-check | storage: application profile 1 view path=/common result=-1 errno=2
+[06:47:39.946] storage-check | storage: application profile 1 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 resolve path=/data/ps4dm/state ok=1 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.946] storage-check | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[06:47:39.946] storage-check | storage: application profile 1 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[06:47:39.946] storage-check | storage: application profile 1 uid=1 euid=1
+[06:47:39.946] main | fs: space path=/data/ps4dm/downloads fd=18 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345188 available=94673196
+[06:47:39.983] main | storage: profile 1 write=1 free=387781410816 CA_count=168
+[06:47:39.983] main | storage: application profile 1 selected after all local checks passed
+[06:47:40.019] main | http: after storage permissions; CA enumeration=168, embedded roots loaded=121
+[06:47:40.019] main | settings: limit 0 bytes/s, 0 favourite folder(s)
+[06:47:40.019] main | history: 7 record(s)
+[06:47:40.020] main | dl: 7 download(s) in the queue
+[06:47:40.021] main | web: page on port 8130
+[06:47:40.021] main | notify: PS4 Download Manager: http://192.0.2.10:8130
+[06:47:40.022] main | native-video: open result=0x4e110100
+[06:47:40.022] main | native-video: allocate result=0x00000000
+[06:47:40.022] main | native-video: map result=0x00000000
+[06:47:40.024] main | native-video: register buffers result=0x00000000
+[06:47:40.025] main | native-video: flip rate result=0x00000000
+[06:47:40.025] main | native-pad: user initialize=0x00000000
+[06:47:40.025] main | native-pad: initialize=0x00000000
+[06:47:40.025] main | native-pad: open user=428656069 handle=51184896
+[06:47:40.025] main | native-video: initialized 1920x1080 with two buffers
+[06:47:40.025] main | notify: Caramelo PKG: interface nativa iniciada. Use o direcional e X
+[23:35:05.574] main | PS4 Download Manager 0.1.21 test build 22
+[23:35:05.589] main | main: initializing network trust before storage permissions
+[23:35:05.609] main | http: library ready (context 2); system CA list: 47
+[23:35:05.640] main | http: 121 roots loaded as PEM in one call
+[23:35:05.677] main | http: the library now lists 168 CA certificate(s)
+[23:35:05.741] main | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.741] main | storage: before permissions libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.755] main | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.756] main | storage: before permissions libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.756] main | storage: before permissions view path=/app0 result=0 errno=0
+[23:35:05.756] main | storage: before permissions view path=/common result=-1 errno=2
+[23:35:05.756] main | storage: before permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.756] main | storage: before permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.756] main | storage: before permissions metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.756] main | storage: before permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.756] main | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.756] main | storage: before permissions native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.757] main | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.757] main | storage: before permissions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.757] main | storage: before permissions uid=1 euid=1
+[23:35:05.793] storage-check | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.793] storage-check | storage: before permissions libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.793] storage-check | storage: before permissions libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.793] storage-check | storage: before permissions libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.793] storage-check | storage: before permissions view path=/app0 result=0 errno=0
+[23:35:05.793] storage-check | storage: before permissions view path=/common result=-1 errno=2
+[23:35:05.793] storage-check | storage: before permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.793] storage-check | storage: before permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.793] storage-check | storage: before permissions metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.793] storage-check | storage: before permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.794] storage-check | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.794] storage-check | storage: before permissions native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.794] storage-check | storage: before permissions native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.794] storage-check | storage: before permissions native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.794] storage-check | storage: before permissions uid=1 euid=1
+[23:35:05.794] main | permissions: GoldHEN SDK 1.00 version received through errno=256
+[23:35:05.794] main | permissions: granted mount-view descriptor preserved fd=17 device=2264989444 inode=2
+[23:35:05.794] main | permissions: granted mount-view ext0 native-openat fd=-1 errno=22 compatibility_errno=22
+[23:35:05.794] main | permissions: granted mount-view ext1 native-openat fd=-1 errno=22 compatibility_errno=22
+[23:35:05.794] main | permissions: GoldHEN SDK 1.00 process permissions active; filesystem roots remain restricted
+[23:35:05.794] main | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13
+[23:35:05.794] main | storage: after permissions libc path=/data/ps4dm/state create failed errno=13
+[23:35:05.795] main | storage: after permissions view path=/app0 result=-1 errno=2
+[23:35:05.795] main | storage: after permissions view path=/common result=-1 errno=2
+[23:35:05.795] main | storage: after permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.795] main | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.795] main | storage: after permissions metadata path=/data/ps4dm/state open_errno=13 fstat_result=-1 errno=13
+[23:35:05.795] main | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.795] main | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13
+[23:35:05.795] main | storage: after permissions native path=/data/ps4dm/state create failed errno=13
+[23:35:05.795] main | storage: after permissions uid=0 euid=0
+[23:35:05.795] storage-check | storage: after permissions libc path=/data/ps4dm/downloads create failed errno=13
+[23:35:05.795] storage-check | storage: after permissions libc path=/data/ps4dm/state create failed errno=13
+[23:35:05.795] storage-check | storage: after permissions view path=/app0 result=-1 errno=2
+[23:35:05.795] storage-check | storage: after permissions view path=/common result=-1 errno=2
+[23:35:05.796] storage-check | storage: after permissions metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.796] storage-check | storage: after permissions resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.796] storage-check | storage: after permissions metadata path=/data/ps4dm/state open_errno=13 fstat_result=-1 errno=13
+[23:35:05.796] storage-check | storage: after permissions resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.796] storage-check | storage: after permissions native path=/data/ps4dm/downloads create failed errno=13
+[23:35:05.796] storage-check | storage: after permissions native path=/data/ps4dm/state create failed errno=13
+[23:35:05.796] storage-check | storage: after permissions uid=0 euid=0
+[23:35:05.796] main | storage: baseline write access before=1 granted=0
+[23:35:05.796] main | permissions: profile 0 applied with original filesystem view and POSIX IDs (prison=original caps=original authority=original)
+[23:35:05.796] main | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.796] main | storage: application profile 0 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.796] main | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.797] main | storage: application profile 0 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.797] main | storage: application profile 0 view path=/app0 result=0 errno=0
+[23:35:05.797] main | storage: application profile 0 view path=/common result=-1 errno=2
+[23:35:05.797] main | storage: application profile 0 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.797] main | storage: application profile 0 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.797] main | storage: application profile 0 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.797] main | storage: application profile 0 resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.797] main | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.797] main | storage: application profile 0 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.798] main | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.798] main | storage: application profile 0 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.798] main | storage: application profile 0 uid=1 euid=1
+[23:35:05.798] storage-check | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.798] storage-check | storage: application profile 0 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.798] storage-check | storage: application profile 0 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.798] storage-check | storage: application profile 0 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.798] storage-check | storage: application profile 0 view path=/app0 result=0 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 view path=/common result=-1 errno=2
+[23:35:05.799] storage-check | storage: application profile 0 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.799] storage-check | storage: application profile 0 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.799] storage-check | storage: application profile 0 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.800] storage-check | storage: application profile 0 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.800] storage-check | storage: application profile 0 uid=1 euid=1
+[23:35:05.800] main | fs: space path=/data/ps4dm/downloads fd=18 result=-1 errno=1 version=0 block_size=0 blocks=0 free=0 available=0
+[23:35:05.836] main | storage: profile 0 write=1 free=-1 CA_count=168
+[23:35:05.836] main | permissions: profile 1 applied with original filesystem view and POSIX IDs (prison=original caps=granted authority=original)
+[23:35:05.836] main | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.836] main | storage: application profile 1 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.837] main | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.837] main | storage: application profile 1 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.837] main | storage: application profile 1 view path=/app0 result=0 errno=0
+[23:35:05.837] main | storage: application profile 1 view path=/common result=-1 errno=2
+[23:35:05.837] main | storage: application profile 1 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.837] main | storage: application profile 1 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.837] main | storage: application profile 1 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.837] main | storage: application profile 1 resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.837] main | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.837] main | storage: application profile 1 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.838] main | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.838] main | storage: application profile 1 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.838] main | storage: application profile 1 uid=1 euid=1
+[23:35:05.838] storage-check | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.838] storage-check | storage: application profile 1 libc path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.838] storage-check | storage: application profile 1 libc known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 libc path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.839] storage-check | storage: application profile 1 view path=/app0 result=0 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 view path=/common result=-1 errno=2
+[23:35:05.839] storage-check | storage: application profile 1 metadata path=/data/ps4dm/downloads open_errno=0 fstat_result=0 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 resolve path=/data/ps4dm/downloads ok=1 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 metadata path=/data/ps4dm/state open_errno=0 fstat_result=0 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 resolve path=/data/ps4dm/state ok=1 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 native path=/data/ps4dm/downloads io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.839] storage-check | storage: application profile 1 native known-size=1 fstat_size=1 errno=0 stat_size=1 errno=0
+[23:35:05.839] storage-check | storage: application profile 1 native path=/data/ps4dm/state io=1 errno=0 close_errno=0 cleanup_errno=0
+[23:35:05.839] storage-check | storage: application profile 1 uid=1 euid=1
+[23:35:05.840] main | fs: space path=/data/ps4dm/downloads fd=18 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345185 available=94673193
+[23:35:05.876] main | storage: profile 1 write=1 free=387781398528 CA_count=168
+[23:35:05.876] main | storage: application profile 1 selected after all local checks passed
+[23:35:05.912] main | http: after storage permissions; CA enumeration=168, embedded roots loaded=121
+[23:35:05.912] main | settings: limit 0 bytes/s, 0 favourite folder(s)
+[23:35:05.932] main | history: 7 record(s)
+[23:35:05.945] main | dl: 7 download(s) in the queue
+[23:35:05.945] main | web: page on port 8130
+[23:35:05.945] main | notify: PS4 Download Manager: http://192.0.2.10:8130
+[23:35:05.946] main | native-video: open result=0x4e110100
+[23:35:05.946] main | native-video: allocate result=0x00000000
+[23:35:05.946] main | native-video: map result=0x00000000
+[23:35:05.949] main | native-video: register buffers result=0x00000000
+[23:35:05.949] main | native-video: flip rate result=0x00000000
+[23:35:05.949] main | native-pad: user initialize=0x00000000
+[23:35:05.949] main | native-pad: initialize=0x00000000
+[23:35:05.950] main | native-pad: open user=428656069 handle=50791680
+[23:35:05.950] main | native-video: initialized 1920x1080 with two buffers
+[23:35:05.950] main | notify: Caramelo PKG: interface nativa iniciada. Use o direcional e X
+[23:36:05.994] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:37:06.476] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:38:06.950] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:39:07.421] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:40:07.910] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:41:08.379] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:42:08.848] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:43:09.318] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:44:09.783] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:45:10.244] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:46:10.708] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103345184 available=94673192
+[23:47:11.163] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:48:11.651] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:49:12.119] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:50:12.588] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:51:13.053] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:52:13.533] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:53:14.022] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:54:14.490] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312400 available=94640408
+[23:55:14.939] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312399 available=94640407
+[23:56:15.433] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312399 available=94640407
+[23:57:15.888] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312399 available=94640407
+[23:58:16.344] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312399 available=94640407
+[23:59:16.807] main | fs: space path=/data/ps4dm/downloads fd=22 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=103312399 available=94640407

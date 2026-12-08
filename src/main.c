@@ -1,4 +1,5 @@
 #include "dl.h"
+#include "drives.h"
 #include "catalog.h"
 #include "native_display.h"
 #include "fs.h"
@@ -107,6 +108,7 @@ int main(void)
         log_line("main: storage write check failed; consult storage diagnostics before downloading");
     http_log_trust_context("after storage permissions");
     fs_set_roots(roots, 1);
+    drives_init(roots[0]);
     fs_set_busy_check(dl_busy_path);
     fs_set_changed(path_changed);
     settings_init(state);

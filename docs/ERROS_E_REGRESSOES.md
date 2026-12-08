@@ -16,6 +16,9 @@ Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para
 | E10 | Extração do PKG de referência falha no leitor | Estudo PS4 Xplorer | A inspeção ficou incompleta. Não foi comprovado se o problema era arquivo ou compatibilidade da ferramenta; não declarar o app corrompido. | [b08](versoes/b08.md) |
 | E11 | Tela preta com web funcionando | b18 | O build não inicializava vídeo/controle. B19 acrescentou renderizador; navegação confirmada pelo usuário. | [b18](versoes/b18.md), [b19](versoes/b19.md) |
 | E12 | Imagem nativa um pouco pixelada | b19 | Relato do usuário; causa física não isolada. Polimento adiado; navegação e publicação aprovadas com essa limitação. | [b19](versoes/b19.md) |
+| E13 | HD visível por FTP, ENOENT no aplicativo | b20–b23 | Captura absoluta inicial no b23 permite consultar capacidade; não autoriza escrita. | [b23](versoes/b23.md) |
+| E14 | Abertura relativa retorna EINVAL | b21–b23 | Chamada nativa e remoção condicionada de O_DIRECTORY não resolveram; controle interno também falha. Causa aberta. | [b21](versoes/b21.md), [b22](versoes/b22.md), [b23](versoes/b23.md) |
+| E15 | HD 2 ausente exibido como erro genérico | b23 | Entrada fixa; captura absoluta retorna ENOENT. Corrigir classificação sem usar ENOENT do sandbox isoladamente para concluir ausência. | [b23](versoes/b23.md) |
 
 ## Como registrar um novo erro
 

@@ -1,0 +1,60 @@
+"""Storage panel/browser integration. The extended-HD response is explicitly mocked."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+    try:
+        page=browser.new_page(viewport={'width':1280,'height':900})
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        page.goto('http://127.0.0.1:8130')
+        page.wait_for_load_state('networkidle')
+        # Actual host endpoint must not advertise external destinations or create
+        # one merely by querying the volume list.
+        raw=page.request.get('http://127.0.0.1:8130/api/storage').json()
+        assert raw['external_downloads_enabled'] is False
+        assert [d['id'] for d in raw['drives']]==['internal','ext0','ext1']
+        assert raw['drives'][0]['free']>=0
+        assert len(page.request.get('http://127.0.0.1:8130/api/fs/roots').json()['roots'])==1
+        for bad in ['internal','../user/app','ext2']:
+            assert not page.request.post('http://127.0.0.1:8130/api/storage/verify',data={'id':bad}).ok
+        state={'test':'not_run','status':'available'}
+        def volumes(route):
+            route.fulfill(json={'external_downloads_enabled':False,'drives':[
+                {'id':'internal','name':'Armazenamento interno','path':'/data/ps4dm/downloads','status':'available','free':100*1024**3,'total':400*1024**3,'read_only':0},
+                {'id':'ext0','name':'HD estendido 1','path':'/mnt/ext0','status':state['status'],'free':1024**4 if state['status']=='available' else -1,'total':2*1024**4 if state['status']=='available' else -1,'read_only':0,'write_test':state['test']},
+                {'id':'ext1','name':'HD estendido 2','path':'/mnt/ext1','status':'not_connected','free':-1,'total':-1,'read_only':-1,'write_test':'not_run'}]})
+        page.route('**/api/storage',volumes)
+        calls=[]
+        def verify(route):
+            calls.append(route.request.post_data_json)
+            assert route.request.post_data_json=={'id':'ext0'}
+            state['test']='passed'
+            route.fulfill(json={'ok':True})
+        page.route('**/api/storage/verify',verify)
+        page.get_by_role('button',name='Configurações',exact=True).click()
+        expect(page.locator('#storage-list')).to_contain_text('1.0 TiB')
+        card=page.locator('#storage-list article').filter(has=page.get_by_role('heading',name='HD estendido 1',exact=True))
+        button=card.get_by_role('button',name='Verificar pasta do Caramelo',exact=True)
+        page.once('dialog',lambda dialog:dialog.dismiss())
+        button.click()
+        assert calls==[]
+        page.once('dialog',lambda dialog:dialog.accept())
+        button.click()
+        expect(card).to_contain_text('Escrita, leitura e limpeza do arquivo de teste passaram.')
+        assert calls==[{'id':'ext0'}]
+        state['status']='permission_denied'
+        page.locator('#storage-refresh').click()
+        expect(card).to_contain_text('O console não permitiu consultar este volume.')
+        expect(card).to_contain_text('Livre: Indisponível / Total: Indisponível')
+        expect(button).to_be_disabled()
+        Path('build/screenshots').mkdir(parents=True,exist_ok=True)
+        page.screenshot(path='build/screenshots/armazenamento-web-diagnostico.png',full_page=True)
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+        page.screenshot(path='build/screenshots/armazenamento-web-mobile.png',full_page=True)
+        assert errors==[],errors
+        print('test_storage_ui: real read-only API, external roots fenced, invalid IDs, explicit verification, simulated HD/capacity/errors and mobile layout passed')
+    finally:
+        browser.close()

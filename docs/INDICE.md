@@ -3,7 +3,7 @@
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
 - [Estado atual e próximos passos](ESTADO_ATUAL.md)
-- [Histórico b1–b19](versoes/INDICE.md)
+- [Histórico b1–b23](versoes/INDICE.md)
 - [Changelog](../CHANGELOG.md)
 - [Erros e regressões](ERROS_E_REGRESSOES.md)
 - [Aprendizados](APRENDIZADOS.md)

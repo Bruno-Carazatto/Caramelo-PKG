@@ -1,4 +1,5 @@
 #include "web.h"
+#include "drives.h"
 #include "catalog.h"
 #include "native_display.h"
 #include "dl.h"
@@ -419,6 +420,12 @@ static void handle(int fd)
         respond_result(fd, history_remove(atoi(target + 13)), "no such record");
     } else if (!strncmp(target, "/api/fs/", 8)) {
         api_fs(fd, method, target + 8, query, body);
+    } else if (!strcmp(target, "/api/storage") && !strcmp(method, "GET")) {
+        jb_t b; jb_init(&b); drives_json(&b); respond_json(fd, 200, &b); jb_free(&b);
+    } else if (!strcmp(target, "/api/storage/verify") && !strcmp(method, "POST")) {
+        char id[16]="", err[192]="";
+        int ok=json_str(body,"id",id,sizeof(id)) && drives_verify(id,err,sizeof(err));
+        respond_result(fd,ok,err[0]?err:"Escolha ext0 ou ext1.");
     } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "GET")) {
         jb_t b; jb_init(&b); catalog_json(&b); respond_json(fd,200,&b); jb_free(&b);
     } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "POST")) {

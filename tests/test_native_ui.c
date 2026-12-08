@@ -1,5 +1,6 @@
 #include "catalog.h"
 #include "dl.h"
+#include "drives.h"
 #include "fs.h"
 #include "json.h"
 #include "native_ui.h"
@@ -82,11 +83,16 @@ int main(void)
     const char *roots[] = {path};
     fs_set_roots(roots, 1);
     catalog_init(path);
+    drives_init(path);
     memory = calloc(NATIVE_WIDTH * NATIVE_HEIGHT + 2, sizeof(*memory));
     assert(memory);
     memory[0] = memory[NATIVE_WIDTH * NATIVE_HEIGHT + 1] = 0x1234abcd;
     assert(native_ui_init(path, "http://192.0.2.10:8130"));
     draw("inicio-vazio");
+    native_ui_input(UI_OPTIONS);
+    draw("armazenamento");
+    native_ui_input(UI_SQUARE);
+    native_ui_input(UI_CIRCLE);
     native_ui_input(UI_DOWN);
     native_ui_input(UI_CROSS);
     draw("teclado");

@@ -1,6 +1,7 @@
 #include "native_ui.h"
 #include "catalog.h"
 #include "dl.h"
+#include "drives.h"
 #include "fs.h"
 #include "json.h"
 #include "native_assets.h"
@@ -22,6 +23,13 @@ static catalog_entry_t chosen;
 static const unsigned char *data;
 static const char keys[] =
     "1234567890-_abcdefghijklmnopqrstuvwxyz.:/?=&%#+@ABCDEFGHIJKLMNOPQRSTUVWXYZ!$'()*,;~[]^`{}|<>\\\"";
+static drive_info_t drive_list[DRIVES_COUNT];
+static int drive_selected = 1;
+static void refresh_drives(void)
+{
+    for (int i = 0; i < DRIVES_COUNT; i++)
+        drives_get(i, &drive_list[i]);
+}
 static const char *tabs[] = {"Início", "PKGs Baixados", "Downloads", "Configurações"};
 
 static uint32_t blend(uint32_t dst, uint32_t color, unsigned a)
@@ -169,6 +177,41 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if (modal == 3)
+    {
+        if (b & UI_CIRCLE)
+        {
+            modal = 0;
+            return;
+        }
+        if (b & UI_UP)
+            drive_selected = (drive_selected + DRIVES_COUNT - 1) % DRIVES_COUNT;
+        if (b & UI_DOWN)
+            drive_selected = (drive_selected + 1) % DRIVES_COUNT;
+        if (b & UI_SQUARE)
+        {
+            refresh_drives();
+            notice[0] = 0;
+        }
+        if ((b & UI_CROSS) && drive_selected > 0)
+        {
+            char error[192] = "";
+            int ok = drives_verify(drive_list[drive_selected].id, error, sizeof(error));
+            snprintf(notice, sizeof(notice), "%s",
+                     ok ? "Pasta verificada: escrita, leitura e limpeza passaram." : error);
+            refresh_drives();
+        }
+        return;
+    }
+    if (!modal && (b & UI_OPTIONS))
+    {
+        drive_selected = 1;
+        refresh_drives();
+        notice[0] = 0;
+        modal = 3;
+        return;
+    }
+
     if (modal == 1)
     {
         int total = (int)strlen(keys);
@@ -530,8 +573,53 @@ static void settings(void)
     text(96, 435, 28, WHITE, root, 1650);
     text(96, 540, 27, MUTED, "Acesso pelo computador e smartphone", 1600);
     text(96, 590, 30, FOCUS, address, 1600);
+    text(96, 675, 27, FOCUS, "OPTIONS: consultar armazenamento interno e HD estendido", 1650);
     text(96, 735, 25, MUTED, "Instalação de PKGs, extração e outros destinos continuam em desenvolvimento.",
          1650);
+}
+static void storage_screen(void)
+{
+    text(225, 185, 40, WHITE, "Armazenamento", 1400);
+    for (int i = 0; i < DRIVES_COUNT; i++)
+    {
+        drive_info_t *d = &drive_list[i];
+        int y = 270 + i * 175;
+        if (i == drive_selected)
+        {
+            rect(215, y - 4, 1490, 156, PANEL);
+            border(215, y - 4, 1490, 156, FOCUS);
+        }
+        text(240, y, 28, WHITE, d->name, 650);
+        text(920, y + 4, 21, MUTED, d->path, 740);
+        char free[48], total[48], line[180];
+        size_text(free, sizeof(free), d->free);
+        size_text(total, sizeof(total), d->total);
+        snprintf(line, sizeof(line), "Livre: %s     Total: %s", free, total);
+        text(240, y + 48, 24, FOCUS, line, 1400);
+        const char *state = !strcmp(d->status, "diagnostic_only") ? "Consulta preservada; escrita bloqueada"
+                            : !strcmp(d->status, "available")           ? "Volume detectado"
+                            : !strcmp(d->status, "not_connected")     ? "Não conectado"
+                            : !strcmp(d->status, "permission_denied") ? "Consulta recusada pelo console"
+                            : !strcmp(d->status, "mount_unverified")  ? "Montagem não confirmada"
+                            : !strcmp(d->status, "read_only")         ? "Somente leitura"
+                                                                      : "Consulta indisponível";
+        if (d->stage[0])
+            snprintf(line, sizeof(line), "%s / %s / errno %d", state, d->stage, d->error);
+        else
+            snprintf(line, sizeof(line), "%s", state);
+        text(240, y + 89, 22, MUTED, line, 1400);
+        if (i)
+        {
+            snprintf(line, sizeof(line), "Teste: %s%s%s / errno %d",
+                     !strcmp(d->test, "passed")   ? "passou"
+                     : !strcmp(d->test, "failed") ? "falhou"
+                                                  : "ainda não realizado",
+                     d->test_stage[0] ? " / " : "", d->test_stage, d->test_error);
+            text(240, y + 123, 19, MUTED, line, 1400);
+        }
+    }
+    text(225, 820, 23, WHITE, "X verifica pasta própria / Quadrado atualiza / O volta", 1420);
+    text(225, 862, 20, MUTED, "Downloads para o HD serão liberados após esta verificação no console.", 1420);
 }
 void native_ui_draw(uint32_t *pixels)
 {
@@ -563,7 +651,8 @@ void native_ui_draw(uint32_t *pixels)
     if (notice[0])
         text(96, 972, 21, FOCUS, notice, 1700);
     rect(96, 1012, 1728, 1, 0x292c35);
-    text(96, 1028, 20, MUTED, "Direcional: navegar     X: selecionar     O: voltar     L1 / R1: menu", 1270);
+    text(96, 1028, 20, MUTED, "Direcional / X selecionar / O voltar / L1-R1 menu / OPTIONS armazenamento",
+         1270);
     char space[100], amount[48];
     long long free_bytes = fs_free_bytes(root);
     size_text(amount, sizeof(amount), free_bytes);
@@ -573,7 +662,9 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if (modal == 1)
+        if (modal == 3)
+            storage_screen();
+        else if (modal == 1)
         {
             text(225, 185, 40, WHITE, "Adicionar link ao PS4", 1400);
             size_t len = strlen(input);

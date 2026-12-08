@@ -4,6 +4,21 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.22 b23 — consulta do HD estendido aprovada
+
+- Captura somente leitura por caminho absoluto antes de restaurar o contexto do aplicativo; consulta de capacidade pelo descritor, com status diagnostic_only e escrita bloqueada.
+- Usuário confirmou HD 1 e capacidade; API confirmou 286,8 GiB livres de 929,7 GiB. Publicação autorizada em 8/12/2026.
+- O controle interno também retorna EINVAL na abertura relativa. O HD 2 é uma posição fixa e sua ausência ainda aparece como erro genérico.
+- Suíte local, ASan/UBSan dos testes específicos e validação do pacote passaram; não equivalem a escrita externa validada.
+- [Resultado, limites e aprovação](docs/versoes/b23.md).
+
+## 0.1.19–0.1.21 b20–b22 — tentativas de acesso externo
+
+- b20 acrescentou consulta e verificação explícita da pasta própria; console retornou open/ENOENT.
+- b21 preservou /mnt; captura funcionou e abertura relativa retornou EINVAL.
+- b22 usou chamada nativa e tentativa sem O_DIRECTORY mantendo as verificações de tipo/links; falha permaneceu.
+- Registros negativos preservados na atualização b23, sem commits ou aprovações individuais retroativas: [b20](docs/versoes/b20.md), [b21](docs/versoes/b21.md), [b22](docs/versoes/b22.md).
+
 ## 0.1.18 b19 — navegação nativa aprovada
 
 - Renderizador próprio em C com VideoOut 1920 × 1080, dois buffers, DualShock 4 por Pad/UserService, menu, teclado para URLs e confirmação separada de download.

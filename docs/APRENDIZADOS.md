@@ -35,3 +35,10 @@ B19 registrou falhas de vídeo/controle sem bloquear o servidor e passou em test
 ## Identificar a fonte certa e preservar limites de estudo
 
 O nome de um arquivo PKG não basta para certificar sua versão ou motor. A inspeção de cópias confirmou componentes de Unity, SDL e Piglet em referências distintas. Uma falha do leitor PFS não prova que o aplicativo esteja corrompido. A presença de strings é evidência de componentes, não de todo o fluxo de execução.
+
+
+## Armazenamento estendido, b20–b23
+
+FTP e aplicativo podem ter visões diferentes do mesmo caminho. A captura absoluta inicial validou o HD no b23; a abertura relativa também falhou em um controle interno. Não atribuir EINVAL exclusivamente a permissões do HD. Declarar um syscall na SDK não prova suporte/contexto correto no firmware.
+
+Um descritor retido pode consultar contadores sem demonstrar conexão atual após remoção. No b23 esse modo é somente diagnóstico e bloqueia escrita antes de criar pastas/arquivos. Contadores corretos não validam downloads externos. Diferenciar posição fixa de sondagem de disco efetivamente detectado.
