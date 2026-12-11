@@ -18,7 +18,9 @@ Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para
 | E12 | Imagem nativa um pouco pixelada | b19 | Relato do usuário; causa física não isolada. Polimento adiado; navegação e publicação aprovadas com essa limitação. | [b19](versoes/b19.md) |
 | E13 | HD visível por FTP, ENOENT no aplicativo | b20–b23 | Captura absoluta inicial no b23 permite consultar capacidade; não autoriza escrita. | [b23](versoes/b23.md) |
 | E14 | Abertura relativa retorna EINVAL | b21–b23 | Chamada nativa e remoção condicionada de O_DIRECTORY não resolveram; controle interno também falha. Causa aberta. | [b21](versoes/b21.md), [b22](versoes/b22.md), [b23](versoes/b23.md) |
-| E15 | HD 2 ausente exibido como erro genérico | b23 | Entrada fixa; captura absoluta retorna ENOENT. Corrigir classificação sem usar ENOENT do sandbox isoladamente para concluir ausência. | [b23](versoes/b23.md) |
+| E15 | HD 2 ausente exibido como erro genérico | b23 | Entrada fixa; captura absoluta retorna ENOENT. b24 passou a distinguir a observação inicial; não infere ausência apenas de ENOENT no sandbox. | [b23](versoes/b23.md) |
+| E16 | open ponto falha em save_cwd/errno22 | b25 | Bootstrap relativo abandonado; b26–b27 usam apenas absoluto. | [b25](versoes/b25.md) |
+| E17 | UID0 não continua em pasta0700 do UID1; downloads ausente | b26 | b27 prepara somente contêiner; proprietário valida/cria subpasta. IO inicial passou. | [b27](versoes/b27.md) |
 
 ## Como registrar um novo erro
 

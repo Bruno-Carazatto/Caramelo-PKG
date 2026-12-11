@@ -15,7 +15,22 @@ static int fake_nodes[8]; /* Opaque snapshot values, never dereferenced. */
 static int version = GOLDHEN_SDK_VERSION, version_error = ENOSYS;
 static int acquire_fail, capture_fail, incomplete_capture, apply_fail, restore_fail;
 static int root_open_fail, root_stat_fail, root_not_directory, root_opened, opens, closes;
-static int grants, applies, restores;
+static int grants, applies, restores, provision_fatal, bootstrap_restore_fail, bootstrap_apply_fail, bootstrap_writes;
+int drive_boot_prepare(void)
+{
+    struct jailbreak_backup expected=granted;
+    expected.cr_uid=original.cr_uid;expected.cr_ruid=original.cr_ruid;
+    expected.cr_rgid=original.cr_rgid;expected.cr_groups=original.cr_groups;
+    assert(!memcmp(&current,&expected,sizeof(current)));
+    bootstrap_writes++;
+    return 1;
+}
+int drive_boot_provision(unsigned owner,unsigned group)
+{
+    assert(owner==original.cr_uid && group==original.cr_rgid);
+    assert(!memcmp(&current,&granted,sizeof(current)));
+    return !provision_fatal;
+}
 static int capture_enabled, capture_bad_type, capture_bad_stat, captured[2], captures, capture_closes;
 static int mount_opened, mount_opens, mount_closes, mount_fail, mount_stat_fail, mount_not_dir,
     extended_opens;
@@ -174,6 +189,20 @@ int orbis_syscall(int number, ...)
             return -1;
         }
     }
+    else if (!memcmp(candidate,&granted,sizeof(granted)))
+    {
+        applies++;
+        if (bootstrap_restore_fail) { errno=EPERM;return -1; }
+    }
+    else if (candidate->fd_rdir==granted.fd_rdir)
+    {
+        struct jailbreak_backup expected=granted;
+        expected.cr_uid=original.cr_uid;expected.cr_ruid=original.cr_ruid;
+        expected.cr_rgid=original.cr_rgid;expected.cr_groups=original.cr_groups;
+        assert(!memcmp(candidate,&expected,sizeof(expected)));
+        applies++;
+        if (bootstrap_apply_fail) { errno=EPERM;return -1; }
+    }
     else
     {
         applies++;
@@ -325,6 +354,16 @@ int main(void)
     stopped();
     capture_bad_stat = 0;
     assert(captures == capture_closes);
+    provision_fatal=1;
+    assert(permissions_init()==-1 && permissions_init()==-1);
+    stopped();provision_fatal=0;
+    bootstrap_restore_fail=1;
+    assert(permissions_init()==-1 && permissions_init()==-1);
+    stopped();bootstrap_restore_fail=0;
+    int writes_before=bootstrap_writes;
+    bootstrap_apply_fail=1;
+    assert(permissions_init() && bootstrap_writes==writes_before);
+    stopped();bootstrap_apply_fail=0;
     int restores_before = restores;
     assert(permissions_stop() && restores == restores_before);
     assert(!permissions_select_profile(0) && opens == closes && mount_opens == mount_closes);

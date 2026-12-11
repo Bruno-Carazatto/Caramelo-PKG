@@ -344,3 +344,8 @@ O próximo passo solicitado é armazenamento externo. O usuário especificou HD 
 Os registros [b20](versoes/b20.md), [b21](versoes/b21.md), [b22](versoes/b22.md) e [b23](versoes/b23.md) preservam as tentativas de acesso ao armazenamento estendido. b20 falhou em ENOENT; b21 preservou /mnt mas a operação relativa retornou EINVAL; b22 não resolveu com chamada nativa/compatibilidade de flag. No b23 a captura absoluta inicial do HD e os contadores funcionaram, confirmados pelo usuário e pela API. Controle interno também retornou EINVAL na abertura relativa. A causa exata não foi comprovada.
 
 O usuário confirmou HD 1/capacidade e a mensagem de escrita ainda não validada. Informou que não possui um segundo HD: o cartão HD 2 é posição fixa de sondagem, com classificação inadequada da ausência. Em 8/12/2026 autorizou a atualização do Git e a continuação. Esta publicação registra o estado parcial b23; escrita/downloads externos e alterações posteriores continuam pendentes.
+
+
+## B24–b27 e aprovação em11/12/2026
+
+O [b24](versoes/b24.md) distinguiu HD ausente e absoluto/relativo; [b25](versoes/b25.md) falhou em save_cwd22; [b26](versoes/b26.md) não continuou a criação após transferir o contêiner privado ao UID1. No [b27](versoes/b27.md), o proprietário criou downloads e completou o arquivo de teste com leitura/comparação e limpeza, seguido de restauração e perfil1/168CAs. Usuário autorizou publicação do avanço e solicitou prosseguir com escrita em execução e download real. Essa etapa futura não é considerada validada pelo bootstrap.

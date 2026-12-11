@@ -1,6 +1,7 @@
 #include "permissions.h"
 #include "log.h"
 #include "path.h"
+#include "drive_boot.h"
 
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_GOLDHEN)
 #include <errno.h>
@@ -10,13 +11,17 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#ifdef PS4DM_ORBIS
+#include <sys/syscall.h>
+#endif
+
 #include "GoldHEN.h"
 #include "Syscall.h"
 
 _Static_assert(sizeof(struct jailbreak_backup) == 72, "GoldHEN backup ABI changed");
 
 static struct jailbreak_backup saved_credentials, elevated_credentials;
-static int active, elevated_saved, selected_profile = -1;
+static int active, elevated_saved, selected_profile = -1, startup_fatal;
 static int application_root = -1;
 static int mount_view = -1, mount_view_error = ENXIO;
 
@@ -42,6 +47,34 @@ static int checked_directory(const char *path)
     return fd;
 }
 
+#ifdef PS4DM_ORBIS
+static void probe_minimal_openat(int directory)
+{
+    if (directory < 0) return;
+    int root = checked_directory("/");
+    /* Fixed read-only controls only. Dot names the already pinned directory:
+     * no user path, file data, creation, symlink traversal or flag downgrade in
+     * the production path_openat helper. Never retain these probe handles. */
+    const char *names[] = {".", "/"};
+    const char *labels[] = {"relative-dot", "absolute-root"};
+    for (unsigned i = 0; i < 2; i++)
+    {
+        errno = 0;
+        int fd = orbis_syscall(SYS_openat, directory, names[i], O_RDONLY, 0);
+        int error = fd < 0 ? errno : 0;
+        struct stat expected, actual;
+        int reference = i ? root : directory;
+        int match = fd >= 0 && reference >= 0 && fstat(fd, &actual) == 0 &&
+                    fstat(reference, &expected) == 0 && S_ISDIR(actual.st_mode) &&
+                    actual.st_dev == expected.st_dev && actual.st_ino == expected.st_ino;
+        log_line("permissions: minimal openat control kind=%s flags=0 fd=%d errno=%d identity_match=%d",
+                 labels[i], fd, error, match);
+        if (fd >= 0) close(fd);
+    }
+    if (root >= 0) close(root);
+}
+#endif
+
 static void preserve_extended_roots(void)
 {
     /* Compare absolute and relative lookup on an existing internal directory.
@@ -57,6 +90,9 @@ static void preserve_extended_roots(void)
     int relative_error = parent < 0 ? parent_error : relative < 0 ? errno : 0;
     log_line("permissions: internal lookup control parent_errno=%d absolute_errno=%d relative_errno=%d compatibility_errno=%d",
              parent_error, direct_error, relative_error, compatibility_error);
+#ifdef PS4DM_ORBIS
+    probe_minimal_openat(direct);
+#endif
     if (relative >= 0) close(relative);
     if (direct >= 0) close(direct);
     if (parent >= 0) close(parent);
@@ -156,7 +192,7 @@ static void release_application_root(void)
 int permissions_init(void)
 {
     if (active)
-        return 1;
+        return startup_fatal ? -1 : 1;
     errno = 0;
     int version = orbis_syscall(500, (uint64_t)GOLDHEN_SDK_CMD_VERSION, (void *)0);
     int version_error = errno;
@@ -193,6 +229,43 @@ int permissions_init(void)
     active = 1;
     preserve_extended_roots();
     preserve_mount_view();
+    if (!drive_boot_provision(saved_credentials.cr_uid,saved_credentials.cr_rgid)) {
+        startup_fatal=1;
+        log_line("permissions: external directory preparation refused; startup must abort");
+        return -1;
+    }
+    /* Absolute-only bootstrap. Reuse only SDK-captured values, with original
+     * POSIX IDs, and restore the granted snapshot before normal profile checks.
+     * This temporary global view must never remain active for app workers. */
+    struct jailbreak_backup bootstrap_granted={0};
+    int captured=orbis_syscall(500,(uint64_t)GOLDHEN_SDK_CMD_JAILBREAK,&bootstrap_granted);
+    if (captured==0 && bootstrap_granted.cr_prison && bootstrap_granted.fd_cdir && bootstrap_granted.fd_rdir) {
+        struct jailbreak_backup temporary=bootstrap_granted;
+        temporary.cr_uid=saved_credentials.cr_uid;
+        temporary.cr_ruid=saved_credentials.cr_ruid;
+        temporary.cr_rgid=saved_credentials.cr_rgid;
+        temporary.cr_groups=saved_credentials.cr_groups;
+        int applied=orbis_syscall(500,(uint64_t)GOLDHEN_SDK_CMD_UNJAILBREAK,&temporary);
+        int apply_error=applied?errno:0;
+        log_line("permissions: external bootstrap original IDs/global view applied=%d errno=%d",!applied,apply_error);
+        int identities_ok=applied==0;
+#ifdef PS4DM_ORBIS
+        if (identities_ok) {
+            int uid=orbis_syscall(SYS_getuid),euid=orbis_syscall(SYS_geteuid);
+            identities_ok=uid==(int)saved_credentials.cr_ruid && euid==(int)saved_credentials.cr_uid;
+            log_line("permissions: bootstrap uid=%d euid=%d original_ids_match=%d",uid,euid,identities_ok);
+        }
+#endif
+        if (identities_ok) drive_boot_prepare();
+        if (orbis_syscall(500,(uint64_t)GOLDHEN_SDK_CMD_UNJAILBREAK,&bootstrap_granted)!=0) {
+            startup_fatal=1;
+            log_line("permissions: bootstrap snapshot restore failed errno=%d; startup must abort",errno);
+            return -1;
+        }
+        log_line("permissions: bootstrap snapshot restored before application profile selection");
+    } else {
+        log_line("permissions: bootstrap snapshot unavailable; external write test skipped");
+    }
     elevated_saved = 0;
     selected_profile = -1;
     log_line("permissions: GoldHEN SDK 1.00 process permissions active; filesystem roots remain restricted");
@@ -260,6 +333,7 @@ int permissions_stop(void)
         return 0;
     }
     active = 0;
+    startup_fatal = 0;
     elevated_saved = 0;
     selected_profile = -1;
     if (mount_view >= 0)

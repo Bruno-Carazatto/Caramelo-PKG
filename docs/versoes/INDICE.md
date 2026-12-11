@@ -4,6 +4,10 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b27](b27.md) | 0.1.26 | Escrita inicial no HD validada | IO inicial completo passou no console; publicação aprovada. Execução/download externo pendentes. |
+| [b26](b26.md) | 0.1.25 | Bootstrap com caminhos absolutos | Pasta privada UID1; preparação UID0 recusada; downloads ausente. |
+| [b25](b25.md) | 0.1.24 | Teste por mudança temporária de diretório | Falhou em save_cwd/errno22 antes de criar arquivo. |
+| [b24](b24.md) | 0.1.23 | Classificação do HD ausente e controles mínimos | HD ausente distinguido; relativo falha e absoluto funciona. |
 | [b23](b23.md) | 0.1.22 | Consulta do HD por descritor preservado | Capacidade do HD confirmada pelo usuário; publicação aprovada. Escrita ainda bloqueada. |
 | [b22](b22.md) | 0.1.21 | Chamada nativa e compatibilidade do flag | Chamada nativa e compatibilidade de flag não resolveram. |
 | [b21](b21.md) | 0.1.20 | Descritor preservado de /mnt | Captura do pai funcionou; abertura relativa EINVAL. |

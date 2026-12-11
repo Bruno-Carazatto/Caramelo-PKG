@@ -104,11 +104,18 @@ int main(void)
         log_close();
         return 1;
     }
-    if (!storage_prepare(roots[0], state))
+    drives_init(roots[0]);
+    int storage_ok = storage_prepare(roots[0], state);
+    if (storage_ok<0) {
+        notify_ps5("Caramelo PKG: falha no contexto de inicializacao; aplicativo encerrado");
+        permissions_stop();log_close();return 1;
+    }
+    if (!storage_ok)
         log_line("main: storage write check failed; consult storage diagnostics before downloading");
     http_log_trust_context("after storage permissions");
     fs_set_roots(roots, 1);
-    drives_init(roots[0]);
+    /* External bootstrap completed before profile selection. No namespace or
+     * credential transitions are allowed during application worker execution. */
     fs_set_busy_check(dl_busy_path);
     fs_set_changed(path_changed);
     settings_init(state);

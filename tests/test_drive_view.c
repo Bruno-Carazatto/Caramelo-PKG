@@ -9,19 +9,19 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-static int mount_view = -1, view_refused, duplicate_refused, retained = -1;
+static int mount_view = -1, view_refused, duplicate_refused, retained = -1, absent_at_start;
 int permissions_dup_extended_root(unsigned index)
 {
     assert(index < 2);
     if (retained >= 0 && index == 0) return dup(retained);
-    errno=ENOENT; return -1;
+    errno=absent_at_start ? ENOENT : ENXIO; return -1;
 }
 int permissions_open_extended(unsigned index)
 {
     assert(index < 2);
     if (view_refused)
     {
-        errno = EACCES;
+        errno = view_refused == 2 ? EINVAL : EACCES;
         return -1;
     }
     return openat(mount_view, index ? "ext1" : "ext0", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_NONBLOCK);
@@ -86,6 +86,13 @@ int main(void)
     assert(drives_get(1, &d) && !strcmp(d.test_stage,"diagnostic_only") && d.test_error==ENOTSUP);
     assert(count_files(downloads)==0);
     close(retained);retained=-1;
+    view_refused = 2; absent_at_start = 1;
+    assert(drives_get(1, &d) && !d.present && !d.mounted && d.view_error==EINVAL &&
+           d.path_error==ENOENT && d.error==ENOENT && !strcmp(d.status,"not_detected_at_start"));
+    assert(!drives_verify("ext0",err,sizeof(err)) && strstr(err,"nao detectado ao abrir"));
+    view_refused = 1;
+    assert(drives_get(1,&d) && !strcmp(d.status,"permission_denied"));
+    absent_at_start = 0;
     view_refused = 0;
     duplicate_refused = 1;
     assert(drives_get(1, &d) && !d.mounted && !strcmp(d.stage, "parent_open"));
@@ -96,7 +103,7 @@ int main(void)
     assert(retained >= 0);
     view_refused = 1;
     assert(!drives_verify("ext0", err, sizeof(err)) && count_files(actual) == 0);
-    assert(strstr(err,"escrita ainda nao validado"));
+    assert(strstr(err,"escrita durante o uso ainda nao validada"));
     rmdir(actual);
     assert(!drives_verify("ext0", err, sizeof(err)) && count_files(tmp) == 0);
     close(retained);retained=-1;view_refused=0;

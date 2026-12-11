@@ -2,6 +2,7 @@
 #define PERMISSIONS_H
 
 /* All calls precede application workers, except stop which follows their join. */
+/* -1: fatal startup context failure; caller must abort before workers. */
 int permissions_init(void);
 
 /* Original view and IDs, then optional SDK-granted prison/caps/authority.

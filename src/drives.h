@@ -1,6 +1,7 @@
 #ifndef DRIVES_H
 #define DRIVES_H
 #include "fs.h"
+#include "drive_boot.h"
 #include "json.h"
 #include <stdint.h>
 #define DRIVES_COUNT 3
@@ -13,6 +14,7 @@ typedef struct
     char access_view[24];
     long long free, total;
     uint64_t device, inode;
+    drive_boot_result_t boot;
 } drive_info_t;
 
 /* Fixed internal root and /mnt/ext0,/mnt/ext1. Does not create anything. */

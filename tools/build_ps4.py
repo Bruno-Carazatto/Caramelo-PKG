@@ -36,7 +36,7 @@ def main():
         TITLE_ID = "PSDM00005"
         CONTENT_ID = f"IV0000-{TITLE_ID}_00-PS4DMBOOTPROBE00"
     label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"Caramelo PKG Test b{build_number}"
-    sfo_version = "0.02" if args.diagnostic else "0.32"
+    sfo_version = "0.02" if args.diagnostic else "0.36"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -49,7 +49,7 @@ def main():
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "sce_sys").mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
-    sources = ["boot_probe"] if args.diagnostic else "util log json ui_text http path fs history settings resolve dl web main permissions storage catalog native_ui native_display drives".split()
+    sources = ["boot_probe"] if args.diagnostic else "util log json ui_text http path fs history settings resolve dl web main permissions storage catalog native_ui native_display drives drive_boot".split()
     objects = []
     abi_flags = [] if args.diagnostic else ["-include", ROOT / "src/orbis_abi.h"]
     for name in sources:

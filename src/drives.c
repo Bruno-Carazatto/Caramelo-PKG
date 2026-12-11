@@ -103,6 +103,15 @@ static int inspect(int i, drive_info_t *d)
                 preserved = 1;
                 snprintf(d->access_view, sizeof(d->access_view), "preserved_root");
             }
+            else if (errno == ENOENT && d->path_error == ENOENT && d->view_error == EINVAL)
+            {
+                /* This is the granted absolute capture's observation at launch,
+                 * not an inference from the sandbox ENOENT or proof of current
+                 * physical disconnection after a subsequent hot-plug. */
+                fail(d, "initial_lookup", ENOENT);
+                snprintf(d->status, sizeof(d->status), "not_detected_at_start");
+                return -1;
+            }
         }
     }
 #endif
@@ -207,6 +216,7 @@ int drives_get(int i, drive_info_t *out)
     if (i < 0 || i >= DRIVES_COUNT)
         return 0;
     int fd = inspect(i, out);
+    if (i > 0) drive_boot_get((unsigned)i-1,&out->boot);
     if (fd >= 0)
         close(fd);
     pthread_mutex_lock(&test_lock);
@@ -239,6 +249,11 @@ void drives_json(jb_t *b)
         jb_str(b, d.name);
         jb_printf(b, ",\"path\":");
         jb_str(b, d.path);
+        jb_printf(b, ",\"startup_write_test\":");
+        jb_str(b,!d.boot.attempted?"not_run":d.boot.passed?"passed":"failed");
+        jb_printf(b, ",\"startup_test_stage\":");
+        jb_str(b,d.boot.stage);
+        jb_printf(b, ",\"startup_test_errno\":%d",d.boot.error);
         jb_printf(b, ",\"status\":");
         jb_str(b, d.status);
         jb_printf(b, ",\"access_view\":");
@@ -497,7 +512,9 @@ done:
     if (!ok)
     {
         if (!strcmp(stage, "diagnostic_only"))
-            snprintf(error, capacity, "HD consultado por descritor preservado; acesso de escrita ainda nao validado.");
+            snprintf(error, capacity, "HD consultado por descritor preservado; escrita durante o uso ainda nao validada.");
+        else if (!strcmp(stage, "initial_lookup"))
+            snprintf(error, capacity, "HD nao detectado ao abrir o aplicativo. Se acabou de conecta-lo, reabra o app.");
         else
             snprintf(error, capacity, "Verificacao do HD falhou em %s (errno %d).", stage, code);
     }

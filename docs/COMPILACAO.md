@@ -30,7 +30,7 @@ make ps4
 
 O script gera `eboot.bin`, `param.sfo`, o projeto GP4 e o PKG, e executa `pkg_validate`. O `PkgTool.Core` desta distribuição depende de OpenSSL 1.1 no computador. Em sistemas atuais, essa biblioteca pode ser extraída em uma pasta separada e exposta ao processo por `LD_LIBRARY_PATH`. Os ajustes de extração do runtime .NET e de globalização já estão no script de build. Essa dependência do empacotador não é incluída no aplicativo PS4.
 
-O build usa o título `PSDM00004` e o Content ID `IV0000-PSDM00004_00-PS4DOWNLOADMGR00`. O `APP_VER` do SFO no b23 é `0.32`, enquanto a versão do projeto é `0.1.22` (no b19 eram `0.28` e `0.1.18`). A inclusão de `sce_sys/about/right.sprx` segue o exemplo oficial OpenOrbis; esse módulo atende à tela de informações e não é, por si só, uma causa comprovada do erro ao abrir.
+O build usa o título `PSDM00004` e o Content ID `IV0000-PSDM00004_00-PS4DOWNLOADMGR00`. O `APP_VER` do SFO no b27 é `0.36`, enquanto a versão do projeto é `0.1.26` (no b19 eram `0.28` e `0.1.18`). A inclusão de `sce_sys/about/right.sprx` segue o exemplo oficial OpenOrbis; esse módulo atende à tela de informações e não é, por si só, uma causa comprovada do erro ao abrir.
 
 Para gerar o diagnóstico, execute `python3 tools/build_ps4.py --diagnostic` com o mesmo ambiente de compilação. O diagnóstico b3 mantém o executável do b2 byte a byte para isolar a correção do pacote. Ele usa outro título, `PSDM00005`, não acessa arquivos nem rede e deve mostrar uma notificação de abertura. Antes do empacotamento, `tools/validate_ps4.py` verifica os arquivos do manifesto, os segmentos de memória, o ponto de entrada e a correspondência entre SELF e OELF. A validação no computador não substitui o teste de execução no PS4.
 

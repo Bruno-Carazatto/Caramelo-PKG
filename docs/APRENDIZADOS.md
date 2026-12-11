@@ -42,3 +42,8 @@ O nome de um arquivo PKG não basta para certificar sua versão ou motor. A insp
 FTP e aplicativo podem ter visões diferentes do mesmo caminho. A captura absoluta inicial validou o HD no b23; a abertura relativa também falhou em um controle interno. Não atribuir EINVAL exclusivamente a permissões do HD. Declarar um syscall na SDK não prova suporte/contexto correto no firmware.
 
 Um descritor retido pode consultar contadores sem demonstrar conexão atual após remoção. No b23 esse modo é somente diagnóstico e bloqueia escrita antes de criar pastas/arquivos. Contadores corretos não validam downloads externos. Diferenciar posição fixa de sondagem de disco efetivamente detectado.
+
+
+## Bootstrap absoluto e proprietário b24–b27
+
+Erro em open ponto interrompeu a tentativa de salvar cwd antes de qualquer IO externo. Não presumir suporte de caminho relativo a partir de absoluto. UID0 concedido e UID1 do aplicativo não são intercambiáveis no filesystem do console: a pasta privada deve ser continuada por seu proprietário. B27 confirmou IO com IDs originais/visão global temporária e restauração anterior ao contexto de execução. Esse resultado não valida escrita concorrente com workers, download ou TLS de rede.

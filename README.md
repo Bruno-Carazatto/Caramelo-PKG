@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual é o **Caramelo PKG 0.1.22 b23**, com navegação nativa no PS4 e consulta de capacidade do HD estendido confirmadas pelo usuário. Publicação autorizada em 8 de dezembro de 2026. Ambiente de campo: PS4 12.52 com Hen Loader LP v1.0 / GoldHEN 2.4b18.7. **Escrita e downloads no HD estendido ainda não estão liberados.** A imagem pixelada conhecida continua com polimento adiado. Os artefatos históricos preservam o nome PS4 Download Manager.
+A versão atual é o **Caramelo PKG 0.1.26 b27**, com navegação nativa e teste de escrita inicial no HD estendido confirmados no PS4. Publicação autorizada pelo usuário em11 de dezembro de2026. **Escrita durante uso e downloads externos continuam pendentes.** Ambiente: PS4 12.52 com Hen Loader LP v1.0 / GoldHEN 2.4b18.7; imagem pixelada conhecida, polimento adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual é o **Caramelo PKG 0.1.22 b23**, com navegação nativa no PS4 
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b23](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b27](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -30,9 +30,9 @@ A partir do b19, o aplicativo desenha a interface na própria TV e lê o DualSho
 
 A navegação física do b19 foi confirmada pelo usuário. Os testes nativos de teclado, início de download e pausa/retomada passaram no computador com adaptadores simulados; não há confirmação de reteste completo dessas operações no console após a integração gráfica. A lista de arquivos baixados não equivale a uma lista de PKGs instalados.
 
-O b23 consulta o HD estendido por um descritor de diretório preservado antes de restaurar o contexto do aplicativo. O usuário confirmou a capacidade exibida. Essa alternativa é somente diagnóstica: não comprova reconexão após remoção e bloqueia escrita antes de criar pastas ou arquivos. A abertura relativa falha com EINVAL tanto no volume externo quanto em um controle interno; a causa exata permanece em investigação. O cartão fixo “HD estendido 2” pode aparecer indisponível mesmo sem segundo disco — classificação a corrigir.
+O b27 criou, gravou, sincronizou, leu/comparou e removeu um arquivo exclusivo no HD durante a inicialização. Usou IDs originais com visão global temporária e restaurou o contexto antes da seleção do perfil de execução. O perfil1 e a enumeração de168CAs passaram depois. Isso não é confirmação de novo download HTTPS nem de escrita durante uso.
 
-**Próxima etapa:** resolver a abertura relativa, indicar corretamente volumes ausentes e validar escrita na pasta exclusiva antes de liberar downloads externos. Extração, instalação de outros PKGs e segundo plano continuam pendentes. [Registro do b23 e aprovação](docs/versoes/b23.md).
+**Próxima etapa:** escrita com o aplicativo em execução e download real no HD, mantendo o contexto funcional interno/TLS. Aberturas relativas continuam recusadas nos testes; o contêiner privado e sua subpasta são preparados pelo proprietário em fases distintas. O HD ausente é indicado como não detectado ao abrir. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado, limites e aprovação b27](docs/versoes/b27.md).
 
 ## Regra de publicação
 

@@ -133,7 +133,9 @@ static int probe_contexts(const char *downloads, const char *state, const char *
 int storage_prepare(const char *downloads, const char *state)
 {
     int before = probe_contexts(downloads, state, "before permissions");
-    if (!permissions_init()) {
+    int permission_status=permissions_init();
+    if (permission_status<0) return -1;
+    if (!permission_status) {
         log_line("storage: continuing with original permissions; writable=%d", before);
         return before;
     }

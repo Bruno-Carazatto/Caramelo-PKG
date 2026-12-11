@@ -596,7 +596,8 @@ static void storage_screen(void)
         size_text(total, sizeof(total), d->total);
         snprintf(line, sizeof(line), "Livre: %s     Total: %s", free, total);
         text(240, y + 48, 24, FOCUS, line, 1400);
-        const char *state = !strcmp(d->status, "diagnostic_only") ? "Consulta preservada; escrita bloqueada"
+        const char *state = !strcmp(d->status, "not_detected_at_start") ? "Não detectado ao abrir o aplicativo"
+                            : !strcmp(d->status, "diagnostic_only") ? "Consulta preservada; escrita bloqueada"
                             : !strcmp(d->status, "available")           ? "Volume detectado"
                             : !strcmp(d->status, "not_connected")     ? "Não conectado"
                             : !strcmp(d->status, "permission_denied") ? "Consulta recusada pelo console"
@@ -615,6 +616,9 @@ static void storage_screen(void)
                      : !strcmp(d->test, "failed") ? "falhou"
                                                   : "ainda não realizado",
                      d->test_stage[0] ? " / " : "", d->test_stage, d->test_error);
+            if (d->boot.attempted)
+                snprintf(line,sizeof(line),"Teste inicial/global: %s / %s / errno %d / Em uso: nao validado",
+                         d->boot.passed?"passou":"falhou",d->boot.stage,d->boot.error);
             text(240, y + 123, 19, MUTED, line, 1400);
         }
     }

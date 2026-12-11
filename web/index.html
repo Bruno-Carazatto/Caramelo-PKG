@@ -289,8 +289,10 @@ function loadStorage(){
   $('storage-list').textContent='';
   (s.drives||[]).forEach(function(d){
    var row=node('article',undefined,'download');row.appendChild(node('h3',d.name));row.appendChild(node('small',d.path));
-   var states={diagnostic_only:'HD consultado por descritor preservado; escrita ainda não validada.',available:'Volume detectado',not_connected:'Não conectado',permission_denied:'O console não permitiu consultar este volume.',mount_unverified:'A montagem do HD ainda não foi confirmada.',read_only:'Volume somente para leitura',unavailable:'Consulta indisponível'};
+   var states={not_detected_at_start:'Não detectado ao abrir o aplicativo. Se conectou o HD depois, reabra o app.',diagnostic_only:'HD consultado por descritor preservado; escrita durante o uso ainda não validada.',available:'Volume detectado',not_connected:'Não conectado',permission_denied:'O console não permitiu consultar este volume.',mount_unverified:'A montagem do HD ainda não foi confirmada.',read_only:'Volume somente para leitura',unavailable:'Consulta indisponível'};
    row.appendChild(node('p',states[d.status]||'Consulta indisponível'));
+   if(d.startup_write_test==='passed') row.appendChild(node('p','Teste inicial na visão global: arquivo criado, lido e removido. Escrita em uso ainda não validada.'));
+   else if(d.startup_write_test==='failed') row.appendChild(node('p','Teste ao abrir não concluiu: '+d.startup_test_stage+' (errno '+d.startup_test_errno+').'));
    row.appendChild(node('p','Livre: '+(d.free>=0?bytes(d.free):'Indisponível')+' / Total: '+(d.total>=0?bytes(d.total):'Indisponível')));
    if(d.error||d.errno)row.appendChild(node('small','Diagnóstico: '+d.stage+' / errno '+(d.errno||0)));
    if(d.id!=='internal'){

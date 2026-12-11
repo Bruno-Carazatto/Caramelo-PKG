@@ -4,6 +4,20 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.26 b27 — escrita inicial no HD aprovada
+
+- Separa preparação do contêiner e criação da subpasta pelo proprietário UID1; preserva privacidade0700 sem reabrir como UID0.
+- Arquivo exclusivo criado, gravado, fsync, lido/comparado e removido no console: passed/complete/errno0. Snapshot restaurado antes do perfil1 e168CAs.
+- Usuário aprovou publicação em11/12/2026. Escrita durante uso/download externo ainda pendentes.
+- [Registro e limites](docs/versoes/b27.md).
+
+## 0.1.23–0.1.25 b24–b26 — diagnóstico e falhas preservados
+
+- b24 diferenciou HD não detectado e abertura absoluta/relativa.
+- b25 falhou ao salvar cwd por open ponto/errno22.
+- b26 usa absoluto, mas a preparação UID0 não continua no contêiner privado UID1 e downloads fica ausente.
+- [b24](docs/versoes/b24.md), [b25](docs/versoes/b25.md), [b26](docs/versoes/b26.md). Inclusão histórica autorizada com b27, sem aprovações individuais retroativas.
+
 ## 0.1.22 b23 — consulta do HD estendido aprovada
 
 - Captura somente leitura por caminho absoluto antes de restaurar o contexto do aplicativo; consulta de capacidade pelo descritor, com status diagnostic_only e escrita bloqueada.

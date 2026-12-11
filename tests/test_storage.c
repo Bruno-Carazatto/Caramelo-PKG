@@ -10,7 +10,7 @@
 #include <unistd.h>
 
 static char state[4096], saved[4096];
-static int visible=1, available=1, restore_allowed=1, restores, selected=-1;
+static int visible=1, available=1, permission_fatal, restore_allowed=1, restores, selected=-1;
 static int select_ok[PERMISSIONS_PROFILE_COUNT], writable[PERMISSIONS_PROFILE_COUNT];
 static int cas[PERMISSIONS_PROFILE_COUNT], calls[PERMISSIONS_PROFILE_COUNT];
 static long long space[PERMISSIONS_PROFILE_COUNT];
@@ -21,7 +21,7 @@ static void show(int on)
 {
     if (on != visible) { assert(rename(on ? saved : state,on ? state : saved)==0); visible=on; }
 }
-int permissions_init(void) { selected=-1; if (available) show(0); return available; }
+int permissions_init(void) { selected=-1; if (available) show(0); return permission_fatal?-1:available; }
 int permissions_select_profile(unsigned p)
 {
     assert(p<PERMISSIONS_PROFILE_COUNT); calls[p]++;
@@ -60,6 +60,7 @@ int main(void)
     defaults(); available=0; assert(storage_prepare(downloads,state) && restores==0 && calls[0]==0);
     assert(!storage_prepare(downloads,absent));
     defaults(); space[0]=0; assert(storage_prepare(downloads,state) && selected==0 && restores==0);
+    defaults();permission_fatal=1;assert(storage_prepare(downloads,state)==-1 && calls[0]==0);permission_fatal=0;show(1);
     empty(state); empty(downloads); assert(rmdir(downloads)==0 && rmdir(state)==0 && rmdir(root)==0);
     puts("test_storage: write/space/CA gate, bounded profiles, zero free space, complete rollback, refusal and temporary cleanup passed");
     return 0;

@@ -14,3 +14,6 @@ Os relatórios de falha são parte do histórico, inclusive erros TLS intenciona
 
 
 Evidências b20–b23 incorporadas na publicação autorizada em 8/12/2026. Rede e caminhos pessoais são sanitizados na cópia pública; bytes, erros e contadores técnicos preservados. A leitura do HD no b23 não valida escrita externa.
+
+
+B24–b27 incorporados na publicação autorizada em11/12/2026. B27 confirma somente IO inicial sob visão global temporária, com restauração e controles internos posteriores. Dados de rede e caminhos pessoais sanitizados na cópia pública.
