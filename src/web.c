@@ -113,6 +113,31 @@ static int query_get(const char *query, const char *key, char *out, size_t cap)
     return 0;
 }
 
+static void send_queue_data(int fd,const char *query)
+{
+    char value[24];long long total=0;unsigned char data[65536];
+    int id=query_get(query,"id",value,sizeof(value))?atoi(value):0;
+    int n=dl_external_read(id,0,data,sizeof(data),&total);
+    if(n<0){respond_result(fd,0,"Arquivo externo concluido indisponivel.");return;}
+    char headers[400];int len=snprintf(headers,sizeof(headers),
+        "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: %lld\r\n"
+        "Content-Disposition: attachment; filename=caramelo-fila-%d.bin\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",total,id);
+    write_all(fd,headers,(size_t)len);long long off=0;
+    while(n>0){write_all(fd,data,(size_t)n);off+=n;if(off>=total)break;n=dl_external_read(id,off,data,sizeof(data),&total);}
+}
+static void download_destinations(int fd)
+{
+    jb_t b;jb_init(&b);fs_roots_json(&b);
+    if(b.len>=2 && !b.failed){b.len-=2;b.buf[b.len]=0;}
+    int comma=b.len>10;
+    for(unsigned i=0;i<2;i++)if(drive_queue_ready(i)) {
+        drive_runtime_info_t r;drive_runtime_get(i,&r);char path[4096];snprintf(path,sizeof(path),"%s",r.file);
+        char *slash=strrchr(path,'/');if(slash)*slash=0;
+        jb_printf(&b,"%s{\"path\":",comma?",":"");jb_str(&b,path);
+        jb_printf(&b,",\"free\":%lld,\"total\":-1,\"managed\":true,\"available_slots\":%d,\"max_bytes\":null}",drive_queue_free(i),drive_queue_available(i));comma=1;
+    }
+    jb_printf(&b,"]}");respond_json(fd,200,&b);jb_free(&b);
+}
 static void send_runtime_data(int fd,const char *query)
 {
     char id[16]="";query_get(query,"id",id,sizeof(id));
@@ -435,6 +460,10 @@ static void handle(int fd)
         respond_result(fd, history_remove(atoi(target + 13)), "no such record");
     } else if (!strncmp(target, "/api/fs/", 8)) {
         api_fs(fd, method, target + 8, query, body);
+    } else if (!strcmp(target,"/api/download-destinations") && !strcmp(method,"GET")) {
+        download_destinations(fd);
+    } else if (!strcmp(target,"/api/download-data") && !strcmp(method,"GET")) {
+        send_queue_data(fd,query);
     } else if (!strcmp(target, "/api/storage") && !strcmp(method, "GET")) {
         jb_t b; jb_init(&b); drives_json(&b); respond_json(fd, 200, &b); jb_free(&b);
     } else if (!strcmp(target, "/api/storage/verify") && !strcmp(method, "POST")) {

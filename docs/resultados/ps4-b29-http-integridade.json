@@ -1,0 +1,30 @@
+{
+  "bytes": 100663296,
+  "sha256": "ada123def57a634771848ec20c5847fb93bcb865daebca1c037fc5a414431e44",
+  "expected_bytes": 100663296,
+  "expected_sha256": "ada123def57a634771848ec20c5847fb93bcb865daebca1c037fc5a414431e44",
+  "matches": true,
+  "download": {
+    "id": 10,
+    "name": "caramelo-b29-fila-96MiB.bin",
+    "host": "192.0.2.9:8131",
+    "dir": "/mnt/ext0/ps4dm/downloads",
+    "stored_path": "/mnt/ext0/ps4dm/downloads/caramelo-queue-102-1337-3.bin",
+    "external": true,
+    "state": "done",
+    "size": 100663296,
+    "done": 100663296,
+    "speed": 0,
+    "avg": 65158150,
+    "eta": -1,
+    "conns": 4,
+    "active": 0,
+    "accepted": 4,
+    "refused": 0,
+    "ranges": true,
+    "insecure": false,
+    "cert_error": false,
+    "page_error": false,
+    "error": ""
+  }
+}

@@ -241,7 +241,7 @@ int drives_get(int i, drive_info_t *out)
 }
 void drives_json(jb_t *b)
 {
-    jb_printf(b, "{\"external_downloads_enabled\":false,\"drives\":[");
+    jb_printf(b, "{\"external_downloads_enabled\":%s,\"drives\":[",(drive_queue_ready(0)||drive_queue_ready(1))?"true":"false");
     for (int i = 0; i < DRIVES_COUNT; i++)
     {
         drive_info_t d;

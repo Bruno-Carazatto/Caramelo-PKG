@@ -1,0 +1,23 @@
+{
+  "id": 12,
+  "name": "caramelo-b29-https-externo-LICENSE.txt",
+  "host": "raw.githubusercontent.com",
+  "dir": "/mnt/ext0/ps4dm/downloads",
+  "stored_path": "/mnt/ext0/ps4dm/downloads/caramelo-queue-102-1337-5.bin",
+  "external": true,
+  "state": "done",
+  "size": 35149,
+  "done": 35149,
+  "speed": 0,
+  "avg": 99855,
+  "eta": -1,
+  "conns": 1,
+  "active": 0,
+  "accepted": 1,
+  "refused": 0,
+  "ranges": true,
+  "insecure": false,
+  "cert_error": false,
+  "page_error": false,
+  "error": ""
+}

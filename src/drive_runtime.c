@@ -11,6 +11,10 @@
 #include <stdlib.h>
 #include <strings.h>
 #include <sys/stat.h>
+#include <sys/statvfs.h>
+#ifdef PS4DM_ORBIS
+#include <sys/statfs.h>
+#endif
 #include <unistd.h>
 typedef struct {
     drive_runtime_info_t info;
@@ -44,7 +48,7 @@ static int fresh(const char *parent,int directory,uint64_t device,const char *ki
 {
     for(int i=0;i<8;i++) {
         if(!parent_ok(parent,directory,device)){errno=ESTALE;return -1;}
-        if(snprintf(path,capacity,"%s/caramelo-%s-%ld-%u.bin",parent,kind,(long)getpid(),++sequence)>=(int)capacity){errno=ENAMETOOLONG;return -1;}
+        if(snprintf(path,capacity,"%s/caramelo-%s-%ld-%lld-%u.bin",parent,kind,(long)getpid(),now_ms(),++sequence)>=(int)capacity){errno=ENAMETOOLONG;return -1;}
         int fd=open(path,O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW|O_NONBLOCK,0600);
         if(fd<0){if(errno==EEXIST)continue;return -1;}
         struct stat st;
@@ -54,6 +58,152 @@ static int fresh(const char *parent,int directory,uint64_t device,const char *ki
         return fd;
     }
     errno=EEXIST;return -1;
+}
+
+#define QUEUE_FRESH 8
+#define QUEUE_OBJECTS (64+QUEUE_FRESH)
+typedef struct { int fd,used; uint64_t device,inode; char file[128]; } queue_object_t;
+static queue_object_t objects[2][QUEUE_OBJECTS];
+static int object_count[2];
+static char recovery_path[4096]="/data/ps4dm/state/queue.json";
+void drive_queue_recovery_path(const char *path)
+{
+    /* Called only before startup/bootstrap; tests use an isolated state directory. */
+    if(path && path[0]=='/' && strlen(path)<sizeof(recovery_path))snprintf(recovery_path,sizeof(recovery_path),"%s",path);
+}
+static int object_name(const char *s)
+{
+    if(!s || strncmp(s,"caramelo-queue-",14) || strlen(s)>=128)return 0;
+    for(const char *p=s+14;*p;p++)if(!((*p>='0'&&*p<='9')||*p=='-'||*p=='.'||(*p>='a'&&*p<='z')))return 0;
+    size_t n=strlen(s);return n>18 && !strcmp(s+n-4,".bin") && !strstr(s,"..");
+}
+static queue_object_t *object_find(unsigned index,const char *file,uint64_t device,uint64_t inode)
+{
+    if(index>1 || !object_name(file))return NULL;
+    for(int i=0;i<object_count[index];i++) {
+        queue_object_t *o=&objects[index][i];
+        if(o->used && !strcmp(o->file,file) && o->device==device && o->inode==inode)return o;
+    }
+    return NULL;
+}
+static void queue_prepare(unsigned index,const char *path,int directory,uint64_t device)
+{
+    /* Recover only exact own-object names from the internal durable queue; no user path is opened.
+     * Match inode/device/owner before lending an existing file to a resumed task. Never truncate here. */
+    struct stat owner_stat;
+    if(fstat(directory,&owner_stat)!=0)return;
+    unsigned owner=(unsigned)owner_stat.st_uid;
+    int meta=open(recovery_path,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);
+    struct stat st;char *json=NULL;
+    if(meta>=0 && fstat(meta,&st)==0 && S_ISREG(st.st_mode) && (unsigned)st.st_uid==owner &&
+       !(st.st_mode&0022) && st.st_size>0 && st.st_size<4*1024*1024) {
+        json=calloc((size_t)st.st_size+1,1);
+        if(json) {
+            size_t got=0;while(got<(size_t)st.st_size) {
+                ssize_t n=read(meta,json+got,(size_t)st.st_size-got);
+                if(n<0 && errno==EINTR)continue;
+                if(n<=0){free(json);json=NULL;break;}got+=(size_t)n;
+            }
+        }
+    }
+    if(meta>=0)close(meta);
+    const char *p=json?json_get(json,"downloads"):NULL,*item;
+    while(p && object_count[index]<64 && (p=json_next(p,&item))!=NULL) {
+        char dir[4096],file[128],full[4096];
+        uint64_t dev=(uint64_t)json_num(item,"external_device",0),ino=(uint64_t)json_num(item,"external_inode",0);
+        if(!json_str(item,"dir",dir,sizeof(dir)) || strcmp(dir,path) ||
+           !json_str(item,"external_file",file,sizeof(file)) || !object_name(file) || dev!=device || !ino)continue;
+        if(object_find(index,file,dev,ino))continue;
+        if(!parent_ok(path,directory,device))break;
+        if(snprintf(full,sizeof(full),"%s/%s",path,file)>=(int)sizeof(full))continue;
+        int fd=open(full,O_RDWR|O_NOFOLLOW|O_NONBLOCK);
+        if(fd<0)continue;
+        if(!fd_ok(fd,dev,ino) || fstat(fd,&st)!=0 || (unsigned)st.st_uid!=owner || (st.st_mode&0077) ||
+           !parent_ok(path,directory,device)){close(fd);continue;}
+        queue_object_t *o=&objects[index][object_count[index]++];
+        *o=(queue_object_t){.fd=fd,.used=1,.device=dev,.inode=ino};snprintf(o->file,sizeof(o->file),"%s",file);
+    }
+    free(json);
+    for(int i=0;i<QUEUE_FRESH && object_count[index]<QUEUE_OBJECTS;i++) {
+        char full[4096];uint64_t inode=0;
+        int fd=fresh(path,directory,device,"queue",full,sizeof(full),&inode);
+        if(fd<0)break;
+        queue_object_t *o=&objects[index][object_count[index]++];
+        *o=(queue_object_t){.fd=fd,.device=device,.inode=inode};
+        snprintf(o->file,sizeof(o->file),"%s",strrchr(full,'/')+1);
+    }
+    log_line("drive-queue: ext%u reserved/recovered descriptors=%d",index,object_count[index]);
+}
+int drive_queue_index(const char *destination)
+{
+    if(destination && !strcmp(destination,"/mnt/ext0/ps4dm/downloads"))return 0;
+    if(destination && !strcmp(destination,"/mnt/ext1/ps4dm/downloads"))return 1;
+#ifdef PS4DM_TEST_DRIVE_RUNTIME
+    /* Runtime fixture paths are the same validated private destinations captured at startup. */
+    for(unsigned i=0;i<2;i++)if(slots[i].info.ready) {
+        char path[4096];snprintf(path,sizeof(path),"%s",slots[i].info.file);char *p=strrchr(path,'/');if(p)*p=0;
+        if(destination && !strcmp(destination,path))return (int)i;
+    }
+#endif
+    return -1;
+}
+int drive_queue_available(unsigned index)
+{
+    int count=0;pthread_mutex_lock(&lock);
+    if(index<2 && slots[index].info.verified)for(int i=0;i<object_count[index];i++)if(!objects[index][i].used)count++;
+    pthread_mutex_unlock(&lock);return count;
+}
+int drive_queue_ready(unsigned index)
+{
+    if(index>1)return 0;
+    pthread_mutex_lock(&lock);int ready=slots[index].info.ready && slots[index].info.verified;
+    pthread_mutex_unlock(&lock);return ready;
+}
+int drive_queue_claim(unsigned index,char *file,size_t n,uint64_t *device,uint64_t *inode)
+{
+    if(index>1)return 0;
+    pthread_mutex_lock(&lock);int ok=0;
+    if(slots[index].info.verified)for(int i=0;i<object_count[index];i++) {
+        queue_object_t *o=&objects[index][i];
+        if(!o->used && n>strlen(o->file) && fd_ok(o->fd,o->device,o->inode)) {
+            o->used=1;snprintf(file,n,"%s",o->file);*device=o->device;*inode=o->inode;ok=1;break;
+        }
+    }
+    pthread_mutex_unlock(&lock);return ok;
+}
+int drive_queue_open(unsigned index,const char *file,uint64_t device,uint64_t inode,int truncate)
+{
+    pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,device,inode);int fd=-1;
+    if(o && slots[index].info.verified && fd_ok(o->fd,device,inode)) {
+        if(!truncate || ftruncate(o->fd,0)==0)fd=dup(o->fd);
+    } else errno=ESTALE;
+    pthread_mutex_unlock(&lock);return fd;
+}
+long long drive_queue_free(unsigned index)
+{
+    pthread_mutex_lock(&lock);long long bytes=-1;
+    if(index<2 && object_count[index]>0) {
+        queue_object_t *o=&objects[index][0];
+        if(fd_ok(o->fd,o->device,o->inode)) {
+#ifdef PS4DM_ORBIS
+            struct statfs v;
+            if(fstatfs(o->fd,&v)==0 && v.f_bsize>0 && v.f_bavail>=0 && (uint64_t)v.f_bavail<=0x7fffffffffffffffULL/(uint64_t)v.f_bsize)
+                bytes=(long long)(v.f_bavail*(uint64_t)v.f_bsize);
+#else
+            struct statvfs v;
+            if(fstatvfs(o->fd,&v)==0 && v.f_frsize && v.f_bavail<=0x7fffffffffffffffULL/v.f_frsize)
+                bytes=(long long)(v.f_bavail*v.f_frsize);
+#endif
+        }
+    }
+    pthread_mutex_unlock(&lock);return bytes;
+}
+int drive_queue_read(unsigned index,const char *file,uint64_t dev,uint64_t ino,long long off,void *buf,size_t n)
+{
+    if(off<0 || n>65536)return -1;
+    pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,dev,ino);int result=-1;
+    if(o && fd_ok(o->fd,dev,ino))result=(int)pread(o->fd,buf,n,(off_t)off);
+    pthread_mutex_unlock(&lock);return result;
 }
 int drive_runtime_prepare(unsigned index,const char *path,int directory,uint64_t device)
 {
@@ -79,6 +229,7 @@ int drive_runtime_prepare(unsigned index,const char *path,int directory,uint64_t
     }
     memset(&r->info,0,sizeof(r->info));r->probe=p;r->data=d;r->stop=r->joinable=0;
     r->device=device;r->probe_inode=pi;r->data_inode=di;
+    queue_prepare(index,path,directory,device);
     r->info.ready=1;r->info.total=-1;snprintf(r->info.state,sizeof(r->info.state),"idle");
     snprintf(r->info.file,sizeof(r->info.file),"%s",data_path);
     log_line("drive-runtime: ext%u descriptors reserved device=%llu",index,(unsigned long long)device);
@@ -193,10 +344,20 @@ void drive_runtime_stop(void)
         pthread_mutex_lock(&lock);r->joinable=0;
         if(r->probe>=0)close(r->probe);
         if(r->data>=0)close(r->data);
+        for(int j=0;j<object_count[i];j++)close(objects[i][j].fd);
+        object_count[i]=0;
         r->probe=r->data=-1;r->info.ready=0;pthread_mutex_unlock(&lock);
     }
 }
 #else
+void drive_queue_recovery_path(const char *p){(void)p;}
+int drive_queue_index(const char *p){(void)p;return -1;}
+int drive_queue_ready(unsigned i){(void)i;return 0;}
+int drive_queue_available(unsigned i){(void)i;return 0;}
+int drive_queue_claim(unsigned i,char *f,size_t n,uint64_t *d,uint64_t *v){(void)i;(void)f;(void)n;(void)d;(void)v;return 0;}
+int drive_queue_open(unsigned i,const char *f,uint64_t d,uint64_t v,int t){(void)i;(void)f;(void)d;(void)v;(void)t;return -1;}
+long long drive_queue_free(unsigned i){(void)i;return -1;}
+int drive_queue_read(unsigned i,const char *f,uint64_t d,uint64_t v,long long o,void *b,size_t n){(void)i;(void)f;(void)d;(void)v;(void)o;(void)b;(void)n;return -1;}
 int drive_runtime_prepare(unsigned i,const char *p,int d,uint64_t v){(void)i;(void)p;(void)d;(void)v;return 0;}
 void drive_runtime_get(unsigned i,drive_runtime_info_t *o){(void)i;memset(o,0,sizeof(*o));snprintf(o->state,sizeof(o->state),"idle");}
 int drive_runtime_verify(unsigned i,char *e,size_t n){(void)i;snprintf(e,n,"Descritor externo nao preparado.");return 0;}

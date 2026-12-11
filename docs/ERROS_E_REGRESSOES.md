@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B29 aprovado: [falhas de preparação, correções e limites](versoes/b29.md#falhas-encontradas-nesta-preparação). Testes físicos via API b29 passaram (96MiB/hash, pausa/retomada em uso, HTTPS interno/externo); reabertura externa ainda pendente. Publicação autorizada em11/12/2026; não registra recuperação externa entre aberturas como validada.
+
 Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para o ambiente registrado; não são uma garantia de compatibilidade com todo firmware ou desbloqueio.
 
 | ID | Sintoma | Onde ocorreu | Resultado ou tratamento | Registro |

@@ -1,4 +1,5 @@
 #include "dl.h"
+#include "drive_runtime.h"
 #include "fs.h"
 #include "history.h"
 #include "http.h"
@@ -61,6 +62,8 @@ struct dl {
     char final_url[HTTP_URL_MAX];
     char dir[FS_PATH_MAX];
     char name[256];
+    char external_file[128];
+    uint64_t external_device,external_inode;
     http_opts_t opts;           /* never logged nor shown; forgotten when the file is complete */
     int conns, insecure;
     int state;
@@ -110,7 +113,10 @@ static dl_t *find(int id)
 
 static void part_path(const dl_t *d, char *out, size_t n, const char *ext)
 {
-    snprintf(out, n, "%s/%s%s", d->dir, d->name, ext);
+    if(d->external_file[0] && !strcmp(ext,".part.json"))
+        snprintf(out,n,"%s/external-%s.json",g_state_dir,d->external_file);
+    else if(d->external_file[0])snprintf(out,n,"%s/%s",d->dir,d->external_file);
+    else snprintf(out, n, "%s/%s%s", d->dir, d->name, ext);
 }
 
 static int exists(const char *path)
@@ -142,9 +148,10 @@ static int write_file(const char *path, const char *data, size_t len)
 {
     char tmp[FS_PATH_MAX + 8];
     snprintf(tmp, sizeof(tmp), "%s.tmp", path);
-    int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
     if (fd < 0) return 0;
     int ok = write(fd, data, len) == (ssize_t)len;
+    if(ok && fsync(fd)!=0)ok=0;
     if (close(fd) != 0) ok = 0;
     if (ok && rename(tmp, path) != 0) ok = 0;
     if (!ok) unlink(tmp);
@@ -191,7 +198,7 @@ static char *opt_of(dl_t *d, int k)
 }
 
 /* queue.json: the list. Called with g_lock held. */
-static void save_queue_locked(void)
+static int save_queue_locked(void)
 {
     jb_t b;
     char path[FS_PATH_MAX + 16];
@@ -208,6 +215,8 @@ static void save_queue_locked(void)
         jb_str(&b, d->dir);
         jb_printf(&b, ",\"name\":");
         jb_str(&b, d->name);
+        jb_printf(&b,",\"external_file\":");jb_str(&b,d->external_file);
+        jb_printf(&b,",\"external_device\":%llu,\"external_inode\":%llu",(unsigned long long)d->external_device,(unsigned long long)d->external_inode);
         jb_printf(&b, ",\"conns\":%d,\"insecure\":%d,\"state\":\"%s\",\"size\":%lld,\"done\":%lld,\"error\":", d->conns,
                   d->insecure, k_state[st], d->size, d->done);
         jb_str(&b, d->error);
@@ -221,9 +230,11 @@ static void save_queue_locked(void)
     }
     jb_printf(&b, "]}\n");
     snprintf(path, sizeof(path), "%s/queue.json", g_state_dir);
-    if (!b.failed && !write_file(path, b.buf, b.len)) log_line("dl: queue.json not written (%s)", strerror(errno));
+    int ok=!b.failed && write_file(path,b.buf,b.len);
+    if(!ok)log_line("dl: queue.json not written (%s)",strerror(errno));
     jb_free(&b);
-    g_dirty = 0;
+    g_dirty = !ok;
+    return ok;
 }
 
 /* <name>.part.json: what is done. Built under g_lock, written outside it. */
@@ -243,7 +254,11 @@ static void save_part(dl_t *d)
     jb_printf(&b, "]}\n");
     part_path(d, path, sizeof(path), ".part.json");
     pthread_mutex_unlock(&g_lock);
-    if (!b.failed) write_file(path, b.buf, b.len);
+    int synced=1;
+    if(d->external_file[0] && d->fd>=0 && fsync(d->fd)!=0) {
+        synced=0;log_line("dl %d: external checkpoint not saved: fsync failed errno=%d",d->id,errno);
+    }
+    if (!b.failed && synced) write_file(path, b.buf, b.len);
     jb_free(&b);
 }
 
@@ -302,6 +317,10 @@ static void load_queue(void)
         if (d->id <= 0 || !json_str(item, "url", d->url, sizeof(d->url)) || !json_str(item, "dir", d->dir, sizeof(d->dir)))
             continue;
         json_str(item, "name", d->name, sizeof(d->name));
+        json_str(item,"external_file",d->external_file,sizeof(d->external_file));
+        d->external_device=(uint64_t)json_num(item,"external_device",0);
+        d->external_inode=(uint64_t)json_num(item,"external_inode",0);
+        if(d->external_file[0] && (drive_queue_index(d->dir)<0 || !fs_name_ok(d->external_file)))continue;
         d->conns = (int)json_num(item, "conns", DEFAULT_CONNS);
         d->insecure = json_bool(item, "insecure", 0);
         d->size = json_num(item, "size", -1);
@@ -315,6 +334,8 @@ static void load_queue(void)
         for (int k = 0; k < 5; k++)
             if (!strcmp(st, k_state[k])) d->state = k == ST_RUNNING ? ST_QUEUED : k;
         if (d->state != ST_DONE && d->name[0]) load_part(d);
+        /* Reopened external jobs wait for an explicit runtime write test and Resume. */
+        if(d->external_file[0] && d->state!=ST_DONE)d->state=ST_PAUSED;
         d->fd = -1;
         d->used = 1;
         if (d->state == ST_DONE) record(d, 1);  /* finished before there was a history */
@@ -384,6 +405,11 @@ static int write_at(dl_t *d, const char *buf, long long len, long long off)
 {
     long long w = 0;
     while (w < len) {
+        struct stat identity;
+        if(d->external_file[0] && (fstat(d->fd,&identity)!=0 || !S_ISREG(identity.st_mode) ||
+           (uint64_t)identity.st_dev!=d->external_device || (uint64_t)identity.st_ino!=d->external_inode)) {
+            set_werr(d,"Identidade do arquivo externo indisponivel");return 0;
+        }
         ssize_t k = pwrite(d->fd, buf + w, (size_t)(len - w), (off_t)(off + w));
         if (k <= 0) {
             char msg[192];
@@ -665,7 +691,11 @@ static void delete_files(const char *dir, const char *name)
 static void finish_stopped(dl_t *d, int stop)
 {
     if (stop == STOP_CANCEL) {
-        delete_files(d->dir, d->name);
+        if(d->external_file[0]) {
+            int fd=drive_queue_open((unsigned)drive_queue_index(d->dir),d->external_file,d->external_device,d->external_inode,1);
+            if(fd>=0){fsync(fd);close(fd);}
+            char meta[FS_PATH_MAX+300];part_path(d,meta,sizeof(meta),".part.json");unlink(meta);
+        } else delete_files(d->dir, d->name);
         record(d, 0);
         pthread_mutex_lock(&g_lock);
         d->used = 0;
@@ -781,7 +811,7 @@ static void run(dl_t *d)
     const char *why = NULL;
     pthread_mutex_lock(&g_lock);
     if (d->nseg > 0) {
-        if (!exists(part)) why = "the temporary file is gone";
+        if (!d->external_file[0] && !exists(part)) why = "the temporary file is gone";
         else if (!ranges) why = "the server cannot resume";
         else if (d->size != size) why = "the file size changed on the server";
         else if (d->etag[0] && info.etag[0] && strcmp(d->etag, info.etag)) why = "the file changed on the server (ETag)";
@@ -802,7 +832,9 @@ static void run(dl_t *d)
     else if (!restart) log_line("dl %d: resuming at %lld of %lld", d->id, d->done, d->size);
     notify_ps5(ui_text(UI_DL_STARTED), d->name);
 
-    long long free_b = fs_free_bytes(d->dir);
+    int external=drive_queue_index(d->dir);
+    long long free_b = d->external_file[0]?drive_queue_free((unsigned)external):fs_free_bytes(d->dir);
+    if(d->external_file[0] && free_b<0){fail(d,"HD indisponivel: nao foi possivel consultar o espaco pelo descritor",0);return;}
     if (size > 0 && free_b >= 0 && size - d->done + SPACE_MARGIN > free_b) {
         char need[32], have[32];
         gb(size - d->done, need, sizeof(need));
@@ -812,7 +844,8 @@ static void run(dl_t *d)
         return;
     }
 
-    d->fd = open(part, O_RDWR | O_CREAT | (restart ? O_TRUNC : 0), 0666);
+    d->fd = d->external_file[0] ? drive_queue_open((unsigned)external,d->external_file,d->external_device,d->external_inode,restart)
+                              : open(part, O_RDWR | O_CREAT | (restart ? O_TRUNC : 0), 0666);
     if (d->fd < 0) {
         snprintf(msg, sizeof(msg), "cannot create the file (%s)", strerror(errno));
         fail(d, msg, 0);
@@ -912,7 +945,11 @@ static void run(dl_t *d)
     log_line("dl %d: %lld bytes in %lld.%lld s, average %.2f MB/s, %d connection(s) at most, %d refused", d->id,
              d->done - done_at_start, secs10 / 10, secs10 % 10, avg / (1024.0 * 1024.0), accepted, refused);
     http_log_pools();
-    if (complete) fsync(d->fd);
+    int sync_error=0;
+    if ((complete || d->external_file[0]) && fsync(d->fd)!=0) {
+        snprintf(d->werr,sizeof(d->werr),"Sincronizacao do arquivo falhou (%s)",strerror(errno));
+        complete=0;sync_error=1;
+    }
     close(d->fd);
     d->fd = -1;
 
@@ -920,17 +957,21 @@ static void run(dl_t *d)
         finish_stopped(d, stop);
         return;
     }
+    if(sync_error) {
+        pthread_mutex_lock(&g_lock);d->nseg=0;d->done=0;pthread_mutex_unlock(&g_lock);
+        save_part(d);fail(d,d->werr,0);return;
+    }
     if (complete) {
         char final_path[FS_PATH_MAX + 300], json[FS_PATH_MAX + 300];
-        snprintf(final_path, sizeof(final_path), "%s/%s", d->dir, d->name);
-        if (exists(final_path)) {
+        part_path(d,final_path,sizeof(final_path),"");
+        if (!d->external_file[0] && exists(final_path)) {
             char old[256];
             snprintf(old, sizeof(old), "%s", d->name);
             pick_name(d, old);
             snprintf(final_path, sizeof(final_path), "%s/%s", d->dir, d->name);
         }
         part_path(d, json, sizeof(json), ".part.json");
-        if (rename(part, final_path) != 0) {
+        if (!d->external_file[0] && rename(part, final_path) != 0) {
             snprintf(msg, sizeof(msg), "the file is complete but could not be renamed (%s)", strerror(errno));
             fail(d, msg, 0);
             return;
@@ -1072,7 +1113,12 @@ int dl_add(const char *url, const char *dir, const char *name, int conns, int in
         snprintf(err, errn, "the link must start with http:// or https://");
         return 0;
     }
-    if (!fs_resolve(dir, resolved, sizeof(resolved)) || stat(resolved, &st) != 0 || !S_ISDIR(st.st_mode)) {
+    int external=drive_queue_index(dir);
+    if(external>=0 && !drive_queue_ready((unsigned)external)) {
+        snprintf(err,errn,"Verifique a escrita do HD em Configuracoes / Armazenamento antes de adicionar.");return 0;
+    }
+    if(external>=0)snprintf(resolved,sizeof(resolved),"%s",dir);
+    else if (!fs_resolve(dir, resolved, sizeof(resolved)) || stat(resolved, &st) != 0 || !S_ISDIR(st.st_mode)) {
         snprintf(err, errn, "the folder is outside the allowed drives");
         return 0;
     }
@@ -1098,7 +1144,12 @@ int dl_add(const char *url, const char *dir, const char *name, int conns, int in
         snprintf(err, errn, "the list is full");
         return 0;
     }
+    char object[128]="";uint64_t device=0,inode=0;
+    if(external>=0 && !drive_queue_claim((unsigned)external,object,sizeof(object),&device,&inode)) {
+        pthread_mutex_unlock(&g_lock);snprintf(err,errn,"Sem reservas livres nesta abertura (8 por HD). Reabra o app para preparar novos arquivos.");return 0;
+    }
     memset(d, 0, sizeof(*d));
+    snprintf(d->external_file,sizeof(d->external_file),"%s",object);d->external_device=device;d->external_inode=inode;
     d->used = 1;
     d->id = g_next_id++;
     snprintf(d->url, sizeof(d->url), "%s", url);
@@ -1113,6 +1164,9 @@ int dl_add(const char *url, const char *dir, const char *name, int conns, int in
     d->fd = -1;
     int id = d->id;
     g_dirty = 1;
+    if(external>=0 && !save_queue_locked()) {
+        d->used=0;pthread_mutex_unlock(&g_lock);snprintf(err,errn,"Falha ao preservar a fila interna; download externo nao iniciado.");return 0;
+    }
     pthread_mutex_unlock(&g_lock);
     if (name && name[0]) pick_name(d, name);
     http_url_for_log(url, where, sizeof(where));
@@ -1252,10 +1306,16 @@ int dl_remove(int id)
         del = 1;
         record(d, 0);
     }
+    if(del && d->external_file[0]) {
+        int fd=drive_queue_open((unsigned)drive_queue_index(dir),d->external_file,d->external_device,d->external_inode,1);
+        if(fd>=0){fsync(fd);close(fd);}
+        char meta[FS_PATH_MAX+300];part_path(d,meta,sizeof(meta),".part.json");unlink(meta);
+        del=0; /* cleanup performed while the row is still reserved */
+    }
     d->used = 0;
     g_dirty = 1;
     pthread_mutex_unlock(&g_lock);
-    if (del) delete_files(dir, name);
+    if(del)delete_files(dir,name);
     log_line("dl %d: removed from the list%s", id, del ? ", temporary files deleted" : "");
     return 1;
 }
@@ -1277,6 +1337,8 @@ void dl_state_json(jb_t *b)
         jb_str(b, host);
         jb_printf(b, ",\"dir\":");
         jb_str(b, d->dir);
+        jb_printf(b,",\"stored_path\":");char stored[FS_PATH_MAX+300];part_path(d,stored,sizeof(stored),"");jb_str(b,stored);
+        jb_printf(b,",\"external\":%s",d->external_file[0]?"true":"false");
         jb_printf(b,
                   ",\"state\":\"%s\",\"size\":%lld,\"done\":%lld,\"speed\":%.0f,\"avg\":%.0f,\"eta\":%lld,\"conns\":%d,"
                   "\"active\":%d,\"accepted\":%d,\"refused\":%d,\"ranges\":%s,\"insecure\":%s,\"cert_error\":%s,\"page_error\":%s,\"error\":",
@@ -1305,4 +1367,13 @@ int dl_busy_path(const char *path)
     }
     pthread_mutex_unlock(&g_lock);
     return busy;
+}
+
+int dl_external_read(int id,long long off,void *buf,size_t n,long long *total)
+{
+    pthread_mutex_lock(&g_lock);dl_t *d=find(id);int result=-1;
+    if(d && d->state==ST_DONE && d->external_file[0]) {
+        *total=d->done;result=drive_queue_read((unsigned)drive_queue_index(d->dir),d->external_file,d->external_device,d->external_inode,off,buf,n);
+    }
+    pthread_mutex_unlock(&g_lock);return result;
 }

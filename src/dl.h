@@ -50,5 +50,6 @@ int dl_is_active(void);
 
 /* 1 when a queued or running download writes inside path (or at it). */
 int dl_busy_path(const char *path);
+int dl_external_read(int id,long long off,void *buf,size_t n,long long *total);
 
 #endif /* DL_H */

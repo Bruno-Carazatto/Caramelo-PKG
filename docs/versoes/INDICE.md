@@ -4,6 +4,7 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b29](b29.md) | 0.1.28 | HD na fila normal |PS4:96MiB/hash, quatro conexões, pausa/retomada em uso e HTTPS interno/externo passaram. Publicação aprovada; reabertura externa ainda pendente. |
 | [b28](b28.md) | 0.1.27 | Escrita em uso e HTTP no HD |16MiB/hash e HTTPS interno passaram; publicação aprovada. Fila externa ainda pendente. |
 | [b27](b27.md) | 0.1.26 | Escrita inicial no HD validada | IO inicial completo passou no console; publicação aprovada. Execução/download externo pendentes. |
 | [b26](b26.md) | 0.1.25 | Bootstrap com caminhos absolutos | Pasta privada UID1; preparação UID0 recusada; downloads ausente. |

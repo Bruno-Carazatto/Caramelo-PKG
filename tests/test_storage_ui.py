@@ -20,6 +20,13 @@ with sync_playwright() as p:
         for bad in ['internal','../user/app','ext2']:
             assert not page.request.post('http://127.0.0.1:8130/api/storage/verify',data={'id':bad}).ok
         state={'test':'not_run','status':'available'}
+        host_roots=page.request.get('http://127.0.0.1:8130/api/fs/roots').json()['roots']
+        def destinations(route):
+            roots=list(host_roots)
+            if state.get('runtime',{}).get('write_test')=='passed':
+                roots.append({'path':'/mnt/ext0/ps4dm/downloads','free':1024**4,'total':2*1024**4,'managed':True,'available_slots':8})
+            route.fulfill(json={'roots':roots})
+        page.route('**/api/download-destinations',destinations)
         def volumes(route):
             route.fulfill(json={'external_downloads_enabled':False,'drives':[
                 {'id':'internal','name':'Armazenamento interno','path':'/data/ps4dm/downloads','status':'available','free':100*1024**3,'total':400*1024**3,'read_only':0},
@@ -62,6 +69,27 @@ with sync_playwright() as p:
         start=card.get_by_role('button',name='Baixar arquivo de teste no HD',exact=True)
         expect(start).to_be_disabled()
         state['runtime']['write_test']='passed'
+        page.once('dialog',lambda dialog:dialog.accept())
+        runtime_button.click()
+        expect(page.locator('#folder option')).to_have_count(2)
+        page.locator('#folder').select_option('/mnt/ext0/ps4dm/downloads',force=True)
+        expect(page.locator('#space-note')).to_contain_text('sem limite de 64 MiB')
+        expect(page.locator('#space-note')).to_contain_text('8 reservas')
+        page.get_by_role('button',name='Downloads',exact=True).click()
+        page.locator('#folder').select_option('/mnt/ext0/ps4dm/downloads')
+        normal=[]
+        def enqueue(route):
+            normal.append(route.request.post_data_json);route.fulfill(json={'ok':True,'id':99})
+        page.route('**/api/downloads',enqueue)
+        page.locator('#url').fill('http://127.0.0.1/arquivo-grande.pkg')
+        with page.expect_response('**/api/downloads'):
+            page.get_by_role('button',name='Iniciar download',exact=True).click()
+        assert normal==[{'url':'http://127.0.0.1/arquivo-grande.pkg','dir':'/mnt/ext0/ps4dm/downloads','connections':8,'insecure':False}],normal
+        expect(page.locator('#folder')).to_have_value('/mnt/ext0/ps4dm/downloads')
+        page.screenshot(path='build/screenshots/b29-fila-hd-mobile.png',full_page=True)
+        page.set_viewport_size({'width':1280,'height':900})
+        page.screenshot(path='build/screenshots/b29-fila-hd-desktop.png',full_page=True)
+        page.get_by_role('button',name='Configurações',exact=True).click()
         page.locator('#storage-refresh').click()
         expect(start).to_be_enabled()
         card.get_by_role('textbox',name='URL do download experimental para o HD').fill('http://127.0.0.1/test.bin')
@@ -72,9 +100,10 @@ with sync_playwright() as p:
             route.fulfill(json={'ok':True})
         page.route('**/api/storage/download-test',begin)
         page.once('dialog',lambda dialog:dialog.accept())
-        start.click()
+        with page.expect_response('**/api/storage/download-test'):
+            start.click()
         expect(start).to_be_disabled()
-        assert downloads==[{'id':'ext0','url':'http://127.0.0.1/test.bin'}]
+        assert downloads==[{'id':'ext0','url':'http://127.0.0.1/test.bin'}],downloads
         state['runtime'].update(download_state='done',bytes=4096,total=4096)
         page.locator('#storage-refresh').click()
         expect(card.get_by_role('link',name='Baixar copia para conferir integridade')).to_have_attribute('href','/api/storage/download-test/data?id=ext0')

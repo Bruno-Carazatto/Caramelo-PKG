@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "version": "0.1.28",
+  "build": 29,
+  "status": "local_candidate_not_console_validated_not_user_approved_not_published",
+  "official_commit": "19c4bace4c9657a0128b74074a3daa191ea97129",
+  "normal_queue_fixture": {
+    "bytes": 100663296,
+    "sha256": "5a310b10d915ba9166406006738169f7e56e1e6525cc8ee0a2e608f013c49d57",
+    "connections": 4,
+    "restart_resume": true,
+    "cancel": true,
+    "stale_inode_refused": true,
+    "namespace_replacement_isolated": true,
+    "exhaustion_preserves_completed": true
+  },
+  "source_helper_fixture": {
+    "bytes": 100663296,
+    "sha256": "ada123def57a634771848ec20c5847fb93bcb865daebca1c037fc5a414431e44",
+    "range_crosses_64MiB": true
+  },
+  "checks": {
+    "make_test": "passed",
+    "asan_ubsan": "passed_leak_detection_disabled",
+    "web_ui": "passed_external_volume_mocked",
+    "native_ui_host": "passed",
+    "pkg_structure": "passed"
+  },
+  "limits": {
+    "fresh_objects_per_drive_per_opening": 8,
+    "generated_physical_names": true,
+    "normal_queue_size_cap": null,
+    "power_loss_recovery_guaranteed": false
+  },
+  "pkg_sha256": "2c4dff8cc878a72ae3249cd2f817508deb3e546fdd39adca6ee475e9d5cd45b2"
+}

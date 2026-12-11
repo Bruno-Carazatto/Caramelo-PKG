@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "version": "0.1.28",
+  "build": 29,
+  "quote": "Codex, pode atualizar o nosso GitHub com esse avanço do b29! Depois vamos prosseguir para testar a retomada dos downloads no HD estendido após fechar e reabrir o aplicativo.",
+  "scope": "Publicacao do b29 e evidencias apresentadas; reabertura externa e ajustes posteriores ainda nao aprovados para publicar.",
+  "user_test": "Instalacao/abertura e relato do usuario; operacoes detalhadas via API discriminadas no relatorio, sem inventar reteste manual de todas as funcoes."
+}

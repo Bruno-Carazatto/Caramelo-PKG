@@ -197,7 +197,7 @@ body{font-size:16px}
 <div class="sectionhead"><h2>Fila de downloads</h2><span id="count" class="muted"></span></div><div id="queue"><p class="empty">Cole um link acima para começar.</p></div>
 </section>
 <section id="files-panel" class="work-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
-<section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p id="settings-version" class="muted"></p><div class="sectionhead"><h2>Armazenamento</h2><button id="storage-refresh">Atualizar armazenamento</button></div><p class="settings-note">Consulte o espaço e verifique uma pasta exclusiva do Caramelo no HD estendido. Esta etapa ainda não libera downloads para o HD.</p><div id="storage-list" role="region" aria-label="Volumes de armazenamento"><p class="muted">Abra esta tela para consultar os volumes.</p></div></section>
+<section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p id="settings-version" class="muted"></p><div class="sectionhead"><h2>Armazenamento</h2><button id="storage-refresh">Atualizar armazenamento</button></div><p class="settings-note">Consulte o espaço e verifique uma pasta exclusiva do Caramelo no HD estendido. Depois de verificar a escrita, escolha o HD como destino na fila de downloads.</p><div id="storage-list" role="region" aria-label="Volumes de armazenamento"><p class="muted">Abra esta tela para consultar os volumes.</p></div></section>
 <footer class="service-tools" id="service-tools" hidden><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
 </main>
 <div id="link-overlay" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="link-title">
@@ -208,6 +208,7 @@ body{font-size:16px}
 <script>
 (function () {
 'use strict';
+var storageLinks={};
 var folder = '', parent = '', polling = false, currentPanel = 'home', rootList = [], busy = false, pendingFiles = false;
 var labels = {queued:'Na fila',waiting:'Na fila',running:'Baixando',paused:'Pausado',done:'Concluído',failed:'Falhou',cancelled:'Cancelado',probing:'Verificando link'};
 function $(id) { return document.getElementById(id); }
@@ -242,7 +243,7 @@ function drawQueue(downloads) {
   if(d.state==='paused')control('Retomar','resume');
   if(d.state==='failed')control('Tentar novamente','retry');
   if(d.state!=='done') {var b=action(controls,'Cancelar',function(){if(window.confirm('Cancelar este download e excluir as partes já baixadas?'))return requestAction(d.id,'cancel');});b.setAttribute('data-key',d.id+'-cancel');}
-  row.appendChild(controls);$('queue').appendChild(row);
+  if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'){var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}row.appendChild(controls);$('queue').appendChild(row);
  });
  if(key){var buttons=$('queue').querySelectorAll('button');for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('data-key')===key)buttons[i].focus();}
 }
@@ -258,11 +259,11 @@ function poll() {
 function updateSpaceNote() {
  var chosen=$('folder').value, root=null;
  rootList.forEach(function(r){if(chosen===r.path || chosen.indexOf(r.path+'/')===0)root=r;});
- $('space-note').textContent=root&&root.free<0 ? (root.space_error==='permission_denied'?'O console não permitiu consultar o espaço.':'O espaço disponível não pôde ser consultado.')+' Confira o armazenamento nas configurações do PS4 antes de baixar.' : '';
+ $('space-note').textContent=root&&root.managed ? 'HD na fila normal, sem limite de 64 MiB. '+root.available_slots+' reservas livres nesta abertura. Nome físico gerado; arquivos preservados. Reabra o app para novas reservas.':root&&root.free<0 ? (root.space_error==='permission_denied'?'O console não permitiu consultar o espaço.':'O espaço disponível não pôde ser consultado.')+' Confira o armazenamento nas configurações do PS4 antes de baixar.' : '';
 }
 $('folder').onchange=updateSpaceNote;
 function loadRoots() {
- return api('GET','/api/fs/roots').then(function(s){rootList=s.roots || [];$('folder').textContent='';rootList.forEach(function(r){var o=node('option',r.path+' ('+(r.free>=0?bytes(r.free)+' livres':'espaço indisponível')+')');o.value=r.path;$('folder').appendChild(o);});if(!folder&&rootList.length)folder=rootList[0].path;updateSpaceNote();$('home-storage').textContent=rootList.length && rootList[0].free>=0 ? bytes(rootList[0].free)+' livres' : 'Espaço indisponível';if(!rootList.length)message('Nenhuma pasta disponível para gravação.',true);});
+ return api('GET','/api/download-destinations').then(function(s){var previous=$('folder').value;rootList=s.roots || [];$('folder').textContent='';rootList.forEach(function(r){var o=node('option',(r.managed?'HD estendido · ':'')+r.path+' ('+(r.free>=0?bytes(r.free)+' livres':'espaço indisponível')+')');o.value=r.path;$('folder').appendChild(o);});if(rootList.some(function(r){return r.path===previous;}))$('folder').value=previous;if(!folder&&rootList.length)folder=rootList[0].path;updateSpaceNote();$('home-storage').textContent=rootList.length && rootList[0].free>=0 ? bytes(rootList[0].free)+' livres' : 'Espaço indisponível';if(!rootList.length)message('Nenhuma pasta disponível para gravação.',true);});
 }
 function loadFiles(path) {
  if(path)folder=path;if(!folder)return Promise.resolve();
@@ -290,7 +291,7 @@ function loadStorage(){
   (s.drives||[]).forEach(function(d){
    var r=d.runtime||{};var row=node('article',undefined,'download');row.appendChild(node('h3',d.name));row.appendChild(node('small',d.path));
    var states={not_detected_at_start:'Não detectado ao abrir o aplicativo. Se conectou o HD depois, reabra o app.',diagnostic_only:'HD consultado por descritor preservado; escrita durante o uso ainda não validada.',available:'Volume detectado',not_connected:'Não conectado',permission_denied:'O console não permitiu consultar este volume.',mount_unverified:'A montagem do HD ainda não foi confirmada.',read_only:'Volume somente para leitura',unavailable:'Consulta indisponível'};
-   row.appendChild(node('p',r.ready?(r.write_test==='passed'?'Escrita em uso validada somente no arquivo experimental.':'Descritores prontos para testar escrita em uso.'):(states[d.status]||'Consulta indisponível')));
+   row.appendChild(node('p',r.ready?(r.write_test==='passed'?'Escrita em uso passou; HD disponivel na fila normal.':'Descritores prontos para testar escrita em uso.'):(states[d.status]||'Consulta indisponível')));
    if(d.startup_write_test==='passed') row.appendChild(node('p','Teste inicial na visão global: arquivo criado, lido e removido.'));
    else if(d.startup_write_test==='failed') row.appendChild(node('p','Teste ao abrir não concluiu: '+d.startup_test_stage+' (errno '+d.startup_test_errno+').'));
    row.appendChild(node('p','Livre: '+(d.free>=0?bytes(d.free):'Indisponível')+' / Total: '+(d.total>=0?bytes(d.total):'Indisponível')));
@@ -305,11 +306,11 @@ function loadStorage(){
      if(r.error)row.appendChild(node('p',r.error));
      row.appendChild(node('p',d.write_test==='passed'?'Escrita, leitura e limpeza do arquivo de teste passaram.':d.write_test==='failed'?'Verificação recusada em '+d.test_stage+' / errno '+d.test_errno:'A pasta de downloads ainda não foi verificada.','muted'));
     }
-    var b=action(row,r.ready?'Testar escrita em uso':'Verificar pasta do Caramelo',function(){if(!window.confirm(r.ready?'Gravar, sincronizar e reler um pequeno conteudo no descritor de teste do HD?':'Criar ou verificar a pasta ps4dm/downloads e testar um pequeno arquivo proprio?'))return;b.disabled=true;return api('POST','/api/storage/verify',{id:d.id}).then(function(){message(r.ready?'Escrita em uso no descritor de teste passou.':'A verificacao da pasta passou.');}).catch(fail).then(loadStorage);});
+    var b=action(row,r.ready?'Testar escrita em uso':'Verificar pasta do Caramelo',function(){if(!window.confirm(r.ready?'Gravar, sincronizar e reler um pequeno conteudo no descritor de teste do HD?':'Criar ou verificar a pasta ps4dm/downloads e testar um pequeno arquivo proprio?'))return;b.disabled=true;return api('POST','/api/storage/verify',{id:d.id}).then(function(){message(r.ready?'Escrita em uso no descritor de teste passou.':'A verificacao da pasta passou.');}).then(loadRoots).catch(fail).then(loadStorage);});
     b.disabled=!r.ready&&(d.status!=='available'||!!d.read_only);
     if(r.ready){
-     row.appendChild(node('p','Teste experimental: ate 64 MiB, uma conexao e um download por abertura. O arquivo fica no HD; o destino geral ainda nao esta liberado.','muted'));
-     var link=node('input');link.type='url';link.placeholder='URL do arquivo de teste';link.setAttribute('aria-label','URL do download experimental para o HD');row.appendChild(link);
+     row.appendChild(node('p','Teste experimental: ate 64 MiB, uma conexao e um download por abertura. O arquivo fica no HD. Para downloads maiores, use a fila normal apos verificar a escrita.','muted'));
+     var link=node('input');link.type='url';link.value=storageLinks[d.id]||'';link.oninput=function(){storageLinks[d.id]=link.value;};link.placeholder='URL do arquivo de teste';link.setAttribute('aria-label','URL do download experimental para o HD');row.appendChild(link);
      var start=action(row,'Baixar arquivo de teste no HD',function(){if(!window.confirm('Baixar o link para o arquivo experimental reservado no HD (ate 64 MiB)?'))return;start.disabled=true;return api('POST','/api/storage/download-test',{id:d.id,url:link.value.trim()}).then(function(){message('Teste iniciado. Use Atualizar para acompanhar.');}).catch(fail).then(loadStorage);});
      start.disabled=r.write_test!=='passed'||r.claimed;link.disabled=!!r.claimed;
      if(r.download_state==='done'){var copy=node('a','Baixar copia para conferir integridade');copy.href='/api/storage/download-test/data?id='+d.id;row.appendChild(copy);}
@@ -320,7 +321,7 @@ function loadStorage(){
  });
 }
 $('storage-refresh').onclick=function(){loadStorage().catch(fail);};
-$('download-form').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button[type=submit]');b.disabled=true;api('POST','/api/downloads',{url:$('url').value.trim(),dir:$('folder').value,connections:parseInt($('conns').value,10),insecure:false}).then(function(){$('url').value='';message('Download adicionado à fila.');return poll();}).catch(fail).then(function(){b.disabled=false;});};
+$('download-form').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button[type=submit]');b.disabled=true;api('POST','/api/downloads',{url:$('url').value.trim(),dir:$('folder').value,connections:parseInt($('conns').value,10),insecure:false}).then(function(){$('url').value='';message('Download adicionado à fila.');return loadRoots().then(poll);}).catch(fail).then(function(){b.disabled=false;});};
 $('up').onclick=function(){if(parent)loadFiles(parent).catch(fail);};$('refresh').onclick=function(){loadFiles().catch(fail);};
 $('mkdir').onclick=function(){var name=window.prompt('Nome da nova pasta:');if(name)api('POST','/api/fs/mkdir',{path:folder+'/'+name}).then(function(){return loadFiles();}).catch(fail);};
 $('use-folder').onclick=function(){var options=$('folder').options,found=false;for(var i=0;i<options.length;i++)if(options[i].value===folder)found=true;if(!found){var o=node('option',folder);o.value=folder;$('folder').appendChild(o);}$('folder').value=folder;updateSpaceNote();panel('downloads');message('Pasta de destino selecionada.');};

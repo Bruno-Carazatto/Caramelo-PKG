@@ -84,6 +84,7 @@ test: host $(GEN)/native_assets.h
 
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -o $(BUILD)/test_drive_runtime_server
 	python3 tests/test_drive_runtime_api.py
+	python3 tests/test_drive_queue_api.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

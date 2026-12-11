@@ -1,0 +1,18 @@
+{
+  "roots": [
+    {
+      "path": "/data/ps4dm/downloads",
+      "free": 387762282496,
+      "total": 444006027264,
+      "space_error": null
+    },
+    {
+      "path": "/mnt/ext0/ps4dm/downloads",
+      "free": 307765682176,
+      "total": -1,
+      "managed": true,
+      "available_slots": 5,
+      "max_bytes": null
+    }
+  ]
+}

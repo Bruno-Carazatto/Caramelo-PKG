@@ -17,6 +17,8 @@
 #define PANEL 0x101116u
 static uint32_t *fb;
 static int page, content, selected, modal, key, selected_dl;
+static char download_root[FS_PATH_MAX];
+static int destination_selected;
 static char root[FS_PATH_MAX], directory[FS_PATH_MAX], address[128], input[HTTP_URL_MAX], notice[256];
 static char dl_state[24], chosen_path[FS_PATH_MAX];
 static catalog_entry_t chosen;
@@ -166,6 +168,7 @@ int native_ui_init(const char *path, const char *url)
     data = (const unsigned char *)NATIVE_ASSETS;
     page = content = selected = modal = key = 0;
     snprintf(root, sizeof(root), "%s", path);
+    snprintf(download_root,sizeof(download_root),"%s",path);destination_selected=0;
     snprintf(directory, sizeof(directory), "%s", path);
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
@@ -253,6 +256,15 @@ void native_ui_input(uint32_t b)
     }
     if (modal == 2)
     {
+        if(b & (UI_LEFT|UI_RIGHT)) {
+            for(int tries=0;tries<3;tries++) {
+                destination_selected=(destination_selected+((b&UI_LEFT)?2:1))%3;
+                if(!destination_selected){snprintf(download_root,sizeof(download_root),"%s",root);break;}
+                if(drive_queue_ready((unsigned)destination_selected-1)) {
+                    snprintf(download_root,sizeof(download_root),"/mnt/ext%d/ps4dm/downloads",destination_selected-1);break;
+                }
+            }
+        }
         if (b & UI_CIRCLE)
         {
             modal = 0;
@@ -261,7 +273,7 @@ void native_ui_input(uint32_t b)
         if (b & UI_CROSS)
         {
             char err[192] = "";
-            int id = dl_add(chosen.url, root, "", 8, 0, NULL, err, sizeof(err));
+            int id = dl_add(chosen.url, download_root, "", 8, 0, NULL, err, sizeof(err));
             if (id)
             {
                 modal = 0;
@@ -627,7 +639,7 @@ static void storage_screen(void)
         }
     }
     text(225, 820, 23, WHITE, "X verifica pasta própria / Quadrado atualiza / O volta", 1420);
-    text(225, 862, 20, MUTED, "Download experimental pela página web; destino geral do HD ainda em validação.", 1420);
+    text(225, 862, 20, MUTED, "Após verificar, escolha o HD na confirmação do download (esquerda/direita).", 1420);
 }
 void native_ui_draw(uint32_t *pixels)
 {
@@ -692,8 +704,15 @@ void native_ui_draw(uint32_t *pixels)
         {
             text(225, 210, 44, WHITE, "Confirmar download", 1400);
             text(225, 325, 32, WHITE, chosen.name, 1400);
-            text(225, 405, 22, MUTED, root, 1400);
+            text(225, 405, 22, MUTED, download_root, 1400);
+            text(225,450,21,FOCUS,"Esquerda/direita: destino verificado / X: baixar",1400);
             text(225, 490, 26, MUTED, "8 conexões / Verificação de certificado HTTPS ativada", 1400);
+            int external=drive_queue_index(download_root);
+            if(external>=0) {
+                char slots_text[160];snprintf(slots_text,sizeof(slots_text),"HD: %d reservas livres nesta abertura / sem limite de 64 MiB",drive_queue_available((unsigned)external));
+                text(225,550,23,FOCUS,slots_text,1400);
+                text(225,590,21,MUTED,"Nome fisico gerado automaticamente; o nome do link fica na fila.",1400);
+            }
             button(225, 665, 450, "X   Iniciar download", 1);
             text(225, 780, 26, MUTED, "O   Cancelar", 1400);
         }

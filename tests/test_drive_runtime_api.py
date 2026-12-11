@@ -41,12 +41,14 @@ try:
             else:raise AssertionError('host API did not start')
             assert len(request(base,'/api/fs/roots')['roots'])==1
             assert state['external_downloads_enabled'] is False
+            assert len(request(base,'/api/download-destinations')['roots'])==1
             assert state['drives'][1]['runtime']['ready']
             request(base,'/api/storage/download-test/data?id=ext0',code=409)
             url=f'http://127.0.0.1:{source.server_port}/payload.bin'
             request(base,'/api/storage/download-test',{'id':'ext0','url':url},code=409)
             moved=temp/'external-pinned';external.rename(moved);external.mkdir()
             assert request(base,'/api/storage/verify',{'id':'ext0'})['ok']
+            assert len(request(base,'/api/download-destinations')['roots'])==2
             assert request(base,'/api/storage/download-test',{'id':'ext0','url':url})['ok']
             for _ in range(300):
                 runtime=request(base,'/api/storage')['drives'][1]['runtime']
@@ -56,10 +58,12 @@ try:
             copy=request(base,'/api/storage/download-test/data?id=ext0',binary=True)
             assert len(copy)==len(DATA) and hashlib.sha256(copy).digest()==hashlib.sha256(DATA).digest()
             assert request(base,'/api/storage/verify',{'id':'ext0'})['ok']
+            assert len(request(base,'/api/download-destinations')['roots'])==2
             assert request(base,'/api/storage/download-test/data?id=ext0',binary=True)==copy
             request(base,'/api/storage/download-test',{'id':'ext0','url':url},code=409)
             assert not list(external.iterdir())
-            files=list(moved.glob('*.bin'));assert len(files)==1 and files[0].read_bytes()==DATA
+            files=list(moved.glob('caramelo-download-runtime-*.bin'));assert len(files)==1 and files[0].read_bytes()==DATA
+            assert len(list(moved.glob('caramelo-queue-*.bin')))==8
             assert len(request(base,'/api/fs/roots')['roots'])==1
             request(base,'/api/exit',{});assert proc.wait(timeout=10)==0
         finally:

@@ -20,3 +20,6 @@ B24–b27 incorporados na publicação autorizada em11/12/2026. B27 confirma som
 
 
 Evidências b28 incorporadas na publicação autorizada em11/12/2026, com rede/caminhos sanitizados. Incluem prova de SHA256 do HTTP externo16MiB e controle HTTPS interno. Cópias binárias/arquivos de origem de teste não foram publicadas. Limites do backend experimental preservados no registro de versão.
+
+
+B29: evidências físicas coletadas em11/12/2026, incluídas nesta atualização b29 autorizada em11/12/2026. Resumo em ps4-b29-resumo-testes.json. Rede e caminhos sanitizados, fila selecionada somente tarefas10–13; originais em rascunhos-locais/b29/confirmacao-console. Nenhum arquivo binário de teste foi incorporado.

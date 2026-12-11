@@ -4,6 +4,12 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.28 b29 — HD na fila normal aprovado
+
+- HD privado como destino da fila normal sem teto64MiB, por descritores reservados; oito novas tarefas por HD por abertura e nomes físicos gerados.
+- PS4:96MiB/quatro conexões/hash, pausa/retomada na mesma abertura, HTTPS externo e interno/hash e preservação do concluído passaram.
+- Retomada externa após reabrir e testes manuais detalhados pendentes. Publicação b29 autorizada em11/12/2026; próxima etapa é o teste físico de reabertura externa. [Evidência e limites](docs/versoes/b29.md).
+
 ## 0.1.27 b28 — escrita em uso e download no HD aprovados
 
 - Descritores reservados no bootstrap permitem IO em execução sem trocar contexto de credenciais/cwd/root.

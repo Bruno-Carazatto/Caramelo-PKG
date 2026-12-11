@@ -37,7 +37,8 @@ try:
             result = subprocess.run([os.environ.get('PS4DM_RUNTIME_BINARY', str(ROOT/'build/host/test_drive_runtime')), str(parent), f'http://127.0.0.1:{server.server_port}{endpoint}', str(len(PAYLOAD)), mode], capture_output=True, text=True, timeout=30)
             assert result.returncode == 0, (endpoint,mode,result.stdout,result.stderr)
             actual = Path(str(parent)+'.moved') if mode=='move' else parent
-            files = list(actual.glob('*.bin')); assert len(files)==1, files
+            files = list(actual.glob('caramelo-download-runtime-*.bin')); assert len(files)==1, files
+            reservations=list(actual.glob('caramelo-queue-*.bin')); assert len(reservations)==8 and all(f.stat().st_size==0 for f in reservations)
             if mode in ('ok','move'):
                 assert hashlib.sha256(files[0].read_bytes()).digest()==hashlib.sha256(PAYLOAD).digest()
             if mode=='move': assert list(parent.iterdir())==[]

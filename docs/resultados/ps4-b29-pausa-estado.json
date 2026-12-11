@@ -1,0 +1,23 @@
+{
+  "id": 11,
+  "name": "caramelo-b29-pausa-96MiB.bin",
+  "host": "192.0.2.9:8131",
+  "dir": "/mnt/ext0/ps4dm/downloads",
+  "stored_path": "/mnt/ext0/ps4dm/downloads/caramelo-queue-102-1337-4.bin",
+  "external": true,
+  "state": "paused",
+  "size": 100663296,
+  "done": 4718592,
+  "speed": 0,
+  "avg": 3020866,
+  "eta": -1,
+  "conns": 4,
+  "active": 0,
+  "accepted": 4,
+  "refused": 0,
+  "ranges": true,
+  "insecure": false,
+  "cert_error": false,
+  "page_error": false,
+  "error": ""
+}

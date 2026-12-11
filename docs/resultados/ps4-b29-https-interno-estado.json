@@ -1,0 +1,23 @@
+{
+  "id": 13,
+  "name": "caramelo-b29-https-interno-LICENSE.txt",
+  "host": "raw.githubusercontent.com",
+  "dir": "/data/ps4dm/downloads",
+  "stored_path": "/data/ps4dm/downloads/caramelo-b29-https-interno-LICENSE.txt",
+  "external": false,
+  "state": "done",
+  "size": 35149,
+  "done": 35149,
+  "speed": 0,
+  "avg": 106512,
+  "eta": -1,
+  "conns": 1,
+  "active": 0,
+  "accepted": 1,
+  "refused": 0,
+  "ranges": true,
+  "insecure": false,
+  "cert_error": false,
+  "page_error": false,
+  "error": ""
+}
