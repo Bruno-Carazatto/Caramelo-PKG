@@ -1,4 +1,5 @@
 #include "drive_boot.h"
+#include "drive_runtime.h"
 #include <string.h>
 
 static drive_boot_result_t results[2];
@@ -162,6 +163,9 @@ done:
         if(check>=0)close(check);
     }
     if(file>=0 && close(file)!=0){ok=0;error=errno;stage="close";}
+#ifdef PS4DM_ORBIS
+    if(!provisioning && ok && scope_valid(&s))drive_runtime_prepare(index,s.downloads_path,s.downloads,s.device);
+#endif
     if(s.downloads>=0)close(s.downloads);
     if(s.app>=0)close(s.app);
     if(s.root>=0)close(s.root);

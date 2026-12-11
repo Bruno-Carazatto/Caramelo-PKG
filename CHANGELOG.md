@@ -4,6 +4,13 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.27 b28 — escrita em uso e download no HD aprovados
+
+- Descritores reservados no bootstrap permitem IO em execução sem trocar contexto de credenciais/cwd/root.
+- HTTP externo16MiB com SHA-256 correto, arquivo preservado ao repetir prova e HTTPS interno estrito/hash confirmados no PS4.
+- Backend experimental:64MiB, uma conexão e uma tarefa por abertura; arquivo reservado, sem fila/retomada externa.
+- Usuário aprovou publicação em11/12/2026 e pediu prosseguir à fila normal. [Resultado e limites](docs/versoes/b28.md).
+
 ## 0.1.26 b27 — escrita inicial no HD aprovada
 
 - Separa preparação do contêiner e criação da subpasta pelo proprietário UID1; preserva privacidade0700 sem reabrir como UID0.

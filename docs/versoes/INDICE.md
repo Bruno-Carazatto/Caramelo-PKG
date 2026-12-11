@@ -4,6 +4,7 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b28](b28.md) | 0.1.27 | Escrita em uso e HTTP no HD |16MiB/hash e HTTPS interno passaram; publicação aprovada. Fila externa ainda pendente. |
 | [b27](b27.md) | 0.1.26 | Escrita inicial no HD validada | IO inicial completo passou no console; publicação aprovada. Execução/download externo pendentes. |
 | [b26](b26.md) | 0.1.25 | Bootstrap com caminhos absolutos | Pasta privada UID1; preparação UID0 recusada; downloads ausente. |
 | [b25](b25.md) | 0.1.24 | Teste por mudança temporária de diretório | Falhou em save_cwd/errno22 antes de criar arquivo. |

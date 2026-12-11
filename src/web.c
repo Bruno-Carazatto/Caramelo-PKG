@@ -113,6 +113,21 @@ static int query_get(const char *query, const char *key, char *out, size_t cap)
     return 0;
 }
 
+static void send_runtime_data(int fd,const char *query)
+{
+    char id[16]="";query_get(query,"id",id,sizeof(id));
+    int index=!strcmp(id,"ext0")?0:!strcmp(id,"ext1")?1:-1;
+    drive_runtime_info_t info;
+    if(index<0){respond_result(fd,0,"HD invalido.");return;}
+    drive_runtime_get((unsigned)index,&info);
+    if(!info.ready || info.busy || strcmp(info.state,"done")){respond_result(fd,0,"Download de teste nao concluido.");return;}
+    char header[512];const char *name=strrchr(info.file,'/');name=name?name+1:"caramelo-teste.bin";
+    int n=snprintf(header,sizeof(header),"HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nContent-Length: %lld\r\nContent-Disposition: attachment; filename=\"%s\"\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",info.bytes,name);
+    write_all(fd,header,(size_t)n);
+    unsigned char buffer[65536];long long offset=0;
+    while(offset<info.bytes){int got=drive_runtime_read((unsigned)index,offset,buffer,sizeof(buffer));if(got<=0)break;write_all(fd,buffer,(size_t)got);offset+=got;}
+}
+
 #define PHONE_MS 6000
 
 static void send_state(int fd, const char *head)
@@ -426,6 +441,14 @@ static void handle(int fd)
         char id[16]="", err[192]="";
         int ok=json_str(body,"id",id,sizeof(id)) && drives_verify(id,err,sizeof(err));
         respond_result(fd,ok,err[0]?err:"Escolha ext0 ou ext1.");
+    } else if (!strcmp(target,"/api/storage/download-test") && !strcmp(method,"POST")) {
+        char id[16]="",url[HTTP_URL_MAX]="",error[192]="";
+        int parsed=json_str(body,"id",id,sizeof(id)) && json_str(body,"url",url,sizeof(url));
+        int index=!strcmp(id,"ext0")?0:!strcmp(id,"ext1")?1:-1;
+        int ok=parsed && index>=0 && drive_runtime_start((unsigned)index,url,error,sizeof(error));
+        respond_result(fd,ok,error[0]?error:"Informe HD e URL validos.");
+    } else if (!strcmp(target,"/api/storage/download-test/data") && !strcmp(method,"GET")) {
+        send_runtime_data(fd,query);
     } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "GET")) {
         jb_t b; jb_init(&b); catalog_json(&b); respond_json(fd,200,&b); jb_free(&b);
     } else if (!strcmp(target, "/api/catalog") && !strcmp(method, "POST")) {

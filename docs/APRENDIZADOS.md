@@ -47,3 +47,8 @@ Um descritor retido pode consultar contadores sem demonstrar conexão atual apó
 ## Bootstrap absoluto e proprietário b24–b27
 
 Erro em open ponto interrompeu a tentativa de salvar cwd antes de qualquer IO externo. Não presumir suporte de caminho relativo a partir de absoluto. UID0 concedido e UID1 do aplicativo não são intercambiáveis no filesystem do console: a pasta privada deve ser continuada por seu proprietário. B27 confirmou IO com IDs originais/visão global temporária e restauração anterior ao contexto de execução. Esse resultado não valida escrita concorrente com workers, download ou TLS de rede.
+
+
+## Descritor reservado em execução b28
+
+O arquivo aberto com IDs originais/visão global pode permanecer acessível pelo descritor após restaurar o perfil funcional. HTTP externo16MiB/hash e HTTPS interno passaram. Isso não prova que abrir novos nomes externos em execução funcione: o b28 usa um arquivo reservado por abertura. Integrar fila normal exige múltiplos destinos persistentes, espaço e retomada, mantendo isolamento e sem troca global de contexto com workers ativos.

@@ -23,7 +23,7 @@ with sync_playwright() as p:
         def volumes(route):
             route.fulfill(json={'external_downloads_enabled':False,'drives':[
                 {'id':'internal','name':'Armazenamento interno','path':'/data/ps4dm/downloads','status':'available','free':100*1024**3,'total':400*1024**3,'read_only':0},
-                {'id':'ext0','name':'HD estendido 1','path':'/mnt/ext0','status':state['status'],'free':1024**4 if state['status']=='available' else -1,'total':2*1024**4 if state['status']=='available' else -1,'read_only':0,'write_test':state['test']},
+                {'id':'ext0','name':'HD estendido 1','path':'/mnt/ext0','status':state['status'],'free':1024**4 if state['status']=='available' else -1,'total':2*1024**4 if state['status']=='available' else -1,'read_only':0,'write_test':state['test'],'runtime':state.get('runtime',{})},
                 {'id':'ext1','name':'HD estendido 2','path':'/mnt/ext1','status':'not_connected','free':-1,'total':-1,'read_only':-1,'write_test':'not_run'}]})
         page.route('**/api/storage',volumes)
         calls=[]
@@ -54,6 +54,31 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':390,'height':844})
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         page.screenshot(path='build/screenshots/armazenamento-web-mobile.png',full_page=True)
+        state['status']='diagnostic_only'
+        state['runtime']={'ready':True,'write_test':'not_passed','claimed':False,'download_state':'idle','bytes':0,'total':-1,'file':'/mnt/ext0/ps4dm/downloads/caramelo-test.bin'}
+        page.locator('#storage-refresh').click()
+        runtime_button=card.get_by_role('button',name='Testar escrita em uso',exact=True)
+        expect(runtime_button).to_be_enabled()
+        start=card.get_by_role('button',name='Baixar arquivo de teste no HD',exact=True)
+        expect(start).to_be_disabled()
+        state['runtime']['write_test']='passed'
+        page.locator('#storage-refresh').click()
+        expect(start).to_be_enabled()
+        card.get_by_role('textbox',name='URL do download experimental para o HD').fill('http://127.0.0.1/test.bin')
+        downloads=[]
+        def begin(route):
+            downloads.append(route.request.post_data_json)
+            state['runtime'].update(claimed=True,download_state='running',bytes=1024)
+            route.fulfill(json={'ok':True})
+        page.route('**/api/storage/download-test',begin)
+        page.once('dialog',lambda dialog:dialog.accept())
+        start.click()
+        expect(start).to_be_disabled()
+        assert downloads==[{'id':'ext0','url':'http://127.0.0.1/test.bin'}]
+        state['runtime'].update(download_state='done',bytes=4096,total=4096)
+        page.locator('#storage-refresh').click()
+        expect(card.get_by_role('link',name='Baixar copia para conferir integridade')).to_have_attribute('href','/api/storage/download-test/data?id=ext0')
+        assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
         assert errors==[],errors
         print('test_storage_ui: real read-only API, external roots fenced, invalid IDs, explicit verification, simulated HD/capacity/errors and mobile layout passed')
     finally:

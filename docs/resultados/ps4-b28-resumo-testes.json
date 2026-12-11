@@ -1,0 +1,16 @@
+{
+  "version": "0.1.27",
+  "build": 28,
+  "runtime_write_passed": true,
+  "external_file": "/mnt/ext0/ps4dm/downloads/caramelo-download-runtime-96-2.bin",
+  "external_device": 229,
+  "download_bytes": 16777216,
+  "download_sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+  "source_hash_matches": true,
+  "completed_file_preserved_after_probe": true,
+  "internal_https_bytes": 35149,
+  "internal_https_hash_matches": true,
+  "https_insecure": false,
+  "server_stopped": true,
+  "published": false
+}

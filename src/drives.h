@@ -2,6 +2,7 @@
 #define DRIVES_H
 #include "fs.h"
 #include "drive_boot.h"
+#include "drive_runtime.h"
 #include "json.h"
 #include <stdint.h>
 #define DRIVES_COUNT 3
@@ -15,6 +16,7 @@ typedef struct
     long long free, total;
     uint64_t device, inode;
     drive_boot_result_t boot;
+    drive_runtime_info_t runtime;
 } drive_info_t;
 
 /* Fixed internal root and /mnt/ext0,/mnt/ext1. Does not create anything. */

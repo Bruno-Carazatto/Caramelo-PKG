@@ -198,7 +198,7 @@ void native_ui_input(uint32_t b)
             char error[192] = "";
             int ok = drives_verify(drive_list[drive_selected].id, error, sizeof(error));
             snprintf(notice, sizeof(notice), "%s",
-                     ok ? "Pasta verificada: escrita, leitura e limpeza passaram." : error);
+                     ok ? (drive_list[drive_selected].runtime.ready ? "Escrita e leitura no descritor de teste passaram." : "Pasta verificada: escrita, leitura e limpeza passaram.") : error);
             refresh_drives();
         }
         return;
@@ -604,6 +604,7 @@ static void storage_screen(void)
                             : !strcmp(d->status, "mount_unverified")  ? "Montagem não confirmada"
                             : !strcmp(d->status, "read_only")         ? "Somente leitura"
                                                                       : "Consulta indisponível";
+        if(d->runtime.ready)state=d->runtime.verified?"Escrita em uso passou no arquivo de teste":"Descritor reservado; X testa escrita em uso";
         if (d->stage[0])
             snprintf(line, sizeof(line), "%s / %s / errno %d", state, d->stage, d->error);
         else
@@ -619,11 +620,14 @@ static void storage_screen(void)
             if (d->boot.attempted)
                 snprintf(line,sizeof(line),"Teste inicial/global: %s / %s / errno %d / Em uso: nao validado",
                          d->boot.passed?"passou":"falhou",d->boot.stage,d->boot.error);
+            if(d->runtime.ready)
+                snprintf(line,sizeof(line),"Inicial: %s / Em uso: %s / Download teste: %s / %lld bytes",
+                         d->boot.passed?"passou":"pendente",d->runtime.verified?"passou":"pendente",d->runtime.state,d->runtime.bytes);
             text(240, y + 123, 19, MUTED, line, 1400);
         }
     }
     text(225, 820, 23, WHITE, "X verifica pasta própria / Quadrado atualiza / O volta", 1420);
-    text(225, 862, 20, MUTED, "Downloads para o HD serão liberados após esta verificação no console.", 1420);
+    text(225, 862, 20, MUTED, "Download experimental pela página web; destino geral do HD ainda em validação.", 1420);
 }
 void native_ui_draw(uint32_t *pixels)
 {

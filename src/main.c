@@ -1,5 +1,6 @@
 #include "dl.h"
 #include "drives.h"
+#include "drive_runtime.h"
 #include "catalog.h"
 #include "native_display.h"
 #include "fs.h"
@@ -108,6 +109,7 @@ int main(void)
     int storage_ok = storage_prepare(roots[0], state);
     if (storage_ok<0) {
         notify_ps5("Caramelo PKG: falha no contexto de inicializacao; aplicativo encerrado");
+        drive_runtime_stop();
         permissions_stop();log_close();return 1;
     }
     if (!storage_ok)
@@ -123,6 +125,7 @@ int main(void)
     history_init(state);
     if (!dl_init(state)) {
         notify_ps5("PS4 Download Manager: falha ao iniciar downloads. Consulte o log");
+        drive_runtime_stop();
         permissions_stop();
         log_close();
         return 1;
@@ -130,6 +133,7 @@ int main(void)
     if (!web_init(PSDM_PORT, log_path)) {
         dl_stop();
         notify_ps5("PS4 Download Manager: porta 8130 indisponivel");
+        drive_runtime_stop();
         permissions_stop();
         log_close();
         return 1;
@@ -162,6 +166,7 @@ int main(void)
     web_cleanup();
     dl_stop();
     fs_stop();
+    drive_runtime_stop();
     permissions_stop();
     log_line("main: queue saved, stopped");
     log_close();

@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual é o **Caramelo PKG 0.1.26 b27**, com navegação nativa e teste de escrita inicial no HD estendido confirmados no PS4. Publicação autorizada pelo usuário em11 de dezembro de2026. **Escrita durante uso e downloads externos continuam pendentes.** Ambiente: PS4 12.52 com Hen Loader LP v1.0 / GoldHEN 2.4b18.7; imagem pixelada conhecida, polimento adiado.
+A versão atual é o **Caramelo PKG 0.1.27 b28**, com navegação nativa, escrita em uso por descritor reservado e download experimental no HD de16MiB validado por SHA-256. Publicação autorizada em11/12/2026. O backend externo ainda tem limite64MiB, uma conexão e uma tarefa por abertura; **o HD ainda não é destino da fila normal**. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual é o **Caramelo PKG 0.1.26 b27**, com navegação nativa e teste
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b27](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b28](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -30,9 +30,9 @@ A partir do b19, o aplicativo desenha a interface na própria TV e lê o DualSho
 
 A navegação física do b19 foi confirmada pelo usuário. Os testes nativos de teclado, início de download e pausa/retomada passaram no computador com adaptadores simulados; não há confirmação de reteste completo dessas operações no console após a integração gráfica. A lista de arquivos baixados não equivale a uma lista de PKGs instalados.
 
-O b27 criou, gravou, sincronizou, leu/comparou e removeu um arquivo exclusivo no HD durante a inicialização. Usou IDs originais com visão global temporária e restaurou o contexto antes da seleção do perfil de execução. O perfil1 e a enumeração de168CAs passaram depois. Isso não é confirmação de novo download HTTPS nem de escrita durante uso.
+O b28 mantém descritores preparados no HD antes de restaurar o contexto do aplicativo. Testes no console confirmaram escrita em uso, HTTP externo16MiB com hash, preservação do arquivo ao repetir a prova e HTTPS interno estrito com hash. O teste usa arquivo reservado .bin e não oferece diretório externo genérico, retomada ou fila externa persistente.
 
-**Próxima etapa:** escrita com o aplicativo em execução e download real no HD, mantendo o contexto funcional interno/TLS. Aberturas relativas continuam recusadas nos testes; o contêiner privado e sua subpasta são preparados pelo proprietário em fases distintas. O HD ausente é indicado como não detectado ao abrir. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado, limites e aprovação b27](docs/versoes/b27.md).
+**Próxima etapa:** integrar o HD à fila normal, com destinos persistentes, integridade, controle de espaço e sem o teto experimental64MiB. Alterações dessa próxima etapa permanecem locais até novo teste/aprovação. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado e limites b28](docs/versoes/b28.md).
 
 ## Regra de publicação
 

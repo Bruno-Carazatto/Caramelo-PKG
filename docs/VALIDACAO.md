@@ -349,3 +349,8 @@ O usuário confirmou HD 1/capacidade e a mensagem de escrita ainda não validada
 ## B24–b27 e aprovação em11/12/2026
 
 O [b24](versoes/b24.md) distinguiu HD ausente e absoluto/relativo; [b25](versoes/b25.md) falhou em save_cwd22; [b26](versoes/b26.md) não continuou a criação após transferir o contêiner privado ao UID1. No [b27](versoes/b27.md), o proprietário criou downloads e completou o arquivo de teste com leitura/comparação e limpeza, seguido de restauração e perfil1/168CAs. Usuário autorizou publicação do avanço e solicitou prosseguir com escrita em execução e download real. Essa etapa futura não é considerada validada pelo bootstrap.
+
+
+## B28: HTTP externo e controle HTTPS interno —11/12/2026
+
+O usuário instalou/acionou a prova e autorizou os testes. O agente repetiu escrita em uso, transferiu16MiB para o arquivo reservado no HD e comparou a cópia exportada ao manifesto: SHA-256 idêntico. Repetir a prova não alterou o concluído. Controle HTTPS interno35149 bytes, insecure=false, concluiu e teve hash conferido por FTP. Servidor de origem encerrado. Depois o usuário aprovou a atualização b28 e solicitou fila normal sem teto experimental. Não registrar essa próxima etapa como validada. [Registro](versoes/b28.md).

@@ -216,7 +216,10 @@ int drives_get(int i, drive_info_t *out)
     if (i < 0 || i >= DRIVES_COUNT)
         return 0;
     int fd = inspect(i, out);
-    if (i > 0) drive_boot_get((unsigned)i-1,&out->boot);
+    if (i > 0) {
+        drive_boot_get((unsigned)i-1,&out->boot);
+        drive_runtime_get((unsigned)i-1,&out->runtime);
+    }
     if (fd >= 0)
         close(fd);
     pthread_mutex_lock(&test_lock);
@@ -249,6 +252,7 @@ void drives_json(jb_t *b)
         jb_str(b, d.name);
         jb_printf(b, ",\"path\":");
         jb_str(b, d.path);
+        if(i>0){jb_printf(b,",\"runtime\":");drive_runtime_json((unsigned)i-1,b);}
         jb_printf(b, ",\"startup_write_test\":");
         jb_str(b,!d.boot.attempted?"not_run":d.boot.passed?"passed":"failed");
         jb_printf(b, ",\"startup_test_stage\":");
@@ -326,6 +330,9 @@ int drives_verify(const char *id, char *error, size_t capacity)
         snprintf(error, capacity, "Escolha ext0 ou ext1.");
         return 0;
     }
+    drive_runtime_info_t runtime;
+    drive_runtime_get((unsigned)i-1,&runtime);
+    if(runtime.ready)return drive_runtime_verify((unsigned)i-1,error,capacity);
     pthread_mutex_lock(&test_lock);
     drive_info_t d;
     int rootfd = inspect(i, &d), appfd = -1, downloadfd = -1, file = -1, created = 0, ok = 0, code = 0;

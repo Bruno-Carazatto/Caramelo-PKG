@@ -1,0 +1,7 @@
+{
+  "bytes_esperados": 16777216,
+  "bytes_recebidos": 16777216,
+  "sha256_esperado": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+  "sha256_recebido": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+  "integridade_confirmada": true
+}

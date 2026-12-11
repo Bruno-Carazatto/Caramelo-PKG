@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c
+CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -62,15 +62,15 @@ test: host $(GEN)/native_assets.h
 
 	$(CC_HOST) $(HOST_FLAGS) src/catalog.c src/json.c src/http.c src/log.c tests/test_catalog.c -pthread -o $(BUILD)/test_catalog
 	$(BUILD)/test_catalog
-	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/drives.c src/drive_boot.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -o $(BUILD)/test_native_ui
+	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/drives.c src/drive_boot.c src/drive_runtime.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -o $(BUILD)/test_native_ui
 	$(BUILD)/test_native_ui
 	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_NATIVE_DISPLAY src/native_display.c src/json.c tests/test_native_display.c -pthread -o $(BUILD)/test_native_display
 	$(BUILD)/test_native_display
 
-	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVES src/drives.c src/drive_boot.c src/path.c src/json.c src/util.c src/log.c tests/test_drives.c -pthread -o $(BUILD)/test_drives
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVES src/drives.c src/drive_boot.c src/drive_runtime.c src/path.c src/json.c src/util.c src/log.c tests/test_drives.c -pthread -o $(BUILD)/test_drives
 	$(BUILD)/test_drives
 
-	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVES -DPS4DM_TEST_DRIVE_VIEW src/drives.c src/drive_boot.c src/path.c src/json.c src/util.c src/log.c tests/test_drive_view.c -pthread -o $(BUILD)/test_drive_view
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVES -DPS4DM_TEST_DRIVE_VIEW src/drives.c src/drive_boot.c src/drive_runtime.c src/path.c src/json.c src/util.c src/log.c tests/test_drive_view.c -pthread -o $(BUILD)/test_drive_view
 	$(BUILD)/test_drive_view
 
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_AT src/path.c tests/test_native_at.c -o $(BUILD)/test_native_at
@@ -78,6 +78,12 @@ test: host $(GEN)/native_assets.h
 
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_BOOT src/drive_boot.c tests/test_drive_boot.c -Wl,--wrap=open -o $(BUILD)/test_drive_boot
 	$(BUILD)/test_drive_boot
+
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME src/drive_runtime.c src/http.c src/log.c src/util.c src/json.c tests/test_drive_runtime.c -pthread -Wl,--wrap=open -o $(BUILD)/test_drive_runtime
+	python3 tests/test_drive_runtime.py
+
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -o $(BUILD)/test_drive_runtime_server
+	python3 tests/test_drive_runtime_api.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

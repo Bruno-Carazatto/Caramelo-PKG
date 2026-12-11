@@ -17,3 +17,6 @@ Evidências b20–b23 incorporadas na publicação autorizada em 8/12/2026. Rede
 
 
 B24–b27 incorporados na publicação autorizada em11/12/2026. B27 confirma somente IO inicial sob visão global temporária, com restauração e controles internos posteriores. Dados de rede e caminhos pessoais sanitizados na cópia pública.
+
+
+Evidências b28 incorporadas na publicação autorizada em11/12/2026, com rede/caminhos sanitizados. Incluem prova de SHA256 do HTTP externo16MiB e controle HTTPS interno. Cópias binárias/arquivos de origem de teste não foram publicadas. Limites do backend experimental preservados no registro de versão.

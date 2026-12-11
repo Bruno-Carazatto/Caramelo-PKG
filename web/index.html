@@ -288,17 +288,32 @@ function loadStorage(){
  return api('GET','/api/storage').then(function(s){
   $('storage-list').textContent='';
   (s.drives||[]).forEach(function(d){
-   var row=node('article',undefined,'download');row.appendChild(node('h3',d.name));row.appendChild(node('small',d.path));
+   var r=d.runtime||{};var row=node('article',undefined,'download');row.appendChild(node('h3',d.name));row.appendChild(node('small',d.path));
    var states={not_detected_at_start:'Não detectado ao abrir o aplicativo. Se conectou o HD depois, reabra o app.',diagnostic_only:'HD consultado por descritor preservado; escrita durante o uso ainda não validada.',available:'Volume detectado',not_connected:'Não conectado',permission_denied:'O console não permitiu consultar este volume.',mount_unverified:'A montagem do HD ainda não foi confirmada.',read_only:'Volume somente para leitura',unavailable:'Consulta indisponível'};
-   row.appendChild(node('p',states[d.status]||'Consulta indisponível'));
-   if(d.startup_write_test==='passed') row.appendChild(node('p','Teste inicial na visão global: arquivo criado, lido e removido. Escrita em uso ainda não validada.'));
+   row.appendChild(node('p',r.ready?(r.write_test==='passed'?'Escrita em uso validada somente no arquivo experimental.':'Descritores prontos para testar escrita em uso.'):(states[d.status]||'Consulta indisponível')));
+   if(d.startup_write_test==='passed') row.appendChild(node('p','Teste inicial na visão global: arquivo criado, lido e removido.'));
    else if(d.startup_write_test==='failed') row.appendChild(node('p','Teste ao abrir não concluiu: '+d.startup_test_stage+' (errno '+d.startup_test_errno+').'));
    row.appendChild(node('p','Livre: '+(d.free>=0?bytes(d.free):'Indisponível')+' / Total: '+(d.total>=0?bytes(d.total):'Indisponível')));
    if(d.error||d.errno)row.appendChild(node('small','Diagnóstico: '+d.stage+' / errno '+(d.errno||0)));
    if(d.id!=='internal'){
-    row.appendChild(node('p',d.write_test==='passed'?'Escrita, leitura e limpeza do arquivo de teste passaram.':d.write_test==='failed'?'Verificação recusada em '+d.test_stage+' / errno '+d.test_errno:'A pasta de downloads ainda não foi verificada.','muted'));
-    var b=action(row,'Verificar pasta do Caramelo',function(){if(!window.confirm('Criar ou verificar a pasta ps4dm/downloads neste HD e testar um pequeno arquivo próprio?'))return;b.disabled=true;return api('POST','/api/storage/verify',{id:d.id}).then(function(){message('A escrita, leitura e limpeza do teste passaram. Downloads externos continuam aguardando validação.');}).catch(fail).then(loadStorage);});
-    b.disabled=d.status!=='available'||!!d.read_only;
+    if(r.ready){
+     row.appendChild(node('p',r.write_test==='passed'?'Escrita em uso passou no descritor de teste.':'Descritor preparado para testar escrita em uso.'));
+     row.appendChild(node('small','Arquivo experimental: '+r.file));
+     row.appendChild(node('p','Download: '+(r.download_state||'idle')+' / '+bytes(r.bytes||0)+(r.total>=0?' de '+bytes(r.total):'')));
+     if(r.error)row.appendChild(node('p',r.error));
+    } else {
+     if(r.error)row.appendChild(node('p',r.error));
+     row.appendChild(node('p',d.write_test==='passed'?'Escrita, leitura e limpeza do arquivo de teste passaram.':d.write_test==='failed'?'Verificação recusada em '+d.test_stage+' / errno '+d.test_errno:'A pasta de downloads ainda não foi verificada.','muted'));
+    }
+    var b=action(row,r.ready?'Testar escrita em uso':'Verificar pasta do Caramelo',function(){if(!window.confirm(r.ready?'Gravar, sincronizar e reler um pequeno conteudo no descritor de teste do HD?':'Criar ou verificar a pasta ps4dm/downloads e testar um pequeno arquivo proprio?'))return;b.disabled=true;return api('POST','/api/storage/verify',{id:d.id}).then(function(){message(r.ready?'Escrita em uso no descritor de teste passou.':'A verificacao da pasta passou.');}).catch(fail).then(loadStorage);});
+    b.disabled=!r.ready&&(d.status!=='available'||!!d.read_only);
+    if(r.ready){
+     row.appendChild(node('p','Teste experimental: ate 64 MiB, uma conexao e um download por abertura. O arquivo fica no HD; o destino geral ainda nao esta liberado.','muted'));
+     var link=node('input');link.type='url';link.placeholder='URL do arquivo de teste';link.setAttribute('aria-label','URL do download experimental para o HD');row.appendChild(link);
+     var start=action(row,'Baixar arquivo de teste no HD',function(){if(!window.confirm('Baixar o link para o arquivo experimental reservado no HD (ate 64 MiB)?'))return;start.disabled=true;return api('POST','/api/storage/download-test',{id:d.id,url:link.value.trim()}).then(function(){message('Teste iniciado. Use Atualizar para acompanhar.');}).catch(fail).then(loadStorage);});
+     start.disabled=r.write_test!=='passed'||r.claimed;link.disabled=!!r.claimed;
+     if(r.download_state==='done'){var copy=node('a','Baixar copia para conferir integridade');copy.href='/api/storage/download-test/data?id='+d.id;row.appendChild(copy);}
+    }
    }
    $('storage-list').appendChild(row);
   });
