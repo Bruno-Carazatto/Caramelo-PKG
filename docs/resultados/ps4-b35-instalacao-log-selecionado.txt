@@ -1,0 +1,30 @@
+[04:53:05.512] installer | pkg-source: loopback listener port=65048 size=6619136
+[04:53:05.733] installer | installer: registered own task=268435679 title=CRML00001 bytes=6619136
+[04:53:05.797] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[04:53:05.798] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[04:53:05.798] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=266
+[04:53:05.798] pkg-source | pkg-source: response status=200 start=0 end=6619135 total=6619136
+[04:53:06.024] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[04:53:06.024] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[04:53:06.024] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[04:53:06.024] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=266
+[04:53:06.024] pkg-source | pkg-source: response status=200 start=0 end=6619135 total=6619136
+[04:53:06.253] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[04:53:06.253] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[04:53:06.253] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[04:53:06.253] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=287
+[04:53:06.253] pkg-source | pkg-source: response status=206 start=11856 end=6619135 total=6619136
+[04:53:06.653] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[04:53:06.653] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=116
+[04:53:06.653] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=320
+[04:53:06.653] pkg-source | pkg-source: response status=206 start=65536 end=524287 total=6619136
+[04:53:06.654] pkg-source | pkg-source: body served=458752 expected=458752
+[04:53:07.995] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[04:53:07.995] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=116
+[04:53:07.995] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=322
+[04:53:07.995] pkg-source | pkg-source: response status=206 start=524288 end=6619135 total=6619136
+[04:53:09.243] pkg-source | pkg-source: body served=6094848 expected=6094848
+[04:53:09.285] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[04:53:09.292] installer | installer: BGFT term=0x00000000
+[04:53:09.292] installer | installer: AppInst term=0x00000000
+

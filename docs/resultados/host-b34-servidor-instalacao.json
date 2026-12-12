@@ -1,0 +1,44 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.33",
+  "build": 34,
+  "app_ver": "0.43",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "b33_physical_result": "registration/start succeeded then BGFT0x80431064; no transferred bytes observed; stop/unregister own task succeeded; original file SHA256 preserved",
+  "hypothesis": "FreeBSD accept inheritance of O_NONBLOCK; physical flags/errno were not logged by b33, so root cause not established on PS4",
+  "change": "Explicitly clear O_NONBLOCK on accepted source clients, verify flags and five-second timeouts, log HTTP/flags/errno/byte counts",
+  "host_tests": {
+    "negative_control": "b33 source from corresponding immutable source ZIP with accept inheritance wrapper; delayed/fragmented request fails BrokenPipeError32",
+    "same_condition_b34": "passed",
+    "normal_accept": "passed",
+    "asan_ubsan_inherited_accept": "passed, detect_leaks=0; no leak check",
+    "os_install_backend": "simulated; no real install in host tests"
+  },
+  "openorbis": "0.5.4",
+  "pkg_verification": "build, launch structure, hashes and signatures passed; console execution pending",
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.33-b34-test.pkg",
+    "bytes": 6619136,
+    "sha256": "a7ed279b6dedc50607d6c56f768431107e44acc808b870d0628baf3171787598"
+  },
+  "existing_ps4_test_file": {
+    "download_id": 17,
+    "title_id": "CRML00001",
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "preserved_for_retest": true
+  },
+  "official_commit": "ea8e1bfc6b85eb2e49d2daaccdd4caad8429b950",
+  "evidence": [
+    "build/host/b34-negative-control-b33.log",
+    "build/host/b34-inherited-nonblock.log",
+    "build/host/b34-installer-normal.log",
+    "build/host/b34-inherited-nonblock-asan.log",
+    "build/ps4-b34.log"
+  ]
+}

@@ -14,6 +14,7 @@
 #include "version.h"
 #include "web.h"
 #include "install_probe.h"
+#include "installer.h"
 
 #include <errno.h>
 #include <signal.h>
@@ -131,6 +132,7 @@ int main(void)
         log_close();
         return 1;
     }
+    installer_init(state);
     if (!web_init(PSDM_PORT, log_path)) {
         dl_stop();
         notify_ps5("PS4 Download Manager: porta 8130 indisponivel");
@@ -165,6 +167,7 @@ int main(void)
     }
     native_display_stop();
     web_cleanup();
+    installer_shutdown();
     install_probe_stop();
     dl_stop();
     fs_stop();

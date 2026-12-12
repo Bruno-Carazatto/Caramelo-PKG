@@ -43,6 +43,11 @@ int dl_get_url(int id, char *url, size_t n, int *insecure);
 /* Cancels a download and deletes its temporary files; a finished one only leaves the list. */
 int dl_remove(int id);
 int dl_delete_external(int id,char *err,size_t n);
+typedef struct dl_pkg_source dl_pkg_source_t;
+/* Pins queue identity and blocks remove/delete/move until release; never takes caller paths. */
+dl_pkg_source_t *dl_pkg_source_acquire(int id,pkg_info_t *info,char *err,size_t n);
+int dl_pkg_source_read(void *source,long long offset,void *buffer,size_t n);
+void dl_pkg_source_release(dl_pkg_source_t *source);
 int dl_pkg_inspect(int id,pkg_info_t *info,char *err,size_t n);
 
 /* "downloads":[...] for /api/state. */

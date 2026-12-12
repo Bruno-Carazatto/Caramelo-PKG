@@ -4,6 +4,9 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b35](b35.md) | 0.1.34 | Formatos da URL da fonte local | PS4: transferência completa, AppExists e app.pkg instalado no HD/hash confirmados; usuário confirmou abertura/notificação; conteúdo e nome da origem17 removidos. Publicação aprovada em12/12/2026. |
+| [b34](b34.md) | 0.1.33 | Sockets do servidor de instalação | PS4: flags0x6→0x2 e GET recebido, rota recusada404/BGFT0x80991404; arquivo/fila preservados. Histórico incluído na publicação autorizada b35. |
+| [b33](b33.md) | 0.1.32 | Instalação experimental local | PS4: download/hash/análise/registro passaram; progresso falhou0x80431064 antes de transferir; parar/desregistrar passou. Histórico incluído na publicação autorizada b35. |
 | [b32](b32.md) | 0.1.31 | Preparação da instalação aprovada | Testes no computador e diagnóstico AppInstUtil/BGFT no PS4 passaram; publicação aprovada em12/12/2026; instalação real pendente. |
 | [b31](b31.md) | 0.1.30 | Unlink por descritor e etapas/errno aprovados | PS4: tarefas15/16 excluídas;5GiB/quatro conexões/hash e devolução completa do espaço confirmados. Publicação aprovada em12/12/2026. |
 | [b30](b30.md) | 0.1.29 | Histórico: limpeza de concluídos no HD | Computador passou; PS4:16MiB/hash e conteúdo/espaço liberados. Unlink após reabrir falhou; corrigido/validado no b31. Histórico incluído na publicação aprovada b31, sem aprovação retroativa individual. |

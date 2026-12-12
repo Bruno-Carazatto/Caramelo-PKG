@@ -163,7 +163,7 @@ body{font-size:16px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}
 }
 
-#pkg-preview{background:#0c1018;color:#fff;border:1px solid #0878f9;border-radius:12px;max-width:760px;width:90%;padding:28px}#pkg-preview::backdrop{background:rgba(0,0,0,.75)}#pkg-preview p{overflow-wrap:anywhere}
+#install-preview label{display:flex;align-items:center;gap:12px}#install-consent{width:24px;height:24px;flex:0 0 24px;padding:0}#install-preview,#pkg-preview{box-sizing:border-box;max-height:90vh;overflow-y:auto;background:#0c1018;color:#fff;border:1px solid #0878f9;border-radius:12px;max-width:760px;width:calc(100% - 32px);padding:28px}#install-preview::backdrop,#pkg-preview::backdrop{background:rgba(0,0,0,.75)}#install-preview p,#pkg-preview p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -199,8 +199,10 @@ body{font-size:16px}
 </section>
 <section id="files-panel" class="work-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
 <section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p id="settings-version" class="muted"></p><section><h2>Preparação da instalação de PKGs</h2><p>Consulte os serviços do console sem instalar ou substituir aplicativos.</p><button id="install-probe">Verificar serviços de instalação</button><p id="install-probe-status" role="status">Ainda não consultados nesta abertura.</p></section><div class="sectionhead"><h2>Armazenamento</h2><button id="storage-refresh">Atualizar armazenamento</button></div><p class="settings-note">Consulte o espaço e verifique uma pasta exclusiva do Caramelo no HD estendido. Depois de verificar a escrita, escolha o HD como destino na fila de downloads.</p><div id="storage-list" role="region" aria-label="Volumes de armazenamento"><p class="muted">Abra esta tela para consultar os volumes.</p></div></section>
+<section id="install-task" role="status" aria-live="polite" hidden></section>
+<dialog id="install-preview"><h2>Confirmar instalação</h2><div id="install-preview-body"></div><p>A assinatura não foi verificada. O sistema PS4 decidirá o destino da instalação; a pasta do download não define esse destino. Mantenha o Caramelo aberto até terminar.</p><label><input id="install-consent" type="checkbox"> Conferi o pacote e quero instalá-lo neste PS4.</label><p id="install-confirm-error" role="alert"></p><button id="install-confirm" disabled>Confirmar e instalar</button> <button id="install-dismiss">Voltar</button></dialog>
 <dialog id="pkg-preview"><h2>Análise do PKG</h2><div id="pkg-preview-body"></div><p>Prévia de metadados. Assinatura não verificada; a instalação ainda está em preparação.</p><button id="pkg-preview-close">Fechar</button></dialog>
-<footer class="service-tools" id="service-tools" hidden><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
+<footer class="service-tools" id="service-tools" hidden><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A instalação experimental de aplicativos base está disponível pela página web; mantenha o Caramelo aberto. A extração continua pendente.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
 </main>
 <div id="link-overlay" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="link-title">
 <h2 id="link-title">Adicionar link</h2><p id="link-help">Os links ficam salvos somente neste navegador. Adicionar um link não inicia o download.</p>
@@ -211,6 +213,7 @@ body{font-size:16px}
 (function () {
 'use strict';
 var storageLinks={};
+var installAvailable=false,installConfirmation=null;
 var folder = '', parent = '', polling = false, currentPanel = 'home', rootList = [], busy = false, pendingFiles = false;
 var labels = {queued:'Na fila',waiting:'Na fila',running:'Baixando',paused:'Pausado',done:'Concluído',failed:'Falhou',cancelled:'Cancelado',probing:'Verificando link'};
 function $(id) { return document.getElementById(id); }
@@ -247,16 +250,30 @@ function drawQueue(downloads) {
   if(d.state!=='done') {var b=action(controls,'Cancelar',function(){if(window.confirm('Cancelar este download e excluir as partes já baixadas?'))return requestAction(d.id,'cancel');});b.setAttribute('data-key',d.id+'-cancel');}
   if(d.delete_pending)row.appendChild(node('p','Exclusão solicitada: o nome físico será removido ao reabrir com o HD conectado.'));
   if(d.state==='done'&&!d.delete_pending)action(controls,'Analisar PKG',function(){return api('GET','/api/downloads/'+d.id+'/pkg-info').then(function(s){var p=s.package;$('pkg-preview-body').textContent='';[['Título',p.title],['TITLE ID',p.title_id],['Content ID',p.content_id],['Versão',p.app_version],['Categoria',p.category],['Tamanho',bytes(p.size)]].forEach(function(v){$('pkg-preview-body').appendChild(node('p',v[0]+': '+v[1]));});if(p.is_self)$('pkg-preview-body').appendChild(node('p','Este pacote é do próprio Caramelo PKG.'));if($('pkg-preview').showModal)$('pkg-preview').showModal();else{$('pkg-preview').setAttribute('open','');$('pkg-preview').scrollIntoView();}});});
-  if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'&&!d.delete_pending){var erase=action(controls,'Excluir arquivo do HD',function(){if(window.confirm('Excluir este arquivo? O conteúdo será liberado agora e o nome físico removido ao reabrir o Caramelo com o HD conectado.'))return requestAction(d.id,'delete-file');});erase.setAttribute('data-key',d.id+'-delete-file');var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}row.appendChild(controls);$('queue').appendChild(row);
+  if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'&&!d.delete_pending){var erase=action(controls,'Excluir arquivo do HD',function(){if(window.confirm('Excluir este arquivo? O conteúdo será liberado agora e o nome físico removido ao reabrir o Caramelo com o HD conectado.'))return requestAction(d.id,'delete-file');});erase.setAttribute('data-key',d.id+'-delete-file');var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}if(d.state==='done'&&!d.delete_pending&&installAvailable)action(controls,'Preparar instalação',function(){return api('POST','/api/install/prepare',{download_id:d.id}).then(function(s){installConfirmation={id:d.id,token:s.confirmation};$('install-consent').checked=false;$('install-confirm').disabled=true;$('install-confirm-error').textContent='';var p=s.package;$('install-preview-body').textContent='';[['Título',p.title],['TITLE ID',p.title_id],['Content ID',p.content_id],['Versão',p.app_version],['Tamanho',bytes(p.size)]].forEach(function(v){$('install-preview-body').appendChild(node('p',v[0]+': '+v[1]));});if($('install-preview').showModal)$('install-preview').showModal();else{$('install-preview').setAttribute('open','');$('install-preview').scrollIntoView();}});});row.appendChild(controls);$('queue').appendChild(row);
  });
  if(key){var buttons=$('queue').querySelectorAll('button');for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('data-key')===key)buttons[i].focus();}
 }
+function drawInstallation(s){
+ var panel=$('install-task');panel.hidden=!s||s.state==='idle';if(panel.hidden)return;panel.textContent='';
+ var labels={prepared:'Pacote aguardando sua confirmação',starting:'Iniciando serviços',registering:'Registrando pacote no sistema',registered:'Pacote registrado',running:'Instalação em andamento',verifying:'Conferindo o resultado no sistema',system_reported:'Transferência concluída; o sistema reconhece o título. Confira sua abertura no PS4.',failed:'Instalação não concluída',cancelled:'Tarefa cancelada',interrupted:'Instalação anterior interrompida: confira as notificações de downloads do PS4.',expired:'Confirmação expirada: analise o pacote novamente'};
+ panel.appendChild(node('h2',labels[s.state]||s.state));if(s.package&&s.package.title)panel.appendChild(node('p',s.package.title+' · '+s.package.title_id));
+ if(s.task_id>=0)panel.appendChild(node('p','Tarefa do sistema: '+s.task_id));
+ if(s.progress){panel.appendChild(node('p',bytes(s.progress.bytes_total||s.progress.bytes)+' / '+bytes(s.progress.length_total||s.progress.total)));var total=s.progress.length_total||s.progress.total,done=s.progress.bytes_total||s.progress.bytes;if(total>0){var bar=document.createElement('progress');bar.max=total;bar.value=Math.min(done,total);panel.appendChild(bar);}}
+ if(s.state==='interrupted')action(panel,'Já conferi a tarefa no PS4',function(){if(window.confirm('Abra as notificações de downloads do PS4 e confira se a tarefa anterior terminou ou foi cancelada. Você já fez essa conferência?'))return api('POST','/api/install/acknowledge',{checked_in_ps4:true}).then(poll);});
+ if(s.error)panel.appendChild(node('p',s.error));if(s.busy)action(panel,'Cancelar instalação',function(){if(window.confirm('Cancelar esta tarefa de instalação? O arquivo baixado será preservado.'))return api('POST','/api/install/cancel',{}).then(poll);});
+}
+function dismissInstallation(){var pending=installConfirmation;installConfirmation=null;if($('install-preview').close)$('install-preview').close();else $('install-preview').removeAttribute('open');if(pending)api('POST','/api/install/discard',{confirmation:pending.token}).catch(fail);}
+$('install-consent').onchange=function(){$('install-confirm').disabled=!this.checked;};
+$('install-dismiss').onclick=dismissInstallation;
+$('install-preview').addEventListener('cancel',function(e){e.preventDefault();dismissInstallation();});
+$('install-confirm').onclick=function(){if(!installConfirmation||!$('install-consent').checked)return;var pending=installConfirmation;this.disabled=true;api('POST','/api/install/confirm',{download_id:pending.id,confirmation:pending.token,confirmed:true}).then(function(){installConfirmation=null;dismissInstallation();return poll();}).catch(function(e){$('install-confirm-error').textContent=e.message;$('install-confirm').disabled=false;});};
 function poll() {
  if(polling)return Promise.resolve(); polling=true;
  return api('GET','/api/state').then(function(s){
   $('connection').textContent=(s.platform==='host'?'Modo de desenvolvimento no computador. HTTP disponível; HTTPS requer o PS4.':'Conectado ao PS4.')+(s.address?' '+s.address:'');
   $('app-version').textContent='v'+s.version+' · b'+s.build;$('settings-version').textContent='Gerenciador '+s.version+' / build '+s.build;
-  drawQueue(s.downloads || []);var wasBusy=busy;busy=!!(s.job && s.job.state==='running');$('job').textContent=s.job ? (s.job.error || ((s.job.state==='running'?'Operação em andamento: ':'Operação: ')+s.job.state)) : '';
+  installAvailable=!!(s.installer&&s.installer.available);drawInstallation(s.installer);drawQueue(s.downloads || []);var wasBusy=busy;busy=!!(s.job && s.job.state==='running');$('job').textContent=s.job ? (s.job.error || ((s.job.state==='running'?'Operação em andamento: ':'Operação: ')+s.job.state)) : '';
   if((wasBusy || pendingFiles)&&!busy&&currentPanel==='files'){pendingFiles=false;loadFiles().catch(fail);}
  }).catch(function(e){$('connection').textContent=e.message;}).then(function(){polling=false;});
 }

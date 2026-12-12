@@ -1,4 +1,5 @@
 #include "drive_runtime.h"
+#include "installer.h"
 #include "web.h"
 #include "dl.h"
 #include "drives.h"
@@ -41,7 +42,7 @@ int main(int argc,char **argv)
     char queue[8192];snprintf(queue,sizeof(queue),"%s/queue.json",state);drive_queue_recovery_path(queue);
     int fd=open(argv[3],O_RDONLY|O_DIRECTORY);struct stat st;assert(fd>=0 && fstat(fd,&st)==0);
     assert(drive_runtime_prepare(0,argv[3],fd,(uint64_t)st.st_dev));close(fd);
-    assert(dl_init(state));assert(web_init(atoi(argv[1]),log));
+    fs_set_busy_check(dl_busy_path);assert(dl_init(state));installer_init(state);assert(web_init(atoi(argv[1]),log));
     while(!web_exit_requested())sleep_ms(10);
-    web_cleanup();dl_stop();drive_runtime_stop();fs_stop();log_close();
+    web_cleanup();installer_shutdown();dl_stop();drive_runtime_stop();fs_stop();log_close();
 }

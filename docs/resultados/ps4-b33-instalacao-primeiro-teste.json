@@ -1,0 +1,92 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.32",
+  "build": 33,
+  "user_action": "Installed/opened b33 with HD; explicitly authorized confirming and installing own test homebrew via API",
+  "result": "failed_before_transfer",
+  "download_id": 17,
+  "download": {
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "full_stream_hash_matches": true,
+    "external": true
+  },
+  "package": {
+    "structure_valid": true,
+    "validation_scope": "header_and_PARAM_SFO",
+    "signature_checked": false,
+    "inspection_only": true,
+    "install_available": false,
+    "title": "Caramelo - Teste de instalacao",
+    "title_id": "CRML00001",
+    "content_id": "IV0000-CRML00001_00-CARAMELONOTIFY01",
+    "app_version": "1.00",
+    "category": "gd",
+    "size": 6619136,
+    "content_type": 26,
+    "content_flags": 167772160,
+    "system_version_hex": "0x00000000",
+    "is_patch": false,
+    "is_self": false
+  },
+  "installer": {
+    "available": true,
+    "busy": false,
+    "state": "failed",
+    "download_id": 17,
+    "task_id": 268435673,
+    "error": "Progresso BGFT (0x80431064)",
+    "error_code": "0x80431064",
+    "system_exists": false,
+    "progress": {
+      "bits": 394,
+      "bytes": 0,
+      "total": 0,
+      "bytes_total": 0,
+      "length_total": 0,
+      "preparing_percent": 0,
+      "local_copy_percent": 100
+    },
+    "package": {
+      "structure_valid": true,
+      "validation_scope": "header_and_PARAM_SFO",
+      "signature_checked": false,
+      "inspection_only": true,
+      "install_available": false,
+      "title": "Caramelo - Teste de instalacao",
+      "title_id": "CRML00001",
+      "content_id": "IV0000-CRML00001_00-CARAMELONOTIFY01",
+      "app_version": "1.00",
+      "category": "gd",
+      "size": 6619136,
+      "content_type": 26,
+      "content_flags": 167772160,
+      "system_version_hex": "0x00000000",
+      "is_patch": false,
+      "is_self": false
+    }
+  },
+  "services": "init/terminate returned0; registration/start succeeded, progress then failed",
+  "cleanup_own_bgft_task": {
+    "stop_result": "0x00000000",
+    "unregister_result": "0x00000000"
+  },
+  "original_queue_entries_preserved": 13,
+  "new_download_preserved": true,
+  "native_ui_errors": {
+    "video_error": 0,
+    "pad_error": 0
+  },
+  "signature_authenticity_verified": false,
+  "app_launch_confirmed": false,
+  "publication_approved": false,
+  "published": false,
+  "sanitization": "Test LAN URLs and confirmation token omitted; raw captures retained locally",
+  "hypothesis": "Accepted source socket may inherit O_NONBLOCK under FreeBSD/PS4, causing recv/send EAGAIN before HTTP response; not measured by b33, requires reproduction/instrumentation and console test",
+  "integrity_after_failure": {
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "matches_original_after_failed_install": true
+  },
+  "temporary_pc_source_stopped": true
+}

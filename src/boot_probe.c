@@ -5,7 +5,11 @@ int main(void)
 {
     static OrbisNotificationRequest request = {
         .targetId = -1,
+#ifdef PS4DM_INSTALL_FIXTURE
+        .message = "Caramelo: teste de instalacao abriu. Pode fechar este aplicativo.",
+#else
         .message = "PS4DM diagnostico b2: executavel abriu. Pode fechar este aplicativo.",
+#endif
     };
     sceKernelSendNotificationRequest(0, &request, sizeof(request), 0);
     for (;;) sceKernelUsleep(1000000);

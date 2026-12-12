@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.34",
+  "build": 35,
+  "app_ver": "0.44",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "ea8e1bfc6b85eb2e49d2daaccdd4caad8429b950",
+  "physical_b34_result": "accepted flags0x6 ->0x2, GET266bytes received, fixed_route=false ->HTTP404 ->BGFT0x80991404, own task stopped/unregistered; no install confirmed",
+  "unresolved": "Exact b34 request target not logged; query/absolute-form remain hypotheses",
+  "change": "Same fixed local resource accepts query or absolute-form with exact own authority; target diagnostics omit query values",
+  "host_tests": {
+    "negative_control_b34": "404 on valid fixed-route query, test rejects as expected",
+    "normal_accept": "passed",
+    "inherited_nonblock": "passed",
+    "asan_ubsan": "passed with detect_leaks=0, no leak check",
+    "query_values_not_logged": "marker absent even when query contains another URL",
+    "formats": [
+      "GET/HEAD with query",
+      "Range with query >128bytes",
+      "raw absolute-form of own origin",
+      "foreign authority rejected404",
+      "other path/traversal rejected404"
+    ],
+    "os_backend": "simulated, real source/HTTP/queue/orchestrator"
+  },
+  "openorbis": "0.5.4",
+  "pkg_verification": "launch structure, hashes and signatures passed; execution on console pending",
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.34-b35-test.pkg",
+    "bytes": 6619136,
+    "sha256": "bfd76947dd8230c91c532fdab1b55c336622a96c08fe0287b816550edb850ebf"
+  },
+  "reuse_task": {
+    "id": 17,
+    "title_id": "CRML00001",
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "integrity_after_b34_failure": true
+  },
+  "evidence": [
+    "build/host/b35-negative-control-b34.log",
+    "build/host/b35-installer-normal.log",
+    "build/host/b35-inherited-nonblock.log",
+    "build/host/b35-inherited-nonblock-asan.log",
+    "build/ps4-b35.log"
+  ]
+}

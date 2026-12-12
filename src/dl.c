@@ -65,7 +65,7 @@ struct dl {
     char external_file[128];
     uint64_t external_device,external_inode;
     http_opts_t opts;           /* never logged nor shown; forgotten when the file is complete */
-    int conns, insecure, delete_pending;
+    int conns, insecure, delete_pending, install_pins;
     int state;
     char error[192];
     int cert_error;
@@ -1298,7 +1298,7 @@ int dl_remove(int id)
         pthread_mutex_unlock(&g_lock);
         return 0;
     }
-    if(d->delete_pending){pthread_mutex_unlock(&g_lock);return 0;}
+    if(d->delete_pending || d->install_pins){pthread_mutex_unlock(&g_lock);return 0;}
     if (d->state == ST_RUNNING) {
         d->stop = STOP_CANCEL;  /* the runner deletes the files and frees the entry */
         pthread_mutex_unlock(&g_lock);
@@ -1365,8 +1365,8 @@ int dl_busy_path(const char *path)
     pthread_mutex_lock(&g_lock);
     for (int i = 0; i < MAX_DL && !busy; i++) {
         dl_t *d = &g_dl[i];
-        if (!d->used || (d->state != ST_RUNNING && d->state != ST_QUEUED)) continue;
-        if (d->name[0]) part_path(d, part, sizeof(part), ".part");
+        if (!d->used || (!d->install_pins && d->state != ST_RUNNING && d->state != ST_QUEUED)) continue;
+        if (d->name[0]) part_path(d, part, sizeof(part), d->install_pins?"":".part");
         else snprintf(part, sizeof(part), "%s", d->dir);
         busy = inside(part, path);
     }
@@ -1387,6 +1387,7 @@ int dl_delete_external(int id,char *err,size_t n)
 {
     pthread_mutex_lock(&g_lock);dl_t *d=find(id);int ok=0;
     if(!d || d->state!=ST_DONE || !d->external_file[0])snprintf(err,n,"Escolha um arquivo externo concluido desta fila.");
+    else if(d->install_pins)snprintf(err,n,"Arquivo reservado pelo instalador; encerre a instalacao primeiro.");
     else if(!drive_queue_ready((unsigned)drive_queue_index(d->dir)))snprintf(err,n,"Verifique a escrita no HD antes de excluir.");
     else {
         int pending=d->delete_pending;d->delete_pending=1;
@@ -1403,36 +1404,44 @@ int dl_delete_external(int id,char *err,size_t n)
     pthread_mutex_unlock(&g_lock);return ok;
 }
 
-typedef struct {int fd,index;char file[128];uint64_t device,inode;} pkg_input_t;
-static int pkg_read_at(void *ctx,long long offset,void *buffer,size_t n)
+struct dl_pkg_source {int fd,index,id;char file[128];uint64_t device,inode;long long bytes;struct stat baseline;};
+int dl_pkg_source_read(void *ctx,long long offset,void *buffer,size_t n)
 {
-    pkg_input_t *p=ctx;
+    dl_pkg_source_t *p=ctx;
+    if(offset<0 || offset>p->bytes || n>(uint64_t)(p->bytes-offset))return -1;
     if(p->index>=0)return drive_queue_read((unsigned)p->index,p->file,p->device,p->inode,offset,buffer,n);
+    struct stat st;
+    if(fstat(p->fd,&st)!=0 || st.st_size!=p->bytes || st.st_dev!=p->baseline.st_dev || st.st_ino!=p->baseline.st_ino || st.st_mtime!=p->baseline.st_mtime)return -1;
     return (int)pread(p->fd,buffer,n,(off_t)offset);
+}
+void dl_pkg_source_release(dl_pkg_source_t *p)
+{
+    if(!p)return;
+    if(p->fd>=0)close(p->fd);
+    pthread_mutex_lock(&g_lock);dl_t *d=find(p->id);if(d && d->install_pins)d->install_pins--;pthread_mutex_unlock(&g_lock);
+    free(p);
+}
+dl_pkg_source_t *dl_pkg_source_acquire(int id,pkg_info_t *info,char *err,size_t n)
+{
+    dl_pkg_source_t *p=calloc(1,sizeof(*p));if(!p){snprintf(err,n,"Sem memoria.");return NULL;}
+    p->fd=p->index=-1;p->id=id;char path[FS_PATH_MAX+300],resolved[FS_PATH_MAX];
+    pthread_mutex_lock(&g_lock);dl_t *d=find(id);
+    if(!d || d->state!=ST_DONE || d->delete_pending){pthread_mutex_unlock(&g_lock);free(p);snprintf(err,n,"Escolha um download concluido e preservado.");return NULL;}
+    d->install_pins++;p->bytes=d->done;part_path(d,path,sizeof(path),"");
+    if(d->external_file[0]){p->index=drive_queue_index(d->dir);p->device=d->external_device;p->inode=d->external_inode;snprintf(p->file,sizeof(p->file),"%s",d->external_file);}
+    pthread_mutex_unlock(&g_lock);
+    if(p->file[0] && p->index<0){snprintf(err,n,"Descritor externo indisponivel.");goto fail;}
+    if(p->index<0) {
+        if(!fs_resolve(path,resolved,sizeof(resolved)) || (p->fd=open(resolved,O_RDONLY|O_NOFOLLOW|O_NONBLOCK))<0){snprintf(err,n,"Arquivo concluido indisponivel.");goto fail;}
+        if(fstat(p->fd,&p->baseline)!=0 || !S_ISREG(p->baseline.st_mode) || p->baseline.st_size!=p->bytes){snprintf(err,n,"Tamanho ou tipo do arquivo mudou.");goto fail;}
+    }
+    if(!pkg_inspect(dl_pkg_source_read,p,p->bytes,info,err,n))goto fail;
+    return p;
+fail:
+    dl_pkg_source_release(p);return NULL;
 }
 int dl_pkg_inspect(int id,pkg_info_t *info,char *err,size_t n)
 {
-    pkg_input_t input={.fd=-1,.index=-1};char path[FS_PATH_MAX+300],resolved[FS_PATH_MAX];long long bytes=0;
-    pthread_mutex_lock(&g_lock);dl_t *d=find(id);
-    if(!d || d->state!=ST_DONE || d->delete_pending){pthread_mutex_unlock(&g_lock);snprintf(err,n,"Escolha um download concluido e preservado.");return 0;}
-    bytes=d->done;part_path(d,path,sizeof(path),"");
-    if(d->external_file[0]) {
-        input.index=drive_queue_index(d->dir);input.device=d->external_device;input.inode=d->external_inode;
-        snprintf(input.file,sizeof(input.file),"%s",d->external_file);
-        if(input.index<0){pthread_mutex_unlock(&g_lock);snprintf(err,n,"Descritor externo indisponivel.");return 0;}
-    }
-    pthread_mutex_unlock(&g_lock);
-    struct stat before={0},after={0};
-    if(input.index<0) {
-        if(!fs_resolve(path,resolved,sizeof(resolved)) || (input.fd=open(resolved,O_RDONLY|O_NOFOLLOW|O_NONBLOCK))<0){snprintf(err,n,"Arquivo concluido indisponivel.");return 0;}
-        if(fstat(input.fd,&before)!=0 || !S_ISREG(before.st_mode) || before.st_size!=bytes){close(input.fd);snprintf(err,n,"Tamanho ou tipo do arquivo mudou.");return 0;}
-    }
-    int ok=pkg_inspect(pkg_read_at,&input,bytes,info,err,n);
-    if(input.fd>=0) {
-        if(fstat(input.fd,&after)!=0 || before.st_size!=after.st_size || before.st_mtime!=after.st_mtime){ok=0;snprintf(err,n,"Arquivo mudou durante a analise.");}
-        close(input.fd);
-    }
-    pthread_mutex_lock(&g_lock);d=find(id);
-    if(!d || d->state!=ST_DONE || d->delete_pending || d->done!=bytes){ok=0;snprintf(err,n,"Download mudou durante a analise.");}
-    pthread_mutex_unlock(&g_lock);return ok;
+    dl_pkg_source_t *p=dl_pkg_source_acquire(id,info,err,n);if(!p)return 0;
+    dl_pkg_source_release(p);return 1;
 }

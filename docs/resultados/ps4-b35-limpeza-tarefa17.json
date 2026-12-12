@@ -1,0 +1,55 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.34",
+  "build": 35,
+  "download_id": 17,
+  "user_confirmed_test_app_launch_and_notification": true,
+  "user_authorized_download_file_cleanup": true,
+  "delete_result": {
+    "ok": true,
+    "content_released": true,
+    "unlink_on_reopen": true
+  },
+  "space": {
+    "before": 307651411968,
+    "after": 307658088448,
+    "released": 6676480
+  },
+  "state_after": "done, zero bytes, delete_pending=true",
+  "other_queue_rows_unchanged": 13,
+  "export_after_cleanup_http_status": 409,
+  "installed_app_preserved": {
+    "path": "/mnt/ext0/user/app/CRML00001/app.pkg",
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "matches_original_after_download_cleanup": true
+  },
+  "physical_name_removed": true,
+  "physical_name_status": "Bootstrap after user reopened: unlink passed=1 stage=complete errno=0; task17 absent and no delete_pending entries",
+  "publication_approved": true,
+  "sanitization": "LAN address and original raw queue/source URL omitted; originals local",
+  "user_reopened_for_final_unlink": true,
+  "unlink_log_new_since_cleanup_request": [
+    "[05:00:08.753] main | drive-queue: ext0 pending own-file unlink passed=1 stage=complete errno=0 lstat_result=-1 lstat_errno=78 named_links=1"
+  ],
+  "queue_entries_after_final_cleanup": 13,
+  "other_queue_rows_unchanged_after_reopen": true,
+  "external_device_after_reopen": 219,
+  "free_after_reopen": 307658096640,
+  "final_native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 54,
+    "buttons": 0,
+    "page": 0
+  },
+  "limitations": [
+    "Unlink return and task disappearance confirmed; no independent FTP listing of private source directory",
+    "Installed app hash verified after content release, before final empty-name unlink",
+    "Publication not authorized by cleanup instruction"
+  ],
+  "publication_approval_date": "2026-12-12",
+  "published_at_capture": false,
+  "publication_scope": "Included in explicitly approved b35 publication; capture originally local; see repository history"
+}

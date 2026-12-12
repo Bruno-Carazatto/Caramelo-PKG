@@ -1,5 +1,6 @@
 #include "web.h"
 #include "install_probe.h"
+#include "installer.h"
 #include "drives.h"
 #include "catalog.h"
 #include "native_display.h"
@@ -177,13 +178,14 @@ static void send_state(int fd, const char *head)
     jb_printf(&b, ",");
     fs_job_json(&b);
     jb_printf(&b, ",");
-    jb_printf(&b, "\"capabilities\":{\"extract\":false,\"install\":false},\"platform\":\"%s\"",
+    jb_printf(&b, "\"capabilities\":{\"extract\":false,\"install\":%s},\"platform\":\"%s\"",installer_available()?"true":"false",
 #ifdef PS4DM_ORBIS
               "ps4"
 #else
               "host"
 #endif
     );
+    jb_printf(&b, ",\"installer\":");installer_json(&b);
     jb_printf(&b, ",");
     native_display_json(&b);
     jb_printf(&b, "}");
@@ -476,6 +478,19 @@ static void handle(int fd)
     } else if ((!strcmp(target,"/api/install/status") && !strcmp(method,"GET")) || (!strcmp(target,"/api/install/probe") && !strcmp(method,"POST"))) {
         if(!strcmp(method,"POST"))install_probe_run();
         jb_t b;jb_init(&b);install_probe_json(&b);respond_json(fd,200,&b);jb_free(&b);
+    } else if (!strcmp(target,"/api/install/task") && !strcmp(method,"GET")) {
+        jb_t b;jb_init(&b);installer_json(&b);respond_json(fd,200,&b);jb_free(&b);
+    } else if (!strcmp(target,"/api/install/prepare") && !strcmp(method,"POST")) {
+        char err[192]="";jb_t b;jb_init(&b);int ok=installer_prepare((int)json_num(body,"download_id",0),&b,err,sizeof(err));
+        if(ok)respond_json(fd,200,&b);else respond_result(fd,0,err);jb_free(&b);
+    } else if (!strcmp(target,"/api/install/confirm") && !strcmp(method,"POST")) {
+        char token[64]="",err[192]="";int ok=json_str(body,"confirmation",token,sizeof(token)) && json_bool(body,"confirmed",0) && installer_confirm((int)json_num(body,"download_id",0),token,err,sizeof(err));respond_result(fd,ok,err[0]?err:"Confirme o pacote antes de instalar.");
+    } else if (!strcmp(target,"/api/install/acknowledge") && !strcmp(method,"POST")) {
+        int ok=json_bool(body,"checked_in_ps4",0) && installer_acknowledge();respond_result(fd,ok,"Confirme a verificacao da tarefa anterior no PS4.");
+    } else if (!strcmp(target,"/api/install/discard") && !strcmp(method,"POST")) {
+        char token[64]="";int ok=json_str(body,"confirmation",token,sizeof(token)) && installer_discard(token);respond_result(fd,ok,"Confirmacao nao esta pendente.");
+    } else if (!strcmp(target,"/api/install/cancel") && !strcmp(method,"POST")) {
+        char err[192]="";int ok=installer_cancel(err,sizeof(err));respond_result(fd,ok,err);
     } else if (!strcmp(target, "/api/storage") && !strcmp(method, "GET")) {
         jb_t b; jb_init(&b); drives_json(&b); respond_json(fd, 200, &b); jb_free(&b);
     } else if (!strcmp(target, "/api/storage/verify") && !strcmp(method, "POST")) {
@@ -503,8 +518,8 @@ static void handle(int fd)
         int ok = json_str(body, "path", path, sizeof(path)) && settings_favorite(path, json_bool(body, "on", 1), err, sizeof(err));
         respond_result(fd, ok, err[0] ? err : "path is required");
     } else if (!strcmp(target, "/api/exit") && !strcmp(method, "POST")) {
-        g_web.exit_asked = 1;
-        respond_result(fd, 1, NULL);
+        if(installer_busy())respond_result(fd,0,"Instalacao em andamento; aguarde ou cancele antes de encerrar.");
+        else {g_web.exit_asked = 1;respond_result(fd, 1, NULL);}
     } else {
         respond(fd, 404, "text/plain", NULL, "not found", 9);
     }

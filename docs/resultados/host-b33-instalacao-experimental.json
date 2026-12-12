@@ -1,0 +1,71 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.32",
+  "build": 33,
+  "app_ver": "0.42",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "ea8e1bfc6b85eb2e49d2daaccdd4caad8429b950",
+  "host_tests": {
+    "full_regression": "passed_before_final_interruption_adjustment",
+    "focused_installation_after_final_adjustment": "passed, including absent initial package metadata",
+    "backend": "simulated OS APIs; real queue/file/HTTP/orchestrator",
+    "modes": [
+      "normal",
+      "cancel",
+      "exists",
+      "init",
+      "register",
+      "start",
+      "progress",
+      "stop",
+      "changed"
+    ],
+    "source_http": "HEAD/GET/Range, overflow refusal, concurrent readers, slow reader isolation",
+    "progress_64bit": "mocked bytes4294967338 and total5368709120",
+    "ui": "Chromium, explicitly mocked installation responses, final isolated server18133",
+    "asan_ubsan": "passed, detect_leaks=0; leak detection not verified"
+  },
+  "abi": {
+    "parameters_size": 104,
+    "package_size_offset": 96,
+    "progress_size": 64,
+    "transferred_offset": 16
+  },
+  "artifacts": [
+    {
+      "name": "Caramelo-PKG-0.1.32-b33-test.pkg",
+      "size": 6619136,
+      "sha256": "21bb8670b115be24796f15f8b28b73556a67c95f257ed6d6a258a3b4ab8de004"
+    },
+    {
+      "name": "Caramelo-Install-Test-1.00.pkg",
+      "size": 6619136,
+      "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89"
+    }
+  ],
+  "build_verification": "OpenOrbis0.5.4 build and PKG structure/hashes/signatures passed; does not prove console execution",
+  "limits": [
+    "Base applications not previously installed only",
+    "No patches, DLC, self update or automatic uninstall",
+    "New installation controls web/API only",
+    "One confirmed attempt per opening",
+    "No automatic install resume after app close",
+    "OS-reported title plus full progress does not prove launch; user must open test app",
+    "File signatures/authenticity not checked by metadata parser"
+  ],
+  "evidence": [
+    "build/host/b33-regression.log",
+    "build/host/b33-installer-api.log",
+    "build/host/b33-installer-asan.log",
+    "build/host/b33-install-ui.log",
+    "build/ps4-b33.log",
+    "build/ps4-b33-fixture.log",
+    "build/screenshots/b33-confirmacao-pkg.png",
+    "build/screenshots/b33-progresso-instalacao.png"
+  ]
+}

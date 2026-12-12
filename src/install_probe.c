@@ -110,3 +110,18 @@ void install_probe_stop(void)
     pthread_mutex_unlock(&lock);
 #endif
 }
+
+int install_probe_ready(void)
+{
+    pthread_mutex_lock(&lock);
+    int ready=status.probed && status.app_called && status.bgft_called && !status.app_init && !status.app_exists && status.exists && !status.app_term && !status.bgft_init && !status.bgft_term && !status.heap_retained;
+    pthread_mutex_unlock(&lock);return ready;
+}
+int install_probe_symbol(const char *module,const char *name,void *target,size_t n)
+{
+#if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_INSTALL_PROBE)
+    return symbol(module_handle(module),name,target,n);
+#else
+    (void)module;(void)name;(void)target;(void)n;return 0;
+#endif
+}

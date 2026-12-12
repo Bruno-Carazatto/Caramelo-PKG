@@ -4,6 +4,25 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.34 b35 — instalação, abertura e limpeza aprovadas
+
+- Homebrew próprio6619136bytes instalado no HD com SHA256 correto; usuário confirmou abertura/notificação, origem17 limpa (conteúdo e nome após reabrir), outras13 tarefas preservadas. Publicação aprovada em12/12/2026.
+- Fonte local aceita query e forma absoluta somente da própria rota/origem; recusa paths/autoridades diferentes.
+- Diagnóstico do caminho e tamanho da query, sem seus valores; alvo até2048bytes.
+- B34 mediu GET, flags0x6→0x2 e404/BGFT0x80991404, sem instalação confirmada. [Limites e testes](docs/versoes/b35.md).
+
+## 0.1.33 b34 — histórico da falha404, incluído na publicação b35
+
+- Servidor HTTP do instalador define clientes bloqueantes explicitamente, com timeouts e diagnóstico por etapa.
+- Reprodução controlada de herança O_NONBLOCK falha no código b33 e passa no b34; não comprova causa física ainda.
+- Teste físico b33 preservado: registro passou, progresso0x80431064 sem bytes observados; própria tarefa parada/desregistrada, arquivo íntegro. [Registro e limites](docs/versoes/b34.md).
+
+## 0.1.32 b33 — histórico da falha HTTP, incluído na publicação b35
+
+- Instalação experimental de aplicativos base novos: confirmação de identidade, reserva do arquivo, fonte loopback HEAD/Range, BGFT e progresso64bits.
+- Cancelamento da própria tarefa e journal de interrupção, sem substituição/desinstalação automática; novo fluxo web/API.
+- Homebrew próprio CRML00001 preparado para o primeiro teste; teste físico e aprovação de publicação pendentes. [Limites e evidências](docs/versoes/b33.md).
+
 ## 0.1.31 b32 — preparação aprovada em12/12/2026
 
 - Inspeção somente leitura de PKG concluído e diagnóstico explícito dos serviços AppInstUtil/BGFT.

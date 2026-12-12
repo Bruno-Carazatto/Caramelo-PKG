@@ -25,8 +25,11 @@ def run(args, cwd=ROOT):
 def main():
     global BUILD, STAGE, TITLE_ID, CONTENT_ID
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--diagnostic", action="store_true", help="Build only the launch notification probe")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--install-fixture",action="store_true",help="Build a separate notification-only installation test homebrew")
+    modes.add_argument("--diagnostic", action="store_true", help="Build only the launch notification probe")
     args = parser.parse_args()
+    minimal=args.diagnostic or args.install_fixture
     version_header = (ROOT / "src/version.h").read_text()
     version = re.search(r'#define PSDM_VERSION "([^"]+)"', version_header).group(1)
     build_number = int(re.search(r'#define PSDM_BUILD (\d+)', version_header).group(1))
@@ -35,8 +38,14 @@ def main():
         STAGE = BUILD / "package"
         TITLE_ID = "PSDM00005"
         CONTENT_ID = f"IV0000-{TITLE_ID}_00-PS4DMBOOTPROBE00"
+    if args.install_fixture:
+        BUILD=ROOT / "build/ps4-install-fixture"
+        STAGE=BUILD / "package"
+        TITLE_ID="CRML00001"
+        CONTENT_ID=f"IV0000-{TITLE_ID}_00-CARAMELONOTIFY01"
     label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"Caramelo PKG Test b{build_number}"
-    sfo_version = "0.02" if args.diagnostic else "0.41"
+    if args.install_fixture:label="Caramelo - Teste de instalacao"
+    sfo_version = "1.00" if args.install_fixture else "0.02" if args.diagnostic else "0.44"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -49,9 +58,10 @@ def main():
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "sce_sys").mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
-    sources = ["boot_probe"] if args.diagnostic else "pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog native_ui native_display drives drive_boot drive_runtime".split()
+    sources = ["boot_probe"] if minimal else "installer install_backend pkg_http pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog native_ui native_display drives drive_boot drive_runtime".split()
     objects = []
-    abi_flags = [] if args.diagnostic else ["-include", ROOT / "src/orbis_abi.h"]
+    abi_flags = [] if minimal else ["-include", ROOT / "src/orbis_abi.h"]
+    if args.install_fixture:abi_flags += ["-DPS4DM_INSTALL_FIXTURE"]
     for name in sources:
         obj = BUILD / f"{name}.o"
         run([cc, "--target=x86_64-pc-freebsd12-elf", "-fPIC", "-funwind-tables", "-std=c11",
@@ -59,7 +69,7 @@ def main():
              "-isysroot", SDK, "-isystem", SDK / "include", "-Isrc", "-Ibuild/gen",
              "-Ithird_party/goldhen-sdk/include", *abi_flags, "-c", f"src/{name}.c", "-o", obj])
         objects.append(obj)
-    if not args.diagnostic:
+    if not minimal:
         obj = BUILD / "goldhen_syscall.o"
         run([cc, "--target=x86_64-pc-freebsd12-elf", "-fPIC", "-Wall", "-Wextra", "-Werror", "-O2",
              "-isysroot", SDK, "-isystem", SDK / "include", "-Ithird_party/goldhen-sdk/include", "-c",
@@ -67,7 +77,7 @@ def main():
         objects.append(obj)
     elf = BUILD / "ps4dm.elf"
     libraries = ["-lc", "-lkernel"]
-    if not args.diagnostic:
+    if not minimal:
         libraries += ["-lSceNet", "-lSceNetCtl", "-lSceHttp", "-lSceSsl", "-lSceSysmodule", "-lSceVideoOut", "-lScePad", "-lSceUserService"]
     run([ld, "-m", "elf_x86_64", "-pie", "--script", SDK / "link.x", "--eh-frame-hdr",
          "-L", SDK / "lib", SDK / "lib/crt1.o", *objects, *libraries, "-o", elf])
@@ -113,6 +123,7 @@ def main():
         sys.exit("O empacotador terminou sem gerar o PKG esperado.")
     output = DIST / (f"PS4DM-Boot-Probe-b{build_number}.pkg" if args.diagnostic else
                      f"Caramelo-PKG-{version}-b{build_number}-test.pkg")
+    if args.install_fixture:output=DIST / "Caramelo-Install-Test-1.00.pkg"
     generated.replace(output)
     run([pkgtool, "pkg_validate", output])
     print(f"PKG de teste: {output}. Compatibilidade no console ainda precisa ser validada.")

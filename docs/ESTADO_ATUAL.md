@@ -1,37 +1,39 @@
 # Estado atual e próximos passos
 
-**Versão atual aprovada:0.1.31/b32.** Diagnóstico físico de AppInstUtil/BGFT passou, nenhuma tarefa de instalação registrada; publicação explicitamente aprovada em12/12/2026. [Resultados e limites](versoes/b32.md).
+**Versão aprovada:0.1.34/b35**, publicação autorizada em12/12/2026. [Instalação e limites](versoes/b35.md). Ambiente físico: PS4 12.52, Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004 preservado, APP_VER0.44. Referências de builds anteriores abaixo são evidências no alcance de cada ensaio, sem prometer reteste integral em todo build.
 
- Ciclo5GiB no HD concluído no PS4: quatro conexões, SHA256 integral correto, liberação de conteúdo e remoção do nome após reabrir. Tarefas15 e16 ausentes, nenhuma exclusão pendente, espaço livre igual ao valor antes do teste. [Evidências e limites](versoes/b31.md). Usuário instalou/reabriu e autorizou testes via API; publicação do b31 e histórico b30 aprovada em12/12/2026. Não houve alteração de código durante os testes físicos.
-
-Publicação atual: **0.1.31/b32**, aprovada em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. B29 já havia validado retomada externa entre aberturas e HTTPS interno/externo. B31 confirmou ciclo5GiB/quatro conexões/hash e limpeza conteúdo/nome, sem troca de contexto durante uso. Oito novas reservas por HD por abertura e nomes físicos gerados continuam. [Evidências e limites](versoes/b31.md).
-
-| Área | Estado e alcance da evidência |
+| Área | Estado e evidência |
 | --- | --- |
-| Instalar e abrir o gerenciador em PKG | Instalação/abertura acompanhadas até b31; API confirmou0.1.30/build31 |
-| Interface e navegação no próprio PS4 | Confirmadas pelo usuário no b19; API informou vídeo/controle sem erro |
-| Qualidade visual da interface nativa | Imagem pixelada relatada pelo usuário; polimento adiado |
-| HTTP com conexões simultâneas | B31:5GiB no HD pela fila normal, quatro conexões aceitas e SHA256 integral correto |
-| HTTPS e SHA-256 | B29: HTTPS interno e externo35149 bytes, certificado estrito e hashes confirmados |
-| Espaço e escrita simultâneos | B31: consulta e escrita passaram; limpeza5GiB retornou o livre ao mesmo valor anterior |
-| Pausa, retomada e recuperação após reabrir | Interno validado antes do b19; b29 externo: pausa/retomada na mesma abertura passou. Reabertura externa passou no PS4 com checkpoint exato e hash final |
-| Operações de arquivos pela rede | Validadas antes do b19; regressões locais passaram; interface nativa de arquivos é somente leitura/navegação |
-| Catálogo persistente no console e envio pela web | Implementados no b19 e testados localmente; teste físico detalhado pendente |
-| Teclado próprio e confirmação de download na TV | Implementados; testes locais passaram; usuário confirmou navegação geral, não cada operação |
-| HD em armazenamento estendido do PS4 | B31:5GiB/hash e limpeza conteúdo/nome confirmados. B29: retomada entre aberturas e HTTPS/hash. Oito novas reservas por abertura e nomes físicos gerados continuam |
-| Abertura relativa de diretórios | b24–b25 confirmaram falha relativa com flags zero/open ponto; absoluto funciona. Bootstrap passou a usar caminhos absolutos |
-| Segundo cartão de HD estendido | Posição fixa, agora indicada como não detectada ao abrir quando a captura inicial não a encontrou |
-| Pendrive/HD comum em exFAT ou FAT32 | Ainda pendente |
-| Extração e instalação de outros PKGs | Ainda pendentes |
-| Segundo plano, repouso, arquivos muito grandes e uso prolongado | Ampliar implementação/validação antes de prometer suporte |
+| Instalar/abrir o Caramelo | Usuário instalou/reabriu até b35; versão confirmada pela API |
+| Interface na TV e DualShock4 | Navegação confirmada no b19; vídeo/controle sem erro diagnóstico nos testes b35. Imagem pixelada conhecida, polimento adiado |
+| Downloads HTTP simultâneos | B31:5GiB no HD, quatro conexões, SHA256 integral correto |
+| HTTPS interno/externo | B29: certificado estrito e hashes corretos; não implica segundo plano/repouso |
+| Pausa/retomada entre aberturas | B29 externo96MiB/checkpoint/hash validado; interno validado antes do b19 |
+| Espaço, escrita e HD estendido | B31/B35: capacidade e escrita preservadas, arquivos privados por descritor, sem troca de contexto durante uso |
+| Limpeza de concluídos no HD | Conteúdo liberado em uso, nome removido na próxima abertura. Tarefas15/16 e17 confirmadas; nenhuma exclusão pendente no fim do ensaio35 |
+| Instalação de aplicativo base próprio | B35: inspeção/confirmação, BGFT6619136bytes, AppExists, app.pkg instalado no HD/hash e abertura/notificação confirmadas pelo usuário |
+| Confirmação/progresso de instalação | Web/API implementados e ensaio físico passou; controles nativos ainda pendentes |
+| Destino de instalação | O sistema escolheu o HD, arquivo encontrado em /mnt/ext0/user/app/CRML00001/app.pkg; seleção explícita pelo Caramelo não implementada |
+| Atualizações, DLC e substituição | Bloqueados; título já instalado e próprio Caramelo recusados. Sem desinstalação automática |
+| Instalação de pacotes grandes | Não validada; download5GiB não equivale a instalar PKG grande |
+| Cancelamento/interrupção da instalação | Cenários simulados passaram; tarefas físicas que falharam foram paradas/desregistradas. Cancelamento de transferência bem-sucedida em uso e recuperação automática ainda não validados |
+| Operações de arquivos | API validadas antes do b19, regressões locais passaram; nativo é leitura/navegação |
+| Catálogo/teclado nativos | Implementados; testes locais e navegação geral no PS4. Não há validação física detalhada de todas as ações |
+| Pendrive/exFAT/FAT32 e extração | Pendentes |
+| Segundo plano, repouso e uso prolongado | Pendentes, sem garantia contra remoção a quente/perda de energia |
 
-A tela preta do b18 decorria da ausência de renderizador. O b19 usa VideoOut, Pad e UserService com desenho próprio em C; a navegação física foi confirmada pelo usuário. Quadros submetidos na API são diagnósticos e, isoladamente, não comprovam a imagem no HDMI. O relato do usuário é a evidência da tela funcionando.
+## Ciclo b35 concluído e aprovado
 
-A imagem pixelada é uma limitação conhecida, não uma regressão de navegação confirmada. Ainda não há diagnóstico físico que isole sua causa: o código usa framebuffer 1920 × 1080 e atlas raster de fontes, com escalonamento. Melhorias de tipografia, filtragem e navegação foram deixadas para depois por solicitação do usuário.
+Tarefa17 reutilizou o homebrew próprio CRML00001/1.00,6619136bytes. SHA256 da origem e do app.pkg instalado:57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89. O sistema reconheceu o título, e o usuário abriu e confirmou a notificação. Limpeza da origem devolveu6676480bytes durante o uso; após reabrir, novo log confirmou unlink/stage=complete/errno0, tarefa17 ausente e nenhuma exclusão pendente. Outras13 linhas idênticas. Aplicativo instalado preservado, não desinstalado. [Instalação](resultados/ps4-b35-instalacao-sucesso-sistema.json), [limpeza](resultados/ps4-b35-limpeza-tarefa17.json).
 
+## Falhas preservadas
 
-## Próxima etapa escolhida em12/12/2026
+[B33](versoes/b33.md): registro passou, BGFT0x80431064 sem bytes observados; própria tarefa parada/desregistrada. [B34](versoes/b34.md): flags0x6→0x2 e GET medidos; rota recusada404/BGFT0x80991404. [B35](versoes/b35.md): /package.pkg com query89/116bytes reconhecida,200/206 e Range passaram; send32 em leitores parciais observado, sem erro final do BGFT. Alvos/errno não registrados nos builds anteriores não foram inventados retroativamente. Histórico b33/b34 incluído na publicação autorizada b35, sem atribuir sucesso aos builds que falharam.
 
-Implementar instalação de PKGs pelo Caramelo. Antes de registrar uma instalação real, preparar inspeção do pacote (identidade/tamanho/tipo), integração do serviço do PS4 e confirmação explícita na interface. Consultar as APIs e contexto reais, mantendo os diretórios gerenciados pelo sistema isolados dos diretórios privados do downloader. A instalação real ainda não está implementada/validada. O [candidato local b32](versoes/b32.md) prepara inspeção estrutural de tarefas concluídas e diagnóstico explícito de AppInstUtil/BGFT; testes no computador passaram. Em12/12/2026, o diagnóstico físico AppInstUtil/BGFT passou: símbolos, inicialização/consulta/término com retorno zero e repetição em cache; fila e espaço preservados. Instalação real continua pendente, com aprovação de publicação do b32; instalação real e ajustes posteriores ainda exigem teste e nova aprovação. Atualizações dessa etapa permanecem locais até teste e nova aprovação de publicação.
+## Limites de implementação
 
-O teste acima de4GiB e sua limpeza estão concluídos: não repetir grandes transferências sem necessidade. Não registrar perda de energia, remoção a quente ou uso prolongado como validados a partir desse ciclo normal.
+Apenas aplicativos base novos; uma tentativa confirmada por abertura. A assinatura/autenticidade não é validada pelo analisador de metadados. Fonte de instalação loopback com rota fixa e Range; a origem fica reservada até o encerramento normal depois do sucesso. Journal indica interrupção e requer conferência manual no PS4, sem operar automaticamente IDs antigos. Oito novas reservas por HD por abertura e nomes físicos gerados permanecem. Não alterar cwd/root/credenciais após iniciar workers; preservar contexto de escrita/TLS.
+
+## Próxima etapa escolhida
+
+O usuário escolheu levar a **confirmação e o progresso da instalação à interface do próprio PS4, pelo controle**. A integração nativa deve reutilizar a mesma inspeção/reserva/consentimento/backend, exibir identidade e erros, impedir início acidental e manter os limites do b35. Desenvolvimento/testes locais estão autorizados; publicação de alterações futuras exige novo teste físico e aprovação explícita. Política e histórico em [AGENTS](../AGENTS.md), [versões](versoes/INDICE.md) e [erros](ERROS_E_REGRESSOES.md).

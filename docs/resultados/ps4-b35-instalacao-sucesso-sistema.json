@@ -1,0 +1,145 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.34",
+  "build": 35,
+  "result": "transfer_complete_system_recognizes_title_installed_package_hash_matches",
+  "user_action": "Installed/opened Caramelo b35 with HD; explicitly authorized reusing task17 and confirming installation of own homebrew via API",
+  "download_id": 17,
+  "no_new_download": true,
+  "title_id": "CRML00001",
+  "content_id": "IV0000-CRML00001_00-CARAMELONOTIFY01",
+  "app_version": "1.00",
+  "task_id": 268435679,
+  "bytes": 6619136,
+  "integrity_before": {
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "matches": true
+  },
+  "integrity_source_after": {
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "matches_after_install": true
+  },
+  "installer_final": {
+    "available": true,
+    "busy": false,
+    "state": "system_reported",
+    "download_id": 17,
+    "task_id": 268435679,
+    "error": "",
+    "error_code": "0x00000000",
+    "system_exists": true,
+    "progress": {
+      "bits": 394,
+      "bytes": 6619136,
+      "total": 6619136,
+      "bytes_total": 6619136,
+      "length_total": 6619136,
+      "preparing_percent": 100,
+      "local_copy_percent": 100
+    },
+    "package": {
+      "structure_valid": true,
+      "validation_scope": "header_and_PARAM_SFO",
+      "signature_checked": false,
+      "inspection_only": true,
+      "install_available": false,
+      "title": "Caramelo - Teste de instalacao",
+      "title_id": "CRML00001",
+      "content_id": "IV0000-CRML00001_00-CARAMELONOTIFY01",
+      "app_version": "1.00",
+      "category": "gd",
+      "size": 6619136,
+      "content_type": 26,
+      "content_flags": 167772160,
+      "system_version_hex": "0x00000000",
+      "is_patch": false,
+      "is_self": false
+    }
+  },
+  "observed_positive_progress_bytes": [
+    524288,
+    2162688,
+    2424832,
+    6619136
+  ],
+  "http": {
+    "absolute_form": false,
+    "path": "/package.pkg",
+    "query_lengths_observed": [
+      89,
+      116
+    ],
+    "query_values_logged": false,
+    "accepted_flags_before": "0x6",
+    "accepted_flags_after": "0x2",
+    "responses": [
+      200,
+      206
+    ],
+    "ranges_completed": [
+      {
+        "start": 65536,
+        "end": 524287,
+        "bytes": 458752
+      },
+      {
+        "start": 524288,
+        "end": 6619135,
+        "bytes": 6094848
+      }
+    ],
+    "send_errno32_observed": true,
+    "connection_errors_scope": "Some metadata/prefix readers closed before whole body; send32 was logged but BGFT subsequently completed via ranged requests. No automatic retry or code adjustment made from these log lines."
+  },
+  "services_term": {
+    "bgft": "0x00000000",
+    "app_inst": "0x00000000"
+  },
+  "installed_package_ftp": {
+    "path": "/mnt/ext0/user/app/CRML00001/app.pkg",
+    "bytes": 6619136,
+    "sha256": "57e14b3c3c4d5a1aa6cfe31292da715561bc24ea920dc83c8a9c7c2a466f4b89",
+    "matches_original": true
+  },
+  "internal_reference_ftp": "550 unavailable for /user/app/CRML00001; not interpreted as independent proof of absence",
+  "storage_after": [
+    {
+      "id": "internal",
+      "free": 387761610752,
+      "total": 444006027264
+    },
+    {
+      "id": "ext0",
+      "free": 307651411968,
+      "total": 998211010560
+    }
+  ],
+  "queue_unchanged": true,
+  "queue_entries": 14,
+  "native_ui_after": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 239,
+    "buttons": 0,
+    "page": 0
+  },
+  "source_kept_pinned_until_application_shutdown": false,
+  "app_launch_confirmed_by_user": true,
+  "manual_user_test_scope": "Installed/opened Caramelo candidate, explicitly confirmed launch/notification of installed test homebrew",
+  "publication_approved": true,
+  "limitations": [
+    "API success plus installed file hash does not prove app launch",
+    "System selected installation storage; Caramelo did not explicitly choose it",
+    "One small own base homebrew tested; no update/DLC/overwrite/large-package installation validation",
+    "Source metadata parser does not verify signatures",
+    "Native UI diagnostics do not independently prove HDMI output"
+  ],
+  "sanitization": "LAN URLs, confirmation token, raw logs of prior sessions and ephemeral listener port omitted from summary; raw captures retained locally. Selected log retains local listener port as a technical value, no LAN IPs or query values.",
+  "user_report": "Abri o homebrew de teste e a notificação apareceu; reabri o Caramelo com HD para limpar a tarefa17",
+  "publication_approval_date": "2026-12-12",
+  "published_at_capture": false,
+  "publication_scope": "Included in explicitly approved b35 publication; capture originally local; see repository history"
+}

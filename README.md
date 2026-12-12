@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual aprovada é o **Caramelo PKG 0.1.31 b32**. AppInstUtil e BGFT foram encontrados, inicializados e encerrados no PS4 com retorno zero; a consulta reconheceu o Caramelo instalado. A inspeção estrutural de PKGs concluídos está implementada e testada no computador; assinatura e instalação real ainda não são verificadas. Nenhuma instalação foi registrada. B31 já validou download5GiB/hash e limpeza completa no HD. Publicação b32 aprovada em12/12/2026. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
+A versão atual aprovada é o **Caramelo PKG 0.1.34 b35**. O ciclo de um homebrew próprio foi validado no PS4: download/hash, confirmação e instalação com progresso pela página web/API, arquivo instalado no HD estendido com hash correto, abertura/notificação confirmadas pelo usuário e limpeza completa da origem17 após reabrir. As13 tarefas anteriores foram preservadas. Publicação autorizada em12/12/2026; histórico das falhas b33/b34 mantido. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. A instalação aceita apenas aplicativos base novos; não substitui títulos existentes/Caramelo, não instala patches/DLC e a inspeção não verifica assinatura. Controles nativos de instalação e polimento da imagem continuam pendentes.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.31 b32**. AppInstUtil e BGFT fo
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b32](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b35](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -36,7 +36,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Próxima etapa escolhida:** instalação de PKGs pelo Caramelo, com inspeção e confirmação do pacote antes de instalar. Essa função ainda será implementada/testada. Extração e segundo plano continuam pendentes.
+**Próxima etapa escolhida:** levar a confirmação e o progresso da instalação para a interface do próprio PS4, pelo controle. B35 já validou o ciclo de um homebrew base próprio pela página web/API; controles nativos de instalação ainda serão integrados/testados. Extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes.
 
 ## Regra de publicação
 
