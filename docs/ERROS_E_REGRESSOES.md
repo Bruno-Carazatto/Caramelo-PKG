@@ -1,5 +1,9 @@
 # Erros e regressões
 
+**Evidência b31 aprovada em12/12/2026:** unlink da tarefa15 passou no PS4. A chamada libc lstat retornou ENOSYS/78, enquanto a conferência por descriptor permitiu concluir com as guardas mantidas.5GiB/hash passaram; conteúdo e nome da tarefa16 foram removidos e o espaço voltou ao valor anterior. [Registro](versoes/b31.md), incluído na atualização autorizada.
+
+Candidato b30 corrige localmente a falta de limpeza de concluídos externos. Não confundir retirar uma linha com apagar arquivo; liberação e unlink são confirmados em etapas distintas. [Registro](versoes/b30.md): teste físico parcial confirmou liberação de16MiB/conteúdo/espaço. Unlink após reabrir falhou no b30; correção/diagnóstico b31 validados no PS4 e aprovados para publicação.
+
 **Evidência posterior aprovada:** reabertura externa b29 passou com checkpoint exato e hash integral, sem novo ajuste. [Relatório](TESTE_REABERTURA_B29.md). FTP550 para checkpoint privado foi preservado como limite de observação, sem mudança de permissões. Publicação dessa evidência autorizada em11/12/2026.
 
 B29 aprovado: [falhas de preparação, correções e limites](versoes/b29.md#falhas-encontradas-nesta-preparação). Testes físicos via API b29 passaram (96MiB/hash, pausa/retomada em uso, HTTPS interno/externo); reabertura externa validada depois, no mesmo build, no alcance do relatório acima. Não implica perda de energia ou remoção a quente.
@@ -25,6 +29,7 @@ Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para
 | E15 | HD 2 ausente exibido como erro genérico | b23 | Entrada fixa; captura absoluta retorna ENOENT. b24 passou a distinguir a observação inicial; não infere ausência apenas de ENOENT no sandbox. | [b23](versoes/b23.md) |
 | E16 | open ponto falha em save_cwd/errno22 | b25 | Bootstrap relativo abandonado; b26–b27 usam apenas absoluto. | [b25](versoes/b25.md) |
 | E17 | UID0 não continua em pasta0700 do UID1; downloads ausente | b26 | b27 prepara somente contêiner; proprietário valida/cria subpasta. IO inicial passou. | [b27](versoes/b27.md) |
+| E18 | Conteúdo0B liberado, mas pedido de exclusão permanece ao reabrir | b30 | Log unlink passed=0; subetapa/errno não disponíveis. lstat direto é hipótese reproduzida localmente, ainda sem causa física isolada. B31 passou no PS4 com descriptor NOFOLLOW, log de lstat ENOSYS/78 e confirmação de exclusão das tarefas15/16. O errno não foi medido retroativamente no b30. | [b30](versoes/b30.md), [b31](versoes/b31.md) |
 
 ## Como registrar um novo erro
 

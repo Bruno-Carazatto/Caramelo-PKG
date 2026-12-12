@@ -4,6 +4,13 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.30 b31 —5GiB e limpeza completa aprovados
+
+- HD:5GiB pela fila normal, quatro conexões e SHA256 integral correto; conteúdo e nome removidos em duas etapas, espaço restabelecido.
+- Limpeza por descritor NOFOLLOW/fstat e identidade, com log de etapa/errno; preserva guardas de proprietário/modo/nlink e não altera contexto durante uso.
+- Histórico b30 preservado: liberação de conteúdo passou, mas unlink ao reabrir falhou. B31 foi validado no PS4 com lstat ENOSYS/78 e exclusão das tarefas15/16.
+- Publicação autorizada em12/12/2026. Não comprova instalação de PKGs, perda de energia, remoção a quente ou uso prolongado. [Evidências e limites](docs/versoes/b31.md).
+
 ## Validação adicional do b29 — reabertura externa aprovada
 
 - Recuperação de9109504 bytes, retomada dos96MiB com quatro conexões e SHA256 final correto após salvar/encerrar e reabrir com o HD conectado.

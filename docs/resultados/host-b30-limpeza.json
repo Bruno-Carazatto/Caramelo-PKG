@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-11",
+  "version": "0.1.29",
+  "build": 30,
+  "status": "local_candidate_not_console_validated_not_user_approved_not_published",
+  "public_commit": "f8b7534af41f40900ccb8cbbafcfc5f0f4ee592c",
+  "pkg_sha256": "7d3b504442b661be9e7cf75831bc9c45eac212b26de52486bd9d60866b7cccb7",
+  "checks": {
+    "make_test": "passed",
+    "http96MiB_hash_pause_reopen": "passed_on_host",
+    "release_and_deferred_unlink": "passed_on_host",
+    "symlink_hardlink_preservation": "passed_on_host",
+    "asan_ubsan": "passed_detect_leaks_0",
+    "sparse_offset_5GiB": "passed_on_host_not_full_download",
+    "web_ui": "passed_mocked_external_state",
+    "pkg_structure": "passed"
+  },
+  "ps4_large_download": "not_started",
+  "supplied_game_pkgs_downloaded": false,
+  "new_link_headers_and_byte_get": {
+    "status": 403,
+    "body": "error code: 1010",
+    "requested_from": "PC",
+    "url_and_token": "private_not_in_artifact"
+  },
+  "physical_cleanup": "pending",
+  "physical_download_over4GiB": "pending",
+  "cleanup_semantics": "content zero/sync in use, unlink of validated own name at next opening"
+}

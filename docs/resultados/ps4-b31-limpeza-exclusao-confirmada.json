@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "build": 31,
+  "task": 15,
+  "removed_from_queue": true,
+  "unlink_bootstrap_log": "[02:46:24.459] main | drive-queue: ext0 pending own-file unlink passed=1 stage=complete errno=0 lstat_result=-1 lstat_errno=78 named_links=1",
+  "device": 219,
+  "previous_app_pid": 76,
+  "new_app_pid": 79,
+  "observed_lstat_result": -1,
+  "observed_lstat_errno": 78,
+  "sdk_0_5_4_errno78": "ENOSYS / Function not implemented",
+  "cause_scope": "Current b31 telemetry confirms libc lstat returned ENOSYS in this context; old b30 did not record errno, so not a retrospective direct measurement.",
+  "other_queue_records_unchanged": true,
+  "published": false,
+  "publication_approved": false
+}

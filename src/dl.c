@@ -65,7 +65,7 @@ struct dl {
     char external_file[128];
     uint64_t external_device,external_inode;
     http_opts_t opts;           /* never logged nor shown; forgotten when the file is complete */
-    int conns, insecure;
+    int conns, insecure, delete_pending;
     int state;
     char error[192];
     int cert_error;
@@ -216,7 +216,7 @@ static int save_queue_locked(void)
         jb_printf(&b, ",\"name\":");
         jb_str(&b, d->name);
         jb_printf(&b,",\"external_file\":");jb_str(&b,d->external_file);
-        jb_printf(&b,",\"external_device\":%llu,\"external_inode\":%llu",(unsigned long long)d->external_device,(unsigned long long)d->external_inode);
+        jb_printf(&b,",\"external_device\":%llu,\"external_inode\":%llu,\"delete_pending\":%s",(unsigned long long)d->external_device,(unsigned long long)d->external_inode,d->delete_pending?"true":"false");
         jb_printf(&b, ",\"conns\":%d,\"insecure\":%d,\"state\":\"%s\",\"size\":%lld,\"done\":%lld,\"error\":", d->conns,
                   d->insecure, k_state[st], d->size, d->done);
         jb_str(&b, d->error);
@@ -320,6 +320,10 @@ static void load_queue(void)
         json_str(item,"external_file",d->external_file,sizeof(d->external_file));
         d->external_device=(uint64_t)json_num(item,"external_device",0);
         d->external_inode=(uint64_t)json_num(item,"external_inode",0);
+        d->delete_pending=json_bool(item,"delete_pending",0);
+        if(d->delete_pending && drive_queue_deleted((unsigned)drive_queue_index(d->dir),d->external_file,d->external_device,d->external_inode)) {
+            char deleted[FS_PATH_MAX+300];part_path(d,deleted,sizeof(deleted),"");history_path_changed(deleted,NULL);g_dirty=1;continue;
+        }
         if(d->external_file[0] && (drive_queue_index(d->dir)<0 || !fs_name_ok(d->external_file)))continue;
         d->conns = (int)json_num(item, "conns", DEFAULT_CONNS);
         d->insecure = json_bool(item, "insecure", 0);
@@ -338,7 +342,7 @@ static void load_queue(void)
         if(d->external_file[0] && d->state!=ST_DONE)d->state=ST_PAUSED;
         d->fd = -1;
         d->used = 1;
-        if (d->state == ST_DONE) record(d, 1);  /* finished before there was a history */
+        if (d->state == ST_DONE && !d->delete_pending) record(d, 1);  /* finished before there was a history */
         if (d->id >= g_next_id) g_next_id = d->id + 1;
         n++;
     }
@@ -1138,7 +1142,7 @@ int dl_add(const char *url, const char *dir, const char *name, int conns, int in
         if (!g_dl[i].used) d = &g_dl[i];
     /* Finished ones live in the history: their entries can be reused */
     for (int i = 0; i < MAX_DL && !d; i++)
-        if (g_dl[i].state == ST_DONE) d = &g_dl[i];
+        if (g_dl[i].state == ST_DONE && !g_dl[i].delete_pending) d = &g_dl[i];
     if (!d) {
         pthread_mutex_unlock(&g_lock);
         snprintf(err, errn, "the list is full");
@@ -1294,6 +1298,7 @@ int dl_remove(int id)
         pthread_mutex_unlock(&g_lock);
         return 0;
     }
+    if(d->delete_pending){pthread_mutex_unlock(&g_lock);return 0;}
     if (d->state == ST_RUNNING) {
         d->stop = STOP_CANCEL;  /* the runner deletes the files and frees the entry */
         pthread_mutex_unlock(&g_lock);
@@ -1338,7 +1343,7 @@ void dl_state_json(jb_t *b)
         jb_printf(b, ",\"dir\":");
         jb_str(b, d->dir);
         jb_printf(b,",\"stored_path\":");char stored[FS_PATH_MAX+300];part_path(d,stored,sizeof(stored),"");jb_str(b,stored);
-        jb_printf(b,",\"external\":%s",d->external_file[0]?"true":"false");
+        jb_printf(b,",\"external\":%s,\"delete_pending\":%s",d->external_file[0]?"true":"false",d->delete_pending?"true":"false");
         jb_printf(b,
                   ",\"state\":\"%s\",\"size\":%lld,\"done\":%lld,\"speed\":%.0f,\"avg\":%.0f,\"eta\":%lld,\"conns\":%d,"
                   "\"active\":%d,\"accepted\":%d,\"refused\":%d,\"ranges\":%s,\"insecure\":%s,\"cert_error\":%s,\"page_error\":%s,\"error\":",
@@ -1372,8 +1377,28 @@ int dl_busy_path(const char *path)
 int dl_external_read(int id,long long off,void *buf,size_t n,long long *total)
 {
     pthread_mutex_lock(&g_lock);dl_t *d=find(id);int result=-1;
-    if(d && d->state==ST_DONE && d->external_file[0]) {
+    if(d && d->state==ST_DONE && !d->delete_pending && d->external_file[0]) {
         *total=d->done;result=drive_queue_read((unsigned)drive_queue_index(d->dir),d->external_file,d->external_device,d->external_inode,off,buf,n);
     }
     pthread_mutex_unlock(&g_lock);return result;
+}
+
+int dl_delete_external(int id,char *err,size_t n)
+{
+    pthread_mutex_lock(&g_lock);dl_t *d=find(id);int ok=0;
+    if(!d || d->state!=ST_DONE || !d->external_file[0])snprintf(err,n,"Escolha um arquivo externo concluido desta fila.");
+    else if(!drive_queue_ready((unsigned)drive_queue_index(d->dir)))snprintf(err,n,"Verifique a escrita no HD antes de excluir.");
+    else {
+        int pending=d->delete_pending;d->delete_pending=1;
+        /* Persist user intent before destructive IO, keeping the exact saved identity. */
+        if(!save_queue_locked()){d->delete_pending=pending;snprintf(err,n,"Pedido nao salvo; arquivo preservado.");}
+        else if(!drive_queue_discard((unsigned)drive_queue_index(d->dir),d->external_file,d->external_device,d->external_inode))
+            snprintf(err,n,"Limpeza de conteudo nao confirmada; pedido preservado para reabertura.");
+        else {
+            char path[FS_PATH_MAX+300];part_path(d,path,sizeof(path),"");history_path_changed(path,NULL);
+            d->done=d->size=0;g_dirty=1;ok=1;
+            log_line("dl %d: own external content released; name deletion pending next opening",id);
+        }
+    }
+    pthread_mutex_unlock(&g_lock);return ok;
 }

@@ -31,6 +31,17 @@ int main(int argc,char **argv)
     }
     runtime_phase=1;
     assert(drive_runtime_verify(0,error,sizeof(error)));
+    /* Sparse >4GiB offset control: no multi-GiB host allocation, then release by pinned FD. */
+    char object[128];uint64_t device,inode;
+    assert(drive_queue_claim(0,object,sizeof(object),&device,&inode));
+    int large=drive_queue_open(0,object,device,inode,0);assert(large>=0);
+    const off_t high=(off_t)5*1024*1024*1024;
+    const char marker[]="b30-offset";char restored[sizeof(marker)]={0};
+    assert(pwrite(large,marker,sizeof(marker),high)==(ssize_t)sizeof(marker));
+    assert(fsync(large)==0 && fstat(large,&st)==0 && st.st_size==high+(off_t)sizeof(marker));
+    assert(pread(large,restored,sizeof(restored),high)==(ssize_t)sizeof(restored) && !memcmp(marker,restored,sizeof(marker)));
+    assert(drive_queue_discard(0,object,device,inode));
+    assert(fstat(large,&st)==0 && st.st_size==0);close(large);
     assert(!drive_runtime_start(2,argv[2],error,sizeof(error)));
     assert(!drive_runtime_start(0,"file:///tmp/test",error,sizeof(error)));
     assert(!drive_runtime_start(0,"http://user:pass@127.0.0.1/",error,sizeof(error)));

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "version": "0.1.30",
+  "build": 31,
+  "status": "local_candidate_not_console_validated_not_user_approved_not_published",
+  "pkg_sha256": "53b98bcbd2fc7729421ae44f38b91be403b65a60c201e5ecb52f506e812e334f",
+  "previous_b30_console": "content_released_but_name_unlink_failed_pending_task15",
+  "hypothesis": "direct lstat incompatibility",
+  "console_cause_proven": false,
+  "host_b30_reproduction": "expected failure at unlink when external lstat denied",
+  "checks": {
+    "full_make_test": "passed",
+    "external_lstat_denied": "passed",
+    "asan_ubsan": "passed_detect_leaks_0",
+    "symlinks_hardlinks_preserved": "passed",
+    "pkg_build_structure": "passed"
+  },
+  "no_large_download_started": true,
+  "publication_commit_unchanged": "f8b7534af41f40900ccb8cbbafcfc5f0f4ee592c"
+}

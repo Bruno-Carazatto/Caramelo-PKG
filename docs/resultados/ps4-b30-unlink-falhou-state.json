@@ -1,0 +1,53 @@
+{
+  "version": "0.1.29",
+  "build": 30,
+  "lang": "en",
+  "uptime": 122,
+  "roots_loaded": 121,
+  "phone": false,
+  "address": "http://192.0.2.8:8130",
+  "downloads": [
+    {
+      "id": 15,
+      "name": "caramelo-b30-limpeza-16MiB.bin",
+      "host": "192.0.2.9:8131",
+      "dir": "/mnt/ext0/ps4dm/downloads",
+      "stored_path": "/mnt/ext0/ps4dm/downloads/caramelo-queue-70-1316-3.bin",
+      "external": true,
+      "delete_pending": true,
+      "state": "done",
+      "size": 0,
+      "done": 0,
+      "speed": 0,
+      "avg": 0,
+      "eta": -1,
+      "conns": 4,
+      "active": 0,
+      "accepted": 0,
+      "refused": 0,
+      "ranges": false,
+      "insecure": false,
+      "cert_error": false,
+      "page_error": false,
+      "error": ""
+    }
+  ],
+  "settings": {
+    "limit": 0,
+    "favorites": []
+  },
+  "job": null,
+  "capabilities": {
+    "extract": false,
+    "install": false
+  },
+  "platform": "ps4",
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 244,
+    "buttons": 0,
+    "page": 0
+  }
+}

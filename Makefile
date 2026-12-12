@@ -82,9 +82,10 @@ test: host $(GEN)/native_assets.h
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME src/drive_runtime.c src/http.c src/log.c src/util.c src/json.c tests/test_drive_runtime.c -pthread -Wl,--wrap=open -o $(BUILD)/test_drive_runtime
 	python3 tests/test_drive_runtime.py
 
-	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -o $(BUILD)/test_drive_runtime_server
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME -DPS4DM_TEST_WRAP_LSTAT $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -Wl,--wrap=lstat -o $(BUILD)/test_drive_runtime_server
 	python3 tests/test_drive_runtime_api.py
 	python3 tests/test_drive_queue_api.py
+	PS4DM_DENY_EXTERNAL_LSTAT=1 python3 tests/test_drive_queue_api.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

@@ -1,22 +1,22 @@
 # Estado atual e próximos passos
 
-**Teste posterior à publicação b29:** a retomada no HD após salvar/encerrar e reabrir passou no PS4:9109504 bytes recuperados,96MiB final/hash correto, quatro conexões. [Evidência](TESTE_REABERTURA_B29.md) aprovada para publicação em11/12/2026. Nenhum código foi alterado.
+**Versão atual aprovada:0.1.30/b31.** Ciclo5GiB no HD concluído no PS4: quatro conexões, SHA256 integral correto, liberação de conteúdo e remoção do nome após reabrir. Tarefas15 e16 ausentes, nenhuma exclusão pendente, espaço livre igual ao valor antes do teste. [Evidências e limites](versoes/b31.md). Usuário instalou/reabriu e autorizou testes via API; publicação do b31 e histórico b30 aprovada em12/12/2026. Não houve alteração de código durante os testes físicos.
 
-Versão atual: **0.1.28/b29**, firmware12.52, Hen Loader LP v1.0 / GoldHEN2.4b18.7. Usuário aprovou publicação em11/12/2026 após HTTP externo96MiB/hash, quatro conexões, pausa/retomada na mesma abertura e HTTPS interno/externo/hash. O HD é destino da fila normal sem teto64MiB, com oito novas reservas por abertura e nomes físicos gerados. Recuperação externa após salvar/encerrar e reabrir passou no PS4. Operação manual detalhada das demais funções continua pendente. [Evidências e limites](versoes/b29.md).
+Publicação atual: **0.1.30/b31**, aprovada em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. B29 já havia validado retomada externa entre aberturas e HTTPS interno/externo. B31 confirmou ciclo5GiB/quatro conexões/hash e limpeza conteúdo/nome, sem troca de contexto durante uso. Oito novas reservas por HD por abertura e nomes físicos gerados continuam. [Evidências e limites](versoes/b31.md).
 
 | Área | Estado e alcance da evidência |
 | --- | --- |
-| Instalar e abrir o gerenciador em PKG | Instalação/abertura acompanhadas até b29; API confirmou0.1.28/build29 |
+| Instalar e abrir o gerenciador em PKG | Instalação/abertura acompanhadas até b31; API confirmou0.1.30/build31 |
 | Interface e navegação no próprio PS4 | Confirmadas pelo usuário no b19; API informou vídeo/controle sem erro |
 | Qualidade visual da interface nativa | Imagem pixelada relatada pelo usuário; polimento adiado |
-| HTTP com conexões simultâneas | B29:96MiB no HD pela fila normal, quatro conexões aceitas e SHA256 correto |
+| HTTP com conexões simultâneas | B31:5GiB no HD pela fila normal, quatro conexões aceitas e SHA256 integral correto |
 | HTTPS e SHA-256 | B29: HTTPS interno e externo35149 bytes, certificado estrito e hashes confirmados |
-| Espaço e escrita simultâneos | Validados no b17; API do b18 confirmou consulta de espaço; testes locais do b19 passaram |
+| Espaço e escrita simultâneos | B31: consulta e escrita passaram; limpeza5GiB retornou o livre ao mesmo valor anterior |
 | Pausa, retomada e recuperação após reabrir | Interno validado antes do b19; b29 externo: pausa/retomada na mesma abertura passou. Reabertura externa passou no PS4 com checkpoint exato e hash final |
 | Operações de arquivos pela rede | Validadas antes do b19; regressões locais passaram; interface nativa de arquivos é somente leitura/navegação |
 | Catálogo persistente no console e envio pela web | Implementados no b19 e testados localmente; teste físico detalhado pendente |
 | Teclado próprio e confirmação de download na TV | Implementados; testes locais passaram; usuário confirmou navegação geral, não cada operação |
-| HD em armazenamento estendido do PS4 | B29: fila normal96MiB/hash, pausa/retomada em uso e HTTPS/hash passaram. Oito novas reservas por abertura, nomes físicos gerados; reabertura normal também passou |
+| HD em armazenamento estendido do PS4 | B31:5GiB/hash e limpeza conteúdo/nome confirmados. B29: retomada entre aberturas e HTTPS/hash. Oito novas reservas por abertura e nomes físicos gerados continuam |
 | Abertura relativa de diretórios | b24–b25 confirmaram falha relativa com flags zero/open ponto; absoluto funciona. Bootstrap passou a usar caminhos absolutos |
 | Segundo cartão de HD estendido | Posição fixa, agora indicada como não detectada ao abrir quando a captura inicial não a encontrou |
 | Pendrive/HD comum em exFAT ou FAT32 | Ainda pendente |
@@ -28,6 +28,8 @@ A tela preta do b18 decorria da ausência de renderizador. O b19 usa VideoOut, P
 A imagem pixelada é uma limitação conhecida, não uma regressão de navegação confirmada. Ainda não há diagnóstico físico que isole sua causa: o código usa framebuffer 1920 × 1080 e atlas raster de fontes, com escalonamento. Melhorias de tipografia, filtragem e navegação foram deixadas para depois por solicitação do usuário.
 
 
-## Próxima etapa planejada
+## Próxima etapa escolhida em12/12/2026
 
-Validar arquivo acima de4GiB no HD, incluindo tamanho64bits, limites de offsets HTTP, escrita, leitura integral/hash e limpeza do arquivo de teste. Etapa escolhida pelo usuário após aprovar a reabertura. Ainda não testada/aprovada para publicação. A exclusão de concluídos no HD permanece uma limitação do b29; não confundir remover uma linha da fila com apagar o arquivo físico. Definir limpeza segura antes de transferir arquivos grandes. Não alterar permissões/TLS nem diretórios de jogos/sistema.
+Implementar instalação de PKGs pelo Caramelo. Antes de registrar uma instalação real, preparar inspeção do pacote (identidade/tamanho/tipo), integração do serviço do PS4 e confirmação explícita na interface. Consultar as APIs e contexto reais, mantendo os diretórios gerenciados pelo sistema isolados dos diretórios privados do downloader. A função ainda não está implementada/validada. Atualizações dessa etapa permanecem locais até teste e nova aprovação de publicação.
+
+O teste acima de4GiB e sua limpeza estão concluídos: não repetir grandes transferências sem necessidade. Não registrar perda de energia, remoção a quente ou uso prolongado como validados a partir desse ciclo normal.

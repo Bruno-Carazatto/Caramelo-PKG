@@ -1,0 +1,9 @@
+{
+  "id": 16,
+  "bytes": 5368709120,
+  "sha256": "c34314259c9c369f14cf4725fca7e6678e53ff4780d2d0fd5eb7edc019dd338c",
+  "expected_bytes": 5368709120,
+  "expected_sha256": "c34314259c9c369f14cf4725fca7e6678e53ff4780d2d0fd5eb7edc019dd338c",
+  "matches": true,
+  "local_5GiB_copy_created": false
+}

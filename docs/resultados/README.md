@@ -26,3 +26,6 @@ B29: evidências físicas coletadas em11/12/2026, incluídas nesta atualização
 
 
 Evidências adicionais ps4-b29-reabertura-*: recuperação entre aberturas, checkpoint exato e96MiB/hash no mesmo b29. Publicação adicional autorizada em11/12/2026. Código/PKG não alterados, payloads binários não incluídos. FTP550 preservado como limite de observação; não registra inode explicitamente exportado nem remoção a quente como validada.
+
+
+Evidências b30–b31 incorporadas na atualização b31 autorizada em12/12/2026: falha de unlink do b30 preservada, lstat ENOSYS/78 observado no b31,5GiB/hash e limpeza completa confirmados. Histórico parcial mantém seu estado da época; a aprovação vigente está em b31-aprovacao.json. Rede/caminhos sanitizados, nenhuma cópia binária grande ou URL assinada privada incluída.

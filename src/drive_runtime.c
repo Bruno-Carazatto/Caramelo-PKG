@@ -62,7 +62,7 @@ static int fresh(const char *parent,int directory,uint64_t device,const char *ki
 
 #define QUEUE_FRESH 8
 #define QUEUE_OBJECTS (64+QUEUE_FRESH)
-typedef struct { int fd,used; uint64_t device,inode; char file[128]; } queue_object_t;
+typedef struct { int fd,used,deleted,pending; uint64_t device,inode; char file[128]; } queue_object_t;
 static queue_object_t objects[2][QUEUE_OBJECTS];
 static int object_count[2];
 static char recovery_path[4096]="/data/ps4dm/state/queue.json";
@@ -116,12 +116,50 @@ static void queue_prepare(unsigned index,const char *path,int directory,uint64_t
         if(object_find(index,file,dev,ino))continue;
         if(!parent_ok(path,directory,device))break;
         if(snprintf(full,sizeof(full),"%s/%s",path,file)>=(int)sizeof(full))continue;
+        int pending=json_bool(item,"delete_pending",0);
         int fd=open(full,O_RDWR|O_NOFOLLOW|O_NONBLOCK);
-        if(fd<0)continue;
+        if(fd<0) {
+            if(pending && errno==ENOENT && parent_ok(path,directory,device)) {
+                queue_object_t *o=&objects[index][object_count[index]++];
+                *o=(queue_object_t){.fd=-1,.used=1,.deleted=1,.device=dev,.inode=ino};
+                snprintf(o->file,sizeof(o->file),"%s",file);
+            }
+            continue;
+        }
         if(!fd_ok(fd,dev,ino) || fstat(fd,&st)!=0 || (unsigned)st.st_uid!=owner || (st.st_mode&0077) ||
            !parent_ok(path,directory,device)){close(fd);continue;}
         queue_object_t *o=&objects[index][object_count[index]++];
-        *o=(queue_object_t){.fd=fd,.used=1,.device=dev,.inode=ino};snprintf(o->file,sizeof(o->file),"%s",file);
+        *o=(queue_object_t){.fd=fd,.used=1,.pending=pending,.device=dev,.inode=ino};snprintf(o->file,sizeof(o->file),"%s",file);
+        if(pending) {
+            /* Fixed private own name, original owner and validated saved identity only.
+             * No workers exist here. Never unlink a substituted name or a symlink. */
+            struct stat diagnostic={0},named={0};int removed=0,error=0,named_fd=-1;
+            const char *stage="named_open";
+            /* lstat is telemetry only: PS4 contexts may refuse it even when
+             * no-follow open/fstat are available. Never use following stat. */
+            errno=0;int ls=lstat(full,&diagnostic),ls_error=ls<0?errno:0;
+            do {
+                named_fd=open(full,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);
+                if(named_fd<0){error=errno;break;}
+                stage="named_fstat";
+                if(fstat(named_fd,&named)!=0){error=errno;break;}
+                stage="named_identity";
+                if(!S_ISREG(named.st_mode) || (uint64_t)named.st_dev!=dev || (uint64_t)named.st_ino!=ino ||
+                   (unsigned)named.st_uid!=owner || (named.st_mode&0077)) {error=ESTALE;break;}
+                stage="named_links";if(named.st_nlink!=1){error=EMLINK;break;}
+                stage="named_close";
+                if(close(named_fd)!=0){named_fd=-1;error=errno;break;}named_fd=-1;
+                stage="parent_identity";if(!parent_ok(path,directory,device)){error=ESTALE;break;}
+                stage="truncate";if(ftruncate(fd,0)!=0){error=errno;break;}
+                stage="sync";if(fsync(fd)!=0){error=errno;break;}
+                stage="unlink";if(unlink(full)!=0){error=errno;break;}
+                stage="complete";removed=1;
+            } while(0);
+            if(named_fd>=0)close(named_fd);
+            if(removed){close(fd);o->fd=-1;o->deleted=1;}
+            log_line("drive-queue: ext%u pending own-file unlink passed=%d stage=%s errno=%d lstat_result=%d lstat_errno=%d named_links=%u",
+                     index,removed,stage,error,ls,ls_error,(unsigned)named.st_nlink);
+        }
     }
     free(json);
     for(int i=0;i<QUEUE_FRESH && object_count[index]<QUEUE_OBJECTS;i++) {
@@ -132,7 +170,7 @@ static void queue_prepare(unsigned index,const char *path,int directory,uint64_t
         *o=(queue_object_t){.fd=fd,.device=device,.inode=inode};
         snprintf(o->file,sizeof(o->file),"%s",strrchr(full,'/')+1);
     }
-    log_line("drive-queue: ext%u reserved/recovered descriptors=%d",index,object_count[index]);
+    log_line("drive-queue: ext%u reserved/recovered objects=%d",index,object_count[index]);
 }
 int drive_queue_index(const char *destination)
 {
@@ -174,7 +212,7 @@ int drive_queue_claim(unsigned index,char *file,size_t n,uint64_t *device,uint64
 int drive_queue_open(unsigned index,const char *file,uint64_t device,uint64_t inode,int truncate)
 {
     pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,device,inode);int fd=-1;
-    if(o && slots[index].info.verified && fd_ok(o->fd,device,inode)) {
+    if(o && !o->pending && slots[index].info.verified && fd_ok(o->fd,device,inode)) {
         if(!truncate || ftruncate(o->fd,0)==0)fd=dup(o->fd);
     } else errno=ESTALE;
     pthread_mutex_unlock(&lock);return fd;
@@ -182,8 +220,8 @@ int drive_queue_open(unsigned index,const char *file,uint64_t device,uint64_t in
 long long drive_queue_free(unsigned index)
 {
     pthread_mutex_lock(&lock);long long bytes=-1;
-    if(index<2 && object_count[index]>0) {
-        queue_object_t *o=&objects[index][0];
+    if(index<2)for(int i=0;i<object_count[index];i++) {
+        queue_object_t *o=&objects[index][i];
         if(fd_ok(o->fd,o->device,o->inode)) {
 #ifdef PS4DM_ORBIS
             struct statfs v;
@@ -195,6 +233,7 @@ long long drive_queue_free(unsigned index)
                 bytes=(long long)(v.f_bavail*v.f_frsize);
 #endif
         }
+        if(bytes>=0)break;
     }
     pthread_mutex_unlock(&lock);return bytes;
 }
@@ -202,8 +241,23 @@ int drive_queue_read(unsigned index,const char *file,uint64_t dev,uint64_t ino,l
 {
     if(off<0 || n>65536)return -1;
     pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,dev,ino);int result=-1;
-    if(o && fd_ok(o->fd,dev,ino))result=(int)pread(o->fd,buf,n,(off_t)off);
+    if(o && !o->pending && fd_ok(o->fd,dev,ino))result=(int)pread(o->fd,buf,n,(off_t)off);
     pthread_mutex_unlock(&lock);return result;
+}
+int drive_queue_discard(unsigned index,const char *file,uint64_t dev,uint64_t ino)
+{
+    pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,dev,ino);int ok=0;
+    struct stat st;
+    if(o && slots[index].info.verified && fd_ok(o->fd,dev,ino) && fstat(o->fd,&st)==0 && st.st_nlink==1) {
+        o->pending=1;
+        ok=ftruncate(o->fd,0)==0 && fsync(o->fd)==0 && fstat(o->fd,&st)==0 && st.st_size==0;
+    }
+    pthread_mutex_unlock(&lock);return ok;
+}
+int drive_queue_deleted(unsigned index,const char *file,uint64_t dev,uint64_t ino)
+{
+    pthread_mutex_lock(&lock);queue_object_t *o=object_find(index,file,dev,ino);int gone=o && o->deleted;
+    pthread_mutex_unlock(&lock);return gone;
 }
 int drive_runtime_prepare(unsigned index,const char *path,int directory,uint64_t device)
 {
@@ -344,7 +398,7 @@ void drive_runtime_stop(void)
         pthread_mutex_lock(&lock);r->joinable=0;
         if(r->probe>=0)close(r->probe);
         if(r->data>=0)close(r->data);
-        for(int j=0;j<object_count[i];j++)close(objects[i][j].fd);
+        for(int j=0;j<object_count[i];j++)if(objects[i][j].fd>=0)close(objects[i][j].fd);
         object_count[i]=0;
         r->probe=r->data=-1;r->info.ready=0;pthread_mutex_unlock(&lock);
     }
@@ -352,6 +406,8 @@ void drive_runtime_stop(void)
 #else
 void drive_queue_recovery_path(const char *p){(void)p;}
 int drive_queue_index(const char *p){(void)p;return -1;}
+int drive_queue_discard(unsigned i,const char *f,uint64_t d,uint64_t v){(void)i;(void)f;(void)d;(void)v;return 0;}
+int drive_queue_deleted(unsigned i,const char *f,uint64_t d,uint64_t v){(void)i;(void)f;(void)d;(void)v;return 0;}
 int drive_queue_ready(unsigned i){(void)i;return 0;}
 int drive_queue_available(unsigned i){(void)i;return 0;}
 int drive_queue_claim(unsigned i,char *f,size_t n,uint64_t *d,uint64_t *v){(void)i;(void)f;(void)n;(void)d;(void)v;return 0;}

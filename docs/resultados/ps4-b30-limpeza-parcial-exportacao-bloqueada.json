@@ -1,0 +1,7 @@
+{
+  "http_status": 409,
+  "body": {
+    "ok": false,
+    "error": "Arquivo externo concluido indisponivel."
+  }
+}

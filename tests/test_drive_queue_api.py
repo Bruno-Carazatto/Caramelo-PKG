@@ -134,8 +134,37 @@ try:
             request(base,f'/api/downloads/{stale}/resume',{});wait(base,stale,('failed',))
             assert stale_path.read_bytes()==b'replacement must survive'
             assert integrity(external/physical.name,BIG)==sha
+            # Completed own-object deletion: durable intent, content release, then unlink at next bootstrap.
+            request(base,f'/api/downloads/{stale}/delete-file',{},code=409)
+            request(base,'/api/downloads/999999/delete-file',{},code=409)
+            erased=request(base,f'/api/downloads/{first}/delete-file',{})
+            assert erased=={'ok':True,'content_released':True,'unlink_on_reopen':True},erased
+            assert (external/physical.name).exists() and (external/physical.name).stat().st_size==0
+            assert next(d for d in request(base,'/api/state')['downloads'] if d['id']==first)['delete_pending']
+            request(base,f'/api/download-data?id={first}',code=409)
+            request(base,f'/api/downloads/{first}',method='DELETE',code=409)
+            integrity(external/stored,SMALL)
+            stop();proc=launch()
+            assert not (external/physical.name).exists()
+            assert not any(d['id']==first for d in request(base,'/api/state')['downloads'])
+            integrity(external/stored,SMALL)
+            # A path replaced by a symlink before pending deletion is never followed or unlinked.
+            request(base,'/api/storage/verify',{'id':'ext0'})
+            hardlink=external/'hardlink-control.bin';os.link(external/stored,hardlink)
+            request(base,f'/api/downloads/{slow}/delete-file',{},code=409)
+            integrity(hardlink,SMALL);integrity(external/stored,SMALL)
+            stop();proc=launch();integrity(hardlink,SMALL);integrity(external/stored,SMALL)
+            hardlink.unlink();request(base,'/api/storage/verify',{'id':'ext0'})
+            request(base,f'/api/downloads/{slow}/delete-file',{})
+            stop();survivor=external/stored;preserved=survivor.with_suffix('.zero-preserved')
+            survivor.rename(preserved);survivor.symlink_to(stale_path)
+            proc=launch()
+            assert survivor.is_symlink() and stale_path.read_bytes()==b'replacement must survive'
+            assert any(d['id']==slow and d['delete_pending'] for d in request(base,'/api/state')['downloads'])
+            stop();survivor.unlink();preserved.rename(survivor)
+            proc=launch();assert not survivor.exists()
             stop();proc=None
-            print(json.dumps({'result':'passed','bytes':BIG,'sha256':sha,'ranges':len(ranges),'pause_restart_resume':True,'isolation':True,'cancel':True,'exhaustion_preserves_completed':True,'stale_inode_refused':True}))
+            print(json.dumps({'result':'passed','bytes':BIG,'sha256':sha,'ranges':len(ranges),'pause_restart_resume':True,'isolation':True,'cancel':True,'exhaustion_preserves_completed':True,'stale_inode_refused':True,'completed_content_release':True,'deferred_unlink':True,'replacement_symlink_preserved':True,'hardlink_preserved':True}))
         finally:
             if proc and proc.poll() is None:proc.terminate();proc.wait(timeout=15)
 finally:source.shutdown();source.server_close()

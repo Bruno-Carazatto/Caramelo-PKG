@@ -303,6 +303,10 @@ static void api_downloads(int fd, const char *method, const char *rest, const ch
         respond_result(fd, dl_remove(id), "no such download");
     } else if (strcmp(method, "POST") != 0 || !action) {
         respond(fd, 404, "text/plain", NULL, "not found", 9);
+    } else if (!strcmp(action,"/delete-file")) {
+        int ok=dl_delete_external(id,err,sizeof(err));
+        if(ok){const char *message="{\"ok\":true,\"content_released\":true,\"unlink_on_reopen\":true}";respond(fd,200,"application/json",NULL,message,strlen(message));}
+        else respond_result(fd,0,err);
     } else if (!strcmp(action, "/pause")) {
         respond_result(fd, dl_pause(id), NULL);
     } else if (!strcmp(action, "/resume")) {

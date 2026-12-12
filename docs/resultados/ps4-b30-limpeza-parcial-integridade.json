@@ -1,0 +1,7 @@
+{
+  "bytes": 16777216,
+  "sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+  "expected_bytes": 16777216,
+  "expected_sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+  "matches": true
+}

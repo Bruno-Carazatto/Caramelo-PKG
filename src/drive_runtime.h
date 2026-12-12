@@ -23,6 +23,9 @@ void drive_runtime_stop(void);
 int drive_queue_index(const char *destination);
 int drive_queue_ready(unsigned index);
 int drive_queue_available(unsigned index);
+/* Completed own object only: release content now, unlink under validated bootstrap next opening. */
+int drive_queue_discard(unsigned index,const char *file,uint64_t device,uint64_t inode);
+int drive_queue_deleted(unsigned index,const char *file,uint64_t device,uint64_t inode);
 int drive_queue_claim(unsigned index,char *file,size_t n,uint64_t *device,uint64_t *inode);
 int drive_queue_open(unsigned index,const char *file,uint64_t device,uint64_t inode,int truncate);
 long long drive_queue_free(unsigned index);

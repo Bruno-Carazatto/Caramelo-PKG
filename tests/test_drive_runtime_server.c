@@ -16,9 +16,23 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <string.h>
+#ifdef PS4DM_TEST_WRAP_LSTAT
+static char test_external[4096];
+int __real_lstat(const char *,struct stat *);
+int __wrap_lstat(const char *path,struct stat *entry)
+{
+    if(getenv("PS4DM_DENY_EXTERNAL_LSTAT") && test_external[0] && !strncmp(path,test_external,strlen(test_external)) &&
+       (path[strlen(test_external)]==0 || path[strlen(test_external)]=='/')){errno=EPERM;return -1;}
+    return __real_lstat(path,entry);
+}
+#endif
 int main(int argc,char **argv)
 {
     assert(argc==4);char downloads[4096],state[4096],log[4096];
+#ifdef PS4DM_TEST_WRAP_LSTAT
+    snprintf(test_external,sizeof(test_external),"%s",argv[3]);
+#endif
     snprintf(downloads,sizeof(downloads),"%s/downloads",argv[2]);
     snprintf(state,sizeof(state),"%s/state",argv[2]);snprintf(log,sizeof(log),"%s/log.txt",argv[2]);
     assert(mkdir(downloads,0700)==0 || errno==EEXIST);assert(mkdir(state,0700)==0 || errno==EEXIST);log_init(log);assert(http_init());

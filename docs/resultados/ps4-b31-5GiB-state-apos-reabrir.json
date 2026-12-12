@@ -1,0 +1,29 @@
+{
+  "version": "0.1.30",
+  "build": 31,
+  "lang": "en",
+  "uptime": 71,
+  "roots_loaded": 121,
+  "phone": false,
+  "address": "http://192.0.2.8:8130",
+  "downloads": [],
+  "settings": {
+    "limit": 0,
+    "favorites": []
+  },
+  "job": null,
+  "capabilities": {
+    "extract": false,
+    "install": false
+  },
+  "platform": "ps4",
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 142,
+    "buttons": 0,
+    "page": 0
+  },
+  "selection_note": "Tasks15/16 absent, no pending deletion. Other queue records omitted; compared against pre-close original locally."
+}

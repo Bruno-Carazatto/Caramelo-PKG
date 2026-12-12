@@ -108,6 +108,26 @@ with sync_playwright() as p:
         page.locator('#storage-refresh').click()
         expect(card.get_by_role('link',name='Baixar copia para conferir integridade')).to_have_attribute('href','/api/storage/download-test/data?id=ext0')
         assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth')
+        # Cleanup confirmation and pending-name status; backend deletion is covered by the real API test.
+        cleanup={'id':91,'name':'limpeza.pkg','dir':'/mnt/ext0/ps4dm/downloads','stored_path':'/mnt/ext0/ps4dm/downloads/caramelo-queue-1-1-1.bin','external':True,'delete_pending':False,'state':'done','size':4096,'done':4096}
+        def queue_state(route):route.fulfill(json={'platform':'host','version':'0.1.29','build':30,'downloads':[cleanup]})
+        page.route('**/api/state',queue_state)
+        page.get_by_role('button',name='Downloads',exact=True).click()
+        erase=page.get_by_role('button',name='Excluir arquivo do HD',exact=True)
+        expect(erase).to_be_visible()
+        deletions=[]
+        def remove_content(route):
+            deletions.append(route.request.url);cleanup.update(delete_pending=True,done=0,size=0)
+            route.fulfill(json={'ok':True,'content_released':True,'unlink_on_reopen':True})
+        page.route('**/api/downloads/91/delete-file',remove_content)
+        page.once('dialog',lambda dialog:dialog.dismiss());erase.click();assert deletions==[]
+        page.once('dialog',lambda dialog:dialog.accept())
+        with page.expect_response('**/api/downloads/91/delete-file'):erase.click()
+        expect(page.locator('#queue')).to_contain_text('nome físico será removido ao reabrir')
+        expect(erase).to_have_count(0)
+        expect(page.locator('#queue a[href="/api/download-data?id=91"]')).to_have_count(0)
+        assert len(deletions)==1
+        page.screenshot(path='build/screenshots/b30-limpeza-pendente.png',full_page=True)
         assert errors==[],errors
         print('test_storage_ui: real read-only API, external roots fenced, invalid IDs, explicit verification, simulated HD/capacity/errors and mobile layout passed')
     finally:

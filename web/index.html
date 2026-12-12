@@ -243,7 +243,8 @@ function drawQueue(downloads) {
   if(d.state==='paused')control('Retomar','resume');
   if(d.state==='failed')control('Tentar novamente','retry');
   if(d.state!=='done') {var b=action(controls,'Cancelar',function(){if(window.confirm('Cancelar este download e excluir as partes já baixadas?'))return requestAction(d.id,'cancel');});b.setAttribute('data-key',d.id+'-cancel');}
-  if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'){var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}row.appendChild(controls);$('queue').appendChild(row);
+  if(d.delete_pending)row.appendChild(node('p','Exclusão solicitada: o nome físico será removido ao reabrir com o HD conectado.'));
+  if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'&&!d.delete_pending){var erase=action(controls,'Excluir arquivo do HD',function(){if(window.confirm('Excluir este arquivo? O conteúdo será liberado agora e o nome físico removido ao reabrir o Caramelo com o HD conectado.'))return requestAction(d.id,'delete-file');});erase.setAttribute('data-key',d.id+'-delete-file');var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}row.appendChild(controls);$('queue').appendChild(row);
  });
  if(key){var buttons=$('queue').querySelectorAll('button');for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('data-key')===key)buttons[i].focus();}
 }

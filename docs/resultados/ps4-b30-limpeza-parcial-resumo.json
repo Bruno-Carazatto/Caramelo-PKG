@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-11",
+  "build": 30,
+  "version": "0.1.29",
+  "status": "physical_content_release_passed_unlink_after_reopen_pending",
+  "user_test": "Installed b30, opened with extended HD, explicitly authorized small cleanup test",
+  "initial_device": 219,
+  "integrity": {
+    "bytes": 16777216,
+    "sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+    "expected_bytes": 16777216,
+    "expected_sha256": "287507f403176f1f5b22b9a4d9cb49f7d7f88ac19e406b5ae87ce109564846bd",
+    "matches": true
+  },
+  "delete_response": {
+    "ok": true,
+    "content_released": true,
+    "unlink_on_reopen": true
+  },
+  "space": {
+    "task": 15,
+    "delete_pending": true,
+    "reported_size": 0,
+    "free_before": 307648110592,
+    "free_after": 307664953344,
+    "recovered_free_bytes": 16842752,
+    "requested_small_file_bytes": 16777216,
+    "unlink_after_reopening": "pending"
+  },
+  "shutdown": {
+    "task": 15,
+    "own_file": "/mnt/ext0/ps4dm/downloads/caramelo-queue-70-1316-3.bin",
+    "content_size": 0,
+    "delete_pending_persisted_request": true,
+    "other_queue_entries_unchanged": true,
+    "api_closed": true,
+    "physical_name_unlink": "requires_reopening",
+    "test_above4GiB": "not_started",
+    "log_content_released": true,
+    "log_queue_saved_stopped": true,
+    "source_stopped": true
+  },
+  "publication_approved": false,
+  "published": false,
+  "unlink_physically_confirmed": false,
+  "download_above4GiB_started": false,
+  "code_changed_during_test": false
+}

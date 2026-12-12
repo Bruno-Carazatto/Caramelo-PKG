@@ -4,6 +4,8 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b31](b31.md) | 0.1.30 | Unlink por descritor e etapas/errno aprovados | PS4: tarefas15/16 excluídas;5GiB/quatro conexões/hash e devolução completa do espaço confirmados. Publicação aprovada em12/12/2026. |
+| [b30](b30.md) | 0.1.29 | Histórico: limpeza de concluídos no HD | Computador passou; PS4:16MiB/hash e conteúdo/espaço liberados. Unlink após reabrir falhou; corrigido/validado no b31. Histórico incluído na publicação aprovada b31, sem aprovação retroativa individual. |
 | [b29](b29.md) | 0.1.28 | HD na fila normal |PS4:96MiB/hash, quatro conexões, pausa/retomada em uso e HTTPS interno/externo passaram. Reabertura externa96MiB/hash também passou e sua publicação foi aprovada. |
 | [b28](b28.md) | 0.1.27 | Escrita em uso e HTTP no HD |16MiB/hash e HTTPS interno passaram; publicação aprovada. Fila externa ainda pendente. |
 | [b27](b27.md) | 0.1.26 | Escrita inicial no HD validada | IO inicial completo passou no console; publicação aprovada. Execução/download externo pendentes. |

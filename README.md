@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual é o **Caramelo PKG 0.1.28 b29**, com o HD estendido como destino da fila normal, sem o teto experimental de64MiB. No PS4,96MiB/quatro conexões/hash, pausa/retomada na mesma abertura e HTTPS interno/externo com hashes passaram. Publicação aprovada em11/12/2026. Há oito novas reservas por HD por abertura e nomes físicos gerados; a retomada após salvar/encerrar e reabrir com o HD conectado também passou no PS4, com publicação das evidências aprovada. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
+A versão atual é o **Caramelo PKG 0.1.30 b31**, com download HTTP de5GiB no HD estendido, quatro conexões e SHA-256 integral correto validados no PS4. A limpeza libera o conteúdo durante o uso e remove o nome físico ao reabrir com o HD conectado; o espaço voltou ao valor anterior ao teste. Publicação aprovada em12/12/2026. Permanecem oito novas reservas por HD por abertura e nomes físicos gerados. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Instalação de outros PKGs ainda não está disponível; polimento da imagem pixelada continua adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual é o **Caramelo PKG 0.1.28 b29**, com o HD estendido como destin
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b29](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b31](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -30,11 +30,13 @@ A partir do b19, o aplicativo desenha a interface na própria TV e lê o DualSho
 
 A navegação física do b19 foi confirmada pelo usuário. Os testes nativos de teclado, início de download e pausa/retomada passaram no computador com adaptadores simulados; não há confirmação de reteste completo dessas operações no console após a integração gráfica. A lista de arquivos baixados não equivale a uma lista de PKGs instalados.
 
-O b29 preserva descritores de arquivos privados do HD preparados antes de restaurar o contexto do aplicativo. O motor normal recebe esses descritores, com múltiplas conexões, controle de espaço e checkpoints. Não há troca de contexto durante downloads, montagem de volumes ou liberação dos diretórios de jogos/sistema. Os nomes solicitados são exibidos na fila; o nome físico gerado é informado separadamente. Concluídos não são reciclados. Reservas vazias/parciais podem permanecer; limpeza/renomeação externa ainda pendentes.
+O b31 preserva descritores de arquivos privados do HD preparados antes de restaurar o contexto do aplicativo. O motor normal recebe esses descritores, com múltiplas conexões, controle de espaço e checkpoints. Não há troca de contexto durante downloads, montagem de volumes ou liberação dos diretórios de jogos/sistema. Os nomes solicitados são exibidos na fila; o nome físico gerado é informado separadamente. Concluídos não são reciclados. A ação Excluir arquivo do HD atua somente sobre concluídos ainda conhecidos na fila: libera conteúdo/sincroniza agora e conclui unlink do nome ao reabrir, com validação de identidade. Reservas vazias/parciais sem referência e renomeação externa continuam pendentes.
 
 A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes recuperados,96MiB final/hash correto e preservação de concluídos. [Procedimento e limites](docs/TESTE_REABERTURA_B29.md). Não comprova interrupção de energia nem remoção a quente.
 
-**Próxima etapa planejada:** validar arquivos acima de4GiB e sua limpeza segura. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado e limites b29](docs/versoes/b29.md).
+O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
+
+**Próxima etapa escolhida:** instalação de PKGs pelo Caramelo, com inspeção e confirmação do pacote antes de instalar. Essa função ainda será implementada/testada. Extração e segundo plano continuam pendentes.
 
 ## Regra de publicação
 

@@ -1,0 +1,14 @@
+{
+  "task": 16,
+  "own_file": "/mnt/ext0/ps4dm/downloads/caramelo-queue-79-1332-3.bin",
+  "content_size": 0,
+  "delete_pending": true,
+  "other_queue_records_unchanged": true,
+  "api_closed": true,
+  "physical_name_unlink": "pending_next_opening",
+  "large_file_hash": "passed",
+  "limit_restored": 0,
+  "log_content_released": true,
+  "log_queue_saved_stopped": true,
+  "source_stopped": true
+}
