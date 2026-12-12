@@ -1,0 +1,43 @@
+{
+  "commit": "0cc90fa8ff0da48d862c8e5559899c4b8974be1c",
+  "tree": "a7d7f6968c4f6691af03b08df8b34e55d118e904",
+  "published_code": true,
+  "release_tag": "v0.1.42-b43",
+  "release_uploaded": true,
+  "prerelease": true,
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.42-b43",
+  "assets": [
+    {
+      "name": "Caramelo-PKG-0.1.42-b43-test.pkg",
+      "bytes": 6619136,
+      "sha256": "2ccd27a4e4c3b65c8b3a18bc1ef1dfb82aa71ad8560bd90bb6bd4d6aceeba64c",
+      "download_verified": true,
+      "download_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/download/v0.1.42-b43/Caramelo-PKG-0.1.42-b43-test.pkg"
+    },
+    {
+      "name": "Caramelo-PKG-0.1.42-b43-source.zip",
+      "bytes": 9251279,
+      "sha256": "42fd2351036b3eda6434341b14129900ce2cb4101ed5916427596bed38e7e004",
+      "download_verified": true,
+      "download_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/download/v0.1.42-b43/Caramelo-PKG-0.1.42-b43-source.zip"
+    },
+    {
+      "name": "NOTAS-b43.md",
+      "bytes": 2377,
+      "sha256": "4ec53fb371e771d9a81bc3cfaa23699eddc0f1c38b681a5bf980245f9a0834ec",
+      "download_verified": true,
+      "download_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/download/v0.1.42-b43/NOTAS-b43.md"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 279,
+      "sha256": "c2d506d7b2b573a74461f6ca25105de11ed62a3f6f6820c04626bc171003c63a",
+      "download_verified": true,
+      "download_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/download/v0.1.42-b43/SHA256SUMS"
+    }
+  ],
+  "release_id": 479921916,
+  "release_blocker": null,
+  "tag_commit_verified": true,
+  "date_local": "2026-12-12"
+}

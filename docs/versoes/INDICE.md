@@ -4,7 +4,7 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
-| [b43](b43.md) | 0.1.42 | Remoção separada do próprio teste, aprovada | PS4: confirmação nativa, AppUnInstall0 e consulta ausente; tarefa21/hash e outras12 linhas preservados. Ícone ausente confirmado pelo usuário; reabertura preservou origem/fila sem repetição. Publicação/Release autorizadas. |
+| [b43](b43.md) | 0.1.42 | Remoção separada do próprio teste, aprovada | PS4: confirmação nativa, AppUnInstall0 e consulta ausente; tarefa21/hash e outras12 linhas preservados. Ícone ausente confirmado pelo usuário; reabertura preservou origem/fila sem repetição. Código0cc90fa e Release v0.1.42-b43 publicados;4 anexos/hash verificados. |
 | [b42](b42.md) | 0.1.41 | Registro residual após cancelar, local | PS4: título ausente antes/presente após stop0/unregister0; aviso residual relatado. Diagnóstico validado, limpeza/aprovação pendentes. |
 | [b41](b41.md) | 0.1.40 | Confirmação de cancelamento, local | PS4 bloqueou retry21: título ainda registrado/ícone com barra; sem novo BGFT. Conclusão completa não validada. |
 | [b40](b40.md) | 0.1.39 | Exclusão interna aprovada | PS4: tarefa20 removida durante uso, espaço devolvido,12 outras linhas e app instalado/hash preservados; ausência mantida após reabrir e publicação aprovada. |

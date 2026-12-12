@@ -105,3 +105,8 @@ Usuário confirmou ausência do ícone e reabriu o aplicativo. Fila13 linhas id�
 ## Aprovação b43 para publicação e Release
 
 Usuário autorizou expressamente publicar b43, remoção pelo controle, ícone removido e preservação da tarefa21 após reabrir, incluindo o PKG em Releases. Escopo testado preservado: não implica instalação completa da fixture515MiB nem nova AppExists após reabrir. [Aprovação](resultados/aprovacao-b43.json). Próximo teste recomendado é a instalação completa dessa mesma fixture pela tarefa21, sem novo download e sem publicar resultados futuros automaticamente.
+
+
+## Publicação b43 concluída
+
+Código0cc90fa e [Release v0.1.42-b43](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.42-b43) publicados. Tag e4 anexos/tamanhos/hashes conferidos após download. Inclui PKG próprio, fonte sanitizada, notas e checksums; b40 preservado para retorno. [Registro](resultados/github-b43-release.json). Próximo ensaio de instalação completa21 continua planejado, sem resultados antecipados.

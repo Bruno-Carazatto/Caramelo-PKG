@@ -9,3 +9,6 @@ Manter código, Git oficial, JSON/logs de evidência, imagens essenciais em PNG,
 Referências: [Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), [GitHub Packages](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages).
 
 Primeira Release: [v0.1.39-b40](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.39-b40),4 anexos com download/hash conferidos. [Evidência](resultados/github-b40-release.json). Limpeza local liberou985321472bytes, preservando código, logs, imagens em PNG e todos os PKGs. [Resumo](resultados/manutencao-local-2026-12-12.json).
+
+
+Release b43: [v0.1.42-b43](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.42-b43), publicada como pré-lançamento após aprovação explícita. PKG próprio testado, fonte sanitizada do commit0cc90fa, notas e SHA256SUMS:4 anexos baixados e hashes/tamanhos conferidos. Tag aponta ao mesmo commit; nenhuma alteração de src após o teste. [Evidência](resultados/github-b43-release.json). A origem21 no PS4 permanece preservada para a próxima etapa.
