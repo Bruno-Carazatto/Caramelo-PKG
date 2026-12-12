@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual é o **Caramelo PKG 0.1.30 b31**, com download HTTP de5GiB no HD estendido, quatro conexões e SHA-256 integral correto validados no PS4. A limpeza libera o conteúdo durante o uso e remove o nome físico ao reabrir com o HD conectado; o espaço voltou ao valor anterior ao teste. Publicação aprovada em12/12/2026. Permanecem oito novas reservas por HD por abertura e nomes físicos gerados. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Instalação de outros PKGs ainda não está disponível; polimento da imagem pixelada continua adiado.
+A versão atual aprovada é o **Caramelo PKG 0.1.31 b32**. AppInstUtil e BGFT foram encontrados, inicializados e encerrados no PS4 com retorno zero; a consulta reconheceu o Caramelo instalado. A inspeção estrutural de PKGs concluídos está implementada e testada no computador; assinatura e instalação real ainda não são verificadas. Nenhuma instalação foi registrada. B31 já validou download5GiB/hash e limpeza completa no HD. Publicação b32 aprovada em12/12/2026. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual é o **Caramelo PKG 0.1.30 b31**, com download HTTP de5GiB no HD
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b31](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b32](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |

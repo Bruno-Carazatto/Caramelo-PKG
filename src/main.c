@@ -13,6 +13,7 @@
 #include "util.h"
 #include "version.h"
 #include "web.h"
+#include "install_probe.h"
 
 #include <errno.h>
 #include <signal.h>
@@ -164,6 +165,7 @@ int main(void)
     }
     native_display_stop();
     web_cleanup();
+    install_probe_stop();
     dl_stop();
     fs_stop();
     drive_runtime_stop();

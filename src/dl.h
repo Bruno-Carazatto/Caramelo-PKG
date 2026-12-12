@@ -2,6 +2,7 @@
 #define DL_H
 
 #include "http.h"
+#include "pkg_info.h"
 #include "json.h"
 
 #include <stddef.h>
@@ -42,6 +43,7 @@ int dl_get_url(int id, char *url, size_t n, int *insecure);
 /* Cancels a download and deletes its temporary files; a finished one only leaves the list. */
 int dl_remove(int id);
 int dl_delete_external(int id,char *err,size_t n);
+int dl_pkg_inspect(int id,pkg_info_t *info,char *err,size_t n);
 
 /* "downloads":[...] for /api/state. */
 void dl_state_json(jb_t *b);

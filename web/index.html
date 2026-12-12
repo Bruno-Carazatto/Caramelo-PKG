@@ -163,6 +163,7 @@ body{font-size:16px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}
 }
 
+#pkg-preview{background:#0c1018;color:#fff;border:1px solid #0878f9;border-radius:12px;max-width:760px;width:90%;padding:28px}#pkg-preview::backdrop{background:rgba(0,0,0,.75)}#pkg-preview p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -197,7 +198,8 @@ body{font-size:16px}
 <div class="sectionhead"><h2>Fila de downloads</h2><span id="count" class="muted"></span></div><div id="queue"><p class="empty">Cole um link acima para começar.</p></div>
 </section>
 <section id="files-panel" class="work-panel" hidden><h2>Arquivos baixados</h2><p id="path" class="muted"></p><div class="files-toolbar"><button id="up">Pasta anterior</button><button id="refresh">Atualizar</button><button id="mkdir">Nova pasta</button><button id="use-folder">Salvar downloads aqui</button></div><p id="job" role="status"></p><div id="entries"></div></section>
-<section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p id="settings-version" class="muted"></p><div class="sectionhead"><h2>Armazenamento</h2><button id="storage-refresh">Atualizar armazenamento</button></div><p class="settings-note">Consulte o espaço e verifique uma pasta exclusiva do Caramelo no HD estendido. Depois de verificar a escrita, escolha o HD como destino na fila de downloads.</p><div id="storage-list" role="region" aria-label="Volumes de armazenamento"><p class="muted">Abra esta tela para consultar os volumes.</p></div></section>
+<section id="settings-panel" class="work-panel" hidden><h2>Configurações</h2><p id="settings-version" class="muted"></p><section><h2>Preparação da instalação de PKGs</h2><p>Consulte os serviços do console sem instalar ou substituir aplicativos.</p><button id="install-probe">Verificar serviços de instalação</button><p id="install-probe-status" role="status">Ainda não consultados nesta abertura.</p></section><div class="sectionhead"><h2>Armazenamento</h2><button id="storage-refresh">Atualizar armazenamento</button></div><p class="settings-note">Consulte o espaço e verifique uma pasta exclusiva do Caramelo no HD estendido. Depois de verificar a escrita, escolha o HD como destino na fila de downloads.</p><div id="storage-list" role="region" aria-label="Volumes de armazenamento"><p class="muted">Abra esta tela para consultar os volumes.</p></div></section>
+<dialog id="pkg-preview"><h2>Análise do PKG</h2><div id="pkg-preview-body"></div><p>Prévia de metadados. Assinatura não verificada; a instalação ainda está em preparação.</p><button id="pkg-preview-close">Fechar</button></dialog>
 <footer class="service-tools" id="service-tools" hidden><p id="platform-note">Mantenha o aplicativo aberto no PS4 durante os downloads. A extração e a instalação de PKGs ainda não estão disponíveis nesta versão de teste.</p><button id="log-button">Ver log</button> <button id="exit-button">Salvar fila e encerrar</button><pre id="log" hidden></pre></footer>
 </main>
 <div id="link-overlay" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="link-title">
@@ -244,6 +246,7 @@ function drawQueue(downloads) {
   if(d.state==='failed')control('Tentar novamente','retry');
   if(d.state!=='done') {var b=action(controls,'Cancelar',function(){if(window.confirm('Cancelar este download e excluir as partes já baixadas?'))return requestAction(d.id,'cancel');});b.setAttribute('data-key',d.id+'-cancel');}
   if(d.delete_pending)row.appendChild(node('p','Exclusão solicitada: o nome físico será removido ao reabrir com o HD conectado.'));
+  if(d.state==='done'&&!d.delete_pending)action(controls,'Analisar PKG',function(){return api('GET','/api/downloads/'+d.id+'/pkg-info').then(function(s){var p=s.package;$('pkg-preview-body').textContent='';[['Título',p.title],['TITLE ID',p.title_id],['Content ID',p.content_id],['Versão',p.app_version],['Categoria',p.category],['Tamanho',bytes(p.size)]].forEach(function(v){$('pkg-preview-body').appendChild(node('p',v[0]+': '+v[1]));});if(p.is_self)$('pkg-preview-body').appendChild(node('p','Este pacote é do próprio Caramelo PKG.'));if($('pkg-preview').showModal)$('pkg-preview').showModal();else{$('pkg-preview').setAttribute('open','');$('pkg-preview').scrollIntoView();}});});
   if(d.external){row.appendChild(node('small','Arquivo no HD: '+d.stored_path));if(d.state==='done'&&!d.delete_pending){var erase=action(controls,'Excluir arquivo do HD',function(){if(window.confirm('Excluir este arquivo? O conteúdo será liberado agora e o nome físico removido ao reabrir o Caramelo com o HD conectado.'))return requestAction(d.id,'delete-file');});erase.setAttribute('data-key',d.id+'-delete-file');var copy=node('a','Baixar cópia para conferir integridade');copy.href='/api/download-data?id='+d.id;controls.appendChild(copy);}}row.appendChild(controls);$('queue').appendChild(row);
  });
  if(key){var buttons=$('queue').querySelectorAll('button');for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('data-key')===key)buttons[i].focus();}
@@ -321,6 +324,8 @@ function loadStorage(){
   });
  });
 }
+$('pkg-preview-close').onclick=function(){if($('pkg-preview').close)$('pkg-preview').close();else $('pkg-preview').removeAttribute('open');};
+$('install-probe').onclick=function(){var button=this;button.disabled=true;api('POST','/api/install/probe',{}).then(function(s){$('install-probe-status').textContent=s.platform==='host'?'Serviços disponíveis somente no PS4. Nenhum pacote instalado.':'AppInstUtil: '+(s.app_symbols&&s.app_init_attempted?s.app_init_result:'API não localizada')+' / BGFT: '+(s.bgft_symbols&&s.bgft_init_attempted?s.bgft_init_result:'API não localizada')+'. Diagnóstico apenas; nenhuma instalação iniciada.';}).catch(fail).then(function(){button.disabled=false;});};
 $('storage-refresh').onclick=function(){loadStorage().catch(fail);};
 $('download-form').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button[type=submit]');b.disabled=true;api('POST','/api/downloads',{url:$('url').value.trim(),dir:$('folder').value,connections:parseInt($('conns').value,10),insecure:false}).then(function(){$('url').value='';message('Download adicionado à fila.');return loadRoots().then(poll);}).catch(fail).then(function(){b.disabled=false;});};
 $('up').onclick=function(){if(parent)loadFiles(parent).catch(fail);};$('refresh').onclick=function(){loadFiles().catch(fail);};

@@ -2,12 +2,13 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [B32 aprovado — diagnóstico dos serviços no PS4, instalação pendente](versoes/b32.md)
 - [B31 aprovado:5GiB/hash e limpeza completa no PS4](versoes/b31.md)
 - [B30 — histórico da falha de limpeza, preservado na publicação b31](versoes/b30.md)
 - [Reabertura externa b29 — teste físico e publicação aprovados](TESTE_REABERTURA_B29.md)
 - [B29 aprovado — evidências físicas e limites](versoes/b29.md)
 - [Estado atual e próximos passos](ESTADO_ATUAL.md)
-- [Histórico b1–b31](versoes/INDICE.md)
+- [Histórico b1–b32](versoes/INDICE.md)
 - [Changelog](../CHANGELOG.md)
 - [Erros e regressões](ERROS_E_REGRESSOES.md)
 - [Aprendizados](APRENDIZADOS.md)

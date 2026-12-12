@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
+CORE := src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -29,6 +29,10 @@ $(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(w
 	$(CC_HOST) $(HOST_FLAGS) $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $@
 
 test: host $(GEN)/native_assets.h
+	$(CC_HOST) $(HOST_FLAGS) src/pkg_info.c src/json.c tests/test_pkg_info.c -o $(BUILD)/test_pkg_info
+	python3 tests/test_pkg_info.py
+	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_INSTALL_PROBE src/install_probe.c src/json.c src/log.c tests/test_install_probe.c -pthread -o $(BUILD)/test_install_probe
+	python3 tests/test_install_probe.py
 	$(CC_HOST) $(HOST_FLAGS) src/json.c src/http.c src/log.c tests/test_parse.c -pthread -o $(BUILD)/test_parse
 	$(BUILD)/test_parse
 	$(CC_HOST) $(HOST_FLAGS) src/http.c src/log.c src/resolve.c tests/test_resolve.c -pthread -o $(BUILD)/test_resolve
@@ -86,6 +90,7 @@ test: host $(GEN)/native_assets.h
 	python3 tests/test_drive_runtime_api.py
 	python3 tests/test_drive_queue_api.py
 	PS4DM_DENY_EXTERNAL_LSTAT=1 python3 tests/test_drive_queue_api.py
+	python3 tests/test_pkg_api.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

@@ -1,4 +1,5 @@
 #include "web.h"
+#include "install_probe.h"
 #include "drives.h"
 #include "catalog.h"
 #include "native_display.h"
@@ -301,6 +302,10 @@ static void api_downloads(int fd, const char *method, const char *rest, const ch
     const char *action = strchr(rest, '/');
     if (!strcmp(method, "DELETE") && !action) {
         respond_result(fd, dl_remove(id), "no such download");
+    } else if(action && !strcmp(action,"/pkg-info") && !strcmp(method,"GET")) {
+        pkg_info_t info;
+        if(dl_pkg_inspect(id,&info,err,sizeof(err))){jb_t b;jb_init(&b);jb_printf(&b,"{\"ok\":true,\"package\":");pkg_info_json(&info,&b);jb_printf(&b,"}");respond_json(fd,200,&b);jb_free(&b);}
+        else respond_result(fd,0,err);
     } else if (strcmp(method, "POST") != 0 || !action) {
         respond(fd, 404, "text/plain", NULL, "not found", 9);
     } else if (!strcmp(action,"/delete-file")) {
@@ -468,6 +473,9 @@ static void handle(int fd)
         download_destinations(fd);
     } else if (!strcmp(target,"/api/download-data") && !strcmp(method,"GET")) {
         send_queue_data(fd,query);
+    } else if ((!strcmp(target,"/api/install/status") && !strcmp(method,"GET")) || (!strcmp(target,"/api/install/probe") && !strcmp(method,"POST"))) {
+        if(!strcmp(method,"POST"))install_probe_run();
+        jb_t b;jb_init(&b);install_probe_json(&b);respond_json(fd,200,&b);jb_free(&b);
     } else if (!strcmp(target, "/api/storage") && !strcmp(method, "GET")) {
         jb_t b; jb_init(&b); drives_json(&b); respond_json(fd, 200, &b); jb_free(&b);
     } else if (!strcmp(target, "/api/storage/verify") && !strcmp(method, "POST")) {

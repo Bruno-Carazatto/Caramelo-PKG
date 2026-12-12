@@ -4,6 +4,11 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.31 b32 — preparação aprovada em12/12/2026
+
+- Inspeção somente leitura de PKG concluído e diagnóstico explícito dos serviços AppInstUtil/BGFT.
+- Instalação real desabilitada; diagnóstico físico dos serviços passou com retorno zero, fila/espaço preservados e cache sem reinicialização. Instalação real pendente. [Detalhes e limites](docs/versoes/b32.md).
+
 ## 0.1.30 b31 —5GiB e limpeza completa aprovados
 
 - HD:5GiB pela fila normal, quatro conexões e SHA256 integral correto; conteúdo e nome removidos em duas etapas, espaço restabelecido.

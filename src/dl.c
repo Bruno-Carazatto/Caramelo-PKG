@@ -1402,3 +1402,37 @@ int dl_delete_external(int id,char *err,size_t n)
     }
     pthread_mutex_unlock(&g_lock);return ok;
 }
+
+typedef struct {int fd,index;char file[128];uint64_t device,inode;} pkg_input_t;
+static int pkg_read_at(void *ctx,long long offset,void *buffer,size_t n)
+{
+    pkg_input_t *p=ctx;
+    if(p->index>=0)return drive_queue_read((unsigned)p->index,p->file,p->device,p->inode,offset,buffer,n);
+    return (int)pread(p->fd,buffer,n,(off_t)offset);
+}
+int dl_pkg_inspect(int id,pkg_info_t *info,char *err,size_t n)
+{
+    pkg_input_t input={.fd=-1,.index=-1};char path[FS_PATH_MAX+300],resolved[FS_PATH_MAX];long long bytes=0;
+    pthread_mutex_lock(&g_lock);dl_t *d=find(id);
+    if(!d || d->state!=ST_DONE || d->delete_pending){pthread_mutex_unlock(&g_lock);snprintf(err,n,"Escolha um download concluido e preservado.");return 0;}
+    bytes=d->done;part_path(d,path,sizeof(path),"");
+    if(d->external_file[0]) {
+        input.index=drive_queue_index(d->dir);input.device=d->external_device;input.inode=d->external_inode;
+        snprintf(input.file,sizeof(input.file),"%s",d->external_file);
+        if(input.index<0){pthread_mutex_unlock(&g_lock);snprintf(err,n,"Descritor externo indisponivel.");return 0;}
+    }
+    pthread_mutex_unlock(&g_lock);
+    struct stat before={0},after={0};
+    if(input.index<0) {
+        if(!fs_resolve(path,resolved,sizeof(resolved)) || (input.fd=open(resolved,O_RDONLY|O_NOFOLLOW|O_NONBLOCK))<0){snprintf(err,n,"Arquivo concluido indisponivel.");return 0;}
+        if(fstat(input.fd,&before)!=0 || !S_ISREG(before.st_mode) || before.st_size!=bytes){close(input.fd);snprintf(err,n,"Tamanho ou tipo do arquivo mudou.");return 0;}
+    }
+    int ok=pkg_inspect(pkg_read_at,&input,bytes,info,err,n);
+    if(input.fd>=0) {
+        if(fstat(input.fd,&after)!=0 || before.st_size!=after.st_size || before.st_mtime!=after.st_mtime){ok=0;snprintf(err,n,"Arquivo mudou durante a analise.");}
+        close(input.fd);
+    }
+    pthread_mutex_lock(&g_lock);d=find(id);
+    if(!d || d->state!=ST_DONE || d->delete_pending || d->done!=bytes){ok=0;snprintf(err,n,"Download mudou durante a analise.");}
+    pthread_mutex_unlock(&g_lock);return ok;
+}

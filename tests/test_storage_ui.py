@@ -128,6 +128,23 @@ with sync_playwright() as p:
         expect(page.locator('#queue a[href="/api/download-data?id=91"]')).to_have_count(0)
         assert len(deletions)==1
         page.screenshot(path='build/screenshots/b30-limpeza-pendente.png',full_page=True)
+        # Explicit read-only metadata preview; no install action is exposed.
+        cleanup.update(delete_pending=False,done=6619136,size=6619136)
+        def metadata(route):route.fulfill(json={'ok':True,'package':{'title':'Caramelo PKG Test b31','title_id':'PSDM00004','content_id':'IV0000-PSDM00004_00-PS4DOWNLOADMGR00','app_version':'0.40','category':'gd','size':6619136,'is_self':True,'signature_checked':False,'inspection_only':True,'install_available':False}})
+        page.route('**/api/downloads/91/pkg-info',metadata)
+        analyze=page.get_by_role('button',name='Analisar PKG',exact=True)
+        expect(analyze).to_be_visible();analyze.click()
+        expect(page.locator('#pkg-preview')).to_be_visible()
+        expect(page.locator('#pkg-preview-body')).to_contain_text('PSDM00004')
+        expect(page.locator('#pkg-preview')).to_contain_text('Assinatura não verificada')
+        page.screenshot(path='build/screenshots/b32-pkg-preview.png',full_page=True)
+        page.locator('#pkg-preview-close').click();expect(page.locator('#pkg-preview')).not_to_be_visible()
+        assert page.request.get('http://127.0.0.1:8130/api/install/status').json()['probed'] is False
+        page.get_by_role('button',name='Configurações',exact=True).click()
+        page.locator('#install-probe').click()
+        expect(page.locator('#install-probe-status')).to_contain_text('Nenhum pacote instalado')
+        status=page.request.get('http://127.0.0.1:8130/api/install/status').json()
+        assert status['probed'] and not status['install_enabled'] and status['tasks_registered']==0
         assert errors==[],errors
         print('test_storage_ui: real read-only API, external roots fenced, invalid IDs, explicit verification, simulated HD/capacity/errors and mobile layout passed')
     finally:

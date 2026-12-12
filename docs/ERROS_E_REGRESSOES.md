@@ -1,5 +1,7 @@
 # Erros e regressões
 
+Preparação b32 aprovada em12/12/2026: divergência32/64bits na ABI BGFT, correção da suposição de APP_VER, limite do LeakSanitizer sob ptrace e correção do teste de resposta404. [Registro e limites](versoes/b32.md). Diagnóstico dos serviços passou no PS4 em12/12/2026; instalação real continua pendente.
+
 **Evidência b31 aprovada em12/12/2026:** unlink da tarefa15 passou no PS4. A chamada libc lstat retornou ENOSYS/78, enquanto a conferência por descriptor permitiu concluir com as guardas mantidas.5GiB/hash passaram; conteúdo e nome da tarefa16 foram removidos e o espaço voltou ao valor anterior. [Registro](versoes/b31.md), incluído na atualização autorizada.
 
 Candidato b30 corrige localmente a falta de limpeza de concluídos externos. Não confundir retirar uma linha com apagar arquivo; liberação e unlink são confirmados em etapas distintas. [Registro](versoes/b30.md): teste físico parcial confirmou liberação de16MiB/conteúdo/espaço. Unlink após reabrir falhou no b30; correção/diagnóstico b31 validados no PS4 e aprovados para publicação.

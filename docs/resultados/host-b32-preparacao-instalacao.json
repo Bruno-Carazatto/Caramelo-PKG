@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-12",
+  "version": "0.1.31",
+  "build": {
+    "openorbis": "0.5.4",
+    "pkg_integrity_verifier": "passed",
+    "pkg_bytes": 6619136,
+    "pkg_sha256": "ea28faaec870e8a7614016aa1f44f730ab9384e0b348c9e6c538653ae075b697"
+  },
+  "title_id": "PSDM00004",
+  "app_ver": "0.41",
+  "status": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "install_enabled": false,
+  "tasks_registered": 0,
+  "host": {
+    "make_test": "passed",
+    "pkg_negative_cases": 20,
+    "fragmented_reads": "passed",
+    "pkg_api_internal_external_sha256": "passed",
+    "synthetic_fallback": "passed",
+    "service_lifecycle_mocks": "passed",
+    "chromium_ui": "passed",
+    "asan_ubsan": "passed",
+    "leak_detection": "not_run_successfully_ptrace_restriction"
+  },
+  "official_commit": "6122b3bf82aa387ff2ba8a7012be77469b19844b",
+  "limitations": [
+    "Only header/PARAM.SFO inspection, no signature authenticity validation",
+    "Actual installation not implemented",
+    "Service availability on PS4 firmware12.52 pending",
+    "New actions web/API only"
+  ],
+  "evidence": [
+    "build/host/b32-regression.log",
+    "build/host/b32-ui.log",
+    "build/host/b32-pkg-asan.json",
+    "build/host/b32-probe-asan.log",
+    "build/ps4-b32-final.log",
+    "build/screenshots/b32-pkg-preview.png"
+  ]
+}
