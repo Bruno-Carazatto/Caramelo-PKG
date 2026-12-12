@@ -1,10 +1,10 @@
 # Estado atual e próximos passos
 
-**Versão aprovada:0.1.35/b36**, publicação autorizada em12/12/2026. [Instalação nativa e limites](versoes/b36.md). Ambiente físico: PS4 12.52, Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004 preservado, APP_VER0.45. Referências de builds anteriores abaixo são evidências no alcance de cada ensaio, sem prometer reteste integral em todo build.
+**Versão aprovada:0.1.36/b37**, publicação autorizada em12/12/2026. [Exclusão nativa e limites](versoes/b37.md). Ambiente físico: PS4 12.52, Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004 preservado, APP_VER0.46. Referências de builds anteriores abaixo são evidências no alcance de cada ensaio, sem prometer reteste integral em todo build.
 
 | Área | Estado e evidência |
 | --- | --- |
-| Instalar/abrir o Caramelo | Usuário instalou/reabriu até b36; versão confirmada pela API |
+| Instalar/abrir o Caramelo | Usuário instalou/reabriu até b37; versão confirmada pela API |
 | Interface na TV e DualShock4 | Navegação confirmada no b19; vídeo/controle sem erro diagnóstico nos testes b36. Imagem pixelada conhecida, polimento adiado |
 | Downloads HTTP simultâneos | B31:5GiB no HD, quatro conexões, SHA256 integral correto |
 | HTTPS interno/externo | B29: certificado estrito e hashes corretos; não implica segundo plano/repouso |
@@ -17,7 +17,7 @@
 | Atualizações, DLC e substituição | Bloqueados; título já instalado e próprio Caramelo recusados. Sem desinstalação automática |
 | Instalação de pacotes grandes | Não validada; download5GiB não equivale a instalar PKG grande |
 | Cancelamento/interrupção da instalação | Cenários simulados passaram; tarefas físicas que falharam foram paradas/desregistradas. Cancelamento de transferência bem-sucedida em uso e recuperação automática ainda não validados |
-| Operações de arquivos | API validadas antes do b19, regressões locais passaram; nativo é leitura/navegação |
+| Operações de arquivos | API validadas antes do b19, regressões locais passaram; nativo inclui exclusão de concluídos no HD pelo controle (b37) |
 | Catálogo/teclado nativos | Implementados; testes locais e navegação geral no PS4. Não há validação física detalhada de todas as ações |
 | Pendrive/exFAT/FAT32 e extração | Pendentes |
 | Segundo plano, repouso e uso prolongado | Pendentes, sem garantia contra remoção a quente/perda de energia |
@@ -38,6 +38,10 @@ Apenas aplicativos base novos; uma tentativa confirmada por abertura. A assinatu
 
 Tarefa18: homebrew próprio CRML00002/1.00,6619136bytes. Usuário revisou/confirmou pelo controle; logs registram revisão/descarte, novo consentimento e confirmação aceita, sem POST de prepare/confirm pelo agente. BGFT concluiu e o app.pkg em /mnt/ext0/user/app/CRML00002 retornou SHA25622e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a, igual à origem. Usuário abriu e confirmou a notificação. Limpeza18 liberou6676480bytes e, após reabrir, confirmou unlink/stage=complete/errno0, tarefa ausente e nenhuma exclusão pendente. Outras13 linhas idênticas, aplicativo instalado preservado/hash conferido depois do unlink. [Instalação](resultados/ps4-b36-instalacao-pelo-controle.json), [limpeza](resultados/ps4-b36-limpeza-tarefa18.json).
 
-## Próxima etapa escolhida
+## Próxima etapa a escolher
 
-O usuário escolheu **excluir PKGs baixados pelo controle**, com confirmação do arquivo e preservação do aplicativo instalado. No b36 essa limpeza é feita pela página web/API. A integração nativa deverá reutilizar a mesma validação de identidade/reserva, manter as duas fases conteúdo/unlink e indicar claramente quando ainda falta reabrir. Desenvolvimento/testes locais autorizados; publicação futura exige novo teste físico e aprovação explícita. Cancelamento físico, instalação de pacotes grandes e demais pendências da tabela permanecem fora da evidência.
+Exclusão pelo controle concluída no b37. Recomenda-se completar a exclusão de PKGs do armazenamento interno pelo controle; escolha e implementação ainda pendentes. Cancelamento físico, instalação de pacotes grandes e demais pendências da tabela permanecem fora da evidência.
+
+## B37 aprovado
+
+[Exclusão nativa do pacote no HD](versoes/b37.md): Downloads/Quadrado abre revisão, exige consentimento e confirmação; backend reconfere identidade e preserva o aplicativo instalado. Mostra a distinção entre conteúdo liberado e nome removido só ao reabrir. Testes locais do controle e backend real passaram; cópia19 de teste preparada no HD e hash conferido no PS4; exclusão19 pelo controle e remoção do nome após reabrir confirmadas; outras13 tarefas e aplicativo instalado/hash preservados. Exclusão interna pelo controle ainda não integrada. B37 aprovado para publicação em12/12/2026.

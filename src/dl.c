@@ -1383,9 +1383,9 @@ int dl_external_read(int id,long long off,void *buf,size_t n,long long *total)
     pthread_mutex_unlock(&g_lock);return result;
 }
 
-int dl_delete_external(int id,char *err,size_t n)
+static int delete_external_locked(dl_t *d,char *err,size_t n)
 {
-    pthread_mutex_lock(&g_lock);dl_t *d=find(id);int ok=0;
+    int ok=0;
     if(!d || d->state!=ST_DONE || !d->external_file[0])snprintf(err,n,"Escolha um arquivo externo concluido desta fila.");
     else if(d->install_pins)snprintf(err,n,"Arquivo reservado pelo instalador; encerre a instalacao primeiro.");
     else if(!drive_queue_ready((unsigned)drive_queue_index(d->dir)))snprintf(err,n,"Verifique a escrita no HD antes de excluir.");
@@ -1398,8 +1398,36 @@ int dl_delete_external(int id,char *err,size_t n)
         else {
             char path[FS_PATH_MAX+300];part_path(d,path,sizeof(path),"");history_path_changed(path,NULL);
             d->done=d->size=0;g_dirty=1;ok=1;
-            log_line("dl %d: own external content released; name deletion pending next opening",id);
+            log_line("dl %d: own external content released; name deletion pending next opening",d->id);
         }
+    }
+    return ok;
+}
+int dl_delete_external(int id,char *err,size_t n)
+{
+    pthread_mutex_lock(&g_lock);int ok=delete_external_locked(find(id),err,n);pthread_mutex_unlock(&g_lock);return ok;
+}
+static int cleanup_info_locked(dl_t *d,dl_cleanup_info_t *info,char *err,size_t n)
+{
+    memset(info,0,sizeof(*info));
+    if(!d || d->state!=ST_DONE || !d->external_file[0]){snprintf(err,n,"Escolha um arquivo concluido no HD. Exclusao interna pelo controle ainda indisponivel.");return 0;}
+    int index=drive_queue_index(d->dir);if(index<0){snprintf(err,n,"HD da tarefa indisponivel. Confira o volume e reabra o aplicativo.");return 0;}
+    info->id=d->id;info->index=index;info->pending=d->delete_pending;info->install_busy=!!d->install_pins;
+    info->device=d->external_device;info->inode=d->external_inode;info->bytes=d->done;
+    snprintf(info->name,sizeof(info->name),"%s",d->name);snprintf(info->file,sizeof(info->file),"%s",d->external_file);return 1;
+}
+int dl_cleanup_inspect(int id,dl_cleanup_info_t *info,char *err,size_t n)
+{
+    pthread_mutex_lock(&g_lock);int ok=cleanup_info_locked(find(id),info,err,n);pthread_mutex_unlock(&g_lock);return ok;
+}
+int dl_delete_external_checked(const dl_cleanup_info_t *expected,char *err,size_t n)
+{
+    if(!expected){snprintf(err,n,"Confira novamente o pacote.");return 0;}
+    pthread_mutex_lock(&g_lock);dl_t *d=find(expected->id);dl_cleanup_info_t now;int ok=0;
+    if(cleanup_info_locked(d,&now,err,n)){
+        if(now.id!=expected->id || now.index!=expected->index || now.device!=expected->device || now.inode!=expected->inode || now.bytes!=expected->bytes || strcmp(now.file,expected->file) || strcmp(now.name,expected->name) || now.pending || now.install_busy)
+            snprintf(err,n,"Arquivo alterado, reservado ou em limpeza. Confira novamente antes de excluir.");
+        else ok=delete_external_locked(d,err,n);
     }
     pthread_mutex_unlock(&g_lock);return ok;
 }

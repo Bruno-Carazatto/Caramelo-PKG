@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-12",
+  "build": 37,
+  "task_id": 19,
+  "phase": "controller_content_release_checked",
+  "user_confirmed_controller_deletion": true,
+  "user_reopened": false,
+  "delete_api_called_by_agent": false,
+  "delete_pending": true,
+  "export_http_status": 409,
+  "other_queue_rows_unchanged": true,
+  "other_queue_rows": 13,
+  "installer_state": "idle",
+  "hd_free_before_preparation": 307658096640,
+  "hd_free_after_controller": 307658088448,
+  "physical_unlink": "pending_reopen",
+  "selected_log": [
+    "[06:09:46.616] main | native-install: discard download=19 matched=1",
+    "[06:09:47.241] main | native-cleanup: review download=19",
+    "[06:11:29.091] main | native-install: discard download=19 matched=1",
+    "[06:12:20.461] main | native-cleanup: review download=19",
+    "[06:12:22.496] main | native-cleanup: consent download=19 checked=1",
+    "[06:12:26.074] main | native-cleanup: confirm download=19 content_released=1"
+  ],
+  "queue_size_after": 0,
+  "queue_done_after": 0,
+  "content_released_confirmed": true,
+  "space_measurement_note": "Capacidade consultada; baseline anterior ao download, sem amostra imediatamente anterior à exclusão. Não atribuir delta exato à liberação."
+}

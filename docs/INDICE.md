@@ -2,6 +2,7 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [B37 aprovado — excluir pacote do HD pelo controle](versoes/b37.md)
 - [B36 — instalação pelo controle, abertura e limpeza completas](versoes/b36.md)
 - [B35 — instalação, abertura e limpeza completa confirmadas](versoes/b35.md)
 - [B34 — conexão HTTP passou, rota respondeu404](versoes/b34.md)
@@ -12,7 +13,7 @@ Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão
 - [Reabertura externa b29 — teste físico e publicação aprovados](TESTE_REABERTURA_B29.md)
 - [B29 aprovado — evidências físicas e limites](versoes/b29.md)
 - [Estado atual e próximos passos](ESTADO_ATUAL.md)
-- [Histórico b1–b36](versoes/INDICE.md)
+- [Histórico b1–b37](versoes/INDICE.md)
 - [Changelog](../CHANGELOG.md)
 - [Erros e regressões](ERROS_E_REGRESSOES.md)
 - [Aprendizados](APRENDIZADOS.md)

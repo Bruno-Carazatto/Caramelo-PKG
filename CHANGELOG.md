@@ -4,6 +4,14 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.36 b37 — exclusão pelo controle e limpeza completa aprovadas
+
+- PS4: tarefa19 excluída pelo controle, conteúdo0B/409 e unlink após reabrir confirmados; outras13 tarefas e app instalado/hash preservados. Publicação autorizada em12/12/2026.
+
+- Downloads/Quadrado: revisar e confirmar exclusão do pacote baixado no HD, com Voltar padrão e consentimento obrigatório.
+- Identidade novamente conferida sob mutex; reutiliza limpeza por descritor sem desinstalar o aplicativo. Mostra conteúdo liberado e unlink ainda dependente de reabrir.
+- Exclusão interna pelo controle continua pendente. [Limites e testes](docs/versoes/b37.md).
+
 ## 0.1.35 b36 — instalação pelo controle, abertura e limpeza aprovadas
 
 - PS4: CRML00002 confirmado pelo controle, instalado/hash correto, aberto/notificação confirmada e origem18 limpa (conteúdo/nome), outras13 tarefas preservadas. Publicação aprovada em12/12/2026.

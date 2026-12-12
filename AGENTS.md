@@ -25,6 +25,10 @@ Consultar docs/INDICE.md, docs/versoes/INDICE.md e docs/ERROS_E_REGRESSOES.md an
 
 Na publicação pública, retirar tokens, cookies, credenciais, caminhos pessoais e endereços reais da rede de teste. Preservar valores técnicos e hashes, indicando a sanitização. Manter licenças e atribuições de terceiros. Não publicar PKGs de terceiros ou bibliotecas proprietárias.
 
+## Aprovação b37 — 12/12/2026
+
+Usuário testou exclusão19 pelo controle e reabriu com o mesmo HD; conteúdo e unlink confirmados, outras13 tarefas e aplicativo instalado/hash preservados. Autorizou: “Codex, pode atualizar o nosso GitHub com esse avanço do b37, Depois vamos prosseguir para o próximo passo.” Cobre0.1.36/b37 e suas evidências, sem liberar publicação de ajustes futuros nem validar exclusão interna ou outros cenários.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

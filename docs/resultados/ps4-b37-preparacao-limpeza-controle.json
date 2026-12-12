@@ -1,0 +1,18 @@
+{
+  "build": 37,
+  "phase": "ready_for_user_controller_cleanup",
+  "task_id": 19,
+  "name": "Caramelo-Teste-Limpeza-b37.pkg",
+  "bytes": 6619136,
+  "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+  "external": true,
+  "download_complete": true,
+  "existing_queue_unchanged": true,
+  "installer_state": "idle",
+  "installation_requested": false,
+  "delete_api_called": false,
+  "controller_cleanup_user_test": "pending",
+  "physical_unlink": "pending",
+  "date": "2026-12-12",
+  "scope": "Cópia própria preparada no HD para exclusão física pelo controle; sem instalação e sem exclusão pela API."
+}

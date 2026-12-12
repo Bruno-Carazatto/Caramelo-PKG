@@ -43,6 +43,15 @@ int dl_get_url(int id, char *url, size_t n, int *insecure);
 /* Cancels a download and deletes its temporary files; a finished one only leaves the list. */
 int dl_remove(int id);
 int dl_delete_external(int id,char *err,size_t n);
+typedef struct {
+ int id,index,pending,install_busy;
+ uint64_t device,inode;
+ long long bytes;
+ char name[256],file[128];
+} dl_cleanup_info_t;
+/* Native review/confirmation: immutable identity snapshot, no caller-supplied paths. */
+int dl_cleanup_inspect(int id,dl_cleanup_info_t *info,char *err,size_t n);
+int dl_delete_external_checked(const dl_cleanup_info_t *expected,char *err,size_t n);
 typedef struct dl_pkg_source dl_pkg_source_t;
 /* Pins queue identity and blocks remove/delete/move until release; never takes caller paths. */
 dl_pkg_source_t *dl_pkg_source_acquire(int id,pkg_info_t *info,char *err,size_t n);

@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual aprovada é o **Caramelo PKG 0.1.35 b36**. Um homebrew próprio foi revisado e confirmado pelo controle do PS4, instalado no HD com hash correto e aberto pelo usuário, que confirmou a notificação. O pacote baixado da tarefa18 foi limpo por completo (conteúdo e nome após reabrir), preservando o aplicativo instalado e as13 tarefas anteriores. Publicação autorizada em12/12/2026. B35 já validou o mesmo ciclo pela web/API; histórico das falhas b33/b34 preservado. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Apenas aplicativos base novos; sem substituição automática, patches/DLC ou verificação de assinatura pelo analisador. Imagem pixelada conhecida, polimento adiado.
+A versão atual aprovada é o **Caramelo PKG 0.1.36 b37**. A exclusão do pacote baixado foi confirmada pelo controle no PS4: tarefa19 com conteúdo liberado durante o uso e nome removido após reabrir. As13 tarefas anteriores e o aplicativo instalado CRML00002 foram preservados, com hash conferido. Publicação autorizada em12/12/2026. Instalação pelo controle já validada no b36; imagem pixelada conhecida, polimento adiado. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.35 b36**. Um homebrew próprio 
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b36](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b37](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -36,7 +36,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Próxima etapa escolhida:** excluir o pacote baixado pelo controle do PS4, com confirmação e preservação do aplicativo instalado. Essa limpeza ainda depende da página web/API no b36. Cancelamento físico, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes.
+**Exclusão pelo controle validada no HD estendido.** Exclusão interna pelo controle, cancelamento físico de instalação, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes. A próxima etapa ainda será escolhida.
 
 ## Regra de publicação
 

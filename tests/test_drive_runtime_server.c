@@ -28,9 +28,34 @@ int __wrap_lstat(const char *path,struct stat *entry)
     return __real_lstat(path,entry);
 }
 #endif
+#ifdef PS4DM_TEST_CLEANUP_CONTROL
+/* File-command harness for typed APIs; excluded from application builds. */
+static dl_cleanup_info_t expected_cleanup;
+static dl_pkg_source_t *held_pkg;
+static void cleanup_control(const char *prefix)
+{
+    char request[4096],reply[4096],body[1024],error[256]="",action[32]="";
+    snprintf(request,sizeof(request),"%s.request",prefix);FILE *f=fopen(request,"r");if(!f)return;
+    size_t n=fread(body,1,sizeof(body)-1,f);fclose(f);body[n]=0;unlink(request);
+    json_str(body,"action",action,sizeof(action));int id=(int)json_num(body,"id",0),ok=0;
+    if(!strcmp(action,"review"))ok=dl_cleanup_inspect(id,&expected_cleanup,error,sizeof(error));
+    else if(!strcmp(action,"delete"))ok=dl_delete_external_checked(&expected_cleanup,error,sizeof(error));
+    else if(!strcmp(action,"wrong_inode")){expected_cleanup.inode++;ok=1;}
+    else if(!strcmp(action,"wrong_size")){expected_cleanup.bytes++;ok=1;}
+    else if(!strcmp(action,"pin")){pkg_info_t info;held_pkg=dl_pkg_source_acquire(id,&info,error,sizeof(error));ok=held_pkg!=NULL;}
+    else if(!strcmp(action,"unpin")){dl_pkg_source_release(held_pkg);held_pkg=NULL;ok=1;}
+    jb_t b;jb_init(&b);jb_printf(&b,"{\"ok\":%s,\"id\":%d,\"bytes\":%lld,\"pending\":%d,\"error\":",ok?"true":"false",expected_cleanup.id,expected_cleanup.bytes,expected_cleanup.pending);jb_str(&b,error);jb_printf(&b,"}");
+    snprintf(reply,sizeof(reply),"%s.reply",prefix);f=fopen(reply,"w");assert(f);assert(fwrite(b.buf,1,b.len,f)==b.len);fclose(f);jb_free(&b);
+}
+#endif
 int main(int argc,char **argv)
 {
-    assert(argc==4);char downloads[4096],state[4096],log[4096];
+#ifdef PS4DM_TEST_CLEANUP_CONTROL
+    assert(argc==5);
+#else
+    assert(argc==4);
+#endif
+    char downloads[4096],state[4096],log[4096];
 #ifdef PS4DM_TEST_WRAP_LSTAT
     snprintf(test_external,sizeof(test_external),"%s",argv[3]);
 #endif
@@ -43,6 +68,14 @@ int main(int argc,char **argv)
     int fd=open(argv[3],O_RDONLY|O_DIRECTORY);struct stat st;assert(fd>=0 && fstat(fd,&st)==0);
     assert(drive_runtime_prepare(0,argv[3],fd,(uint64_t)st.st_dev));close(fd);
     fs_set_busy_check(dl_busy_path);assert(dl_init(state));installer_init(state);assert(web_init(atoi(argv[1]),log));
-    while(!web_exit_requested())sleep_ms(10);
+    while(!web_exit_requested()){
+#ifdef PS4DM_TEST_CLEANUP_CONTROL
+        cleanup_control(argv[4]);
+#endif
+        sleep_ms(10);
+    }
+#ifdef PS4DM_TEST_CLEANUP_CONTROL
+    dl_pkg_source_release(held_pkg);
+#endif
     web_cleanup();installer_shutdown();dl_stop();drive_runtime_stop();fs_stop();log_close();
 }

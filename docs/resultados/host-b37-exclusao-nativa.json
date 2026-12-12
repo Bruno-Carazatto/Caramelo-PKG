@@ -1,0 +1,64 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.36",
+  "build": "OpenOrbis0.5.4; launch layout/package hashes/signatures passed; console execution pending",
+  "app_ver": "0.46",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "100cc00b6df3019088646f3bf448f0fb73e868bb",
+  "implementation": [
+    "Downloads/Square opens external completed-file cleanup review",
+    "Default Back and unchecked consent; no writes on preview/back",
+    "After explicit consent, recheck displayed identity, verify HD write access, recheck under queue mutex and reuse descriptor cleanup",
+    "Result separates content release from next-opening physical unlink",
+    "Pinned, pending, altered, internal and incomplete files refused; no uninstall operation"
+  ],
+  "host_tests": {
+    "full_regression": "passed",
+    "native_controller_renderer": "passed, cleanup calls simulated, framebuffer guard intact",
+    "real_typed_backend": "passed, real queue/HTTP/temp filesystem",
+    "denied_external_lstat": "passed",
+    "asan_ubsan": "native UI and real typed backend passed with detect_leaks=0; no leak check",
+    "identity_guards": [
+      "stale inode",
+      "stale queue size",
+      "file pinned by source reader",
+      "change during verification",
+      "missing row"
+    ],
+    "cleanup_cycle": [
+      "verification required",
+      "content released and0B",
+      "export409",
+      "deferred unlink after process restart",
+      "unrelated file and installed-copy bytes preserved"
+    ]
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.36-b37-test.pkg",
+    "bytes": 6619136,
+    "sha256": "afaf5b5f739ee1eb880432a4af4d29b71b27f4230887a96e3506f2bc07daf8f2"
+  },
+  "limits": [
+    "Extended-HD managed completed downloads only; internal native cleanup pending",
+    "Two-phase cleanup still requires reopening for physical unlink",
+    "No test on PS4 yet",
+    "Screenshots show actual CPU renderer with simulated data, not HDMI",
+    "Same-inode privileged content mutation is not cryptographically prevented by queue metadata snapshot"
+  ],
+  "evidence": [
+    "build/host/b37-regression.log",
+    "build/host/b37-native-ui.log",
+    "build/host/b37-native-ui-asan.log",
+    "build/host/b37-cleanup-api.log",
+    "build/host/b37-cleanup-no-lstat.log",
+    "build/host/b37-cleanup-api-asan.log",
+    "build/ps4-b37.log",
+    "build/screenshots/native-b37-confirmar-exclusao.png",
+    "build/screenshots/native-b37-reabrir-para-concluir.png"
+  ]
+}
