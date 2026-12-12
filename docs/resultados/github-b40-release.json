@@ -1,0 +1,36 @@
+{
+  "commit": "036a639a5f5abe4983356967ecc76b6f60e87db6",
+  "tree": "1a9edd6b6b598febac0250cc22f237b8512cc46a",
+  "published_code": true,
+  "release_tag": "v0.1.39-b40",
+  "release_uploaded": true,
+  "assets": [
+    {
+      "name": "Caramelo-PKG-0.1.39-b40-test.pkg",
+      "bytes": 6619136,
+      "sha256": "376ec66c4cecc0cb4f98f8bc85f8ccc567fab9ac5a6e9dfd172af899d730e66e",
+      "download_verified": true
+    },
+    {
+      "name": "Caramelo-PKG-0.1.39-b40-source.zip",
+      "bytes": 9192525,
+      "sha256": "6aa3a6fe3cc21214ef7a91b2b132f731f3fb47c22be8aa9916de318296a36485",
+      "download_verified": true
+    },
+    {
+      "name": "NOTAS-b40.md",
+      "bytes": 1768,
+      "sha256": "72613b98542589b9a954b93cd445c0c6609860751a511a38afb8954dd2a74e48",
+      "download_verified": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 279,
+      "sha256": "befc5b3c69969835607348763e98bc39092b1427985f8eb6a1eac32ecf53c771",
+      "download_verified": true
+    }
+  ],
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.39-b40",
+  "release_id": 479688501,
+  "prerelease": true
+}

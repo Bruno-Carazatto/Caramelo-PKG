@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "allocated_bytes_before": 1611710464,
+  "allocated_bytes_after": 626388992,
+  "allocated_bytes_freed": 985321472,
+  "images_preserved_as_lossless_png": 30,
+  "removed_generated_or_duplicate_entries": 51,
+  "all_local_pkg_files_preserved": true,
+  "source_and_logs_preserved": true,
+  "no_console_cleanup_performed": true,
+  "categories": [
+    "Extracted .NET packager runtimes",
+    "Redundant publication snapshots",
+    "PPM images only after verified lossless PNG conversion; differing old PNGs preserved",
+    "Synthetic test payload copies with retained hash evidence"
+  ],
+  "historical_pkg_policy": "Keep historical PKGs not yet uploaded; do not pretend they have remote backup. Current b40 Release assets were downloaded and hashes verified."
+}

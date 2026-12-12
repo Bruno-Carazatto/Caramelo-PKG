@@ -2,6 +2,8 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [Distribuição por Releases](DISTRIBUICAO.md)
+- [Próximos passos após b40](PROXIMOS_PASSOS.md)
 - [B40 aprovado — alternativa para unlink interno recusado](versoes/b40.md)
 - [B39 local — diagnóstico da recusa interna](versoes/b39.md)
 - [B38 local — exclusão interna pelo controle](versoes/b38.md)

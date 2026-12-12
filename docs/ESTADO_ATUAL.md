@@ -65,3 +65,7 @@ Usuário confirmou pelo controle; arquivo/nome e tarefa20 removidos durante o us
 ## B40 aprovado após reabertura
 
 Persistência20 passou: arquivo e tarefa ausentes,12 outras linhas intactas, nenhuma exclusão pendente. App instalado/hash preservado imediatamente após excluir; indisponibilidade posterior do caminho foi esclarecida pelo usuário como remoção/movimentação manual. Atualização oficial e distribuição por Releases autorizadas em12/12/2026. [Evidência](resultados/ps4-b40-persistencia-exclusao-interna.json).
+
+## Distribuição e manutenção
+
+[Release b40 publicada](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.39-b40),4 anexos/hash verificados. Código036a639 e tag conferidos. Limpeza local liberou985321472bytes sem apagar PKGs ou evidências. [Roteiro recomendado](PROXIMOS_PASSOS.md), começando por cancelamento real de instalação pelo controle.
