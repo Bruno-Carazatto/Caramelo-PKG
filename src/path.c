@@ -26,6 +26,15 @@ static int relative_open(int parent, const char *name, int flags, mode_t mode)
     return openat(parent, name, flags, mode);
 #endif
 }
+int path_unlinkat(int parent, const char *name)
+{
+    if(parent<0 || !name || !*name || strchr(name,'/') || !strcmp(name,".") || !strcmp(name,"..") || strlen(name)>255){errno=EINVAL;return -1;}
+#ifdef PS4DM_ORBIS
+    return orbis_syscall(SYS_unlinkat,parent,name,0);
+#else
+    return unlinkat(parent,name,0);
+#endif
+}
 int path_openat(int parent, const char *name, int flags, mode_t mode, int *compatibility_errno)
 {
     if (compatibility_errno)

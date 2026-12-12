@@ -47,10 +47,11 @@ typedef struct {
  int id,index,pending,install_busy;
  uint64_t device,inode;
  long long bytes;
- char name[256],file[128];
+ char name[256],file[256];
 } dl_cleanup_info_t;
 /* Native review/confirmation: immutable identity snapshot, no caller-supplied paths. */
 int dl_cleanup_inspect(int id,dl_cleanup_info_t *info,char *err,size_t n);
+int dl_cleanup_delete_checked(const dl_cleanup_info_t *expected,char *err,size_t n);
 int dl_delete_external_checked(const dl_cleanup_info_t *expected,char *err,size_t n);
 typedef struct dl_pkg_source dl_pkg_source_t;
 /* Pins queue identity and blocks remove/delete/move until release; never takes caller paths. */

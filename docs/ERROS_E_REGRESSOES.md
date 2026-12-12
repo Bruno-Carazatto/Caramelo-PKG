@@ -1,5 +1,15 @@
 # Erros e regressões
 
+B40 aprovado após conferência de persistência: exclusão20 completa durante uso, ausência mantida após reabrir,12 outras linhas preservadas. Hash instalado conferido imediatamente após excluir; usuário confirmou posterior remoção/movimentação manual do homebrew. Não tratar indisponibilidade FTP posterior como regressão nem inventar novo hash. [Registro](versoes/b40.md).
+
+B40 físico: alternativa absoluta de unlink passou após retorno relativo1; arquivo/nome/tarefa20 ausentes imediatamente,6619136bytes devolvidos,12 outras linhas e app instalado/hash preservados. Reabertura para persistência e aprovação de publicação pendentes. Não atribuir razão específica ao EPERM sem prova. [Registro](versoes/b40.md).
+
+B39 físico: abertura relativa20 retornou22, alternativa absoluta permitiu revisão/consentimento; unlink relativo retornou1/EPERM e preservou o conteúdo. B40 local permite tentar unlink absoluto validado também nesse retorno, sem alterar permissões. Reprodução falha antes/passa depois e recusas passaram no computador; execução física pendente. [Registro](versoes/b40.md).
+
+B38 físico falhou ao abrir a revisão20: erro genérico, sem consentimento/exclusão; arquivo/hash preservados. B39 local acrescenta estágio/errno e alternativa absoluta restrita a EINVAL/ENOSYS, sem causa específica comprovada ou teste físico ainda. [Falha](versoes/b38.md#falha-física-da-revisão20), [candidato](versoes/b39.md).
+
+B38 local: exclusão interna por descritor, guardas de identidade/links/reserva e falha de permissão testadas no computador. Falha de persistência após unlink é informada, sem garantia contra queda de energia. Toolchain temporária e OpenSSL do empacotador restaurados; não são falhas físicas do console. [Registro](versoes/b38.md). Teste físico pendente.
+
 B37 aprovado em12/12/2026: tarefa19 excluída pelo controle, conteúdo0B e unlink após reabrir confirmados; outras13 tarefas e app instalado/hash preservados. Duas fases continuam necessárias; exclusão interna pelo controle e pixelização permanecem pendentes. [Registro](versoes/b37.md).
 
 B36 aprovado em12/12/2026: confirmação pelo controle, instalação/hash, abertura/notificação e limpeza18 completas. Correção local da mensagem de consentimento antiga e recusa de token/tarefa alterados preservadas no [registro](versoes/b36.md). Cancelamento físico e polimento da imagem continuam pendentes.

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "version": "0.1.39",
+  "build": 40,
+  "phase": "ready_for_user_controller_retry",
+  "task_id": 20,
+  "name": "Caramelo-Teste-Limpeza-Interna-b38.pkg",
+  "bytes": 6619136,
+  "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+  "external": false,
+  "other_rows": 12,
+  "other_rows_unchanged_from_b39_refusal": true,
+  "installer_state": "idle",
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "pending_deletions": 0,
+  "new_download_requested": false,
+  "installation_requested": false,
+  "delete_api_called": false,
+  "native_controller_action_by_agent": false,
+  "controller_retry": "pending",
+  "physical_unlink": "pending"
+}

@@ -4,6 +4,26 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.39 b40 — exclusão interna e persistência aprovadas
+
+- PS4: tarefa20 excluída pelo controle, arquivo/nome removidos,6619136bytes devolvidos,12 outras tarefas preservadas e ausência mantida após reabrir. Publicação aprovada em12/12/2026; distribuição por Releases autorizada.
+
+- B39 físico permitiu revisão/consentimento20, mas unlink_relative/errno1 recusou a exclusão e preservou arquivo/hash.
+- Permite alternativa absoluta já validada por identidade também para EPERM de remoção relativa, sem alteração de credenciais; EPERM na abertura e EACCES/ENOENT continuam recusados.
+- Reprodução antes/depois, testes direcionados/sanitizadores e ensaio físico passaram no alcance documentado. [Registro](docs/versoes/b40.md).
+
+## 0.1.38 b39 — candidato local para a recusa interna b38
+
+- Diagnóstico por etapa/errno na revisão e remoção; UID efetivo consultado nativamente no PS4.
+- Alternativa absoluta apenas em EINVAL/ENOSYS, com identidade do pai/arquivo e demais guardas mantidas; outros erros recusados.
+- B38 físico falhou na revisão20 sem excluir; causa específica não comprovada. [Registro e limites](docs/versoes/b39.md).
+
+## 0.1.37 b38 — candidato local, exclusão interna pelo controle
+
+- Revisão mostra armazenamento interno; consentimento e identidade conferidos antes de unlink relativo do arquivo na pasta de downloads do Caramelo.
+- Resultado interno distingue remoção imediata da limpeza externa em duas fases. Reservas e caminhos fora da pasta são recusados; sem desinstalação.
+- Testes locais e pacote validados; teste físico e aprovação pendentes. [Limites](docs/versoes/b38.md).
+
 ## 0.1.36 b37 — exclusão pelo controle e limpeza completa aprovadas
 
 - PS4: tarefa19 excluída pelo controle, conteúdo0B/409 e unlink após reabrir confirmados; outras13 tarefas e app instalado/hash preservados. Publicação autorizada em12/12/2026.

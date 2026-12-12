@@ -44,6 +44,43 @@ try:
   def stop():api('/api/exit',{});proc.wait(timeout=10);assert proc.returncode==0
   proc=start()
   try:
+   # Internal cleanup needs no external-HD write probe and removes only the reviewed file.
+   def internal_download(name):
+    tid=api('/api/downloads',{'url':f'http://127.0.0.1:{source.server_port}/own.pkg','dir':str(internal/'downloads'),'name':name})['id']
+    for _ in range(200):
+     row=next(d for d in api('/api/state')['downloads'] if d['id']==tid)
+     if row['state']=='done':return tid,Path(row['stored_path'])
+     time.sleep(.03)
+    raise AssertionError(row)
+   iid,own=internal_download('internal-cleanup.pkg')
+   if os.environ.get('PS4DM_TEST_INTERNAL_UNLINK_ERROR') in ('13','2'):
+    assert command('review',iid)['ok']
+    denied=command('delete');assert not denied['ok'] and 'unlink_relative' in denied['error'],denied
+    assert own.read_bytes()==DATA
+    os.environ.pop('PS4DM_TEST_INTERNAL_UNLINK_ERROR');stop();proc=start()
+   if os.environ.get('PS4DM_TEST_INTERNAL_AT_ERROR') in ('13','2','1'):
+    denied=command('review',iid);assert not denied['ok'] and 'open_relative' in denied['error'],denied
+    assert own.read_bytes()==DATA
+    # Permission/missing-entry errors must never switch to absolute access.
+    os.environ.pop('PS4DM_TEST_INTERNAL_AT_ERROR');stop();proc=start()
+   for mutation in ('wrong_inode','wrong_size','wrong_storage'):
+    assert command('review',iid)['ok'];assert command(mutation)['ok'];assert not command('delete')['ok'];assert own.read_bytes()==DATA
+   assert command('review',iid)['ok'];assert command('pin',iid)['ok'];assert not command('delete')['ok'];assert command('unpin')['ok']
+   # Changed objects, symlinks, hard links and unexpected sizes are refused.
+   assert command('review',iid)['ok'];backup=own.with_suffix('.backup');own.rename(backup);own.write_bytes(DATA)
+   assert not command('delete')['ok'];own.unlink();backup.rename(own)
+   own.rename(backup);own.symlink_to(installed)
+   assert not command('review',iid)['ok'];own.unlink();backup.rename(own)
+   link=own.with_suffix('.link');os.link(own,link);assert not command('review',iid)['ok'];link.unlink()
+   own.write_bytes(b'changed');assert not command('review',iid)['ok'];own.write_bytes(DATA)
+   assert command('review',iid)['ok'];own.parent.chmod(0o500)
+   try:assert not command('delete')['ok'];assert own.read_bytes()==DATA
+   finally:own.parent.chmod(0o700)
+   assert command('review',iid)['ok'];assert command('delete')['ok'];assert not own.exists()
+   assert not any(d['id']==iid for d in api('/api/state')['downloads'])
+   assert not command('delete')['ok'];stop();proc=start()
+   assert not any(d['id']==iid for d in api('/api/state')['downloads'])
+   assert installed.read_bytes()==DATA and sentinel.read_bytes()==b'preserve unrelated data'
    api('/api/storage/verify',{'id':'ext0'})
    id=api('/api/downloads',{'url':f'http://127.0.0.1:{source.server_port}/own.pkg','dir':str(external)})['id']
    for _ in range(200):
@@ -66,7 +103,7 @@ try:
    stop();proc=start();assert not file.exists();assert not any(d['id']==id for d in api('/api/state')['downloads'])
    assert installed.read_bytes()==DATA and sentinel.read_bytes()==b'preserve unrelated data'
    stop()
-   print('native_cleanup_api: stale identity/size and pin refusal, write verification, content release, deferred unlink on reopen, unrelated/installed copies preserved; real typed backend passed')
+   print('native_cleanup_api: internal unlink/persistence, symlink/hardlink/replacement/size/pin/permission refusal, external verification/release/reopen and unrelated/installed preservation passed')
   finally:
    if proc.poll() is None:proc.terminate();proc.wait(timeout=10)
 finally:source.shutdown();source.server_close()

@@ -98,12 +98,12 @@ int installer_acknowledge(void)
     if(strcmp(install_state,"interrupted"))return 0;
     install_acks++;install_state="idle";return 1;
 }
-static int clean_deletes,clean_verifies,clean_pending,clean_pinned,clean_changed,clean_verify_fail,clean_reject,clean_change_on_verify;
+static int clean_deletes,clean_verifies,clean_pending,clean_pinned,clean_changed,clean_verify_fail,clean_reject,clean_change_on_verify,clean_internal;
 int dl_cleanup_inspect(int id,dl_cleanup_info_t *out,char *err,size_t n)
 {
     memset(out,0,sizeof(*out));
     if(clean_reject || id!=7 || strcmp(state,"done")){snprintf(err,n,"Escolha um arquivo externo concluido.");return 0;}
-    out->id=7;out->index=0;out->device=219;out->inode=100+(unsigned)clean_changed;out->bytes=clean_pending?0:4096;out->pending=clean_pending;out->install_busy=clean_pinned;
+    out->id=7;out->index=clean_internal?-1:0;out->device=219;out->inode=100+(unsigned)clean_changed;out->bytes=clean_pending?0:4096;out->pending=clean_pending;out->install_busy=clean_pinned;
     snprintf(out->name,sizeof(out->name),"Pacote baixado de teste.pkg");snprintf(out->file,sizeof(out->file),"caramelo-queue-test.bin");return 1;
 }
 int __wrap_drives_verify(const char *id,char *err,size_t n)
@@ -111,11 +111,11 @@ int __wrap_drives_verify(const char *id,char *err,size_t n)
     assert(!strcmp(id,"ext0"));clean_verifies++;if(clean_change_on_verify)clean_changed++;
     if(clean_verify_fail){snprintf(err,n,"HD indisponivel; nada excluido.");return 0;}return 1;
 }
-int dl_delete_external_checked(const dl_cleanup_info_t *e,char *err,size_t n)
+int dl_cleanup_delete_checked(const dl_cleanup_info_t *e,char *err,size_t n)
 {
     assert(e->id==7 && !strcmp(e->file,"caramelo-queue-test.bin"));
     if(e->inode!=100+(unsigned)clean_changed || clean_pinned || clean_pending){snprintf(err,n,"Arquivo alterado ou reservado.");return 0;}
-    clean_deletes++;clean_pending=1;return 1;
+    clean_deletes++;clean_pending=!clean_internal;return 1;
 }
 static uint32_t *memory;
 static void draw(const char *name)
@@ -235,6 +235,12 @@ int main(void)
     /* A change during verification is rejected by the backend recheck, not deleted. */
     native_ui_input(UI_SQUARE);clean_change_on_verify=1;native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);native_ui_input(UI_CIRCLE);clean_change_on_verify=clean_changed=0;
     clean_verify_fail=1;native_ui_input(UI_SQUARE);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);draw("b37-hd-indisponivel");native_ui_input(UI_CIRCLE);clean_verify_fail=0;
+    clean_internal=1;{int verifies=clean_verifies;
+    native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_REVIEW && native_cleanup_get()->file.index==-1);draw("b38-interno-revisao");
+    native_ui_input(UI_CROSS);assert(clean_verifies==verifies);
+    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!native_cleanup_get()->content_released);
+    native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(native_cleanup_get()->content_released && clean_verifies==verifies);draw("b38-interno-excluido");native_ui_input(UI_CIRCLE);
+    }clean_internal=0;
     clean_reject=1;native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT);native_ui_input(UI_CIRCLE);clean_reject=0;
     state="running";native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT);native_ui_input(UI_CIRCLE);state="done";
     assert(install_confirms==1 && install_cancels==1);assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_R1);

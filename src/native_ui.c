@@ -715,16 +715,17 @@ static void cleanup_screen(void)
     const native_cleanup_t *u=native_cleanup_get();char line[256],size[48];
     text(225,185,40,WHITE,u->view==NCLEAN_REVIEW?"Excluir pacote baixado?":u->content_released?"Espaço do pacote liberado":"Estado da limpeza",1400);
     text(225,280,32,WHITE,u->file.name,1400);
-    if(u->file.id){size_text(size,sizeof(size),u->file.bytes);snprintf(line,sizeof(line),"Tarefa: %d    HD estendido %d    Tamanho: %s",u->file.id,u->file.index+1,size);text(225,355,26,FOCUS,line,1400);}
+    if(u->file.id){size_text(size,sizeof(size),u->file.bytes);if(u->file.index<0)snprintf(line,sizeof(line),"Tarefa: %d    Armazenamento interno    Tamanho: %s",u->file.id,size);else snprintf(line,sizeof(line),"Tarefa: %d    HD estendido %d    Tamanho: %s",u->file.id,u->file.index+1,size);text(225,355,26,FOCUS,line,1400);}
     if(u->view==NCLEAN_REVIEW){
         text(225,445,26,WHITE,"Isso apaga somente o arquivo baixado desta tarefa.",1400);
         text(225,495,25,MUTED,"O aplicativo instalado e seus dados serão preservados.",1400);
-        text(225,545,24,MUTED,"O espaço é liberado agora; o nome vazio é removido ao reabrir.",1400);
+        text(225,545,24,MUTED,u->file.index<0?"O arquivo interno será removido ao confirmar.":"O espaço é liberado agora; o nome vazio é removido ao reabrir.",1400);
         snprintf(line,sizeof(line),"[%c] Quero excluir este pacote baixado.   Quadrado: marcar",u->consent?'X':' ');text(225,630,25,u->consent?FOCUS:WHITE,line,1400);
         button(225,735,270,"Voltar",u->choice==0);button(580,735,470,"Excluir pacote",u->choice==1);
         text(225,825,22,MUTED,"Esquerda/direita: escolher    X: selecionar    O: voltar sem excluir",1400);
     }else{
-        if(u->content_released){text(225,465,25,WHITE,"O conteúdo foi apagado. A limpeza do nome ainda não terminou.",1400);text(225,525,25,FOCUS,"Feche e reabra o Caramelo com o mesmo HD conectado.",1400);}
+        if(u->content_released && u->file.index<0){text(225,465,25,WHITE,"O pacote baixado foi removido do armazenamento interno.",1400);text(225,525,25,FOCUS,"O aplicativo instalado foi preservado.",1400);}
+        else if(u->content_released){text(225,465,25,WHITE,"O conteúdo foi apagado. A limpeza do nome ainda não terminou.",1400);text(225,525,25,FOCUS,"Feche e reabra o Caramelo com o mesmo HD conectado.",1400);}
         text(225,735,24,MUTED,"X / O: voltar à fila. Nenhum aplicativo foi desinstalado.",1400);
     }
     if(u->message[0])text(225,880,21,FOCUS,u->message,1400);

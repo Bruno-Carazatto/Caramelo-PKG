@@ -95,9 +95,17 @@ test: host $(GEN)/native_assets.h
 	python3 tests/test_installer_api.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(filter-out src/install_backend.c,$(CORE)) src/web.c tests/test_drive_runtime_server.c tests/install_backend_fake.c tests/accept_inherits_nonblock.c -pthread -Wl,--wrap=accept -o $(BUILD)/test_installer_nonblock
 	PS4DM_INSTALLER_TEST_BINARY="$(CURDIR)/$(BUILD)/test_installer_nonblock" python3 tests/test_installer_api.py
-	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME -DPS4DM_TEST_WRAP_LSTAT -DPS4DM_TEST_CLEANUP_CONTROL $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -Wl,--wrap=lstat -o $(BUILD)/test_native_cleanup_server
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME -DPS4DM_TEST_WRAP_LSTAT -DPS4DM_TEST_CLEANUP_CONTROL $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -Wl,--wrap=lstat -Wl,--wrap=path_openat -Wl,--wrap=path_unlinkat -o $(BUILD)/test_native_cleanup_server
 	python3 tests/test_native_cleanup_api.py
 	PS4DM_DENY_EXTERNAL_LSTAT=1 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=22 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=38 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=13 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=2 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=1 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_AT_ERROR=22 PS4DM_TEST_INTERNAL_UNLINK_ERROR=1 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_UNLINK_ERROR=13 python3 tests/test_native_cleanup_api.py
+	PS4DM_TEST_INTERNAL_UNLINK_ERROR=2 python3 tests/test_native_cleanup_api.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

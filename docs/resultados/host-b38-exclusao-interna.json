@@ -1,0 +1,60 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.37",
+  "build": 38,
+  "app_ver": "0.47",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "5d695ef71a3fb048a3ed1a71aea5785eb17e8eaa",
+  "implementation": [
+    "Native Square review supports completed internal downloads in the configured Caramelo download directory",
+    "Default Back and mandatory consent; recheck queue identity, device/inode/size/name and installer reservation",
+    "No-follow directory/file descriptors, single-link regular file owned by effective user, relative unlinkat",
+    "Internal file removed immediately; queue/history updated; external cleanup remains two-phase",
+    "No uninstall, arbitrary caller path, directory recursion or runtime permission/context changes"
+  ],
+  "host_tests": {
+    "full_regression": "passed before final storage-index guard/test additions",
+    "final_targeted": "passed: native UI, typed cleanup API normal and denied external lstat, path fencing",
+    "internal_refusals": [
+      "stale inode",
+      "wrong storage index",
+      "wrong size",
+      "installer source pin",
+      "replacement",
+      "symlink",
+      "hardlink",
+      "size mismatch",
+      "directory write permission denied"
+    ],
+    "internal_unlink_and_queue_persistence_after_restart": "passed",
+    "unrelated_and_installed_copies_preserved": "passed",
+    "asan_ubsan": "native UI and typed backend passed; detect_leaks=0, no leak check",
+    "ps4_package_validation": "passed: layout, hashes and signatures, not console execution"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.37-b38-test.pkg",
+    "bytes": 6619136,
+    "sha256": "155e1e44dadaca690026e440702e3e633e1ae574230d9a8ad0f36d5497a2d51f"
+  },
+  "limits": [
+    "Physical internal openat/unlinkat execution not validated yet on PS4",
+    "Only completed tasks with files in the configured internal download directory; no arbitrary paths",
+    "Queue snapshot is metadata identity, not a cryptographic guard against privileged concurrent filesystem changes",
+    "No power-loss/crash durability guarantee; unlink followed by queue save, with visible warning and dirty retry on save failure",
+    "UI screenshots are actual CPU renderer with simulated backend, not HDMI"
+  ],
+  "evidence": [
+    "build/host/b38-regression.log",
+    "build/host/b38-native-ui-final.log",
+    "build/host/b38-cleanup-normal.log",
+    "build/host/b38-cleanup-no-lstat.log",
+    "build/host/b38-test_native_ui-asan.log",
+    "build/host/b38-test_native_cleanup_server-asan.log",
+    "build/ps4-b38.log"
+  ]
+}

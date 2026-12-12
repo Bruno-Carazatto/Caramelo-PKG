@@ -40,6 +40,8 @@ int main(void)
     injected_error=ENOSYS;before=calls;assert(path_openat(parent,"folder",O_RDONLY|O_DIRECTORY,0,&compat)<0&&errno==ENOSYS&&calls==before+1);
     injected_error=0;reject_directory=0;before=calls;fd=path_openat(parent,"folder",O_RDONLY|O_DIRECTORY,0,&compat);assert(fd>=0&&calls==before+1&&!compat);close(fd);
     fd=openat(parent,"regular",O_RDONLY);assert(fd>=0);char saved[10]={0};assert(read(fd,saved,9)==9&&!strcmp(saved,"preservar"));close(fd);
-    unlinkat(parent,"regular",0);unlinkat(parent,"new",0);unlinkat(parent,"link",0);unlinkat(parent,"fifo",0);unlinkat(parent,"folder",AT_REMOVEDIR);close(parent);rmdir(tmp);
+    for(unsigned i=0;i<sizeof(bad)/sizeof(*bad);i++)assert(path_unlinkat(parent,bad[i])<0&&errno==EINVAL);
+    assert(path_unlinkat(parent,"regular")==0);assert(path_unlinkat(parent,"regular")<0&&errno==ENOENT);
+    unlinkat(parent,"new",0);unlinkat(parent,"link",0);unlinkat(parent,"fifo",0);unlinkat(parent,"folder",AT_REMOVEDIR);close(parent);rmdir(tmp);
     puts("test_native_at: EINVAL directory retry, mandatory no-follow/nonblocking, post-open type validation, exclusive creation, path fencing and refused native calls passed");return 0;
 }

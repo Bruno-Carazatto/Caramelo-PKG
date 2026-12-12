@@ -29,6 +29,22 @@ int __wrap_lstat(const char *path,struct stat *entry)
 }
 #endif
 #ifdef PS4DM_TEST_CLEANUP_CONTROL
+#include "path.h"
+int __real_path_openat(int,const char *,int,mode_t,int *);
+int __real_path_unlinkat(int,const char *);
+int __wrap_path_openat(int parent,const char *name,int flags,mode_t mode,int *compat)
+{
+    const char *fail=getenv("PS4DM_TEST_INTERNAL_AT_ERROR");
+    if(fail && !strcmp(name,"internal-cleanup.pkg")){errno=atoi(fail);return -1;}
+    return __real_path_openat(parent,name,flags,mode,compat);
+}
+int __wrap_path_unlinkat(int parent,const char *name)
+{
+    const char *fail=getenv("PS4DM_TEST_INTERNAL_UNLINK_ERROR");
+    if(!fail)fail=getenv("PS4DM_TEST_INTERNAL_AT_ERROR");
+    if(fail && !strcmp(name,"internal-cleanup.pkg")){errno=atoi(fail);return -1;}
+    return __real_path_unlinkat(parent,name);
+}
 /* File-command harness for typed APIs; excluded from application builds. */
 static dl_cleanup_info_t expected_cleanup;
 static dl_pkg_source_t *held_pkg;
@@ -39,8 +55,9 @@ static void cleanup_control(const char *prefix)
     size_t n=fread(body,1,sizeof(body)-1,f);fclose(f);body[n]=0;unlink(request);
     json_str(body,"action",action,sizeof(action));int id=(int)json_num(body,"id",0),ok=0;
     if(!strcmp(action,"review"))ok=dl_cleanup_inspect(id,&expected_cleanup,error,sizeof(error));
-    else if(!strcmp(action,"delete"))ok=dl_delete_external_checked(&expected_cleanup,error,sizeof(error));
+    else if(!strcmp(action,"delete"))ok=dl_cleanup_delete_checked(&expected_cleanup,error,sizeof(error));
     else if(!strcmp(action,"wrong_inode")){expected_cleanup.inode++;ok=1;}
+    else if(!strcmp(action,"wrong_storage")){expected_cleanup.index=-2;ok=1;}
     else if(!strcmp(action,"wrong_size")){expected_cleanup.bytes++;ok=1;}
     else if(!strcmp(action,"pin")){pkg_info_t info;held_pkg=dl_pkg_source_acquire(id,&info,error,sizeof(error));ok=held_pkg!=NULL;}
     else if(!strcmp(action,"unpin")){dl_pkg_source_release(held_pkg);held_pkg=NULL;ok=1;}

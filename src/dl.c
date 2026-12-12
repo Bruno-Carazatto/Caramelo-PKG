@@ -1,5 +1,6 @@
 #include "dl.h"
 #include "drive_runtime.h"
+#include "drives.h"
 #include "fs.h"
 #include "history.h"
 #include "http.h"
@@ -20,6 +21,10 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef PS4DM_ORBIS
+#include <sys/syscall.h>
+#include "Syscall.h"
+#endif
 
 #define MAX_DL        64
 #define MAX_SEG       256                   /* room to split with 64 connections */
@@ -1407,10 +1412,89 @@ int dl_delete_external(int id,char *err,size_t n)
 {
     pthread_mutex_lock(&g_lock);int ok=delete_external_locked(find(id),err,n);pthread_mutex_unlock(&g_lock);return ok;
 }
+/* Internal cleanup is restricted to the application's configured download folder.
+ * Preview only opens descriptors; it never truncates, removes, or probes writing. */
+static int cleanup_internal_error(dl_t *d,const char *stage,int code,char *err,size_t n)
+{
+    log_line("native-cleanup: internal download=%d stage=%s errno=%d",d->id,stage,code);
+    snprintf(err,n,"Arquivo interno: falhou em %s (errno %d). Nada foi excluido.",stage,code);return -1;
+}
+/* Absolute compatibility access is permitted only inside the fixed configured
+ * folder, with the named parent matching the held descriptor before/after IO. */
+static int cleanup_internal_parent(int parent,const char *path)
+{
+    struct stat held,named;
+    return fstat(parent,&held)==0 && S_ISDIR(held.st_mode) && path_lstat(path,&named)==0 && S_ISDIR(named.st_mode) &&
+        held.st_dev==named.st_dev && held.st_ino==named.st_ino;
+}
+static int cleanup_internal_open(dl_t *d,int *parent,struct stat *st,char *err,size_t n)
+{
+    drive_info_t drive;char resolved[FS_PATH_MAX],file[FS_PATH_MAX+300];struct stat dir;
+    *parent=-1;drives_get(0,&drive);
+    if(strcmp(d->dir,drive.path) || !fs_name_ok(d->name))return cleanup_internal_error(d,"managed_path",EINVAL,err,n);
+    if(!fs_resolve(d->dir,resolved,sizeof(resolved)))return cleanup_internal_error(d,"resolve",errno,err,n);
+    if(strcmp(resolved,d->dir))return cleanup_internal_error(d,"canonical_path",EINVAL,err,n);
+    *parent=open(resolved,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_NONBLOCK);
+    if(*parent<0)return cleanup_internal_error(d,"open_parent",errno,err,n);
+    if(fstat(*parent,&dir))return cleanup_internal_error(d,"stat_parent",errno,err,n);
+    if(!S_ISDIR(dir.st_mode))return cleanup_internal_error(d,"parent_type",ENOTDIR,err,n);
+    int fd=path_openat(*parent,d->name,O_RDONLY,0,NULL);
+    if(fd<0){
+        int code=errno;
+        log_line("native-cleanup: internal download=%d stage=open_relative errno=%d",d->id,code);
+        if((code!=EINVAL && code!=ENOSYS) || !cleanup_internal_parent(*parent,resolved))return cleanup_internal_error(d,"open_relative",code,err,n);
+        snprintf(file,sizeof(file),"%s/%s",resolved,d->name);
+        fd=open(file,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);
+        if(fd<0)return cleanup_internal_error(d,"open_absolute",errno,err,n);
+        if(!cleanup_internal_parent(*parent,resolved)){close(fd);return cleanup_internal_error(d,"parent_changed",ESTALE,err,n);}
+        log_line("native-cleanup: internal download=%d compatible_absolute_open=1",d->id);
+    }
+    const char *stage=NULL;int code=0;
+    if(fstat(fd,st)){stage="stat_file";code=errno;}
+    else if(!S_ISREG(st->st_mode)){stage="file_type";code=EINVAL;}
+    else if(st->st_nlink!=1){stage="file_links";code=EMLINK;}
+    else {
+#ifdef PS4DM_ORBIS
+        int owner=orbis_syscall(SYS_geteuid);
+#else
+        int owner=(int)geteuid();
+#endif
+        if(owner<0 || st->st_uid!=(unsigned)owner){log_line("native-cleanup: internal download=%d file_uid=%u effective_uid=%d",d->id,(unsigned)st->st_uid,owner);stage="file_owner";code=EPERM;}
+        else if(st->st_size!=d->done){stage="file_size";code=EINVAL;}
+    }
+    if(stage){close(fd);return cleanup_internal_error(d,stage,code,err,n);}
+    return fd;
+}
+static int cleanup_internal_unlink(dl_t *d,int parent,int fd,const dl_cleanup_info_t *expected,char *err,size_t n)
+{
+    if(path_unlinkat(parent,d->name)==0)return 1;
+    int code=errno;
+    log_line("native-cleanup: internal download=%d stage=unlink_relative errno=%d",d->id,code);
+    /* The physical b39 trial allowed validated absolute reads but the relative
+     * unlink syscall returned EPERM. Try the existing absolute unlink API with
+     * the same application credentials, only after rechecking the own object.
+     * Do not fall back on EACCES/ENOENT or widen relative-open permissions. */
+    if(code!=EINVAL && code!=ENOSYS && code!=EPERM){cleanup_internal_error(d,"unlink_relative",code,err,n);return 0;}
+    char path[FS_PATH_MAX+300];struct stat named,held;snprintf(path,sizeof(path),"%s/%s",d->dir,d->name);
+    if(!cleanup_internal_parent(parent,d->dir) || fstat(fd,&held) || path_lstat(path,&named) || !S_ISREG(named.st_mode) ||
+       named.st_nlink!=1 || named.st_uid!=held.st_uid || named.st_dev!=held.st_dev || named.st_ino!=held.st_ino ||
+       (uint64_t)named.st_dev!=expected->device || (uint64_t)named.st_ino!=expected->inode || named.st_size!=expected->bytes || held.st_size!=expected->bytes){
+        cleanup_internal_error(d,"unlink_identity",ESTALE,err,n);return 0;
+    }
+    if(unlink(path)!=0){cleanup_internal_error(d,"unlink_absolute",errno,err,n);return 0;}
+    log_line("native-cleanup: internal download=%d compatible_absolute_unlink=1",d->id);return 1;
+}
 static int cleanup_info_locked(dl_t *d,dl_cleanup_info_t *info,char *err,size_t n)
 {
     memset(info,0,sizeof(*info));
-    if(!d || d->state!=ST_DONE || !d->external_file[0]){snprintf(err,n,"Escolha um arquivo concluido no HD. Exclusao interna pelo controle ainda indisponivel.");return 0;}
+    if(!d || d->state!=ST_DONE){snprintf(err,n,"Escolha um arquivo concluido desta fila.");return 0;}
+    if(!d->external_file[0]){
+        int parent;struct stat st;int fd=cleanup_internal_open(d,&parent,&st,err,n);
+        if(fd<0){if(parent>=0)close(parent);return 0;}
+        close(fd);close(parent);info->id=d->id;info->index=-1;info->device=st.st_dev;info->inode=st.st_ino;info->bytes=st.st_size;
+        info->pending=d->delete_pending;info->install_busy=!!d->install_pins;
+        snprintf(info->name,sizeof(info->name),"%s",d->name);snprintf(info->file,sizeof(info->file),"%s",d->name);return 1;
+    }
     int index=drive_queue_index(d->dir);if(index<0){snprintf(err,n,"HD da tarefa indisponivel. Confira o volume e reabra o aplicativo.");return 0;}
     info->id=d->id;info->index=index;info->pending=d->delete_pending;info->install_busy=!!d->install_pins;
     info->device=d->external_device;info->inode=d->external_inode;info->bytes=d->done;
@@ -1428,6 +1512,34 @@ int dl_delete_external_checked(const dl_cleanup_info_t *expected,char *err,size_
         if(now.id!=expected->id || now.index!=expected->index || now.device!=expected->device || now.inode!=expected->inode || now.bytes!=expected->bytes || strcmp(now.file,expected->file) || strcmp(now.name,expected->name) || now.pending || now.install_busy)
             snprintf(err,n,"Arquivo alterado, reservado ou em limpeza. Confira novamente antes de excluir.");
         else ok=delete_external_locked(d,err,n);
+    }
+    pthread_mutex_unlock(&g_lock);return ok;
+}
+
+int dl_cleanup_delete_checked(const dl_cleanup_info_t *expected,char *err,size_t n)
+{
+    if(!expected){snprintf(err,n,"Confira novamente o pacote.");return 0;}
+    if(expected->index>=0)return dl_delete_external_checked(expected,err,n);
+    pthread_mutex_lock(&g_lock);dl_t *d=find(expected->id);dl_cleanup_info_t now;int ok=0;
+    if(cleanup_info_locked(d,&now,err,n)){
+        if(now.index!=expected->index || now.id!=expected->id || now.device!=expected->device || now.inode!=expected->inode || now.bytes!=expected->bytes ||
+           strcmp(now.name,expected->name) || strcmp(now.file,expected->file) || now.pending || now.install_busy)
+            snprintf(err,n,"Arquivo alterado, reservado ou em limpeza. Confira novamente antes de excluir.");
+        else {
+            int parent;struct stat st;int fd=cleanup_internal_open(d,&parent,&st,err,n);
+            if(fd<0){} /* Preserve the precise opening diagnostic. */
+            else if((uint64_t)st.st_dev!=expected->device || (uint64_t)st.st_ino!=expected->inode || st.st_size!=expected->bytes)
+                snprintf(err,n,"Identidade interna mudou; arquivo preservado.");
+            else if(!cleanup_internal_unlink(d,parent,fd,expected,err,n)){}
+            else {
+                char path[FS_PATH_MAX+300];part_path(d,path,sizeof(path),"");history_path_changed(path,NULL);
+                d->used=0;g_dirty=1;ok=1;
+                if(!save_queue_locked())snprintf(err,n,"Arquivo removido; falha ao salvar fila. Mantenha o aplicativo aberto e consulte o relatorio.");
+                log_line("dl %d: own internal file unlinked",expected->id);
+            }
+            if(fd>=0)close(fd);
+            if(parent>=0)close(parent);
+        }
     }
     pthread_mutex_unlock(&g_lock);return ok;
 }

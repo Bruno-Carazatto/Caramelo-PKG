@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.38",
+  "build": 39,
+  "app_ver": "0.48",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "5d695ef71a3fb048a3ed1a71aea5785eb17e8eaa",
+  "b38_failure": "Review20 refused with generic error; cause not isolated; own file original SHA256 intact",
+  "changes": [
+    "Stage/errno diagnostics without caller-controlled paths",
+    "Native effective UID query on PS4, matching existing bootstrap convention",
+    "Relative access remains primary; EINVAL/ENOSYS permit absolute internal access with descriptor/named-parent checks and nofollow regular single-link owner/size identity",
+    "Absolute unlink fallback checks held/named file identity; EACCES/ENOENT do not fall back",
+    "External cleanup, title ID, credentials/root/cwd/TLS preserved"
+  ],
+  "tests": {
+    "full_regression": "passed",
+    "relative_einval": "passed",
+    "relative_enosys": "passed",
+    "eacces_no_fallback": "passed under ASan/UBSan",
+    "asan_ubsan": "real typed backend normal/EINVAL/ENOSYS/EACCES passed; detect_leaks=0, no leak check",
+    "pkg_layout_hash_signature_validation": "passed; not console execution",
+    "enoent_no_fallback": "passed"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.38-b39-test.pkg",
+    "bytes": 6619136,
+    "sha256": "10cc6f3179f3c58478b48bbde7e9588833b2ba26bc03716faabadb199dbf4fc1"
+  },
+  "limits": [
+    "Exact b38 failure stage unknown until b39 physical review",
+    "Absolute fallback is not atomic against privileged concurrent ancestor/entry replacement",
+    "Same metadata identity does not cryptographically protect content",
+    "No power-loss durability guarantee; queue save after unlink can fail and is reported/retried",
+    "Task20 retained for reuse; no API deletion performed"
+  ],
+  "evidence": [
+    "docs/resultados/ps4-b38-falha-revisao-interna.json",
+    "build/host/b39-regression.log",
+    "build/host/b39-cleanup-asan-normal.log",
+    "build/host/b39-cleanup-asan-relative-einval.log",
+    "build/host/b39-cleanup-asan-relative-enosys.log",
+    "build/host/b39-cleanup-asan-permission.log",
+    "build/ps4-b39.log",
+    "build/host/b39-refuse-enoent.log"
+  ]
+}

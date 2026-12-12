@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "build": 40,
+  "task_id": 20,
+  "phase": "internal_controller_cleanup_verified_same_opening",
+  "user_confirmed_controller_deletion": true,
+  "user_reported_message": "Downloaded package removed from internal storage; installed application preserved",
+  "task_absent": true,
+  "file_absent_api_listing": true,
+  "file_absent_ftp_listing": true,
+  "pending_deletions": 0,
+  "other_queue_rows": 12,
+  "other_queue_rows_unchanged": true,
+  "installer_state": "idle",
+  "internal_free_before": 387748052992,
+  "internal_free_after": 387754672128,
+  "internal_free_delta": 6619136,
+  "installed_homebrew": {
+    "title_id": "CRML00002",
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "preserved": true
+  },
+  "selected_log": [
+    "[17:07:23.765] main | native-cleanup: review download=20",
+    "[17:07:23.765] main | native-cleanup: internal download=20 stage=open_relative errno=22",
+    "[17:07:23.765] main | native-cleanup: internal download=20 compatible_absolute_open=1",
+    "[17:07:24.969] main | native-cleanup: consent download=20 checked=1",
+    "[17:07:29.975] main | native-cleanup: internal download=20 stage=open_relative errno=22",
+    "[17:07:29.976] main | native-cleanup: internal download=20 compatible_absolute_open=1",
+    "[17:07:29.976] main | native-cleanup: internal download=20 stage=open_relative errno=22",
+    "[17:07:29.976] main | native-cleanup: internal download=20 compatible_absolute_open=1",
+    "[17:07:29.976] main | native-cleanup: internal download=20 stage=open_relative errno=22",
+    "[17:07:29.976] main | native-cleanup: internal download=20 compatible_absolute_open=1",
+    "[17:07:29.976] main | native-cleanup: internal download=20 stage=unlink_relative errno=1",
+    "[17:07:29.976] main | native-cleanup: internal download=20 compatible_absolute_unlink=1",
+    "[17:07:29.979] main | dl 20: own internal file unlinked",
+    "[17:07:29.980] main | native-cleanup: confirm download=20 content_released=1"
+  ],
+  "delete_api_called_by_agent": false,
+  "persistence_after_reopen": "pending_user_reopen",
+  "publication_approved": false
+}

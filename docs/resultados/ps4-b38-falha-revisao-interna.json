@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "build": 38,
+  "task_id": 20,
+  "user_report": "Square opened cleanup status without review choices; generic internal-file unavailable/changed/outside-folder error",
+  "native_review_log": [
+    "[16:32:28.792] main | native-cleanup: review download=20",
+    "[16:32:47.836] main | native-cleanup: review download=20",
+    "[16:32:55.394] main | native-cleanup: review download=20"
+  ],
+  "confirmation_logged": false,
+  "delete_pending": false,
+  "state": "done",
+  "bytes": 6619136,
+  "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+  "file_intact": true,
+  "other_task_ids_unchanged": false,
+  "installer_state": "idle",
+  "cause": "Not isolated: b38 combines several checks in a generic error without stage/errno",
+  "hypotheses": [
+    "Relative open compatibility (EINVAL/ENOSYS) similar to earlier HD diagnostics; not proven on this internal path",
+    "Difference between libc effective UID and native effective UID; not proven"
+  ],
+  "publication_approved": false
+}

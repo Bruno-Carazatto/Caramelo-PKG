@@ -29,6 +29,10 @@ Na publicação pública, retirar tokens, cookies, credenciais, caminhos pessoai
 
 Usuário testou exclusão19 pelo controle e reabriu com o mesmo HD; conteúdo e unlink confirmados, outras13 tarefas e aplicativo instalado/hash preservados. Autorizou: “Codex, pode atualizar o nosso GitHub com esse avanço do b37, Depois vamos prosseguir para o próximo passo.” Cobre0.1.36/b37 e suas evidências, sem liberar publicação de ajustes futuros nem validar exclusão interna ou outros cenários.
 
+## Aprovação b40 e distribuição — 12/12/2026
+
+Após teste da exclusão interna20 pelo controle e reabertura, usuário autorizou publicar caso a conferência passasse e iniciar distribuição dos PKGs em Releases ou Packages, deixando a escolha ao agente. A persistência passou: tarefa/arquivo20 ausentes,12 outras tarefas idênticas, nenhuma exclusão pendente. Hash do app instalado foi conferido imediatamente após a exclusão; após reabrir o usuário confirmou que removeu ou moveu manualmente o homebrew de teste, explicando a indisponibilidade posterior do caminho FTP. Aprovação cobre0.1.39/b40, histórico b38–b39 e evidências correspondentes. Autoriza Release b40 com PKG próprio, fonte correspondente sanitizada, notas e SHA256; não libera publicação automática de versões futuras. Usuário também autorizou limpeza local de arquivos desnecessários: preservar código, registros, histórico, artefatos necessários e PKGs ainda não enviados/verificados.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

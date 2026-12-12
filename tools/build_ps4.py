@@ -53,7 +53,7 @@ def main():
     label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"Caramelo PKG Test b{build_number}"
     if args.install_fixture:label="Caramelo - Teste de instalacao"
     if args.native_install_fixture:label="Caramelo - Teste do controle"
-    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.46"
+    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.49"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")

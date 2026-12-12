@@ -1,0 +1,9 @@
+# Distribuição e retenção local
+
+A partir do b40, utilizar GitHub Releases para PKGs próprios aprovados: notas da versão, PKG, fonte correspondente sanitizada e SHA256SUMS. Código e documentação permanecem no Git; não adicionar binários de PKG ao histórico. Packages atende registries de dependências e não é o formato escolhido para este instalador.
+
+Publicar como versão de teste/pré-lançamento enquanto existirem limites funcionais. Nenhum upload automático de versão futura: primeiro teste físico e aprovação explícita. Falhas históricas permanecem na documentação; não anunciar builds que falharam como recomendados. Verificar tamanho/hash do anexo remoto antes de remover a cópia local. Fonte deve corresponder ao código do PKG e preservar licenças, com evidências públicas sanitizadas.
+
+Manter código, Git oficial, JSON/logs de evidência, imagens essenciais em PNG, PKG atual, versão aprovada anterior para retorno e fixtures próprias necessárias. Limpar runtimes extraídos/objetos/executáveis regeneráveis, PPMs após conversão sem perda para PNG, snapshots de publicação redundantes e payloads de testes sintéticos quando o hash estiver preservado. Registrar manifesto local antes da limpeza. Não apagar PKGs históricos ainda não enviados/verificados como se já houvesse backup remoto. Não apagar arquivos do console nesta manutenção local.
+
+Referências: [Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), [GitHub Packages](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages).

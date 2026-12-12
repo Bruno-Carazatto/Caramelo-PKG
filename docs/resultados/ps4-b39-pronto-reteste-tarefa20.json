@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-12",
+  "build": 39,
+  "version": "0.1.38",
+  "phase": "ready_for_user_controller_retry",
+  "task_id": 20,
+  "name": "Caramelo-Teste-Limpeza-Interna-b38.pkg",
+  "bytes": 6619136,
+  "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+  "external": false,
+  "existing_other_rows": 12,
+  "other_rows_unchanged": true,
+  "installer_state": "idle",
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "pending_deletions": 0,
+  "new_download_requested": false,
+  "install_requested": false,
+  "delete_api_called": false,
+  "native_review_or_confirmation_by_agent": false,
+  "controller_retry": "pending",
+  "native_cleanup_logs": [
+    "[16:32:47.836] main | native-cleanup: review download=20",
+    "[16:32:55.394] main | native-cleanup: review download=20"
+  ],
+  "queue_baseline_note": "As12 outras linhas são idênticas à consulta da recusa b38. Tarefa14 já estava ausente naquela captura; causa e estado físico desse arquivo não foram determinados neste ensaio.",
+  "native_cleanup_logs_note": "Linhas de revisão anteriores ao início do b39; ainda sem nova tentativa pelo controle no b39."
+}

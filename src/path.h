@@ -13,6 +13,9 @@ int path_lstat(const char *path, struct stat *entry);
  * compatibility_errno reports the initial EINVAL, not the final result. */
 int path_openat(int parent, const char *name, int flags, mode_t mode, int *compatibility_errno);
 
+/* Remove one entry relative to a directory descriptor; never accepts a path. */
+int path_unlinkat(int parent, const char *name);
+
 /* Resolve an existing path, including symlinks, into a bounded caller-owned buffer. */
 char *path_real(const char *path, char *resolved, size_t capacity);
 

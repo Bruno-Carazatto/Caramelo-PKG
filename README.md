@@ -2,7 +2,9 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual aprovada é o **Caramelo PKG 0.1.36 b37**. A exclusão do pacote baixado foi confirmada pelo controle no PS4: tarefa19 com conteúdo liberado durante o uso e nome removido após reabrir. As13 tarefas anteriores e o aplicativo instalado CRML00002 foram preservados, com hash conferido. Publicação autorizada em12/12/2026. Instalação pelo controle já validada no b36; imagem pixelada conhecida, polimento adiado. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7.
+A versão atual aprovada é o **Caramelo PKG 0.1.39 b40**. Exclusão interna pelo controle validada: conteúdo, nome e tarefa20 removidos durante o uso,6,31MiB devolvidos,12 outras tarefas preservadas e ausência mantida após reabrir. O hash do homebrew instalado foi conferido após a exclusão; o usuário depois o removeu ou moveu manualmente. Histórico das falhas b38–b39 preservado. Publicação autorizada em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7; imagem pixelada conhecida.
+
+**Downloads:** [Releases do Caramelo PKG](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases). Distribuição de PKG próprio com notas, fonte correspondente e SHA256. Releases são publicadas somente após teste e aprovação; consulte o estado real dos anexos na página da versão.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +13,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.36 b37**. A exclusão do pacote
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b37](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b40](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -36,7 +38,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Exclusão pelo controle validada no HD estendido.** Exclusão interna pelo controle, cancelamento físico de instalação, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes. A próxima etapa ainda será escolhida.
+**Exclusão pelo controle validada no armazenamento interno e HD estendido.** cancelamento físico de instalação, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes. A próxima etapa ainda será escolhida.
 
 ## Regra de publicação
 

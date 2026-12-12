@@ -34,9 +34,9 @@ void native_cleanup_input(uint32_t b)
   ui.valid=ui.consent=ui.choice=0;snprintf(ui.message,sizeof(ui.message),"Arquivo mudou, ficou reservado ou entrou em limpeza. Volte e confira novamente.");return;
  }
  char drive[16];snprintf(drive,sizeof(drive),"ext%d",ui.file.index);
- int ok=drives_verify(drive,error,sizeof(error));
- if(ok)ok=dl_delete_external_checked(&ui.file,error,sizeof(error));
+ int ok=ui.file.index<0 || drives_verify(drive,error,sizeof(error));
+ if(ok)ok=dl_cleanup_delete_checked(&ui.file,error,sizeof(error));
  log_line("native-cleanup: confirm download=%d content_released=%d",ui.file.id,ok);
  ui.valid=ui.consent=ui.choice=0;ui.view=NCLEAN_RESULT;ui.content_released=ok;
- snprintf(ui.message,sizeof(ui.message),"%s",ok?"Conteúdo liberado. Feche e reabra o Caramelo com o HD para remover o nome vazio.":error[0]?error:"Limpeza não confirmada. Consulte a fila antes de tentar novamente.");
+ snprintf(ui.message,sizeof(ui.message),"%s",ok?(error[0]?error:ui.file.index<0?"Pacote interno excluído. Não é necessário reabrir o Caramelo.":"Conteúdo liberado. Feche e reabra o Caramelo com o HD para remover o nome vazio."):error[0]?error:"Limpeza não confirmada. Consulte a fila antes de tentar novamente.");
 }

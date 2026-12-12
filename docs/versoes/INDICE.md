@@ -4,6 +4,9 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b40](b40.md) | 0.1.39 | Exclusão interna aprovada | PS4: tarefa20 removida durante uso, espaço devolvido,12 outras linhas e app instalado/hash preservados; ausência mantida após reabrir e publicação aprovada. |
+| [b39](b39.md) | 0.1.38 | Diagnóstico/compatibilidade interna, local | PS4: revisão/consentimento20 passaram; unlink_relative/errno1 recusado, arquivo/hash intactos. Sem aprovação. |
+| [b38](b38.md) | 0.1.37 | Exclusão interna pelo controle, local | Computador passou; PS4 recusou revisão20 com erro genérico. Arquivo/hash intactos; nenhuma exclusão. |
 | [b37](b37.md) | 0.1.36 | Exclusão do pacote pelo controle aprovada | Tarefa19: conteúdo e nome removidos, outras13 tarefas e app instalado/hash preservados; publicação autorizada em12/12/2026. |
 | [b36](b36.md) | 0.1.35 | Instalação pelo controle aprovada | PS4: confirmação nativa, transferência completa, AppExists e hash instalado passaram; abertura/notificação e limpeza18 completas; publicação aprovada em12/12/2026. |
 | [b35](b35.md) | 0.1.34 | Formatos da URL da fonte local | PS4: transferência completa, AppExists e app.pkg instalado no HD/hash confirmados; usuário confirmou abertura/notificação; conteúdo e nome da origem17 removidos. Publicação aprovada em12/12/2026. |

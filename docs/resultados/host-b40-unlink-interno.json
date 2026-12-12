@@ -1,0 +1,50 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.39",
+  "build": 40,
+  "app_ver": "0.49",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "5d695ef71a3fb048a3ed1a71aea5785eb17e8eaa",
+  "change": "Internal unlink EPERM may use existing absolute unlink after parent/file identity checks, with unchanged credentials; relative-open EPERM remains refused",
+  "before_fix_reproduction": "b39 typed backend: open22/unlink1 refused deletion as observed, successful-cycle assertion failed",
+  "tests": {
+    "focused_real_backend": "passed: normal, open22/unlink1, open EPERM/EACCES/ENOENT refusals, external denied lstat",
+    "unlink_eacces_enoent_refusals": "passed, no fallback",
+    "identity_links_size_pins_permission_guards": "passed including compatibility path",
+    "unrelated_and_installed_copy_preserved": "passed",
+    "asan_ubsan": "open22/unlink1 passed with detect_leaks=0; no leak check",
+    "full_regression_baseline": "b39 passed; b40 ran focused tests appropriate to the unlink-only change",
+    "pkg_validation": "passed: SELF/layout/hashes/signatures, not console execution"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.39-b40-test.pkg",
+    "bytes": 6619136,
+    "sha256": "376ec66c4cecc0cb4f98f8bc85f8ccc567fab9ac5a6e9dfd172af899d730e66e"
+  },
+  "limits": [
+    "B40 absolute unlink not yet validated physically",
+    "Platform-specific EPERM reason unknown",
+    "Absolute identity checks are not atomic against privileged concurrent filesystem entry/ancestor changes",
+    "No power-loss durability guarantee; queue-save failure after unlink is reported and retried",
+    "Existing task20 retained for physical test; no API deletion performed"
+  ],
+  "evidence": [
+    "docs/resultados/ps4-b39-unlink-recusado-tarefa20.json",
+    "build/host/b40-before-fix-repro.log",
+    "build/host/b40-normal.log",
+    "build/host/b40-physical-repro.log",
+    "build/host/b40-open-eperm-refused.log",
+    "build/host/b40-open-eacces-refused.log",
+    "build/host/b40-open-enoent-refused.log",
+    "build/host/b40-external-no-lstat.log",
+    "build/host/b40-unlink-eacces-refused.log",
+    "build/host/b40-unlink-enoent-refused.log",
+    "build/host/b40-physical-repro-asan.log",
+    "build/ps4-b40.log"
+  ]
+}
