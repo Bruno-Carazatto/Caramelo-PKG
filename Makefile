@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
+CORE := src/native_install.c src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -66,7 +66,7 @@ test: host $(GEN)/native_assets.h
 
 	$(CC_HOST) $(HOST_FLAGS) src/catalog.c src/json.c src/http.c src/log.c tests/test_catalog.c -pthread -o $(BUILD)/test_catalog
 	$(BUILD)/test_catalog
-	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/drives.c src/drive_boot.c src/drive_runtime.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -o $(BUILD)/test_native_ui
+	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/native_install.c src/drives.c src/drive_boot.c src/drive_runtime.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -o $(BUILD)/test_native_ui
 	$(BUILD)/test_native_ui
 	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_NATIVE_DISPLAY src/native_display.c src/json.c tests/test_native_display.c -pthread -o $(BUILD)/test_native_display
 	$(BUILD)/test_native_display

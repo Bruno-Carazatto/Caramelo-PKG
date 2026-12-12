@@ -1,0 +1,64 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.35",
+  "build": "OpenOrbis0.5.4; launch structure, package hashes/signatures passed; console execution pending",
+  "app_ver": "0.45",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_commit": "96c320157a9870b0804afedbf8abcd1113a075cb",
+  "implementation": [
+    "Native review of completed queue PKG with default Back and unchecked consent",
+    "Square consent, left/right choice and X confirmation; token bound to original package",
+    "Triangle opens progress; Circle/X closes panel without cancelling installation",
+    "Separate cancellation/manual-interruption confirmation; expected task identity checked",
+    "Trylock status snapshot retains previous display on installer mutex contention",
+    "Native action logs omit confirmation token"
+  ],
+  "host_tests": {
+    "full_regression": "passed before final model-message/log adjustments",
+    "native_controller_renderer_final": "passed, installation services simulated",
+    "framebuffer_guard": "passed all captured views, including long names",
+    "consent_default_back": "passed; repeated X does not install",
+    "stale_expired_remote_token": "passed; no wrong installation",
+    "cancel_identity_changed": "passed; no wrong cancellation",
+    "busy_snapshot_cache": "passed with simulated unavailable snapshot",
+    "progress_64bit": "4294967338/5368709120, simulated",
+    "asan_ubsan": "passed, detect_leaks=0; no leak check",
+    "visual_review": "real CPU renderer with mocked install data, no physical HDMI test"
+  },
+  "artifacts": [
+    {
+      "name": "Caramelo-PKG-0.1.35-b36-test.pkg",
+      "title_id": "PSDM00004",
+      "bytes": 6619136,
+      "sha256": "81b2342e078fe34102d63b87b948f6610f4742feec38da47bff3b4b925641529"
+    },
+    {
+      "name": "Caramelo-Native-Install-Test-1.00.pkg",
+      "title_id": "CRML00002",
+      "bytes": 6619136,
+      "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a"
+    }
+  ],
+  "limits": [
+    "Native controls not yet tested on PS4",
+    "Raster/font quality preserved, pixelation polishing deferred",
+    "Only new base application; b35 backend restrictions retained",
+    "One confirmed attempt per opening; no automatic install resume",
+    "Native installation entry in Downloads, file browser remains separate",
+    "Do not install CRML00002 manually before native-flow test"
+  ],
+  "evidence": [
+    "build/host/b36-regression.log",
+    "build/host/b36-native-ui.log",
+    "build/host/b36-native-ui-asan.log",
+    "build/ps4-b36.log",
+    "build/ps4-b36-native-fixture.log",
+    "build/screenshots/native-b36-confirmar-instalacao.png",
+    "build/screenshots/native-b36-progresso-instalacao.png"
+  ]
+}

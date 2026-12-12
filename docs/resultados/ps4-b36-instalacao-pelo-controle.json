@@ -1,0 +1,103 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.35",
+  "build": 36,
+  "result": "controller_confirmed_install_completed_system_recognizes_title_installed_hash_matches",
+  "download_id": 18,
+  "title_id": "CRML00002",
+  "app_version": "1.00",
+  "user_report": "Confirmei a instalacao do homebrew da tarefa18 pelo controle do PS4",
+  "agent_install_prepare_confirm_api_called": false,
+  "controller_log_evidence": {
+    "first_review_prepared": "05:27:56.078",
+    "first_review_discarded_matched": true,
+    "second_review_prepared": "05:28:12.911",
+    "consent_values_observed": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "confirmation_accepted": "05:29:00.004",
+    "open_status": "05:29:27.919"
+  },
+  "installer_final": {
+    "available": true,
+    "busy": false,
+    "state": "system_reported",
+    "download_id": 18,
+    "task_id": 268435683,
+    "error": "",
+    "error_code": "0x00000000",
+    "system_exists": true,
+    "progress": {
+      "bits": 398,
+      "bytes": 6619136,
+      "total": 6619136,
+      "bytes_total": 6619136,
+      "length_total": 6619136,
+      "preparing_percent": 100,
+      "local_copy_percent": 100
+    },
+    "package": {
+      "structure_valid": true,
+      "validation_scope": "header_and_PARAM_SFO",
+      "signature_checked": false,
+      "inspection_only": true,
+      "install_available": false,
+      "title": "Caramelo - Teste do controle",
+      "title_id": "CRML00002",
+      "content_id": "IV0000-CRML00002_00-CARAMELONATIVE01",
+      "app_version": "1.00",
+      "category": "gd",
+      "size": 6619136,
+      "content_type": 26,
+      "content_flags": 167772160,
+      "system_version_hex": "0x00000000",
+      "is_patch": false,
+      "is_self": false
+    }
+  },
+  "source_hash_after": {
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "matches": true
+  },
+  "installed_package_hash": {
+    "path": "/mnt/ext0/user/app/CRML00002/app.pkg",
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "matches": true
+  },
+  "queue_unchanged": true,
+  "queue_entries": 14,
+  "native_ui_after": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 678,
+    "buttons": 0,
+    "page": 2
+  },
+  "http_result": "Loopback route with query, responses200/206, ranged reads completed; some partial readers logged send errno32, no final BGFT error",
+  "services_term": {
+    "bgft": "0x00000000",
+    "app_inst": "0x00000000"
+  },
+  "app_launch_confirmed_by_user": true,
+  "download_cleanup_done": true,
+  "source_still_pinned_until_normal_shutdown": false,
+  "publication_approved": true,
+  "limitations": [
+    "Logs prove controller actions/status opening; agent did not independently view HDMI or assess sharpness",
+    "No physical cancellation or interrupted-install recovery tested",
+    "One small own base homebrew; no update/DLC/overwrite or large-package install validation"
+  ],
+  "sanitization": "LAN URLs, cookies and confirmation tokens omitted; selected logs retain only technical local port/IDs; raw captures retained locally",
+  "user_launch_report": "Abri o Caramelo - Teste do controle e a notificacao apareceu",
+  "cleanup_evidence": "ps4-b36-limpeza-tarefa18.json",
+  "publication_approval_date": "2026-12-12",
+  "published_at_capture": false,
+  "publication_scope": "Included in explicitly approved b36 publication; capture originally local; see repository history"
+}

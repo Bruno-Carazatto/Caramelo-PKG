@@ -4,6 +4,13 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.35 b36 — instalação pelo controle, abertura e limpeza aprovadas
+
+- PS4: CRML00002 confirmado pelo controle, instalado/hash correto, aberto/notificação confirmada e origem18 limpa (conteúdo/nome), outras13 tarefas preservadas. Publicação aprovada em12/12/2026.
+- Downloads: X abre revisão de PKG concluído, com Voltar padrão, consentimento por Quadrado e confirmação explícita; Triângulo abre progresso nativo.
+- Snapshot com trylock/cache, confirmação separada para cancelar, IDs conferidos e integração com o mesmo instalador b35.
+- Novo homebrew próprio CRML00002 preparado para o ensaio pelo controle; não substitui o teste anterior. [Limites e testes](docs/versoes/b36.md).
+
 ## 0.1.34 b35 — instalação, abertura e limpeza aprovadas
 
 - Homebrew próprio6619136bytes instalado no HD com SHA256 correto; usuário confirmou abertura/notificação, origem17 limpa (conteúdo e nome após reabrir), outras13 tarefas preservadas. Publicação aprovada em12/12/2026.

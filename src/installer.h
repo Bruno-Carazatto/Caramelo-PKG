@@ -8,6 +8,9 @@ int installer_confirm(int download_id,const char *confirmation,char *err,size_t 
 int installer_discard(const char *confirmation);
 int installer_cancel(char *err,size_t n);
 void installer_json(jb_t *out);
+/* Nonblocking snapshot for the native rendering thread; keep last view on contention. */
+int installer_try_json(jb_t *out);
+int installer_cancel_if(int download_id,int task_id,char *err,size_t n);
 int installer_busy(void);
 int installer_acknowledge(void);
 void installer_shutdown(void);

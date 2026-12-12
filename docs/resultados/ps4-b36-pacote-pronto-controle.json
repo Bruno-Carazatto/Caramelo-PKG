@@ -1,0 +1,55 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.35",
+  "build": 36,
+  "phase": "ready_for_user_controller_confirmation",
+  "user_action": "Installed/opened b36 with HD, authorized queueing own new homebrew; installation confirmation to be done by user on PS4 controller",
+  "download_id": 18,
+  "download_name": "Caramelo-Native-Install-Test-1.00.pkg",
+  "package": {
+    "structure_valid": true,
+    "validation_scope": "header_and_PARAM_SFO",
+    "signature_checked": false,
+    "inspection_only": true,
+    "install_available": false,
+    "title": "Caramelo - Teste do controle",
+    "title_id": "CRML00002",
+    "content_id": "IV0000-CRML00002_00-CARAMELONATIVE01",
+    "app_version": "1.00",
+    "category": "gd",
+    "size": 6619136,
+    "content_type": 26,
+    "content_flags": 167772160,
+    "system_version_hex": "0x00000000",
+    "is_patch": false,
+    "is_self": false
+  },
+  "download_integrity": {
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "matches": true
+  },
+  "destination": "private Caramelo directory on extended HD",
+  "original_queue_preserved": 13,
+  "installer_state_at_handoff": "idle",
+  "install_prepare_api_called": false,
+  "install_confirm_api_called": false,
+  "install_start_performed_by_agent": false,
+  "native_ui_at_handoff": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 203,
+    "buttons": 0,
+    "page": 0
+  },
+  "temporary_pc_source_stopped": true,
+  "publication_approved": false,
+  "published": false,
+  "pending": [
+    "User selects own CRML00002 package in Downloads",
+    "User reviews identity, checks consent with Square and confirms with controller",
+    "Observe native progress and OS result; then launch/notification and cleanup in later checks"
+  ],
+  "sanitization": "LAN/source URL and raw queue omitted; originals retained locally"
+}

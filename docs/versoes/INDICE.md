@@ -4,6 +4,7 @@ Histórico retrospectivo reconstruído a partir de `docs/VALIDACAO.md` e relató
 
 | Build | Versão técnica | Foco | Resultado e regressão |
 | --- | --- | --- | --- |
+| [b36](b36.md) | 0.1.35 | Instalação pelo controle aprovada | PS4: confirmação nativa, transferência completa, AppExists e hash instalado passaram; abertura/notificação e limpeza18 completas; publicação aprovada em12/12/2026. |
 | [b35](b35.md) | 0.1.34 | Formatos da URL da fonte local | PS4: transferência completa, AppExists e app.pkg instalado no HD/hash confirmados; usuário confirmou abertura/notificação; conteúdo e nome da origem17 removidos. Publicação aprovada em12/12/2026. |
 | [b34](b34.md) | 0.1.33 | Sockets do servidor de instalação | PS4: flags0x6→0x2 e GET recebido, rota recusada404/BGFT0x80991404; arquivo/fila preservados. Histórico incluído na publicação autorizada b35. |
 | [b33](b33.md) | 0.1.32 | Instalação experimental local | PS4: download/hash/análise/registro passaram; progresso falhou0x80431064 antes de transferir; parar/desregistrar passou. Histórico incluído na publicação autorizada b35. |

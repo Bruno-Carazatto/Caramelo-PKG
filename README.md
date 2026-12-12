@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual aprovada é o **Caramelo PKG 0.1.34 b35**. O ciclo de um homebrew próprio foi validado no PS4: download/hash, confirmação e instalação com progresso pela página web/API, arquivo instalado no HD estendido com hash correto, abertura/notificação confirmadas pelo usuário e limpeza completa da origem17 após reabrir. As13 tarefas anteriores foram preservadas. Publicação autorizada em12/12/2026; histórico das falhas b33/b34 mantido. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. A instalação aceita apenas aplicativos base novos; não substitui títulos existentes/Caramelo, não instala patches/DLC e a inspeção não verifica assinatura. Controles nativos de instalação e polimento da imagem continuam pendentes.
+A versão atual aprovada é o **Caramelo PKG 0.1.35 b36**. Um homebrew próprio foi revisado e confirmado pelo controle do PS4, instalado no HD com hash correto e aberto pelo usuário, que confirmou a notificação. O pacote baixado da tarefa18 foi limpo por completo (conteúdo e nome após reabrir), preservando o aplicativo instalado e as13 tarefas anteriores. Publicação autorizada em12/12/2026. B35 já validou o mesmo ciclo pela web/API; histórico das falhas b33/b34 preservado. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Apenas aplicativos base novos; sem substituição automática, patches/DLC ou verificação de assinatura pelo analisador. Imagem pixelada conhecida, polimento adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -11,7 +11,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.34 b35**. O ciclo de um homebre
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b35](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b36](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -36,7 +36,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Próxima etapa escolhida:** levar a confirmação e o progresso da instalação para a interface do próprio PS4, pelo controle. B35 já validou o ciclo de um homebrew base próprio pela página web/API; controles nativos de instalação ainda serão integrados/testados. Extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes.
+**Próxima etapa escolhida:** excluir o pacote baixado pelo controle do PS4, com confirmação e preservação do aplicativo instalado. Essa limpeza ainda depende da página web/API no b36. Cancelamento físico, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes.
 
 ## Regra de publicação
 

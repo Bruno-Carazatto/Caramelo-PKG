@@ -1,0 +1,39 @@
+[05:27:56.078] main | native-install: prepare download=18
+[05:28:11.654] main | native-install: discard download=18 matched=1
+[05:28:12.911] main | native-install: prepare download=18
+[05:28:27.314] main | native-install: consent download=18 checked=1
+[05:28:28.264] main | native-install: consent download=18 checked=0
+[05:28:33.787] main | native-install: consent download=18 checked=1
+[05:28:34.993] main | native-install: consent download=18 checked=0
+[05:28:35.307] main | native-install: consent download=18 checked=1
+[05:29:00.004] main | native-install: confirm download=18 title=CRML00002 accepted=1
+[05:29:00.012] installer | pkg-source: loopback listener port=65457 size=6619136
+[05:29:00.344] installer | installer: registered own task=268435683 title=CRML00002 bytes=6619136
+[05:29:00.369] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[05:29:00.369] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[05:29:00.369] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=266
+[05:29:00.369] pkg-source | pkg-source: response status=200 start=0 end=6619135 total=6619136
+[05:29:00.595] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[05:29:00.595] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[05:29:00.595] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[05:29:00.595] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=266
+[05:29:00.595] pkg-source | pkg-source: response status=200 start=0 end=6619135 total=6619136
+[05:29:00.821] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[05:29:00.822] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[05:29:00.822] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=89
+[05:29:00.822] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=287
+[05:29:00.822] pkg-source | pkg-source: response status=206 start=11856 end=6619135 total=6619136
+[05:29:01.068] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[05:29:01.068] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=116
+[05:29:01.068] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=320
+[05:29:01.068] pkg-source | pkg-source: response status=206 start=65536 end=524287 total=6619136
+[05:29:01.069] pkg-source | pkg-source: body served=458752 expected=458752
+[05:29:02.362] pkg-source | pkg-source: accepted old_flags=0x6 new_flags=0x2
+[05:29:02.362] pkg-source | pkg-source: target absolute=0 path=/package.pkg path_bytes=12 query_bytes=116
+[05:29:02.362] pkg-source | pkg-source: request fields=3 method=GET fixed_route=1 header_bytes=322
+[05:29:02.362] pkg-source | pkg-source: response status=206 start=524288 end=6619135 total=6619136
+[05:29:02.413] pkg-source | pkg-source: body served=6094848 expected=6094848
+[05:29:02.430] pkg-source | pkg-source: send failed errno=32 remaining=65536
+[05:29:02.984] installer | installer: BGFT term=0x00000000
+[05:29:02.984] installer | installer: AppInst term=0x00000000
+[05:29:27.919] main | native-install: open status

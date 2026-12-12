@@ -1,4 +1,5 @@
 #include "native_ui.h"
+#include "native_install.h"
 #include "catalog.h"
 #include "dl.h"
 #include "drives.h"
@@ -172,6 +173,7 @@ int native_ui_init(const char *path, const char *url)
     snprintf(directory, sizeof(directory), "%s", path);
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
+    native_install_init();
     return 1;
 }
 int native_ui_page(void)
@@ -180,6 +182,8 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==4){native_install_input(b);if(!native_install_get()->view)modal=0;return;}
+    if(!modal && page==2 && (b&UI_TRIANGLE)){native_install_status();modal=4;notice[0]=0;return;}
     if (modal == 3)
     {
         if (b & UI_CIRCLE)
@@ -400,7 +404,11 @@ void native_ui_input(uint32_t b)
                         int id = (int)json_num(item, "id", 0);
                         char status[24] = "";
                         json_str(item, "state", status, sizeof(status));
-                        if (!strcmp(status, "paused"))
+                        if (!strcmp(status,"done")){
+                            if(json_bool(item,"delete_pending",0))snprintf(notice,sizeof(notice),"Arquivo em limpeza. Reabra para concluir a exclusao.");
+                            else {native_install_prepare(id);modal=4;notice[0]=0;}
+                        }
+                        else if (!strcmp(status, "paused"))
                             dl_resume(id);
                         else if (!strcmp(status, "failed"))
                             dl_retry(id, -1);
@@ -472,7 +480,7 @@ static void home(void)
 static void downloads(void)
 {
     text(96, 180, 48, WHITE, "Downloads", 1000);
-    text(96, 252, 24, MUTED, "X pausa, retoma ou tenta novamente o item selecionado.", 1500);
+    text(96, 252, 24, MUTED, "X: pausar / retomar / analisar concluido para instalar    Triângulo: instalação", 1500);
     jb_t b;
     int count = 0;
     selected_dl = 0;
@@ -586,7 +594,7 @@ static void settings(void)
     text(96, 540, 27, MUTED, "Acesso pelo computador e smartphone", 1600);
     text(96, 590, 30, FOCUS, address, 1600);
     text(96, 675, 27, FOCUS, "OPTIONS: consultar armazenamento interno e HD estendido", 1650);
-    text(96, 735, 25, MUTED, "Instalação de PKGs, extração e outros destinos continuam em desenvolvimento.",
+    text(96, 735, 25, MUTED, "Downloads: X analisa PKG concluido / Triângulo acompanha a instalação.",
          1650);
 }
 static void storage_screen(void)
@@ -641,9 +649,67 @@ static void storage_screen(void)
     text(225, 820, 23, WHITE, "X verifica pasta própria / Quadrado atualiza / O volta", 1420);
     text(225, 862, 20, MUTED, "Após verificar, escolha o HD na confirmação do download (esquerda/direita).", 1420);
 }
+static const char *installation_label(const char *state)
+{
+    if(!strcmp(state,"running"))return "Instalação em andamento";
+    if(!strcmp(state,"starting"))return "Iniciando os serviços";
+    if(!strcmp(state,"registering")||!strcmp(state,"registered"))return "Registrando o pacote no PS4";
+    if(!strcmp(state,"verifying"))return "Conferindo o resultado no sistema";
+    if(!strcmp(state,"system_reported"))return "O sistema reconhece o título";
+    if(!strcmp(state,"failed"))return "Instalação não concluída";
+    if(!strcmp(state,"cancelled"))return "Tarefa cancelada";
+    if(!strcmp(state,"interrupted"))return "Instalação anterior interrompida";
+    if(!strcmp(state,"prepared"))return "Aguardando confirmação do pacote";
+    if(!strcmp(state,"expired"))return "Confirmação expirada";
+    return "Estado da instalação";
+}
+static void installation_screen(void)
+{
+    const native_install_t *u=native_install_get();char line[256],size[48],done[48],total[48];
+    if(u->view==NINSTALL_REVIEW){
+        text(225,185,40,WHITE,"Conferir pacote para instalar",1400);
+        text(225,265,34,WHITE,u->review.title,1400);
+        snprintf(line,sizeof(line),"TITLE ID: %s",u->review.title_id);text(225,340,28,FOCUS,line,1400);
+        snprintf(line,sizeof(line),"Content ID: %s",u->review.content_id);text(225,390,24,MUTED,line,1400);
+        size_text(size,sizeof(size),(long long)u->review.size);snprintf(line,sizeof(line),"Versão: %s     Tamanho: %s",u->review.app_version,size);text(225,445,27,WHITE,line,1400);
+        text(225,510,23,MUTED,"A assinatura não foi verificada pelo Caramelo.",1400);
+        text(225,550,23,MUTED,"O sistema escolhe o destino. Mantenha o Caramelo aberto.",1400);
+        text(225,590,22,MUTED,"Apenas aplicativo base novo; sem substituir títulos instalados.",1400);
+        snprintf(line,sizeof(line),"[%c] Conferi o pacote e quero instala-lo neste PS4.   Quadrado: marcar",u->consent?'X':' ');text(225,650,24,u->consent?FOCUS:WHITE,line,1400);
+        button(225,735,270,"Voltar",u->choice==0);button(580,735,490,"Confirmar e instalar",u->choice==1);
+        text(225,825,22,MUTED,"Esquerda/direita: escolher   X: selecionar   O: voltar sem instalar",1400);
+    }else if(u->view==NINSTALL_CANCEL || u->view==NINSTALL_ACK){
+        text(225,195,40,WHITE,u->view==NINSTALL_CANCEL?"Cancelar esta instalação?":"Conferiu a tarefa no PS4?",1400);
+        text(225,305,29,WHITE,u->current.title,1400);
+        snprintf(line,sizeof(line),"TITLE ID: %s    Tarefa: %d",u->current.title_id,u->view==NINSTALL_CANCEL?u->cancel_task:u->task_id);text(225,380,25,FOCUS,line,1400);
+        if(u->view==NINSTALL_CANCEL){text(225,480,25,MUTED,"O arquivo baixado será preservado. Nenhum aplicativo será desinstalado.",1400);}
+        else {text(225,470,25,MUTED,"Confira nas notificações do PS4 se a tarefa terminou ou foi cancelada.",1400);text(225,525,24,MUTED,"Confirme somente depois. Isso libera o bloqueio local do Caramelo.",1400);}
+        button(225,710,300,"Voltar",u->choice==0);button(625,710,510,u->view==NINSTALL_CANCEL?"Confirmar cancelamento":"Já conferi no PS4",u->choice==1);
+        text(225,825,22,MUTED,"Esquerda/direita: escolher   X: selecionar   O: voltar",1400);
+    }else {
+        text(225,185,40,WHITE,installation_label(u->state),1400);
+        text(225,270,32,WHITE,u->current.title,1400);
+        if(u->current.title_id[0]){snprintf(line,sizeof(line),"TITLE ID: %s    Tarefa: %d",u->current.title_id,u->task_id);text(225,325,25,FOCUS,line,1400);}
+        rect(225,405,1400,16,PANEL);
+        if(u->total){double fraction=(double)u->bytes/(double)u->total;if(fraction>1)fraction=1;rect(225,405,(int)(1400*fraction),16,BLUE);
+            size_text(done,sizeof(done),(long long)u->bytes);size_text(total,sizeof(total),(long long)u->total);snprintf(line,sizeof(line),"%s / %s    %.1f%%",done,total,fraction*100);}
+        else snprintf(line,sizeof(line),"Aguardando o total informado pelo sistema");
+        text(225,450,29,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Preparação: %d%%    Cópia local: %d%%",u->preparing,u->local_copy);text(225,505,24,MUTED,line,1400);
+        if(!strcmp(u->state,"system_reported")){text(225,570,25,FOCUS,"Transferência concluída. Confira a abertura do aplicativo no PS4.",1400);}
+        else if(!u->available)text(225,570,24,MUTED,"Instalação disponivel no console PS4.",1400);
+        else if(u->busy)text(225,570,24,MUTED,"O fecha apenas este painel. Mantenha o Caramelo aberto.",1400);
+        if(u->error[0]){text(225,625,22,WHITE,u->error,1400);text(225,665,22,FOCUS,u->error_code,1400);}
+        if(u->busy)text(225,750,25,WHITE,"Quadrado: preparar cancelamento da tarefa atual",1400);
+        else if(!strcmp(u->state,"interrupted"))text(225,750,25,WHITE,"Quadrado: confirmar conferência manual no PS4",1400);
+        text(225,825,23,MUTED,"X / O: voltar ao menu    Triângulo em Downloads: ver instalação",1400);
+    }
+    if(u->message[0])text(225,880,21,FOCUS,u->message,1400);
+}
 void native_ui_draw(uint32_t *pixels)
 {
     fb = pixels;
+    native_install_refresh();
     rect(0, 0, NATIVE_WIDTH, NATIVE_HEIGHT, 0);
     logo(96, 34, 58);
     text(170, 44, 28, WHITE, "Caramelo PKG", 340);
@@ -682,7 +748,9 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if (modal == 3)
+        if (modal == 4)
+            installation_screen();
+        else if (modal == 3)
             storage_screen();
         else if (modal == 1)
         {

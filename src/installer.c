@@ -137,13 +137,23 @@ int installer_discard(const char *confirmation)
  if(ok){release_source();snprintf(job.state,sizeof(job.state),"idle");}
  pthread_mutex_unlock(&lock);return ok;
 }
+static int cancel_locked(char *err,size_t n)
+{
+ if(job.interrupted || (job.busy&&job.worker_done)){snprintf(err,n,"Confira/cancele a tarefa diretamente no PS4; estado interrompido ou parada recusada.");return 0;}
+ if(job.busy){job.cancel=1;return 1;}
+ if(!strcmp(job.state,"prepared")){release_source();snprintf(job.state,sizeof(job.state),"idle");return 1;}
+ snprintf(err,n,"Nenhuma instalacao ativa para cancelar.");return 0;
+}
 int installer_cancel(char *err,size_t n)
 {
- pthread_mutex_lock(&lock);
- if(job.interrupted || (job.busy&&job.worker_done)){snprintf(err,n,"Confira/cancele a tarefa diretamente no PS4; estado interrompido ou parada recusada.");pthread_mutex_unlock(&lock);return 0;}
- if(job.busy){job.cancel=1;pthread_mutex_unlock(&lock);return 1;}
- if(!strcmp(job.state,"prepared")){release_source();snprintf(job.state,sizeof(job.state),"idle");pthread_mutex_unlock(&lock);return 1;}
- snprintf(err,n,"Nenhuma instalacao ativa para cancelar.");pthread_mutex_unlock(&lock);return 0;
+ pthread_mutex_lock(&lock);int ok=cancel_locked(err,n);pthread_mutex_unlock(&lock);return ok;
+}
+int installer_cancel_if(int id,int task,char *err,size_t n)
+{
+ pthread_mutex_lock(&lock);int ok=0;
+ if(job.download!=id || job.task!=task)snprintf(err,n,"A tarefa mudou; confira o estado antes de cancelar.");
+ else ok=cancel_locked(err,n);
+ pthread_mutex_unlock(&lock);return ok;
 }
 int installer_acknowledge(void)
 {
@@ -158,14 +168,22 @@ int installer_acknowledge(void)
  pthread_mutex_unlock(&lock);return 1;
 }
 int installer_busy(void){pthread_mutex_lock(&lock);int busy=job.busy;pthread_mutex_unlock(&lock);return busy;}
-void installer_json(jb_t *out)
+static void json_locked(jb_t *out)
 {
- pthread_mutex_lock(&lock);
  if(!strcmp(job.state,"prepared")&&now_ms()>job.expires){release_source();snprintf(job.state,sizeof(job.state),"expired");}
  jb_printf(out,"{\"available\":%s,\"busy\":%s,\"state\":",installer_available()?"true":"false",job.busy?"true":"false");jb_str(out,job.state);
  jb_printf(out,",\"download_id\":%d,\"task_id\":%d,\"error\":",job.download,job.task);jb_str(out,job.error);
  jb_printf(out,",\"error_code\":\"0x%08x\",\"system_exists\":%s,\"progress\":{\"bits\":%u,\"bytes\":%llu,\"total\":%llu,\"bytes_total\":%llu,\"length_total\":%llu,\"preparing_percent\":%d,\"local_copy_percent\":%d},\"package\":",(unsigned)job.error_code,job.system_exists?"true":"false",job.progress.bits,(unsigned long long)job.progress.transferred,(unsigned long long)job.progress.length,(unsigned long long)job.progress.transferred_total,(unsigned long long)job.progress.length_total,job.progress.preparing,job.progress.local_copy);
- if(job.info_valid)pkg_info_json(&job.info,out);else jb_printf(out,"null");jb_printf(out,"}");pthread_mutex_unlock(&lock);
+ if(job.info_valid)pkg_info_json(&job.info,out);else jb_printf(out,"null");jb_printf(out,"}");
+}
+void installer_json(jb_t *out)
+{
+ pthread_mutex_lock(&lock);json_locked(out);pthread_mutex_unlock(&lock);
+}
+int installer_try_json(jb_t *out)
+{
+ if(pthread_mutex_trylock(&lock)!=0)return 0;
+ json_locked(out);pthread_mutex_unlock(&lock);return !out->failed;
 }
 void installer_shutdown(void)
 {

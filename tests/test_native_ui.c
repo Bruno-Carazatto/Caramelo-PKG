@@ -4,6 +4,8 @@
 #include "fs.h"
 #include "json.h"
 #include "native_ui.h"
+#include "native_install.h"
+#include "installer.h"
 #include <assert.h>
 #include <errno.h>
 #include <stdio.h>
@@ -57,11 +59,50 @@ void dl_state_json(jb_t *b)
                   state);
     jb_printf(b, "]");
 }
+/* Native renderer/controller test only: no platform registration occurs here. */
+static int install_prepares,install_confirms,install_discards,install_cancels,install_acks;
+static int fake_download=7,fake_task=77,fake_locked,fake_reject;
+static const char *install_state="idle";
+static char fake_token[64]="native-token";
+static const char *fake_package="{\"title\":\"Aplicativo de teste do controle\",\"title_id\":\"TEST00001\",\"content_id\":\"IV0000-TEST00001_00-PS4DOWNLOADMGR00\",\"app_version\":\"1.00\",\"category\":\"gd\",\"size\":6619136}";
+int installer_try_json(jb_t *b)
+{
+    if(fake_locked)return 0;
+    jb_printf(b,"{\"available\":true,\"busy\":%s,\"state\":",!strcmp(install_state,"running")?"true":"false");jb_str(b,install_state);
+    jb_printf(b,",\"download_id\":%d,\"task_id\":%d,\"error\":\"\",\"error_code\":\"0x00000000\",\"progress\":{\"bytes_total\":4294967338,\"length_total\":5368709120,\"preparing_percent\":100,\"local_copy_percent\":100},\"package\":%s}",fake_download,fake_task,fake_package);return 1;
+}
+int installer_prepare(int id,jb_t *out,char *error,size_t n)
+{
+    assert(id==7);if(fake_reject){snprintf(error,n,"Pacote bloqueado: nao substituir o proprio Caramelo.");return 0;}
+    install_prepares++;fake_download=id;install_state="prepared";snprintf(fake_token,sizeof(fake_token),"native-token-%d",install_prepares);
+    jb_printf(out,"{\"confirmation\":");jb_str(out,fake_token);jb_printf(out,",\"package\":%s}",fake_package);return 1;
+}
+int installer_confirm(int id,const char *token,char *error,size_t n)
+{
+    if(id!=fake_download || strcmp(fake_token,token) || strcmp(install_state,"prepared")){snprintf(error,n,"Confirmacao mudou.");return 0;}
+    install_confirms++;install_state="running";return 1;
+}
+int installer_discard(const char *token)
+{
+    if(strcmp(fake_token,token)||strcmp(install_state,"prepared"))return 0;
+    install_discards++;install_state="idle";return 1;
+}
+int installer_cancel_if(int id,int task,char *error,size_t n)
+{
+    if(id!=fake_download||task!=fake_task||strcmp(install_state,"running")){snprintf(error,n,"A tarefa mudou.");return 0;}
+    install_cancels++;install_state="cancelled";return 1;
+}
+int installer_acknowledge(void)
+{
+    if(strcmp(install_state,"interrupted"))return 0;
+    install_acks++;install_state="idle";return 1;
+}
 static uint32_t *memory;
 static void draw(const char *name)
 {
     native_ui_draw(memory + 1);
     assert(memory[0] == 0x1234abcd && memory[NATIVE_WIDTH * NATIVE_HEIGHT + 1] == 0x1234abcd);
+    if(getenv("PS4DM_NATIVE_NO_CAPTURE"))return;
     char file[160];
     snprintf(file, sizeof(file), "build/screenshots/native-%s.ppm", name);
     FILE *f = fopen(file, "wb");
@@ -125,6 +166,41 @@ int main(void)
     native_ui_input(UI_R1);
     assert(native_ui_page() == 3);
     draw("configuracoes");
+    /* Completed queue entry -> explicit native installation review. */
+    state="done";assert(native_ui_init(path,"http://192.0.2.10:8130"));
+    native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_DOWN);draw("b36-concluido");
+    native_ui_input(UI_CROSS);assert(native_install_get()->view==NINSTALL_REVIEW);
+    assert(install_prepares==1 && install_confirms==0 && !native_install_get()->choice && !native_install_get()->consent);
+    draw("b36-conferir-pkg");native_ui_input(UI_CROSS);assert(install_discards==1 && !install_confirms);
+    native_ui_input(UI_CROSS);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+    assert(!install_confirms && native_install_get()->view==NINSTALL_REVIEW);
+    native_ui_input(UI_OPTIONS);assert(native_install_get()->view==NINSTALL_REVIEW);
+    native_ui_input(UI_SQUARE);assert(native_install_get()->consent);draw("b36-confirmar-instalacao");
+    native_ui_input(UI_CROSS);assert(install_confirms==1);draw("b36-progresso-instalacao");
+    assert(native_install_get()->bytes==4294967338ULL && native_install_get()->total==5368709120ULL);
+    fake_locked=1;draw("b36-progresso-cache");assert(native_install_get()->bytes==4294967338ULL);fake_locked=0;
+    native_ui_input(UI_CIRCLE);assert(!native_install_get()->view && !strcmp(install_state,"running"));
+    native_ui_input(UI_TRIANGLE);assert(native_install_get()->view==NINSTALL_STATUS && install_prepares==2 && install_confirms==1);
+    native_ui_input(UI_SQUARE);assert(native_install_get()->view==NINSTALL_CANCEL);draw("b36-conferir-cancelamento");
+    native_ui_input(UI_CROSS);assert(!install_cancels && native_install_get()->view==NINSTALL_STATUS);
+    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_cancels==1);draw("b36-cancelada");
+    /* A remotely changed task must not be cancelled from an outdated dialog. */
+    install_state="running";native_ui_input(UI_SQUARE);fake_task=78;
+    native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_cancels==1);fake_task=77;
+    install_state="interrupted";native_ui_input(UI_SQUARE);assert(native_install_get()->view==NINSTALL_ACK);draw("b36-conferir-interrupcao");
+    native_ui_input(UI_CROSS);assert(!install_acks);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_acks==1);
+    native_ui_input(UI_CIRCLE);
+    /* Same download but another frontend replaced the token: refuse and require a new review. */
+    native_ui_input(UI_CROSS);snprintf(fake_token,sizeof(fake_token),"other-browser-token");
+    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+    assert(install_confirms==1 && !native_install_get()->review_valid);native_ui_input(UI_CIRCLE);install_state="idle";
+    /* Expired/remote-replaced reviews retain the original identity and cannot start. */
+    native_ui_input(UI_CROSS);install_state="expired";draw("b36-confirmacao-expirada");native_ui_input(UI_RIGHT);native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(install_confirms==1);
+    install_state="idle";native_ui_input(UI_CROSS);fake_download=8;snprintf(fake_token,sizeof(fake_token),"other-browser-token");draw("b36-confirmacao-alterada");
+    assert(native_install_get()->review_id==7 && !native_install_get()->review_valid);native_ui_input(UI_CIRCLE);assert(install_confirms==1);
+    fake_download=7;install_state="idle";fake_reject=1;native_ui_input(UI_CROSS);draw("b36-pacote-recusado");assert(strstr(native_install_get()->message,"bloqueado"));assert(install_confirms==1);fake_reject=0;
+    native_ui_input(UI_CIRCLE);assert(native_ui_init(path,"http://192.0.2.10:8130"));
+    native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_R1);
     // Long untrusted names and URLs must not write past the framebuffer.
     char longname[128];
     memset(longname, 'M', 127);
@@ -140,6 +216,6 @@ int main(void)
     unlink(file);
     rmdir(path);
     puts("test_native_ui: real CPU rendering, frame bounds, keyboard validation, confirmation, strict TLS, "
-         "queue actions and menu passed");
+         "queue actions, menu and native installation consent/progress/cancellation identity/expiry passed (OS backend mocked)");
     return 0;
 }

@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.35",
+  "build": 36,
+  "download_id": 18,
+  "user_confirmed_app_launch_and_notification": true,
+  "user_authorized_download_cleanup": true,
+  "user_reopened_for_final_unlink": true,
+  "delete_result": {
+    "ok": true,
+    "content_released": true,
+    "unlink_on_reopen": true
+  },
+  "space_released_in_use": {
+    "before": 307651411968,
+    "after": 307658088448,
+    "released": 6676480
+  },
+  "export_after_content_release_http": 409,
+  "physical_name_removed": true,
+  "unlink_new_log": [
+    "[05:34:08.147] main | drive-queue: ext0 pending own-file unlink passed=1 stage=complete errno=0 lstat_result=-1 lstat_errno=78 named_links=1"
+  ],
+  "task18_absent": true,
+  "no_delete_pending": true,
+  "other_queue_rows_unchanged": 13,
+  "installed_app_preserved": {
+    "path": "/mnt/ext0/user/app/CRML00002/app.pkg",
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "matches_after_complete_cleanup": true
+  },
+  "free_after_reopen": 307658096640,
+  "external_device": 219,
+  "native_ui_after": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 42,
+    "buttons": 0,
+    "page": 0
+  },
+  "publication_approved": true,
+  "limitations": [
+    "Unlink return/new boot log and queue absence confirmed; no independent FTP listing of private source directory",
+    "Successful controller install/open cycle does not validate cancellation, updates/DLC, large package install or all native operations"
+  ],
+  "sanitization": "LAN URLs and raw queue omitted; original captures retained locally",
+  "publication_approval_date": "2026-12-12",
+  "published_at_capture": false,
+  "publication_scope": "Included in explicitly approved b36 publication; capture originally local; see repository history"
+}
