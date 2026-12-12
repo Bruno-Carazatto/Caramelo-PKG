@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "caramelo_build": 41,
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "phase": "preflight_blocked_title_still_registered",
+  "installer_state": "failed",
+  "new_system_task_id": -1,
+  "new_bgft_registration_logged": false,
+  "error": "Titulo ja instalado; substituicao bloqueada (0xffffffff)",
+  "error_code": "0xffffffff",
+  "user_reported_home_icon_with_installation_bar": true,
+  "source_bytes": 539885568,
+  "source_sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712",
+  "source_preserved": true,
+  "other_rows": 12,
+  "other_rows_unchanged": true,
+  "known_title_paths": {
+    "/mnt/ext0/user/app/CRML00003": {
+      "ok": false,
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    "/user/app/CRML00003": {
+      "ok": false,
+      "error": "550 Requested action not taken. File unavailable."
+    }
+  },
+  "important_limit": "No files at known FTP paths and no active notification do not prove absence of a PS4 title registration. Stop/unregister success proves transfer stop, not complete title cleanup.",
+  "raw_app_exists_return_in_b41_log": false,
+  "no_install_replace_uninstall_delete_by_agent": true,
+  "selected_log": [
+    "[18:26:47.230] main | native-install: prepare download=21",
+    "[18:27:00.660] main | native-install: consent download=21 checked=1",
+    "[18:27:08.650] main | native-install: confirm download=21 title=CRML00003 accepted=1",
+    "[18:27:08.657] installer | installer: Titulo ja instalado; substituicao bloqueada (0xffffffff) task=-1",
+    "[18:27:08.658] installer | installer: BGFT term=0x00000000",
+    "[18:27:08.658] installer | installer: AppInst term=0x00000000"
+  ],
+  "publication_approved": false
+}

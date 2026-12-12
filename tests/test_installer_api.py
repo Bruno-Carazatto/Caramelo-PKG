@@ -34,7 +34,7 @@ def fetch(url,method='GET',range=None,code=200):
  data=r.read();assert r.status==code,(r.status,data)
  return r,data
 try:
- for mode in ('normal','cancel','exists','init','register','start','progress','stop','changed'):
+ for mode in ('normal','cancel','cancel_residual','cancel_check','exists','init','register','start','progress','stop','changed'):
   with tempfile.TemporaryDirectory(prefix='caramelo-install-') as directory:
    temp=Path(directory);internal=temp/'internal';external=temp/'external';internal.mkdir();external.mkdir()
    with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
@@ -47,7 +47,7 @@ try:
      try:request(base,'/api/install/task');break
      except urllib.error.URLError:time.sleep(.03)
     request(base,'/api/storage/verify',{'id':'ext0'})
-    dest=external if mode in ('normal','cancel') else internal/'downloads'
+    dest=external if mode in ('normal','cancel','cancel_residual','cancel_check') else internal/'downloads'
     task=request(base,'/api/downloads',{'url':f'http://127.0.0.1:{source.server_port}/test.pkg','dir':str(dest)})['id']
     for _ in range(200):
      row=next(d for d in request(base,'/api/state')['downloads'] if d['id']==task)
@@ -78,7 +78,7 @@ try:
      continue
     request(base,'/api/install/confirm',{'download_id':task,'confirmation':token,'confirmed':True})
     request(base,'/api/install/confirm',{'download_id':task,'confirmation':token,'confirmed':True},409)
-    if mode in ('normal','cancel','stop'):
+    if mode in ('normal','cancel','cancel_residual','cancel_check','stop'):
      s=wait(base,{'running'});assert s['busy'];assert s['progress']['bytes_total']==4294967338
      request(base,'/api/exit',{},409)
      url=urlfile.read_text();assert url.startswith('http://127.0.0.1:')
@@ -121,14 +121,27 @@ try:
       assert Path(row['stored_path']).read_bytes()==DATA
      else:
       request(base,'/api/install/cancel',{})
-      s=wait(base,{'cancelled','failed'});assert s['state']==('failed' if mode=='stop' else 'cancelled')
+      expected={'stop':'failed','cancel':'cancelled','cancel_residual':'cancelled_pending_cleanup','cancel_check':'cancelled_unverified'}[mode]
+      s=wait(base,{expected});assert s['state']==expected
       assert s['busy']==(mode=='stop')
+      assert s['cancel_requested']==(mode=='stop')
+      assert s['cancel_transfer_stopped']==(mode!='stop')
+      if mode!='stop':
+       assert Path(row['stored_path']).read_bytes()==DATA
+       assert s['title_checked']==(mode!='cancel_check')
+       assert s['title_present']==(mode=='cancel_residual')
+       if mode=='cancel_check':assert s['title_check_error']=='0xffffffef'
     else:
      s=wait(base,{'failed'});assert not s['busy']
     events=trace.read_text().splitlines()
+    notice=(internal/'log.txt').read_text().count('notify: Caramelo: cancelamento concluido.')
+    assert notice==(1 if mode=='cancel' else 0),(mode,notice)
+    if mode=='cancel_residual':assert 'titulo continua registrado no PS4' in (internal/'log.txt').read_text()
+    if mode=='cancel_check':assert 'conferencia do registro do titulo pendente' in (internal/'log.txt').read_text()
+    if mode=='exists':assert s['title_checked'] and s['title_present'] and s['task_id']==-1
     if mode in ('exists','init'):assert 'register' not in events
     else:assert events.count('register')==1
-    if mode in ('start','progress','cancel'):assert 'stop' in events and 'unregister' in events
+    if mode in ('start','progress','cancel','cancel_residual','cancel_check'):assert 'stop' in events and 'unregister' in events
     if mode=='normal':assert 'stop' not in events and 'unregister' not in events
     if mode=='stop':
      request(base,'/api/exit',{},409);proc.terminate();proc.wait(timeout=10)

@@ -1,10 +1,10 @@
 # Estado atual e próximos passos
 
-**Versão aprovada:0.1.39/b40**, publicação autorizada em12/12/2026. [Exclusão interna e persistência](versoes/b40.md). Ambiente físico: PS4 12.52, Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004 preservado, APP_VER0.49. Referências de builds anteriores abaixo são evidências no alcance de cada ensaio, sem prometer reteste integral em todo build.
+**Versão aprovada:0.1.42/b43**, publicação e Release autorizadas em12/12/2026. [Remoção do próprio teste pelo controle](versoes/b43.md). Após remover CRML00003 com confirmação separada, AppExists indicou ausência, usuário confirmou ícone removido e reabertura preservou o PKG21/hash e todas13 linhas da fila. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004, APP_VER0.52. Referências históricas abaixo são evidências no alcance de cada ensaio; não implicam reteste integral em todo build.
 
 | Área | Estado e evidência |
 | --- | --- |
-| Instalar/abrir o Caramelo | Usuário instalou/reabriu até b40; versão confirmada pela API |
+| Instalar/abrir o Caramelo | Usuário instalou/reabriu até b43; versão confirmada pela API |
 | Interface na TV e DualShock4 | Navegação confirmada no b19; vídeo/controle sem erro diagnóstico nos testes b36. Imagem pixelada conhecida, polimento adiado |
 | Downloads HTTP simultâneos | B31:5GiB no HD, quatro conexões, SHA256 integral correto |
 | HTTPS interno/externo | B29: certificado estrito e hashes corretos; não implica segundo plano/repouso |
@@ -16,7 +16,7 @@
 | Destino de instalação | O sistema escolheu o HD, arquivo encontrado em /mnt/ext0/user/app/CRML00002/app.pkg; seleção explícita pelo Caramelo não implementada |
 | Atualizações, DLC e substituição | Bloqueados; título já instalado e próprio Caramelo recusados. Sem desinstalação automática |
 | Instalação de pacotes grandes | Não validada; download5GiB não equivale a instalar PKG grande |
-| Cancelamento/interrupção da instalação | Cenários simulados passaram; tarefas físicas que falharam foram paradas/desregistradas. Cancelamento de transferência bem-sucedida em uso e recuperação automática ainda não validados |
+| Cancelamento/interrupção da instalação | B40–b42: parada física da própria transferência; registro residual comprovado no b42. B43: remoção separada do teste pelo controle, consulta ausente, ícone removido e origem/fila preservadas ao reabrir; sem recuperação/repetição automática |
 | Operações de arquivos | API validadas antes do b19; exclusão de concluídos pelo controle no HD (b37) e interno (b40) confirmadas no alcance dos ensaios |
 | Catálogo/teclado nativos | Implementados; testes locais e navegação geral no PS4. Não há validação física detalhada de todas as ações |
 | Pendrive/exFAT/FAT32 e extração | Pendentes |
@@ -40,7 +40,7 @@ Tarefa18: homebrew próprio CRML00002/1.00,6619136bytes. Usuário revisou/confir
 
 ## Próxima etapa recomendada
 
-Exclusão pelo controle concluída no HD (b37) e interno (b40), incluindo persistência. Próximo ensaio recomendado: cancelamento real de uma instalação própria pelo controle, com arquivo de teste e acompanhamento. Depois: catálogo/telas, destinos de instalação, USB e extração. Não iniciar instalação de outros pacotes ou publicar ajustes futuros sem os testes e aprovações correspondentes.
+Exclusão pelo controle concluída no HD (b37) e interno (b40), incluindo persistência. Cancelamento e remoção separada do teste concluídos no b43. Próximo ensaio recomendado: instalação completa da fixture própria de515MiB da tarefa21, confirmação pelo controle, progresso e abertura/notificação. Depois: catálogo/telas, destinos de instalação, USB e extração. Não iniciar instalação de outros pacotes ou publicar ajustes futuros sem os testes e aprovações correspondentes.
 
 ## B37 aprovado
 
@@ -69,3 +69,39 @@ Persistência20 passou: arquivo e tarefa ausentes,12 outras linhas intactas, nen
 ## Distribuição e manutenção
 
 [Release b40 publicada](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.39-b40),4 anexos/hash verificados. Código036a639 e tag conferidos. Limpeza local liberou985321472bytes sem apagar PKGs ou evidências. [Roteiro recomendado](PROXIMOS_PASSOS.md), começando por cancelamento real de instalação pelo controle.
+
+## Teste de cancelamento preparado, sem nova publicação
+
+Gerenciador b40 mantido. Fixture própria CRML00003/1.00,539885568bytes, criada localmente; tarefa21 interna concluída/hash conferido,12 outras tarefas preservadas e instalador idle. Agente não confirmou instalação/cancelamento. Aguardando usuário executar o fluxo pelo controle. [Procedimento e limites](TESTE_CANCELAMENTO_INSTALACAO.md).
+
+## Cancelamento21 confirmado no b40; b41 local
+
+Própria tarefa268435695 parada/desregistrada com retorno0, cancelled/busy=false, último progresso76283904/539885568. Fonte/hash e12 outras tarefas intactos; usuário confirmou ausência em Notificações. Origem21 preservada para reteste da mensagem/notificação b41, depois persistência e limpeza. B41 sem publicação/aprovação. [Registro](versoes/b41.md).
+
+## Registro residual encontrado; b42 local
+
+B41 bloqueou retry21 antes de novo BGFT: PS4 ainda reconhece o título e usuário vê ícone com barra. Parada da transferência b40 confirmada, limpeza do registro não. B42 consulta novamente após parar e distingue pendências. Fonte21/hash e12 outras linhas intactos. Remoção manual apenas do ícone do teste pendente; nenhuma desinstalação/edição de dados pelo agente. [Registro](versoes/b42.md).
+
+## B42: diagnóstico residual validado, limpeza pendente
+
+Tarefa268435700: CRML00003 ausente antes de iniciar, presente após parada/desregistro0. Usuário confirmou tela de registro pendente; notificação correspondente registrada uma vez. Fonte21/hash e12 outras tarefas intactos após reabrir. Próximo passo é limpeza separada e confirmada do próprio teste; não implementada neste ensaio. Sem aprovação/publicação b42. [Evidência](resultados/ps4-b42-registro-residual-confirmado.json).
+
+
+## B43 local — remoção separada do próprio teste
+
+Usuário autorizou desenvolver limpeza pelo controle com confirmação separada e preservação da tarefa21. Candidato0.1.42/b43, APP_VER0.52, mantém PSDM00004/permissões/TLS. Em Downloads, L2 abre revisão restrita aos metadados exatos do próprio teste CRML00003/1.00. A API remove o aplicativo inteiro desse título, esteja instalado ou incompleto; não é uma edição isolada de registro. Confirmação exige consentimento separado e token válido; nova consulta ao PS4 decide ausência, pendência ou falha. Não executado no console pelo agente. PKG21 permanece para o teste do usuário; sem aprovação/publicação b43. [Procedimento e limites](versoes/b43.md).
+
+
+## B43 físico — título removido, origem21 preservada
+
+Confirmação pelo controle registrada; consulta antes CRML00003 presente, AppUnInstall0, consulta depois ausente. API done/sem journal_warning. Fonte21 tamanho/hash integral preservados; fila13 linhas idênticas ao b42, outras12 intactas. Falta conferência visual do ícone e persistência após reabrir; nenhuma nova instalação iniciada. Usuário testou, mas não aprovou publicação b43. [Evidência](resultados/ps4-b43-remocao-teste-confirmada.json).
+
+
+## B43 — ícone ausente e origem preservada após reabertura
+
+Usuário confirmou ausência do ícone e reabriu o aplicativo. Fila13 linhas idênticas, PKG21/hash integral preservados, instalador ocioso e nenhuma repetição automática observada nos logs da nova abertura. O status padrão não é nova AppExists; ausência do título tem a prova da consulta pós-remoção anterior e a confirmação visual do usuário. Etapa validada nesse alcance, sem aprovação/publicação. [Evidência](resultados/ps4-b43-reabertura-origem21-preservada.json).
+
+
+## Aprovação b43 para publicação e Release
+
+Usuário autorizou expressamente publicar b43, remoção pelo controle, ícone removido e preservação da tarefa21 após reabrir, incluindo o PKG em Releases. Escopo testado preservado: não implica instalação completa da fixture515MiB nem nova AppExists após reabrir. [Aprovação](resultados/aprovacao-b43.json). Próximo teste recomendado é a instalação completa dessa mesma fixture pela tarefa21, sem novo download e sem publicar resultados futuros automaticamente.

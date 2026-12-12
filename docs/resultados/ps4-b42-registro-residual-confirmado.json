@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "build": 42,
+  "version": "0.1.41",
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "system_task_id": 268435700,
+  "phase": "physical_residual_title_detection_verified",
+  "user_confirmed_manual_icon_removal_before_retest": true,
+  "before_install_query": {
+    "return": "0x00000000",
+    "title_present": false
+  },
+  "after_cancel_query": {
+    "return": "0x00000000",
+    "title_present": true
+  },
+  "stop_return": "0x00000000",
+  "unregister_return": "0x00000000",
+  "service_termination_return": "0x00000000",
+  "native_install_and_cancel_confirmed_in_log": true,
+  "user_reported_ui": "Transferência encerrada; título ainda registrado; pacote não excluído; último progresso48.2MiB de514.9MiB; substituição bloqueada",
+  "user_reported_progress_mib": 48.2,
+  "notification_request_logged_once": true,
+  "current_api_state": "idle",
+  "current_api_note": "API captured after another opening, showing idle; historical post-cancel result recovered from rotated/current logs, not inferred from current default flags.",
+  "raw_post_cancel_progress_snapshot_available": false,
+  "source_bytes": 539885568,
+  "source_sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712",
+  "source_preserved_after_reopen": true,
+  "other_rows": 12,
+  "other_rows_unchanged": true,
+  "journal_ftp_read": "550, not evidence of journal absence",
+  "selected_log": [
+    "[18:49:18.715] main | native-install: prepare download=21",
+    "[18:49:25.005] main | native-install: consent download=21 checked=1",
+    "[18:49:31.936] main | native-install: confirm download=21 title=CRML00003 accepted=1",
+    "[18:49:31.943] installer | installer: title check stage=before_install title=CRML00003 result=0x00000000 present=0",
+    "[18:49:32.308] installer | installer: registered own task=268435700 title=CRML00003 bytes=539885568",
+    "[18:49:37.407] main | native-install: cancel confirmed accepted=1",
+    "[18:49:38.181] installer | installer: stop/unregister own task=268435700 stop=0x00000000 unregister=0x00000000",
+    "[18:49:38.182] installer | installer: title check stage=after_cancel title=CRML00003 result=0x00000000 present=1",
+    "[18:49:38.182] installer | installer: BGFT term=0x00000000",
+    "[18:49:38.183] installer | installer: AppInst term=0x00000000",
+    "[18:49:38.280] installer | notify: Caramelo: transferencia encerrada, mas o titulo continua registrado no PS4. Confira o icone do teste."
+  ],
+  "diagnostic_feedback_validated": true,
+  "complete_title_cleanup_validated": false,
+  "title_cleanup": "pending; no automatic uninstall performed",
+  "source_cleanup": "pending for next controlled step",
+  "install_cancel_or_uninstall_called_by_agent": false,
+  "publication_approved": false
+}

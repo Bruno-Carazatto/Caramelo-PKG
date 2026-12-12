@@ -4,6 +4,27 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## 0.1.42 b43 — remoção do próprio teste pelo controle aprovada
+
+- L2 abre revisão separada para remover somente o aplicativo de teste CRML00003/1.00. Voltar inicial, consentimento obrigatório e confirmação específica; PKG e tarefa21 mantidos.
+- No PS4, consulta antes indicou título presente, AppUnInstall retornou0 e consulta depois indicou ausência. Usuário confirmou ícone removido.
+- Reabertura preservou origem21 de539885568bytes/SHA-256, fila13 linhas idêntica e nenhuma repetição automática nos logs. O estado idle da nova abertura não é uma nova consulta AppExists.
+- B40 cancelou a transferência mas não provou limpeza; b41 bloqueou retry por registro residual; b42 comprovou essa distinção. Falhas e limites preservados, sem atribuir sucesso completo aos builds anteriores.
+- Usuário aprovou publicação e Release b43. Extração, instalação de PKGs grandes, atualizações/DLC e segundo plano continuam pendentes. [Registro](docs/versoes/b43.md).
+
+## 0.1.41 b42 — candidato local, registro residual após cancelamento
+
+- B41 bloqueou retry21 por título registrado, com ícone/barra relatados; stop/unregister0 não provou limpeza do aplicativo.
+- Nova consulta após parar separa ausência confirmada, registro pendente e falha de conferência; mensagens não declaram sucesso amplo sem essa verificação.
+- Nenhuma substituição, desinstalação automática ou alteração do banco de dados. [Registro](docs/versoes/b42.md).
+
+## 0.1.40 b41 — candidato local, confirmação de cancelamento
+
+- Cancelamento físico21 passou no b40; feedback foi relatado como insuficiente.
+- Distingue pedido/conclusão/falha, mostra progresso histórico e solicita notificação única após encerramento confirmado.
+- Inclui fixture própria CRML00003, sem alterar parada/desregistro, permissões ou o PKG normal com seus dados neutros.
+- Testes locais/pacote passaram; físico/aprovação b41 pendentes. [Registro](docs/versoes/b41.md).
+
 ## 0.1.39 b40 — exclusão interna e persistência aprovadas
 
 - PS4: tarefa20 excluída pelo controle, arquivo/nome removidos,6619136bytes devolvidos,12 outras tarefas preservadas e ausência mantida após reabrir. Publicação aprovada em12/12/2026; distribuição por Releases autorizada.

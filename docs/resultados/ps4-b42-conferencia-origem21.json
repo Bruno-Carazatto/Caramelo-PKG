@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-12",
+  "build": 42,
+  "version": "0.1.41",
+  "phase": "source_and_manager_ready_registry_not_yet_queried",
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "name": "Caramelo-Teste-Cancelamento-1.00.pkg",
+  "bytes": 539885568,
+  "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712",
+  "source_preserved": true,
+  "installer_state": "idle",
+  "other_rows": 12,
+  "other_rows_unchanged": true,
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "pending_deletions": 0,
+  "known_title_paths": {
+    "/mnt/ext0/user/app/CRML00003": {
+      "ok": false,
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    "/user/app/CRML00003": {
+      "ok": false,
+      "error": "550 Requested action not taken. File unavailable."
+    }
+  },
+  "title_checked": false,
+  "title_present": false,
+  "registry_absence_confirmed": false,
+  "manual_icon_removal_user_confirmation": "not yet explicit",
+  "important_limit": "Idle and FTP path absence do not prove that the PS4 title registration was removed. Fresh pre-install query occurs only after user confirmation.",
+  "install_prepare_or_confirm_by_agent": false,
+  "cancel_or_cleanup_by_agent": false,
+  "new_download_requested": false,
+  "physical_b42_cancel_test": "pending",
+  "publication_approved": false
+}

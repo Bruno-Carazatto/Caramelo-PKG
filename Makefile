@@ -93,6 +93,8 @@ test: host $(GEN)/native_assets.h
 	python3 tests/test_pkg_api.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(filter-out src/install_backend.c,$(CORE)) src/web.c tests/test_drive_runtime_server.c tests/install_backend_fake.c -pthread -o $(BUILD)/test_installer_server
 	python3 tests/test_installer_api.py
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME -DPS4DM_TEST_TITLE_CONTROL $(filter-out src/install_backend.c,$(CORE)) src/web.c tests/test_drive_runtime_server.c tests/install_backend_fake.c -pthread -Wl,--wrap=now_ms -Wl,--wrap=thread_start -o $(BUILD)/test_title_cleanup_server
+	python3 tests/test_title_cleanup.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME $(filter-out src/install_backend.c,$(CORE)) src/web.c tests/test_drive_runtime_server.c tests/install_backend_fake.c tests/accept_inherits_nonblock.c -pthread -Wl,--wrap=accept -o $(BUILD)/test_installer_nonblock
 	PS4DM_INSTALLER_TEST_BINARY="$(CURDIR)/$(BUILD)/test_installer_nonblock" python3 tests/test_installer_api.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_DRIVE_RUNTIME -DPS4DM_TEST_WRAP_LSTAT -DPS4DM_TEST_CLEANUP_CONTROL $(CORE) src/web.c tests/test_drive_runtime_server.c -pthread -Wl,--wrap=lstat -Wl,--wrap=path_openat -Wl,--wrap=path_unlinkat -o $(BUILD)/test_native_cleanup_server

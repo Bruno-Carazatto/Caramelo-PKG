@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual aprovada é o **Caramelo PKG 0.1.39 b40**. Exclusão interna pelo controle validada: conteúdo, nome e tarefa20 removidos durante o uso,6,31MiB devolvidos,12 outras tarefas preservadas e ausência mantida após reabrir. O hash do homebrew instalado foi conferido após a exclusão; o usuário depois o removeu ou moveu manualmente. Histórico das falhas b38–b39 preservado. Publicação autorizada em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7; imagem pixelada conhecida.
+A versão atual aprovada é o **Caramelo PKG 0.1.42 b43**. Cancelamento da transferência e remoção do aplicativo de teste são ações separadas: o próprio CRML00003 foi removido pelo controle com confirmação específica, consulta posterior indicou título ausente e o usuário confirmou que o ícone desapareceu. Após reabrir, o PKG da tarefa21 manteve tamanho e SHA-256, as outras12 tarefas ficaram intactas e não houve repetição automática nos logs. Histórico das falhas b41–b42 preservado. Publicação e Release autorizadas em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7; imagem pixelada conhecida.
 
 **Downloads:** [Releases do Caramelo PKG](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases). Distribuição de PKG próprio com notas, fonte correspondente e SHA256. Releases são publicadas somente após teste e aprovação; consulte o estado real dos anexos na página da versão.
 
@@ -13,7 +13,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.39 b40**. Exclusão interna pel
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b40](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b43](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |
@@ -38,7 +38,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Exclusão pelo controle validada no armazenamento interno e HD estendido.** cancelamento físico de instalação, extração, atualizações/DLC, substituição, instalação de pacotes grandes e segundo plano continuam pendentes. A próxima etapa ainda será escolhida.
+**Exclusão do PKG pelo controle validada no armazenamento interno e HD estendido.** Cancelamento físico da transferência e remoção separada do próprio teste também foram validados no alcance do b43. Em Downloads, L2 abre revisão exclusiva para remover o aplicativo CRML00003, instalado ou incompleto, mantendo o arquivo baixado. Essa ação não é um desinstalador genérico. Não há repetição automática nem substituição de títulos. Extração, atualizações/DLC, instalação de pacotes grandes e segundo plano continuam pendentes. Próximo ensaio recomendado: instalação completa da mesma fixture de515MiB, a partir da tarefa21 preservada, com confirmação pelo controle e abertura do homebrew.
 
 ## Regra de publicação
 
@@ -57,4 +57,4 @@ Sátira do nosso processo de desenvolvimento. [Fontes e créditos das três foto
 
 ## Código e licenças
 
-Derivado de [jpemendonca/PS5-Download-Manager](https://github.com/jpemendonca/PS5-Download-Manager), sob [GPL-3.0](LICENSE). Consulte as [atribuições de terceiros](docs/THIRD_PARTY.md). As fotografias possuem fontes e direitos próprios. Este repositório contém o código e a memória técnica; os PKGs de teste e referências binárias locais não foram publicados como releases.
+Derivado de [jpemendonca/PS5-Download-Manager](https://github.com/jpemendonca/PS5-Download-Manager), sob [GPL-3.0](LICENSE). Consulte as [atribuições de terceiros](docs/THIRD_PARTY.md). As fotografias possuem fontes e direitos próprios. Este repositório contém o código e a memória técnica; PKGs próprios aprovados são distribuídos em Releases com fonte correspondente e hashes. PKGs de terceiros e referências binárias locais não são publicados.

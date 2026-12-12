@@ -29,5 +29,7 @@ int install_backend_start(int task);
 int install_backend_progress(int task,install_progress_t *progress);
 int install_backend_stop(int task);
 int install_backend_unregister(int task);
+/* No caller-supplied title: restricted to our cancellation fixture CRML00003. */
+int install_backend_remove_test_title(void);
 void install_backend_close(void);
 #endif

@@ -29,7 +29,7 @@ void native_display_json(jb_t *b)
 #include <orbis/_types/user.h>
 #include <orbis/libkernel.h>
 #endif
-_Static_assert(UI_CROSS == ORBIS_PAD_BUTTON_CROSS && UI_R1 == ORBIS_PAD_BUTTON_R1,
+_Static_assert(UI_CROSS == ORBIS_PAD_BUTTON_CROSS && UI_R1 == ORBIS_PAD_BUTTON_R1 && UI_L2 == ORBIS_PAD_BUTTON_L2,
                "Controller mask mismatch");
 
 static int video = -1, pad = -1, registered, allocated, usable, front, redraw;

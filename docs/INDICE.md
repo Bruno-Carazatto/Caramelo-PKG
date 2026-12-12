@@ -2,8 +2,12 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [B43 aprovado — remover somente o aplicativo de teste, mantendo o PKG](versoes/b43.md)
+- [B42 local — parada e registro residual separados](versoes/b42.md)
+- [B41 local — confirmação clara de cancelamento](versoes/b41.md)
+- [Teste de cancelamento de instalação pelo controle — b40 confirmado, feedback b41 pendente](TESTE_CANCELAMENTO_INSTALACAO.md)
 - [Distribuição por Releases](DISTRIBUICAO.md)
-- [Próximos passos após b40](PROXIMOS_PASSOS.md)
+- [Próximos passos após b43](PROXIMOS_PASSOS.md)
 - [B40 aprovado — alternativa para unlink interno recusado](versoes/b40.md)
 - [B39 local — diagnóstico da recusa interna](versoes/b39.md)
 - [B38 local — exclusão interna pelo controle](versoes/b38.md)

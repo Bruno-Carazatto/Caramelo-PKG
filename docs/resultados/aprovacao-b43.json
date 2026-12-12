@@ -1,0 +1,24 @@
+{
+  "date_local": "2026-12-12",
+  "build": 43,
+  "version": "0.1.42",
+  "approved_by_user": true,
+  "user_instruction": "Codex, pode atualizar o nosso GitHub com esse avanço do b43, incluindo a remoção pelo controle, o ícone removido e a preservação da tarefa 21 após reabrir! Publique também o PKG em Releases. Depois vamos para o próximo passo.",
+  "scope": [
+    "b43 runtime and corresponding source",
+    "controller-confirmed removal of own CRML00003",
+    "user-confirmed icon absence",
+    "task21/full SHA-256 and queue preserved after reopen",
+    "necessary b41-b42 regression history",
+    "Release with tested PKG, sanitized source, notes and checksums"
+  ],
+  "does_not_validate": [
+    "complete installation of 515 MiB fixture",
+    "fresh AppExists after reopening",
+    "generic uninstall",
+    "patch/DLC/replacement",
+    "power loss/hot removal"
+  ],
+  "publication_state": "approved; remote publication verified separately",
+  "pkg_sha256": "2ccd27a4e4c3b65c8b3a18bc1ef1dfb82aa71ad8560bd90bb6bd4d6aceeba64c"
+}

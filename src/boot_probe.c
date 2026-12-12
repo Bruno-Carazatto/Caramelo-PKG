@@ -5,7 +5,9 @@ int main(void)
 {
     static OrbisNotificationRequest request = {
         .targetId = -1,
-#if defined(PS4DM_NATIVE_INSTALL_FIXTURE)
+#if defined(PS4DM_CANCEL_INSTALL_FIXTURE)
+        .message = "Caramelo: teste de cancelamento concluiu a instalacao. Pode fechar este aplicativo.",
+#elif defined(PS4DM_NATIVE_INSTALL_FIXTURE)
         .message = "Caramelo: teste pelo controle abriu. Pode fechar este aplicativo.",
 #elif defined(PS4DM_INSTALL_FIXTURE)
         .message = "Caramelo: teste de instalacao abriu. Pode fechar este aplicativo.",

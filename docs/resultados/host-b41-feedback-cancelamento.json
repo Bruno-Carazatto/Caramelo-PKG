@@ -1,0 +1,49 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.40",
+  "build": 41,
+  "app_ver": "0.50",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_release": "v0.1.39-b40",
+  "physical_basis": "docs/resultados/ps4-b40-cancelamento-tarefa21.json",
+  "changes": [
+    "cancel_requested while busy",
+    "Terminal cancelled/no busy/no error feedback",
+    "Historical progress instead of active-looking cancelled bar",
+    "Single notification after confirmed cancel worker finish",
+    "Derived feedback clears on state change; action errors preserved"
+  ],
+  "host_tests": {
+    "full_suite": "passed before final feedback/notice refinement",
+    "final_targeted_ui_and_installer": "passed after refinement",
+    "notification_count": "exactly1 confirmed cancellation,0 normal success/failures",
+    "asan_ubsan": "UI and simulated installer passed; detect_leaks=0, no leak check",
+    "pkg_validation": "SELF/layout/hashes/signatures passed; no console execution"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.40-b41-test.pkg",
+    "bytes": 6619136,
+    "sha256": "213c55fa2c297e419556dd8903fb35430b5c6d0426f8178cd3f2295aecd66e42"
+  },
+  "limits": [
+    "Physical UI/notification b41 pending",
+    "No fresh AppExists query after cancellation",
+    "Persistence and cleanup21 pending",
+    "One installation attempt per opening remains",
+    "Mocked CPU renderer, not HDMI",
+    "Pixelation/background/power-loss limits unchanged"
+  ],
+  "evidence": [
+    "build/host/b41-regression.log",
+    "build/host/b41-test_native_ui-final.log",
+    "build/host/b41-test_installer_server-final.log",
+    "build/host/b41-test_native_ui-asan.log",
+    "build/host/b41-test_installer_server-asan.log",
+    "build/ps4-b41.log"
+  ]
+}

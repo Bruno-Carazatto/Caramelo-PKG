@@ -1,0 +1,49 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.41",
+  "build": 42,
+  "app_ver": "0.51",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_release": "v0.1.39-b40",
+  "issue_evidence": "docs/resultados/ps4-b41-titulo-residual-tarefa21.json",
+  "changes": [
+    "Fresh title query before install, after transfer and after confirmed stop/unregister",
+    "Separate transport-stop and title-presence fields",
+    "Clean cancel, pending title cleanup and failed query produce distinct states/notices",
+    "Preexisting-title guard remains; no automatic uninstall or database/filesystem cleanup"
+  ],
+  "host_tests": {
+    "full_regression": "passed",
+    "residual_title_after_cancel": "passed: pending cleanup, no clean-success notice",
+    "post_cancel_query_error": "passed: unverified result, no false success",
+    "clean_cancel": "passed: checked absent before complete notice",
+    "preexisting_title": "passed: no new registration",
+    "source_and_identity_guards": "passed",
+    "asan_ubsan": "native UI and simulated installer passed with detect_leaks=0; no leak check",
+    "pkg_validation": "SELF/layout/hashes/signatures passed; not console execution"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.41-b42-test.pkg",
+    "bytes": 6619136,
+    "sha256": "b5cab53cfdabe2719ea917f08279d0d6534a344fde9c144b261fbd8b54ee70e4"
+  },
+  "limits": [
+    "Does not remove a title record; own test icon requires user cleanup through PS4 menu",
+    "Fresh title presence is a snapshot, not continuous monitoring",
+    "Legacy system_exists is not proof of absence of a registration",
+    "Journal resolved concerns own BGFT task, not app title cleanup; no automatic replay or cleanup",
+    "Native screenshot rendering uses mocks, not HDMI",
+    "B42 and title cleanup not yet tested physically"
+  ],
+  "evidence": [
+    "build/host/b42-regression.log",
+    "build/host/b42-test_native_ui-asan.log",
+    "build/host/b42-test_installer_server-asan.log",
+    "build/ps4-b42.log"
+  ]
+}

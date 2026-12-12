@@ -62,16 +62,25 @@ void dl_state_json(jb_t *b)
 }
 /* Native renderer/controller test only: no platform registration occurs here. */
 static int install_prepares,install_confirms,install_discards,install_cancels,install_acks;
-static int fake_download=7,fake_task=77,fake_locked,fake_reject;
+static const char *title_state="idle";
+static int fake_download=7,fake_task=77,fake_locked,fake_reject,fake_cancel_delayed,fake_cancel_pending;
 static const char *install_state="idle";
 static char fake_token[64]="native-token";
 static const char *fake_package="{\"title\":\"Aplicativo de teste do controle\",\"title_id\":\"TEST00001\",\"content_id\":\"IV0000-TEST00001_00-PS4DOWNLOADMGR00\",\"app_version\":\"1.00\",\"category\":\"gd\",\"size\":6619136}";
 int installer_try_json(jb_t *b)
 {
     if(fake_locked)return 0;
-    jb_printf(b,"{\"available\":true,\"busy\":%s,\"state\":",!strcmp(install_state,"running")?"true":"false");jb_str(b,install_state);
-    jb_printf(b,",\"download_id\":%d,\"task_id\":%d,\"error\":\"\",\"error_code\":\"0x00000000\",\"progress\":{\"bytes_total\":4294967338,\"length_total\":5368709120,\"preparing_percent\":100,\"local_copy_percent\":100},\"package\":%s}",fake_download,fake_task,fake_package);return 1;
+    jb_printf(b,"{\"available\":true,\"busy\":%s,\"state\":",(!strcmp(install_state,"running") || (!strcmp(install_state,"failed")&&fake_cancel_pending))?"true":"false");jb_str(b,install_state);
+    jb_printf(b,",\"test_title_cleanup\":{\"state\":\"%s\",\"running\":%s,\"title_checked\":true,\"title_present\":false,\"message\":\"Resultado simulado\"}",title_state,!strcmp(title_state,"running")?"true":"false");
+    jb_printf(b,",\"cancel_requested\":%s",fake_cancel_pending?"true":"false");
+    int stopped=!strncmp(install_state,"cancelled",9);
+    jb_printf(b,",\"cancel_transfer_stopped\":%s,\"title_checked\":%s,\"title_present\":%s",stopped?"true":"false",strcmp(install_state,"cancelled_unverified")?"true":"false",!strcmp(install_state,"cancelled_pending_cleanup")?"true":"false");
+    jb_printf(b,",\"download_id\":%d,\"task_id\":%d,\"error\":\"%s\",\"error_code\":\"0x00000000\",\"progress\":{\"bytes_total\":4294967338,\"length_total\":5368709120,\"preparing_percent\":100,\"local_copy_percent\":100},\"package\":%s}",fake_download,fake_task,!strcmp(install_state,"failed")?"Parada recusada":"",fake_package);return 1;
 }
+static int title_reviews,title_confirms,title_discards;
+int installer_test_cleanup_prepare(int id,jb_t *out,char *err,size_t n){(void)err;(void)n;assert(id==7);title_reviews++;title_state="review";jb_printf(out,"{\"confirmation\":\"test-token\",\"package\":{\"title\":\"Caramelo - Teste de cancelamento\",\"title_id\":\"CRML00003\",\"app_version\":\"1.00\",\"size\":539885568}}");return 1;}
+int installer_test_cleanup_discard(const char *token){assert(!strcmp(token,"test-token"));title_discards++;return 1;}
+int installer_test_cleanup_confirm(int id,const char *token,int consent,char *err,size_t n){(void)err;(void)n;assert(id==7 && !strcmp(token,"test-token") && consent);title_confirms++;title_state="running";return 1;}
 int installer_prepare(int id,jb_t *out,char *error,size_t n)
 {
     assert(id==7);if(fake_reject){snprintf(error,n,"Pacote bloqueado: nao substituir o proprio Caramelo.");return 0;}
@@ -91,7 +100,7 @@ int installer_discard(const char *token)
 int installer_cancel_if(int id,int task,char *error,size_t n)
 {
     if(id!=fake_download||task!=fake_task||strcmp(install_state,"running")){snprintf(error,n,"A tarefa mudou.");return 0;}
-    install_cancels++;install_state="cancelled";return 1;
+    install_cancels++;if(fake_cancel_delayed)fake_cancel_pending=1;else install_state="cancelled";return 1;
 }
 int installer_acknowledge(void)
 {
@@ -189,6 +198,16 @@ int main(void)
     /* Completed queue entry -> explicit native installation review. */
     state="done";assert(native_ui_init(path,"http://192.0.2.10:8130"));
     native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_DOWN);draw("b36-concluido");
+    native_ui_input(UI_L2);assert(native_install_get()->view==NINSTALL_TEST_REVIEW && !native_install_get()->test_choice && !native_install_get()->test_consent);draw("b43-revisao-remocao-teste");
+    native_ui_input(UI_OPTIONS);assert(!title_confirms);native_ui_input(UI_CROSS);assert(title_discards==1 && !title_confirms);
+    native_ui_input(UI_L2);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!title_confirms);
+    native_ui_input(UI_SQUARE);native_ui_input(UI_CIRCLE);assert(title_discards==2 && !title_confirms);
+    native_ui_input(UI_L2);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(title_confirms==1 && title_reviews==3);draw("b43-remocao-em-andamento");
+    title_state="pending";draw("b43-registro-ainda-presente");assert(!native_install_get()->test_running);
+    title_state="unverified";draw("b43-consulta-final-indisponivel");
+    title_state="done";draw("b43-titulo-ausente");
+    native_ui_input(UI_CROSS);assert(title_confirms==1 && !install_confirms && !install_cancels && !clean_deletes);
+    native_ui_input(UI_L2);title_state="expired";native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(title_confirms==1 && !native_install_get()->test_valid);if(native_install_get()->view)native_ui_input(UI_CIRCLE);
     native_ui_input(UI_CROSS);assert(native_install_get()->view==NINSTALL_REVIEW);
     assert(install_prepares==1 && install_confirms==0 && !native_install_get()->choice && !native_install_get()->consent);
     draw("b36-conferir-pkg");native_ui_input(UI_CROSS);assert(install_discards==1 && !install_confirms);
@@ -203,9 +222,23 @@ int main(void)
     native_ui_input(UI_TRIANGLE);assert(native_install_get()->view==NINSTALL_STATUS && install_prepares==2 && install_confirms==1);
     native_ui_input(UI_SQUARE);assert(native_install_get()->view==NINSTALL_CANCEL);draw("b36-conferir-cancelamento");
     native_ui_input(UI_CROSS);assert(!install_cancels && native_install_get()->view==NINSTALL_STATUS);
-    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_cancels==1);draw("b36-cancelada");
+    fake_cancel_delayed=1;
+    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_cancels==1);draw("b41-cancelamento-solicitado");
+    assert(native_install_get()->busy && native_install_get()->cancel_requested && strstr(native_install_get()->message,"solicitado"));
+    native_ui_input(UI_SQUARE);assert(native_install_get()->view==NINSTALL_STATUS && install_cancels==1);
+    install_state="failed";draw("b41-cancelamento-nao-confirmado");
+    assert(native_install_get()->busy && strstr(native_install_get()->message,"não confirmado") && !strstr(native_install_get()->message,"concluído"));
+    install_state="cancelled";fake_cancel_pending=0;fake_cancel_delayed=0;draw("b41-cancelamento-concluido");
+    assert(!native_install_get()->busy && strstr(native_install_get()->message,"concluído"));
+    native_ui_input(UI_CIRCLE);native_ui_input(UI_TRIANGLE);assert(strstr(native_install_get()->message,"concluído"));
+    draw("b41-cancelamento-reaberto");
+    install_state="cancelled_pending_cleanup";draw("b42-registro-pendente");
+    assert(native_install_get()->title_present && strstr(native_install_get()->message,"registrado") && !strstr(native_install_get()->message,"concluído"));
+    install_state="cancelled_unverified";draw("b42-consulta-pendente");
+    assert(!native_install_get()->title_checked && !strstr(native_install_get()->message,"concluído"));
+    install_state="cancelled";draw("b42-cancelamento-conferido");assert(strstr(native_install_get()->message,"concluído"));
     /* A remotely changed task must not be cancelled from an outdated dialog. */
-    install_state="running";native_ui_input(UI_SQUARE);fake_task=78;
+    install_state="running";native_ui_input(UI_SQUARE);assert(!strstr(native_install_get()->message,"concluído"));fake_task=78;
     native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_cancels==1);fake_task=77;
     install_state="interrupted";native_ui_input(UI_SQUARE);assert(native_install_get()->view==NINSTALL_ACK);draw("b36-conferir-interrupcao");
     native_ui_input(UI_CROSS);assert(!install_acks);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_acks==1);

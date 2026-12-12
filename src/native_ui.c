@@ -368,7 +368,7 @@ void native_ui_input(uint32_t b)
             }
             if (b & UI_DOWN)
                 selected++;
-            if ((b & UI_CROSS) || (page==2 && (b&UI_SQUARE)))
+            if ((b & UI_CROSS) || (page==2 && (b&(UI_SQUARE|UI_L2))))
             {
                 jb_t snapshot;
                 jb_init(&snapshot);
@@ -407,7 +407,8 @@ void native_ui_input(uint32_t b)
                         int id = (int)json_num(item, "id", 0);
                         char status[24] = "";
                         json_str(item, "state", status, sizeof(status));
-                        if(b&UI_SQUARE){native_cleanup_prepare(id);modal=5;notice[0]=0;}
+                        if(b&UI_L2){native_install_test_cleanup_prepare(id);modal=4;notice[0]=0;}
+                        else if(b&UI_SQUARE){native_cleanup_prepare(id);modal=5;notice[0]=0;}
                         else if (!strcmp(status,"done")){
                             if(json_bool(item,"delete_pending",0))snprintf(notice,sizeof(notice),"Arquivo em limpeza. Reabra para concluir a exclusao.");
                             else {native_install_prepare(id);modal=4;notice[0]=0;}
@@ -484,7 +485,7 @@ static void home(void)
 static void downloads(void)
 {
     text(96, 180, 48, WHITE, "Downloads", 1000);
-    text(96, 252, 24, MUTED, "X: instalar / pausar / retomar    Quadrado: excluir arquivo do HD    Triângulo: instalação", 1500);
+    text(96, 252, 24, MUTED, "X: instalar / pausar    Quadrado: excluir PKG    Triângulo: instalação    L2: remover teste", 1500);
     jb_t b;
     int count = 0;
     selected_dl = 0;
@@ -661,7 +662,9 @@ static const char *installation_label(const char *state)
     if(!strcmp(state,"verifying"))return "Conferindo o resultado no sistema";
     if(!strcmp(state,"system_reported"))return "O sistema reconhece o título";
     if(!strcmp(state,"failed"))return "Instalação não concluída";
-    if(!strcmp(state,"cancelled"))return "Tarefa cancelada";
+    if(!strcmp(state,"cancelled_pending_cleanup"))return "Registro do título pendente";
+    if(!strcmp(state,"cancelled_unverified"))return "Conferência do título pendente";
+    if(!strcmp(state,"cancelled"))return "Instalação cancelada";
     if(!strcmp(state,"interrupted"))return "Instalação anterior interrompida";
     if(!strcmp(state,"prepared"))return "Aguardando confirmação do pacote";
     if(!strcmp(state,"expired"))return "Confirmação expirada";
@@ -670,7 +673,27 @@ static const char *installation_label(const char *state)
 static void installation_screen(void)
 {
     const native_install_t *u=native_install_get();char line[256],size[48],done[48],total[48];
-    if(u->view==NINSTALL_REVIEW){
+    int cancelled=!u->busy && !strcmp(u->state,"cancelled") && !u->error[0] && u->cancel_transfer_stopped && u->title_checked && !u->title_present;
+    int stopped=cancelled || (!u->busy && u->cancel_transfer_stopped && (!strcmp(u->state,"cancelled_pending_cleanup") || !strcmp(u->state,"cancelled_unverified")));
+    if(u->view==NINSTALL_TEST_REVIEW){
+        text(225,185,40,WHITE,"Remover aplicativo de teste do PS4?",1400);
+        text(225,265,32,WHITE,u->test_review.title,1400);
+        snprintf(line,sizeof(line),"TITLE ID: CRML00003    Versao: 1.00    Tarefa: %d",u->test_id);text(225,340,26,FOCUS,line,1400);
+        text(225,420,26,WHITE,"Remove este aplicativo, esteja instalado ou incompleto.",1400);
+        text(225,475,25,MUTED,"O arquivo PKG baixado e a tarefa da fila serao mantidos.",1400);
+        text(225,530,24,MUTED,"Acao exclusiva do nosso teste CRML00003. Mantenha o app aberto.",1400);
+        snprintf(line,sizeof(line),"[%c] Autorizo remover o aplicativo de teste.   Quadrado: marcar",u->test_consent?'X':' ');text(225,630,24,u->test_consent?FOCUS:WHITE,line,1400);
+        button(225,735,270,"Voltar",u->test_choice==0);button(580,735,650,"Remover teste do PS4",u->test_choice==1);
+        text(225,825,22,MUTED,"Esquerda/direita: escolher    X: confirmar    O: voltar sem remover",1400);
+    }else if(u->view==NINSTALL_TEST_RESULT){
+        int absent=!u->test_running && !strcmp(u->test_state,"done") && u->test_checked && !u->test_present;
+        text(225,185,40,WHITE,u->message[0]?"Remocao nao iniciada":u->test_running?"Removendo aplicativo de teste":absent?"Titulo de teste ausente no PS4":"Conferir remocao do teste",1400);
+        text(225,300,30,FOCUS,"Caramelo - Teste de cancelamento    CRML00003",1400);
+        if(!u->message[0])text(225,415,25,WHITE,u->test_running?"Aguarde a consulta final do PS4.":u->test_message,1400);
+        text(225,530,25,MUTED,"Esta acao preserva o PKG baixado e a tarefa da fila.",1400);
+        if(u->test_journal_warning)text(225,600,23,FOCUS,"Falha ao gravar resultado local. Confira o menu do PS4.",1400);
+        text(225,735,23,MUTED,"X / O: fechar painel. Mantenha o Caramelo aberto durante a remocao.",1400);
+    }else if(u->view==NINSTALL_REVIEW){
         text(225,185,40,WHITE,"Conferir pacote para instalar",1400);
         text(225,265,34,WHITE,u->review.title,1400);
         snprintf(line,sizeof(line),"TITLE ID: %s",u->review.title_id);text(225,340,28,FOCUS,line,1400);
@@ -691,9 +714,18 @@ static void installation_screen(void)
         button(225,710,300,"Voltar",u->choice==0);button(625,710,510,u->view==NINSTALL_CANCEL?"Confirmar cancelamento":"Já conferi no PS4",u->choice==1);
         text(225,825,22,MUTED,"Esquerda/direita: escolher   X: selecionar   O: voltar",1400);
     }else {
-        text(225,185,40,WHITE,installation_label(u->state),1400);
+        text(225,185,40,WHITE,u->busy && u->cancel_requested && !u->error[0]?"Cancelamento solicitado":installation_label(u->state),1400);
         text(225,270,32,WHITE,u->current.title,1400);
         if(u->current.title_id[0]){snprintf(line,sizeof(line),"TITLE ID: %s    Tarefa: %d",u->current.title_id,u->task_id);text(225,325,25,FOCUS,line,1400);}
+        if(stopped){
+            text(225,415,34,FOCUS,cancelled?"Cancelamento concluído":"Transferência encerrada",1400);
+            text(225,480,26,WHITE,cancelled?"O PS4 não informa registro deste título.":u->title_checked && u->title_present?"O PS4 ainda mantém este título registrado.":"A consulta do registro do título não foi confirmada.",1400);
+            text(225,535,24,MUTED,"O cancelamento não excluiu o pacote baixado.",1400);
+            if(!cancelled)text(225,685,23,FOCUS,"Confira o ícone do teste no menu do PS4. Substituição continua bloqueada.",1400);
+            if(u->error[0])text(225,745,21,WHITE,u->error,1400);
+            if(u->total){size_text(done,sizeof(done),(long long)u->bytes);size_text(total,sizeof(total),(long long)u->total);
+                snprintf(line,sizeof(line),"Último progresso informado: %s de %s",done,total);text(225,610,24,MUTED,line,1400);}
+        }else{
         rect(225,405,1400,16,PANEL);
         if(u->total){double fraction=(double)u->bytes/(double)u->total;if(fraction>1)fraction=1;rect(225,405,(int)(1400*fraction),16,BLUE);
             size_text(done,sizeof(done),(long long)u->bytes);size_text(total,sizeof(total),(long long)u->total);snprintf(line,sizeof(line),"%s / %s    %.1f%%",done,total,fraction*100);}
@@ -704,11 +736,13 @@ static void installation_screen(void)
         else if(!u->available)text(225,570,24,MUTED,"Instalação disponivel no console PS4.",1400);
         else if(u->busy)text(225,570,24,MUTED,"O fecha apenas este painel. Mantenha o Caramelo aberto.",1400);
         if(u->error[0]){text(225,625,22,WHITE,u->error,1400);text(225,665,22,FOCUS,u->error_code,1400);}
-        if(u->busy)text(225,750,25,WHITE,"Quadrado: preparar cancelamento da tarefa atual",1400);
+        if(u->busy && u->cancel_requested && !u->error[0])text(225,750,25,FOCUS,"Aguardando confirmação do cancelamento pelo PS4.",1400);
+        else if(u->busy && !u->cancel_requested)text(225,750,25,WHITE,"Quadrado: preparar cancelamento da tarefa atual",1400);
         else if(!strcmp(u->state,"interrupted"))text(225,750,25,WHITE,"Quadrado: confirmar conferência manual no PS4",1400);
+        }
         text(225,825,23,MUTED,"X / O: voltar ao menu    Triângulo em Downloads: ver instalação",1400);
     }
-    if(u->message[0])text(225,880,21,FOCUS,u->message,1400);
+    if(u->message[0] && !(u->view==NINSTALL_STATUS && stopped && u->status_feedback))text(225,880,21,FOCUS,u->message,1400);
 }
 static void cleanup_screen(void)
 {

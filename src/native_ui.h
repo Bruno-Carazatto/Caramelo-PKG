@@ -10,6 +10,7 @@ enum
     UI_RIGHT = 0x20,
     UI_DOWN = 0x40,
     UI_LEFT = 0x80,
+    UI_L2 = 0x100,
     UI_L1 = 0x400,
     UI_R1 = 0x800,
     UI_TRIANGLE = 0x1000,

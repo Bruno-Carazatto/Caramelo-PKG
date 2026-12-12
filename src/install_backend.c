@@ -48,6 +48,12 @@ int install_backend_start(int task){return bg_open?start_task(task):-1;}
 int install_backend_progress(int task,install_progress_t *p){return bg_open?progress_task(task,p):-1;}
 int install_backend_stop(int task){return bg_open?stop_task(task):-1;}
 int install_backend_unregister(int task){return bg_open?unregister_task(task):-1;}
+int install_backend_remove_test_title(void)
+{
+ int (*remove_test)(const char *)=NULL;
+ if(!app_open || !install_probe_symbol("libSceAppInstUtil","sceAppInstUtilAppUnInstall",&remove_test,sizeof(remove_test)))return -1;
+ return remove_test("CRML00003");
+}
 void install_backend_close(void)
 {
  if(bg_open){int r=bg_term();log_line("installer: BGFT term=0x%08x",(unsigned)r);if(!r){bg_open=0;free(heap);heap=NULL;}}

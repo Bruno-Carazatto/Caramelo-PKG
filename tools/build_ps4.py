@@ -28,9 +28,10 @@ def main():
     modes=parser.add_mutually_exclusive_group()
     modes.add_argument("--native-install-fixture",action="store_true",help="Build a distinct notification-only native-controller installation test")
     modes.add_argument("--install-fixture",action="store_true",help="Build a separate notification-only installation test homebrew")
+    modes.add_argument("--cancel-install-fixture",action="store_true",help="Build a distinct notification-only cancellation fixture with 512 MiB of inert data")
     modes.add_argument("--diagnostic", action="store_true", help="Build only the launch notification probe")
     args = parser.parse_args()
-    fixture=args.install_fixture or args.native_install_fixture
+    fixture=args.install_fixture or args.native_install_fixture or args.cancel_install_fixture
     minimal=args.diagnostic or fixture
     version_header = (ROOT / "src/version.h").read_text()
     version = re.search(r'#define PSDM_VERSION "([^"]+)"', version_header).group(1)
@@ -50,10 +51,16 @@ def main():
         STAGE=BUILD / "package"
         TITLE_ID="CRML00002"
         CONTENT_ID=f"IV0000-{TITLE_ID}_00-CARAMELONATIVE01"
+    if args.cancel_install_fixture:
+        BUILD=ROOT / "build/ps4-cancel-install-fixture"
+        STAGE=BUILD / "package"
+        TITLE_ID="CRML00003"
+        CONTENT_ID=f"IV0000-{TITLE_ID}_00-CARAMELOCANCEL01"
     label = f"PS4DM Boot Probe b{build_number}" if args.diagnostic else f"Caramelo PKG Test b{build_number}"
     if args.install_fixture:label="Caramelo - Teste de instalacao"
     if args.native_install_fixture:label="Caramelo - Teste do controle"
-    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.49"
+    if args.cancel_install_fixture:label="Caramelo - Teste de cancelamento"
+    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.52"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -71,6 +78,7 @@ def main():
     abi_flags = [] if minimal else ["-include", ROOT / "src/orbis_abi.h"]
     if fixture:abi_flags += ["-DPS4DM_INSTALL_FIXTURE"]
     if args.native_install_fixture:abi_flags += ["-DPS4DM_NATIVE_INSTALL_FIXTURE"]
+    if args.cancel_install_fixture:abi_flags += ["-DPS4DM_CANCEL_INSTALL_FIXTURE"]
     for name in sources:
         obj = BUILD / f"{name}.o"
         run([cc, "--target=x86_64-pc-freebsd12-elf", "-fPIC", "-funwind-tables", "-std=c11",
@@ -123,8 +131,15 @@ def main():
         (ROOT / "licenses/musl-COPYRIGHT").read_text() + "\n\n" +
         (ROOT / "third_party/goldhen-sdk/LICENSE").read_text() + "\n\n" +
         (ROOT / "licenses/DejaVu-fonts.txt").read_text(), encoding="utf-8")
+    package_files="eboot.bin sce_sys/param.sfo sce_sys/icon0.png sce_sys/about/right.sprx sce_module/libc.prx sce_module/libSceFios2.prx sce_sys/license.txt sce_sys/third-party.txt"
+    if args.cancel_install_fixture:
+        # Sparse, inert input: used only to give the physical controller test a
+        # cancellation window. The launch-only executable never reads this file.
+        payload=STAGE / "cancel-test-data.bin"
+        with payload.open("wb") as f:f.truncate(512*1024*1024)
+        package_files += " cancel-test-data.bin"
     run([SDK / "bin/linux/create-gp4", "-out", "pkg.gp4", f"--content-id={CONTENT_ID}",
-         "--files", "eboot.bin sce_sys/param.sfo sce_sys/icon0.png sce_sys/about/right.sprx sce_module/libc.prx sce_module/libSceFios2.prx sce_sys/license.txt sce_sys/third-party.txt"], cwd=STAGE)
+         "--files", package_files], cwd=STAGE)
     run([sys.executable, ROOT / "tools/validate_ps4.py", BUILD / "ps4dm.oelf", STAGE])
     run([pkgtool, "pkg_build", "pkg.gp4", DIST], cwd=STAGE)
     generated = DIST / f"{CONTENT_ID}.pkg"
@@ -134,6 +149,7 @@ def main():
                      f"Caramelo-PKG-{version}-b{build_number}-test.pkg")
     if args.install_fixture:output=DIST / "Caramelo-Install-Test-1.00.pkg"
     if args.native_install_fixture:output=DIST / "Caramelo-Native-Install-Test-1.00.pkg"
+    if args.cancel_install_fixture:output=DIST / "Caramelo-Cancel-Install-Test-1.00.pkg"
     generated.replace(output)
     run([pkgtool, "pkg_validate", output])
     print(f"PKG de teste: {output}. Compatibilidade no console ainda precisa ser validada.")

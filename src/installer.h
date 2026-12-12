@@ -13,5 +13,10 @@ int installer_try_json(jb_t *out);
 int installer_cancel_if(int download_id,int task_id,char *err,size_t n);
 int installer_busy(void);
 int installer_acknowledge(void);
+/* Explicit native-only review and confirmation for the fixed own fixture.
+ * No title/path arguments, no HTTP mutation endpoint, never deletes the PKG. */
+int installer_test_cleanup_prepare(int download_id,jb_t *out,char *err,size_t n);
+int installer_test_cleanup_confirm(int download_id,const char *token,int consent,char *err,size_t n);
+int installer_test_cleanup_discard(const char *token);
 void installer_shutdown(void);
 #endif

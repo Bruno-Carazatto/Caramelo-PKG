@@ -1,5 +1,13 @@
 # Erros e regressões
 
+B43 local trata o registro residual com remoção explicitamente confirmada do próprio aplicativo CRML00003. AppUnInstall remove o título completo, não só um registro; L2 tem aviso próprio e preserva o pacote da fila. Ausência de título só é declarada após nova AppExists. Teste físico b43: remoção0 e nova consulta ausente; PKG21/hash e fila preservados. Usuário confirmou ícone ausente; reabertura preservou arquivo/hash e fila sem repetição automática observada. Não houve nova AppExists ao reabrir. [Reabertura](resultados/ps4-b43-reabertura-origem21-preservada.json). [Evidência](resultados/ps4-b43-remocao-teste-confirmada.json), [roteiro](versoes/b43.md).
+
+B42 físico confirmou registro residual: consulta antes CRML00003=ausente, depois de stop/unregister0=presente. Aviso correto relatado; fonte/hash e12 outras tarefas preservados. Não confundir diagnóstico validado com limpeza completa ou ausência após idle/reabrir. [Evidência](resultados/ps4-b42-registro-residual-confirmado.json). Próxima limpeza precisa de identificação/consentimento próprios; nenhuma desinstalação automática foi feita.
+
+B41: retry21 bloqueado por título registrado, ícone com barra relatado, fonte/hash preservados e nenhum novo BGFT. Stop/unregister0 anterior prova parada, não limpeza completa do registro. B42 local consulta presença pós-parada e diferencia pendência de conclusão. Não usar FTP/ausência de Notificações como prova de título removido. [Evidência](resultados/ps4-b41-titulo-residual-tarefa21.json), [candidato](versoes/b42.md).
+
+B40: cancelamento21 pelo controle confirmado (stop/unregister0, busy=false, fonte/hash e12 outras tarefas intactos); retorno visual insuficiente relatado. B41 local distingue pedido/conclusão, rotula último progresso e solicita notificação única. Testes locais passaram; físico/aprovação pendentes. [Evidência](resultados/ps4-b40-cancelamento-tarefa21.json), [candidato](versoes/b41.md).
+
 B40 aprovado após conferência de persistência: exclusão20 completa durante uso, ausência mantida após reabrir,12 outras linhas preservadas. Hash instalado conferido imediatamente após excluir; usuário confirmou posterior remoção/movimentação manual do homebrew. Não tratar indisponibilidade FTP posterior como regressão nem inventar novo hash. [Registro](versoes/b40.md).
 
 B40 físico: alternativa absoluta de unlink passou após retorno relativo1; arquivo/nome/tarefa20 ausentes imediatamente,6619136bytes devolvidos,12 outras linhas e app instalado/hash preservados. Reabertura para persistência e aprovação de publicação pendentes. Não atribuir razão específica ao EPERM sem prova. [Registro](versoes/b40.md).

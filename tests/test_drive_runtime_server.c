@@ -65,9 +65,32 @@ static void cleanup_control(const char *prefix)
     snprintf(reply,sizeof(reply),"%s.reply",prefix);f=fopen(reply,"w");assert(f);assert(fwrite(b.buf,1,b.len,f)==b.len);fclose(f);jb_free(&b);
 }
 #endif
+#ifdef PS4DM_TEST_TITLE_CONTROL
+static char title_token[80];static int title_id;static long long title_clock_offset;
+long long __real_now_ms(void);
+long long __wrap_now_ms(void){return __real_now_ms()+title_clock_offset;}
+int __real_thread_start(pthread_t *,void *(*)(void *),void *,const char *);
+int __wrap_thread_start(pthread_t *t,void *(*fn)(void *),void *arg,const char *name){
+ if(getenv("PS4DM_TITLE_THREAD_FAIL") && !strcmp(name,"test-title-cleanup"))return 0;
+ return __real_thread_start(t,fn,arg,name);
+}
+static void title_control(const char *prefix)
+{
+ char path[4096],body[512],action[32]="",error[256]="";snprintf(path,sizeof(path),"%s.request",prefix);
+ FILE *f=fopen(path,"r");if(!f)return;size_t n=fread(body,1,sizeof(body)-1,f);fclose(f);body[n]=0;unlink(path);
+ json_str(body,"action",action,sizeof(action));int id=(int)json_num(body,"id",21),ok=0;jb_t out;jb_init(&out);
+ if(!strcmp(action,"expire")){title_clock_offset+=300001;ok=1;}
+ else if(!strcmp(action,"prepare")){ok=installer_test_cleanup_prepare(id,&out,error,sizeof(error));if(ok){title_id=id;json_str(out.buf,"confirmation",title_token,sizeof(title_token));}}
+ else if(!strcmp(action,"discard"))ok=installer_test_cleanup_discard(title_token);
+ else if(!strcmp(action,"confirm"))ok=installer_test_cleanup_confirm(id,json_bool(body,"wrong_token",0)?"wrong":title_token,json_bool(body,"consent",0),error,sizeof(error));
+ else if(!strcmp(action,"wrong_id"))ok=installer_test_cleanup_confirm(title_id+1,title_token,1,error,sizeof(error));
+ jb_free(&out);jb_init(&out);jb_printf(&out,"{\"ok\":%s,\"error\":",ok?"true":"false");jb_str(&out,error);jb_printf(&out,"}");
+ snprintf(path,sizeof(path),"%s.reply",prefix);f=fopen(path,"w");assert(f);assert(fwrite(out.buf,1,out.len,f)==out.len);fclose(f);jb_free(&out);
+}
+#endif
 int main(int argc,char **argv)
 {
-#ifdef PS4DM_TEST_CLEANUP_CONTROL
+#if defined(PS4DM_TEST_CLEANUP_CONTROL) || defined(PS4DM_TEST_TITLE_CONTROL)
     assert(argc==5);
 #else
     assert(argc==4);
@@ -88,6 +111,9 @@ int main(int argc,char **argv)
     while(!web_exit_requested()){
 #ifdef PS4DM_TEST_CLEANUP_CONTROL
         cleanup_control(argv[4]);
+#endif
+#ifdef PS4DM_TEST_TITLE_CONTROL
+        title_control(argv[4]);
 #endif
         sleep_ms(10);
     }

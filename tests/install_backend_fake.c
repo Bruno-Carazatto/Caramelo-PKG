@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-static int started,completed,registered;
+static int started,completed,registered,stopped,test_removed;
 static const char *mode(void){const char *s=getenv("PS4DM_INSTALL_FAULT");return s?s:"normal";}
 static void trace(const char *event)
 {
@@ -13,7 +13,10 @@ static void trace(const char *event)
 }
 int install_backend_available(void){return 1;}
 int install_backend_open(int *user){trace("open");*user=17;return !strcmp(mode(),"init")?-11:0;}
-int install_backend_exists(const char *title,int *exists){assert(!strcmp(title,"TEST00001"));*exists=completed||!strcmp(mode(),"exists");return 0;}
+int install_backend_exists(const char *title,int *exists){if(!strcmp(title,"CRML00003")){
+ trace("test-query");if(!strcmp(mode(),"test_query_error") || (test_removed && !strcmp(mode(),"test_post_error")))return -91;
+ *exists=strcmp(mode(),"test_absent") && (!test_removed || !strcmp(mode(),"test_sticky"));return 0;
+ }assert(!strcmp(title,"TEST00001"));*exists=completed||!strcmp(mode(),"exists")||(stopped&&!strcmp(mode(),"cancel_residual"));if(stopped&&!strcmp(mode(),"cancel_check"))return -17;return 0;}
 int install_backend_register(install_params_t *p,int *task)
 {
  assert(!registered && p->user_id==17 && p->entitlement==5 && !strcmp(p->type,"PS4GD") && p->size>0 && p->options==0x10000);
@@ -30,6 +33,8 @@ int install_backend_progress(int task,install_progress_t *p)
  if(access(getenv("PS4DM_INSTALL_FINISH"),F_OK)==0){p->transferred=p->transferred_total=p->length;completed=1;}
  return 0;
 }
-int install_backend_stop(int task){assert(task==77);trace("stop");return !strcmp(mode(),"stop")?-15:0;}
+int install_backend_stop(int task){assert(task==77);trace("stop");if(!strcmp(mode(),"stop"))return -15;stopped=1;return 0;}
 int install_backend_unregister(int task){assert(task==77);trace("unregister");return 0;}
 void install_backend_close(void){trace("close");}
+
+int install_backend_remove_test_title(void){trace("test-uninstall");if(!strcmp(mode(),"test_remove_error"))return -92;test_removed=1;return 0;}

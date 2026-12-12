@@ -33,6 +33,10 @@ Usuário testou exclusão19 pelo controle e reabriu com o mesmo HD; conteúdo e 
 
 Após teste da exclusão interna20 pelo controle e reabertura, usuário autorizou publicar caso a conferência passasse e iniciar distribuição dos PKGs em Releases ou Packages, deixando a escolha ao agente. A persistência passou: tarefa/arquivo20 ausentes,12 outras tarefas idênticas, nenhuma exclusão pendente. Hash do app instalado foi conferido imediatamente após a exclusão; após reabrir o usuário confirmou que removeu ou moveu manualmente o homebrew de teste, explicando a indisponibilidade posterior do caminho FTP. Aprovação cobre0.1.39/b40, histórico b38–b39 e evidências correspondentes. Autoriza Release b40 com PKG próprio, fonte correspondente sanitizada, notas e SHA256; não libera publicação automática de versões futuras. Usuário também autorizou limpeza local de arquivos desnecessários: preservar código, registros, histórico, artefatos necessários e PKGs ainda não enviados/verificados.
 
+## Aprovação b43 e Release — 12/12/2026
+
+Após confirmação da remoção pelo controle do próprio título CRML00003, ícone removido pelo sistema, origem21/hash preservados e fila13 linhas idêntica após reabrir, usuário autorizou: “Codex, pode atualizar o nosso GitHub com esse avanço do b43, incluindo a remoção pelo controle, o ícone removido e a preservação da tarefa 21 após reabrir! Publique também o PKG em Releases. Depois vamos para o próximo passo.” A aprovação cobre0.1.42/b43, histórico b41–b42, evidências de cancelamento/registro residual e remoção separada do teste, e Release com PKG próprio/fonte correspondente sanitizada/notas/SHA256. Não valida instalação completa da fixture de515MiB, novos títulos, atualizações/DLC/substituição, nova consulta AppExists após reabertura, perda de energia ou remoção a quente. Próxima etapa e mudanças futuras continuam locais até teste e nova aprovação.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

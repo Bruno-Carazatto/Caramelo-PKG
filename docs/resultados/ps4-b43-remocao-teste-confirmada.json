@@ -1,0 +1,73 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.42",
+  "build": 43,
+  "phase": "physical_test_title_removal_confirmed",
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "user_reported": "Acredita que deu certo; deixou o Caramelo aberto para conferencia.",
+  "native_confirmation_accepted": true,
+  "before_query": {
+    "return": "0x00000000",
+    "title_present": true
+  },
+  "uninstall_return": "0x00000000",
+  "after_query": {
+    "return": "0x00000000",
+    "title_present": false
+  },
+  "cleanup_status": {
+    "state": "done",
+    "download_id": 21,
+    "title_id": "CRML00003",
+    "running": false,
+    "title_checked": true,
+    "title_present": false,
+    "uninstall_called": true,
+    "journal_warning": false,
+    "error_code": "0x00000000",
+    "message": "PS4 confirmou titulo de teste ausente. Pacote baixado preservado."
+  },
+  "source": {
+    "bytes": 539885568,
+    "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+  },
+  "task21_completed_and_not_delete_pending": true,
+  "queue_all13_rows_identical_to_b42_baseline": true,
+  "other12_rows_unchanged": true,
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "selected_log": [
+    "[22:58:39.446] main | test-title-cleanup: review download=21 allowed=1",
+    "[22:59:19.880] main | test-title-cleanup: review download=21 allowed=1",
+    "[22:59:24.018] main | test-title-cleanup: review download=21 allowed=1",
+    "[22:59:27.627] main | test-title-cleanup: review download=21 allowed=1",
+    "[23:00:10.263] main | test-title-cleanup: confirmed download=21 title=CRML00003",
+    "[23:00:10.263] main | native-test-cleanup: confirm download=21 title=CRML00003 accepted=1",
+    "[23:00:10.269] test-title-cleanup | install-probe: app load=0x00000000 symbols=1 init=0x00000000 exists_result=0x00000000 self_exists=1 term=0x00000000 bgft load=0x00000000 symbols=1 init=0x00000000 term=0x00000000 heap_retained=0 user_result=0x00000000; no install tasks registered",
+    "[23:00:10.271] test-title-cleanup | test-title-cleanup: before title=CRML00003 result=0x00000000 present=1",
+    "[23:00:10.758] test-title-cleanup | test-title-cleanup: uninstall title=CRML00003 result=0x00000000",
+    "[23:00:10.759] test-title-cleanup | test-title-cleanup: after title=CRML00003 result=0x00000000 present=0",
+    "[23:00:10.759] test-title-cleanup | installer: BGFT term=0x00000000",
+    "[23:00:10.759] test-title-cleanup | installer: AppInst term=0x00000000",
+    "[23:00:10.763] test-title-cleanup | notify: Caramelo: PS4 confirmou titulo de teste ausente. Pacote baixado preservado."
+  ],
+  "console_tested": true,
+  "user_tested": true,
+  "user_confirmed_icon_absence": false,
+  "persistence_after_reopen_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "agent_install_cancel_or_uninstall_called": false,
+  "agent_operations": "Read-only HTTP and FTP; streamed SHA-256 without saving a second PKG copy.",
+  "raw_evidence_sha256": {
+    "state-after-cleanup.json": "fe71839fb14fecf6bff08690ba95548d45921f79095e42a56db50f360ae39f61",
+    "log-rotated-after-cleanup.txt": "862efe6e8a0b1e2e05973e7bd607a2893e7ffd278ae1ca735d8968d5aa765132",
+    "installer-after-cleanup.json": "68b95d4b8ce4605c031e5b68ef11b6f2c44dac1bfd9afee7cdf8a8784ed53aea",
+    "source-hash-after-cleanup.json": "fb35afafdddd66af9da076c1ac89034f39f878db2881becb87465dbf714c1270",
+    "log-full-after-cleanup.txt": "df8639eff0aa13c32845ea35ca5147475f3e54798ee9e308ecabc55a06534c5b",
+    "queue-comparison.json": "0b9ea8d6e0a45e381b3434d0ab1f32461f025876a481c1c925c8a620d1757785",
+    "log-after-cleanup.txt": "98418c981e7cbea6aa79cfbea053a25b6aa51b7ebc62a586afd77773b7b881cc",
+    "source-after-cleanup.json": "ff01bd12c21de9d0cd4c7a7b9e6d3b8a1f226e0d66147dfa10eeeabad34bfbfa"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "caramelo_build": 40,
+  "phase": "ready_for_user_install_then_controller_cancel",
+  "download_id": 21,
+  "name": "Caramelo-Teste-Cancelamento-1.00.pkg",
+  "title_id": "CRML00003",
+  "app_version": "1.00",
+  "bytes": 539885568,
+  "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712",
+  "internal": true,
+  "other_rows": 12,
+  "other_rows_unchanged": true,
+  "installer_state": "idle",
+  "install_prepare_called_by_agent": false,
+  "install_confirm_called_by_agent": false,
+  "install_cancel_called_by_agent": false,
+  "cleanup_called_by_agent": false,
+  "physical_cancel": "pending",
+  "source_cleanup": "pending_after_test",
+  "publication_approved": false
+}

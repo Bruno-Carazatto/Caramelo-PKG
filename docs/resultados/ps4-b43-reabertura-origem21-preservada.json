@@ -1,0 +1,50 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.42",
+  "build": 43,
+  "phase": "reopen_preservation_confirmed_after_test_title_removal",
+  "user_confirmed_test_icon_disappeared": true,
+  "user_confirmed_reopened_manager": true,
+  "installer_after_reopen": {
+    "state": "idle",
+    "busy": false,
+    "test_title_cleanup": {
+      "state": "idle",
+      "download_id": 0,
+      "title_id": "CRML00003",
+      "running": false,
+      "title_checked": false,
+      "title_present": false,
+      "uninstall_called": false,
+      "journal_warning": false,
+      "error_code": "0x00000000",
+      "message": ""
+    }
+  },
+  "fresh_title_query_after_reopen": false,
+  "title_absence_evidence": "Successful post-uninstall AppExists in preceding session plus user confirmation that test icon disappeared. Current idle/default flags are not a fresh title-presence query.",
+  "source_download_id": 21,
+  "source": {
+    "bytes": 539885568,
+    "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+  },
+  "all13_rows_identical_to_pre_reopen_snapshot": true,
+  "other12_rows_unchanged": true,
+  "new_install_or_cleanup_events_since_latest_start": [],
+  "latest_start_log": "[23:04:55.282] main | PS4 Download Manager 0.1.42 test build 43",
+  "journal_read": "FTP550; not proof of absence or success",
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "agent_mutations_on_console": false,
+  "console_tested": true,
+  "user_tested": true,
+  "publication_approved": false,
+  "published": false,
+  "evidence_sha256": {
+    "state-after-reopen.json": "1d51d28d1dd77882252ced903ba9d87101764e67a3280f8e6896957b2955e943",
+    "installer-after-reopen.json": "1a35bab8767fc0a01b87aa2b585f61ad335d77283989ca9dec0306587d73fffa",
+    "source-after-reopen.json": "ff01bd12c21de9d0cd4c7a7b9e6d3b8a1f226e0d66147dfa10eeeabad34bfbfa",
+    "source-hash-after-reopen.json": "fb35afafdddd66af9da076c1ac89034f39f878db2881becb87465dbf714c1270",
+    "log-full-after-reopen.txt": "9b91043678d99543828779d5bb782a9c8dac5e51ea3b53b14b6e6d1b6b79a3c9"
+  }
+}

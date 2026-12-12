@@ -1,0 +1,71 @@
+{
+  "date_local": "2026-12-12",
+  "version": "0.1.42",
+  "build": 43,
+  "app_ver": "0.52",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_release": "v0.1.39-b40",
+  "scope": {
+    "fixed_uninstall_title": "CRML00003",
+    "whole_test_application_may_be_removed": true,
+    "separate_native_confirmation": true,
+    "preserve_download_task": 21,
+    "production_uninstall_http_endpoint": false,
+    "automatic_replay": false
+  },
+  "host_tests": {
+    "regression": "passed across initial run and continuation after test harness link flags corrected",
+    "typed_cleanup_scenarios": 18,
+    "os_backend": "mocked; no real uninstall",
+    "real_components": [
+      "PKG parser",
+      "source reservation/read checks",
+      "queue",
+      "typed installer API",
+      "native CPU renderer"
+    ],
+    "native_controls": "L2; default Back; checkbox required; wrong/stale/expired consent rejected; single submit",
+    "source_retention": "sparse synthetic fixture inode/size/header, sentinel and completed row preserved in all scenarios",
+    "source_hash_in_this_test": false,
+    "asan_ubsan": "typed backend scenarios and native controller rendering passed",
+    "leak_detection": "disabled under execution environment"
+  },
+  "physical_test_pending": [
+    "CRML00003 absent after confirmed OS removal",
+    "test icon removed",
+    "task21 and original SHA-256 preserved",
+    "other12 tasks preserved",
+    "absence persists after reopen"
+  ],
+  "source_expected": {
+    "bytes": 539885568,
+    "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+  },
+  "local_harness_failures_fixed": [
+    "request creation race: temporary file and rename",
+    "review restart assertion allowed shutdown close without open",
+    "old make invocation missed newly added test wrapper flags; continued with correct flags"
+  ],
+  "logs_sha256": {
+    "build/host/b43-tests.log": "bfbb465f2d1d0c0a4462523dbe3b003576fa2e20801aa91e1e4ac9981b51202b",
+    "build/host/b43-tests-continued.log": "d6338037226598f9c1066965060ff48444f3652288928c70a72047118e7698b3",
+    "build/host/b43-ui.log": "c912656d6ca259d660cc682aa2be7eaa6459c890600fb36a3c65c682853c5189",
+    "build/host/b43-title-asan.log": "769e17b2d8301047bcf0f83a8585e723f250247bc35dc72780e38761977373e7",
+    "build/host/b43-ui-asan.log": "cf01efaa60cf43a8a1e730e77a7296cd433fedfc5091647fc500b6bfaae5abcf",
+    "build/host/b43-ui-final.log": "9cac906c70269ef22ca36b6c4463e96925410152e750923f204ddb8e997495cd",
+    "build/ps4-b43.log": "7322d40247b989ed5e18ea734d9eda7a93eac034131f6f03e20cd3291aaf395b"
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.42-b43-test.pkg",
+    "bytes": 6619136,
+    "sha256": "2ccd27a4e4c3b65c8b3a18bc1ef1dfb82aa71ad8560bd90bb6bd4d6aceeba64c",
+    "elf_pkg_validation": "passed; console execution pending"
+  }
+}
