@@ -23,3 +23,6 @@ Evidências b28 incorporadas na publicação autorizada em11/12/2026, com rede/c
 
 
 B29: evidências físicas coletadas em11/12/2026, incluídas nesta atualização b29 autorizada em11/12/2026. Resumo em ps4-b29-resumo-testes.json. Rede e caminhos sanitizados, fila selecionada somente tarefas10–13; originais em rascunhos-locais/b29/confirmacao-console. Nenhum arquivo binário de teste foi incorporado.
+
+
+Evidências adicionais ps4-b29-reabertura-*: recuperação entre aberturas, checkpoint exato e96MiB/hash no mesmo b29. Publicação adicional autorizada em11/12/2026. Código/PKG não alterados, payloads binários não incluídos. FTP550 preservado como limite de observação; não registra inode explicitamente exportado nem remoção a quente como validada.

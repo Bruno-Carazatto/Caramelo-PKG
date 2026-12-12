@@ -1,0 +1,9 @@
+{
+  "api_closed": true,
+  "paused_task": 14,
+  "checkpoint_bytes": 9109504,
+  "source_http_port": 8131,
+  "source_still_available": true,
+  "log_saved_stopped": true,
+  "log_contains_prepared_task": true
+}

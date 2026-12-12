@@ -1,0 +1,52 @@
+{
+  "version": "0.1.28",
+  "build": 29,
+  "lang": "en",
+  "uptime": 151,
+  "roots_loaded": 121,
+  "phone": false,
+  "address": "http://192.0.2.8:8130",
+  "downloads": [
+    {
+      "id": 14,
+      "name": "caramelo-b29-reabertura-96MiB.bin",
+      "host": "192.0.2.9:8131",
+      "dir": "/mnt/ext0/ps4dm/downloads",
+      "stored_path": "/mnt/ext0/ps4dm/downloads/caramelo-queue-102-1337-6.bin",
+      "external": true,
+      "state": "done",
+      "size": 100663296,
+      "done": 100663296,
+      "speed": 0,
+      "avg": 71288773,
+      "eta": -1,
+      "conns": 4,
+      "active": 0,
+      "accepted": 4,
+      "refused": 0,
+      "ranges": true,
+      "insecure": false,
+      "cert_error": false,
+      "page_error": false,
+      "error": ""
+    }
+  ],
+  "settings": {
+    "limit": 0,
+    "favorites": []
+  },
+  "job": null,
+  "capabilities": {
+    "extract": false,
+    "install": false
+  },
+  "platform": "ps4",
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 329,
+    "buttons": 0,
+    "page": 2
+  }
+}

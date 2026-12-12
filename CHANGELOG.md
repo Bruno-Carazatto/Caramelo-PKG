@@ -4,6 +4,12 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## Validação adicional do b29 — reabertura externa aprovada
+
+- Recuperação de9109504 bytes, retomada dos96MiB com quatro conexões e SHA256 final correto após salvar/encerrar e reabrir com o HD conectado.
+- Arquivos concluídos conferidos permaneceram intactos; sem alteração de código/PKG, sem novo build.
+- Publicação documental autorizada em11/12/2026. [Procedimento, evidências e limites](docs/TESTE_REABERTURA_B29.md).
+
 ## 0.1.28 b29 — HD na fila normal aprovado
 
 - HD privado como destino da fila normal sem teto64MiB, por descritores reservados; oito novas tarefas por HD por abertura e nomes físicos gerados.

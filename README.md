@@ -2,7 +2,7 @@
 
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
-A versão atual é o **Caramelo PKG 0.1.28 b29**, com o HD estendido como destino da fila normal, sem o teto experimental de64MiB. No PS4,96MiB/quatro conexões/hash, pausa/retomada na mesma abertura e HTTPS interno/externo com hashes passaram. Publicação aprovada em11/12/2026. Há oito novas reservas por HD por abertura e nomes físicos gerados; retomada externa após fechar/reabrir ainda precisa de teste físico. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
+A versão atual é o **Caramelo PKG 0.1.28 b29**, com o HD estendido como destino da fila normal, sem o teto experimental de64MiB. No PS4,96MiB/quatro conexões/hash, pausa/retomada na mesma abertura e HTTPS interno/externo com hashes passaram. Publicação aprovada em11/12/2026. Há oito novas reservas por HD por abertura e nomes físicos gerados; a retomada após salvar/encerrar e reabrir com o HD conectado também passou no PS4, com publicação das evidências aprovada. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. Polimento da imagem pixelada continua adiado.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
 
@@ -32,7 +32,9 @@ A navegação física do b19 foi confirmada pelo usuário. Os testes nativos de 
 
 O b29 preserva descritores de arquivos privados do HD preparados antes de restaurar o contexto do aplicativo. O motor normal recebe esses descritores, com múltiplas conexões, controle de espaço e checkpoints. Não há troca de contexto durante downloads, montagem de volumes ou liberação dos diretórios de jogos/sistema. Os nomes solicitados são exibidos na fila; o nome físico gerado é informado separadamente. Concluídos não são reciclados. Reservas vazias/parciais podem permanecer; limpeza/renomeação externa ainda pendentes.
 
-**Próxima etapa:** testar a retomada no HD após fechar/reabrir, preservando arquivo e integridade. A retomada externa entre aberturas passou no computador, mas o teste físico b29 confirmou apenas pausa/retomada na mesma abertura. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado e limites b29](docs/versoes/b29.md).
+A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes recuperados,96MiB final/hash correto e preservação de concluídos. [Procedimento e limites](docs/TESTE_REABERTURA_B29.md). Não comprova interrupção de energia nem remoção a quente.
+
+**Próxima etapa planejada:** validar arquivos acima de4GiB e sua limpeza segura. Extração, instalação de PKGs e segundo plano continuam pendentes. [Resultado e limites b29](docs/versoes/b29.md).
 
 ## Regra de publicação
 

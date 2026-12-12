@@ -2,6 +2,7 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [Reabertura externa b29 — teste físico e publicação aprovados](TESTE_REABERTURA_B29.md)
 - [B29 aprovado — evidências físicas e limites](versoes/b29.md)
 - [Estado atual e próximos passos](ESTADO_ATUAL.md)
 - [Histórico b1–b29](versoes/INDICE.md)

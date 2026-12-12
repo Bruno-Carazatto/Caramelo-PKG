@@ -1,6 +1,8 @@
 # Erros e regressões
 
-B29 aprovado: [falhas de preparação, correções e limites](versoes/b29.md#falhas-encontradas-nesta-preparação). Testes físicos via API b29 passaram (96MiB/hash, pausa/retomada em uso, HTTPS interno/externo); reabertura externa ainda pendente. Publicação autorizada em11/12/2026; não registra recuperação externa entre aberturas como validada.
+**Evidência posterior aprovada:** reabertura externa b29 passou com checkpoint exato e hash integral, sem novo ajuste. [Relatório](TESTE_REABERTURA_B29.md). FTP550 para checkpoint privado foi preservado como limite de observação, sem mudança de permissões. Publicação dessa evidência autorizada em11/12/2026.
+
+B29 aprovado: [falhas de preparação, correções e limites](versoes/b29.md#falhas-encontradas-nesta-preparação). Testes físicos via API b29 passaram (96MiB/hash, pausa/retomada em uso, HTTPS interno/externo); reabertura externa validada depois, no mesmo build, no alcance do relatório acima. Não implica perda de energia ou remoção a quente.
 
 Consulte este catálogo antes de repetir uma hipótese. Os resultados valem para o ambiente registrado; não são uma garantia de compatibilidade com todo firmware ou desbloqueio.
 
