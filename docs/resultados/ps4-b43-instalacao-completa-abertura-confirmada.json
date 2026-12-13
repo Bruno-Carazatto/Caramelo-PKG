@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-12-12",
+  "build": 43,
+  "version": "0.1.42",
+  "phase": "own_515mib_homebrew_install_launch_and_reopen_validated",
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "user_statement": "Codex, sim, o homebrew “Caramelo - Teste de cancelamento” abriu normalmente e a notificação apareceu!",
+  "user_confirmed_launch": true,
+  "user_confirmed_notification": true,
+  "installation_system_and_full_hash_verified": true,
+  "reopen_source_and_installed_full_hash_verified": true,
+  "source_bytes": 539885568,
+  "source_and_installed_sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712",
+  "all13_queue_rows_preserved": true,
+  "other12_rows_unchanged": true,
+  "source21_preserved": true,
+  "cleanup_performed": false,
+  "new_code_changes": false,
+  "runtime_b43_already_released": true,
+  "publication_approved_for_this_new_result": true,
+  "published_new_result": true,
+  "evidence": [
+    "docs/resultados/ps4-b43-instalacao-completa-tarefa21.json",
+    "docs/resultados/ps4-b43-instalacao-completa-reabertura21.json"
+  ],
+  "scope_limit": "Own notification homebrew of 539885568 bytes with inert padding; does not validate above-4GiB PKG installation, commercial titles, patches/DLC/replacement or all future installs.",
+  "publication_instruction": "Codex, pode atualizar o nosso git",
+  "publication_scope": "Approved evidence-only update; runtime, tag and Release assets unchanged; source21 retained.",
+  "publication_commit_note": "Included in the documentation commit publishing this approved result; commit SHA recorded in local publication manifest."
+}

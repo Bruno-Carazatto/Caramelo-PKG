@@ -1,0 +1,61 @@
+{
+  "date_local": "2026-12-12",
+  "build": 43,
+  "version": "0.1.42",
+  "phase": "full_install_reopen_preservation_verified_launch_confirmation_pending",
+  "download_id": 21,
+  "title_id": "CRML00003",
+  "user_confirmed_manager_reopened": true,
+  "homebrew_launch_user_confirmation_pending": true,
+  "homebrew_notification_user_confirmation_pending": true,
+  "fresh_AppExists_after_reopen": false,
+  "installer_state_after_reopen": "idle",
+  "installer_busy_after_reopen": false,
+  "hashes": {
+    "installed": {
+      "path": "/mnt/ext0/user/app/CRML00003/app.pkg",
+      "bytes": 539885568,
+      "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+    },
+    "source": {
+      "path": "/data/ps4dm/downloads/Caramelo-Teste-Cancelamento-1.00.pkg",
+      "bytes": 539885568,
+      "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+    }
+  },
+  "source_and_installed_files_preserved_and_matching": true,
+  "all13_rows_identical_to_post_install": true,
+  "other12_rows_unchanged": true,
+  "source21_done_no_delete_pending": true,
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "log_reopen_check": {
+    "startup": "[23:56:06.703] main | PS4 Download Manager 0.1.42 test build 43",
+    "unexpected_confirm_register_or_remove_events": [],
+    "no_auto_install_or_remove_observed": true
+  },
+  "new_result_publication_approved": false,
+  "new_result_published": false,
+  "no_agent_console_mutation": true,
+  "note": "Presence and full hash of installed app.pkg verified after reopening; idle/default title flags are not a new title query and neither file hash nor progress proves executable launch.",
+  "evidence_sha256": {
+    "state-after-full-install-reopen.json": "27065d610b9dedcc8097dc3d659d89be510cb17a16765356041993325a891b8e",
+    "installer-after-full-install-reopen.json": "1a35bab8767fc0a01b87aa2b585f61ad335d77283989ca9dec0306587d73fffa",
+    "package-after-full-install-reopen.json": "ff01bd12c21de9d0cd4c7a7b9e6d3b8a1f226e0d66147dfa10eeeabad34bfbfa",
+    "log-full-after-full-install-reopen.txt": "1514399ee4ae6594313cade0afc34463c5f132a5045ba7106c1240e40c3a7226",
+    "hashes-after-full-install-reopen.json": "eb6bda79659d035b41660c6087eb0a1e307d237863d6b971a007ded4c8a69c7b",
+    "log-reopen-event-check.json": "6df881e5a8ba150bc16a4bf08f5400ffd2113781b2448ead6287d7537f62bd66"
+  },
+  "subsequent_user_confirmation": {
+    "launch": true,
+    "notification": true,
+    "statement": "Codex, sim, o homebrew “Caramelo - Teste de cancelamento” abriu normalmente e a notificação apareceu!",
+    "record": "docs/resultados/ps4-b43-instalacao-completa-abertura-confirmada.json"
+  },
+  "subsequent_publication_approval": {
+    "approved": true,
+    "instruction": "Codex, pode atualizar o nosso git",
+    "scope": "Evidence-only publication of full install, launch/notification and reopen retention",
+    "consolidated_record": "docs/resultados/ps4-b43-instalacao-completa-abertura-confirmada.json"
+  }
+}

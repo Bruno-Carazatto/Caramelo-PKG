@@ -1,0 +1,97 @@
+{
+  "date_local": "2026-12-12",
+  "build": 43,
+  "version": "0.1.42",
+  "phase": "full_515mib_fixture_installation_transfer_system_and_hash_confirmed",
+  "runtime_previously_approved_and_released": true,
+  "new_result_publication_approved": false,
+  "new_result_published": false,
+  "user_confirmed_installation_by_controller": true,
+  "user_confirmed_homebrew_launch": false,
+  "user_confirmed_launch_notification": false,
+  "reopen_after_full_install_tested": false,
+  "download_id": 21,
+  "system_task_id": 268435702,
+  "title_id": "CRML00003",
+  "before_install_title_query": {
+    "return": "0x00000000",
+    "title_present": false
+  },
+  "after_transfer_title_query": {
+    "return": "0x00000000",
+    "title_present": true
+  },
+  "state": "system_reported",
+  "busy": false,
+  "error": "",
+  "progress": {
+    "bits": 59999630,
+    "bytes": 539885568,
+    "total": 539885568,
+    "bytes_total": 539885568,
+    "length_total": 539885568,
+    "preparing_percent": 100,
+    "local_copy_percent": 100
+  },
+  "hashes": {
+    "installed_path_checks": [
+      {
+        "path": "/mnt/ext0/user/app/CRML00003/app.pkg",
+        "bytes": 539885568
+      }
+    ],
+    "installed": {
+      "path": "/mnt/ext0/user/app/CRML00003/app.pkg",
+      "bytes": 539885568,
+      "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+    },
+    "source": {
+      "path": "/data/ps4dm/downloads/Caramelo-Teste-Cancelamento-1.00.pkg",
+      "bytes": 539885568,
+      "sha256": "218d5919e7a304fd0e33a236d603b2440d4780d105f207270379cf203b0c5712"
+    }
+  },
+  "source_and_installed_hash_match": true,
+  "installed_on_extended_storage": true,
+  "all13_queue_rows_identical_to_before_install": true,
+  "other12_rows_unchanged": true,
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "selected_log": [
+    "[23:49:10.689] main | native-install: prepare download=21",
+    "[23:49:11.920] main | native-install: consent download=21 checked=1",
+    "[23:49:22.447] main | native-install: confirm download=21 title=CRML00003 accepted=1",
+    "[23:49:22.455] installer | installer: title check stage=before_install title=CRML00003 result=0x00000000 present=0",
+    "[23:49:23.058] installer | installer: registered own task=268435702 title=CRML00003 bytes=539885568",
+    "[23:49:40.623] installer | installer: title check stage=after_transfer title=CRML00003 result=0x00000000 present=1",
+    "[23:49:40.638] installer | installer: BGFT term=0x00000000",
+    "[23:49:40.638] installer | installer: AppInst term=0x00000000"
+  ],
+  "agent_install_cancel_or_remove_calls": false,
+  "agent_actions": "Read-only HTTP/FTP. Source and installed file hashed as streams without retaining extra binary copies.",
+  "limits": [
+    "Own notification homebrew with inert padding; not a commercial title",
+    "539885568 bytes is not an above-4GiB PKG installation",
+    "AppExists/full progress/hash do not prove successful launch",
+    "Source21 preserved; no cleanup or uninstall performed"
+  ],
+  "evidence_sha256": {
+    "state-after-full-install.json": "f69b80549cf8477ca25816a331277d3f54e5c2924d8cd33f238604b388a91a04",
+    "installer-after-full-install.json": "4d20468ec505d173539f6e0d013a7dcd53f6a7a734b809d0ef8d651d73b8eaa8",
+    "log-full-after-full-install.txt": "f63a0bb2ba8a4ac1eabda35c0f7a4feb6cf0ee3c40f8d0812a08e150a2cdf4d6",
+    "log-rotated-after-full-install.txt": "862efe6e8a0b1e2e05973e7bd607a2893e7ffd278ae1ca735d8968d5aa765132",
+    "hashes-after-full-install.json": "a403f1be34c4c991ed24d626d35e0a847edf938bab3deabc9520e5b8ebd5d96b"
+  },
+  "subsequent_user_confirmation": {
+    "launch": true,
+    "notification": true,
+    "statement": "Codex, sim, o homebrew “Caramelo - Teste de cancelamento” abriu normalmente e a notificação apareceu!",
+    "record": "docs/resultados/ps4-b43-instalacao-completa-abertura-confirmada.json"
+  },
+  "subsequent_publication_approval": {
+    "approved": true,
+    "instruction": "Codex, pode atualizar o nosso git",
+    "scope": "Evidence-only publication of full install, launch/notification and reopen retention",
+    "consolidated_record": "docs/resultados/ps4-b43-instalacao-completa-abertura-confirmada.json"
+  }
+}

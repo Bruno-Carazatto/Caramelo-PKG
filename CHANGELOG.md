@@ -4,6 +4,12 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## Evidência adicional no b43 — instalação completa21 e abertura aprovadas
+
+- Sem código novo: fixture própria CRML00003/1.00,539885568bytes, instalada integralmente pelo controle. BGFT concluiu, nova consulta reconheceu o título; app.pkg instalado no HD e origem21 têm SHA-256 idêntico.
+- Usuário confirmou abertura normal e notificação. Após reabrir, arquivos instalado/origem e hashes ficaram preservados,13 linhas da fila intactas e nenhum novo registro/remoção automática nos logs.
+- Usuário autorizou publicar essas evidências. PKG, tag e anexos da Release b43 mantidos. Não valida PKG acima de4GiB nem autoriza apagar a origem21. [Resultados](docs/TESTE_INSTALACAO_COMPLETA_B43.md).
+
 ## 0.1.42 b43 — remoção do próprio teste pelo controle aprovada
 
 - L2 abre revisão separada para remover somente o aplicativo de teste CRML00003/1.00. Voltar inicial, consentimento obrigatório e confirmação específica; PKG e tarefa21 mantidos.

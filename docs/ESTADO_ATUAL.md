@@ -11,7 +11,7 @@
 | Pausa/retomada entre aberturas | B29 externo96MiB/checkpoint/hash validado; interno validado antes do b19 |
 | Espaço, escrita e HD estendido | B31/B35: capacidade e escrita preservadas, arquivos privados por descritor, sem troca de contexto durante uso |
 | Limpeza de concluídos no HD | Conteúdo liberado em uso, nome removido na próxima abertura. Tarefas15/16,17 e18 confirmadas; nenhuma exclusão pendente no fim do ensaio35 |
-| Instalação de aplicativo base próprio | B35 pela web e b36 pelo controle: BGFT6619136bytes, AppExists, app.pkg instalado no HD/hash e abertura/notificação confirmadas pelo usuário |
+| Instalação de aplicativo base próprio | B35/web e b36/controle:6,31MiB. B43/controle: fixture própria514,9MiB completa, consulta/hash instalado no HD, abertura/notificação e preservação após reabrir confirmadas |
 | Confirmação/progresso de instalação | Web/API e interface pelo controle implementadas; b36 registrou revisão, consentimento, confirmação e abertura do acompanhamento |
 | Destino de instalação | O sistema escolheu o HD, arquivo encontrado em /mnt/ext0/user/app/CRML00002/app.pkg; seleção explícita pelo Caramelo não implementada |
 | Atualizações, DLC e substituição | Bloqueados; título já instalado e próprio Caramelo recusados. Sem desinstalação automática |
@@ -110,3 +110,23 @@ Usuário autorizou expressamente publicar b43, remoção pelo controle, ícone r
 ## Publicação b43 concluída
 
 Código0cc90fa e [Release v0.1.42-b43](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.42-b43) publicados. Tag e4 anexos/tamanhos/hashes conferidos após download. Inclui PKG próprio, fonte sanitizada, notas e checksums; b40 preservado para retorno. [Registro](resultados/github-b43-release.json). Próximo ensaio de instalação completa21 continua planejado, sem resultados antecipados.
+
+
+## Ensaio posterior à Release b43 — local, abertura pendente
+
+Instalação completa da fixture própria CRML00003/1.00 a partir da origem21 passou na transferência539885568bytes, consulta do título e comparação integral de app.pkg instalado no HD/origem por SHA-256. Fila13 linhas intacta. Usuário confirmou a instalação pelo controle, mas abertura/notificação do homebrew e reabertura posterior ainda não foram confirmadas. Origem21 preservada. Código permanece o b43 já publicado; estes novos resultados não foram aprovados/publicados. [Evidência local](resultados/ps4-b43-instalacao-completa-tarefa21.json).
+
+
+## Reabertura após instalação completa21 — resultado local
+
+Hash integral/tamanho do app.pkg instalado no HD e da origem21 novamente conferidos e preservados, fila13 linhas idêntica e instalador ocioso. Sem repetição automática observada na nova abertura. Abertura/notificação do homebrew ainda aguardam confirmação específica do usuário; não inferir execução de arquivo presente ou gerenciador reaberto. Resultado posterior à Release, sem aprovação/publicação. [Evidência local](resultados/ps4-b43-instalacao-completa-reabertura21.json).
+
+
+## Instalação completa21 — abertura confirmada, evidência local
+
+Usuário confirmou abertura normal e notificação de Caramelo - Teste de cancelamento/CRML00003. Etapa da fixture própria514,9MiB validada com transferência completa, hash instalado/origem, abertura e preservação após reabrir, mantendo origem21 e outras12 tarefas. Não implica instalação acima de4GiB. Nenhum código novo, limpeza ou atualização remota. Resultados posteriores à Release b43 aguardam autorização própria de publicação. [Registro](resultados/ps4-b43-instalacao-completa-abertura-confirmada.json).
+
+
+## Instalação completa21 — resultados aprovados para publicação
+
+Após confirmar abertura e notificação, usuário autorizou atualizar o Git. Publicadas as evidências posteriores à Release b43: instalação completa da fixture própria539885568bytes pelo controle, app.pkg no HD e origem21 com SHA-256 idêntico, abertura/notificação e preservação de ambos após reabrir,13 linhas da fila intactas. Nenhum código novo nem alteração da tag/anexos existentes. A origem21 permanece preservada; instalação acima de4GiB e demais limites continuam pendentes. [Registro consolidado](resultados/ps4-b43-instalacao-completa-abertura-confirmada.json).

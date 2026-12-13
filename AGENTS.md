@@ -37,6 +37,10 @@ Após teste da exclusão interna20 pelo controle e reabertura, usuário autorizo
 
 Após confirmação da remoção pelo controle do próprio título CRML00003, ícone removido pelo sistema, origem21/hash preservados e fila13 linhas idêntica após reabrir, usuário autorizou: “Codex, pode atualizar o nosso GitHub com esse avanço do b43, incluindo a remoção pelo controle, o ícone removido e a preservação da tarefa 21 após reabrir! Publique também o PKG em Releases. Depois vamos para o próximo passo.” A aprovação cobre0.1.42/b43, histórico b41–b42, evidências de cancelamento/registro residual e remoção separada do teste, e Release com PKG próprio/fonte correspondente sanitizada/notas/SHA256. Não valida instalação completa da fixture de515MiB, novos títulos, atualizações/DLC/substituição, nova consulta AppExists após reabertura, perda de energia ou remoção a quente. Próxima etapa e mudanças futuras continuam locais até teste e nova aprovação.
 
+## Aprovação da instalação completa21 — 12/12/2026
+
+Após os testes físicos da instalação completa do homebrew próprio CRML00003/1.00 de539885568bytes pelo controle, hashes instalado/origem e preservação após reabrir, o usuário confirmou abertura normal e notificação e autorizou: “Codex, pode atualizar o nosso git”. Cobre publicar essas evidências posteriores à Release b43 e atualizar o estado/documentação sem alterar o executável, a tag ou os anexos já verificados. Não valida instalação acima de4GiB, títulos comerciais, atualizações/DLC/substituição ou novos ajustes. Origem21 continua preservada; não há autorização de limpeza nesta aprovação.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.
