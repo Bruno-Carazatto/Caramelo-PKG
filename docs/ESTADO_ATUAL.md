@@ -154,3 +154,7 @@ Usuário confirmou abertura/notificação de CRML00004 e reabriu com o HD. Orige
 ## Aprovação do ciclo acima de4GiB23
 
 Usuário autorizou publicar o ensaio23, abertura/notificação e preservação após reabrir. Evidências e preparação próprias publicadas, com histórico do erro PlayGo do empacotador e da seleção de exclusão22/instalação21 preservados. Quatorze linhas da fila intactas e SHA-256 integral de origem/instalado idêntico. Sem alterar o PKG/Release b43, sem limpar21/23. Próximo passo é clareza de ações e telas pelo controle, a desenvolver/testar localmente e publicar só após aprovação própria. [Consolidado aprovado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json).
+
+## Publicação b44 concluída
+
+Código2ec4aa4 e [Release v0.1.43-b44](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.43-b44) publicados após aprovação. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte sanitizada correspondente, notas e checksums. b43 preservado para retorno. [Manifesto](resultados/github-b44-release.json). Nenhuma limpeza do console nesta publicação.

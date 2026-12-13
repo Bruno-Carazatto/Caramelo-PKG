@@ -31,7 +31,7 @@
   "user_tested_actions": true,
   "user_reported_reopen": true,
   "approved_for_publication": true,
-  "published": false,
+  "published": true,
   "date": "2026-12-13",
   "task24_bytes": 6619136,
   "task24_sha256_before_deletion": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
@@ -47,5 +47,7 @@
   ],
   "sanitization": "LAN addresses and personal host paths omitted; original raw evidence retained locally.",
   "approval_date": "2026-12-13",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "2ec4aa4aa715021ea968d9c21f5a1ce25d282e17",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.43-b44"
 }

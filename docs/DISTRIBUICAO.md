@@ -12,3 +12,7 @@ Primeira Release: [v0.1.39-b40](https://github.com/Bruno-Carazatto/Caramelo-PKG/
 
 
 Release b43: [v0.1.42-b43](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.42-b43), publicada como pré-lançamento após aprovação explícita. PKG próprio testado, fonte sanitizada do commit0cc90fa, notas e SHA256SUMS:4 anexos baixados e hashes/tamanhos conferidos. Tag aponta ao mesmo commit; nenhuma alteração de src após o teste. [Evidência](resultados/github-b43-release.json). A origem21 no PS4 permanece preservada para a próxima etapa.
+
+## Publicação b44 concluída
+
+Código2ec4aa4 e [Release v0.1.43-b44](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.43-b44) publicados após aprovação. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte sanitizada correspondente, notas e checksums. b43 preservado para retorno. [Manifesto](resultados/github-b44-release.json). Nenhuma limpeza do console nesta publicação.
