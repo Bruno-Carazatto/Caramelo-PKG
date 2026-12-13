@@ -15,7 +15,7 @@
 | Confirmação/progresso de instalação | Web/API e interface pelo controle implementadas; b36 registrou revisão, consentimento, confirmação e abertura do acompanhamento |
 | Destino de instalação | O sistema escolheu o HD, arquivo encontrado em /mnt/ext0/user/app/CRML00002/app.pkg; seleção explícita pelo Caramelo não implementada |
 | Atualizações, DLC e substituição | Bloqueados; título já instalado e próprio Caramelo recusados. Sem desinstalação automática |
-| Instalação de pacotes grandes | Não validada; download5GiB não equivale a instalar PKG grande |
+| Instalação de pacotes grandes | B43: fixture própria5375524864bytes instalada pelo controle, hash, abertura/notificação e preservação após reabrir aprovados. Não valida qualquer título comercial, patch/DLC ou todos os volumes |
 | Cancelamento/interrupção da instalação | B40–b42: parada física da própria transferência; registro residual comprovado no b42. B43: remoção separada do teste pelo controle, consulta ausente, ícone removido e origem/fila preservadas ao reabrir; sem recuperação/repetição automática |
 | Operações de arquivos | API validadas antes do b19; exclusão de concluídos pelo controle no HD (b37) e interno (b40) confirmadas no alcance dos ensaios |
 | Catálogo/teclado nativos | Implementados; testes locais e navegação geral no PS4. Não há validação física detalhada de todas as ações |
@@ -130,3 +130,23 @@ Usuário confirmou abertura normal e notificação de Caramelo - Teste de cancel
 ## Instalação completa21 — resultados aprovados para publicação
 
 Após confirmar abertura e notificação, usuário autorizou atualizar o Git. Publicadas as evidências posteriores à Release b43: instalação completa da fixture própria539885568bytes pelo controle, app.pkg no HD e origem21 com SHA-256 idêntico, abertura/notificação e preservação de ambos após reabrir,13 linhas da fila intactas. Nenhum código novo nem alteração da tag/anexos existentes. A origem21 permanece preservada; instalação acima de4GiB e demais limites continuam pendentes. [Registro consolidado](resultados/ps4-b43-instalacao-completa-abertura-confirmada.json).
+
+
+## Próximo teste — PKG próprio acima de4GiB, preparado localmente
+
+Fixture de notificação CRML00004/1.00 com5GiB de dados neutros, PKG5375524864bytes, transferida para tarefa22 interna; quatro conexões, SHA-256 integral local/PS4 idêntico e metadados conferidos. Todas13 tarefas anteriores preservadas. Instalador idle, nenhuma instalação iniciada; aguarda confirmação pelo controle. Falha do empacotador e rebuild isolado registrados no roteiro; nenhum novo build do gerenciador nem publicação. Origem21 permanece mantida. [Roteiro local](TESTE_PKG_ACIMA_4GIB.md), [evidência](resultados/ps4-preparacao-pkg-acima4gib.json).
+
+
+## Ensaio acima de4GiB — instalação23/hash confirmados, local
+
+No b43 existente, CRML00004/1.00 da origem23 foi confirmado pelo controle:5375524864bytes completos, AppExists antes ausente/depois presente, app.pkg no HD lido integralmente com SHA-256 idêntico ao original. Origem23/metadados preservados e13 tarefas anteriores idênticas. FTP SIZE retornou só o módulo32bits; tamanho efetivamente lido e hash estão corretos, sem inferir causa do relatório. Abertura/notificação do novo homebrew e reabertura posterior pendentes; sem publicação/aprovação desta etapa. [Evidência local](resultados/ps4-tarefa23-instalacao-acima4gib-confirmada.json).
+
+
+## Fixture acima de4GiB — ciclo completo validado localmente
+
+Usuário confirmou abertura/notificação de CRML00004 e reabriu com o HD. Origem23 e app.pkg instalado foram relidos integralmente:5375524864bytes cada e SHA-256 original idêntico; fila14 linhas preservada, instalador ocioso, nenhuma repetição de operação observada nos logs e vídeo/controle sem erro. Ciclo do teste próprio acima de4GiB concluído nesse alcance. Sem limpeza de21/23, sem código novo do gerenciador e sem aprovação/publicação desta etapa. [Consolidado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json).
+
+
+## Aprovação do ciclo acima de4GiB23
+
+Usuário autorizou publicar o ensaio23, abertura/notificação e preservação após reabrir. Evidências e preparação próprias publicadas, com histórico do erro PlayGo do empacotador e da seleção de exclusão22/instalação21 preservados. Quatorze linhas da fila intactas e SHA-256 integral de origem/instalado idêntico. Sem alterar o PKG/Release b43, sem limpar21/23. Próximo passo é clareza de ações e telas pelo controle, a desenvolver/testar localmente e publicar só após aprovação própria. [Consolidado aprovado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json).

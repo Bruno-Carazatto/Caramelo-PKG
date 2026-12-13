@@ -13,6 +13,23 @@ Estado confirmado: download interno/HD, múltiplas conexões, pausa/retomada, re
 
 O ensaio adicional da fixture própria CRML00003/1.00,539885568bytes (514,9MiB), foi concluído no b43 e sua documentação aprovada: confirmação pelo controle, transferência completa, app.pkg no HD/origem com hashes idênticos, abertura/notificação e preservação após reabrir. [Evidências](TESTE_INSTALACAO_COMPLETA_B43.md). Arquivo e tarefa21 permanecem preservados, sem limpeza autorizada.
 
-Próxima etapa a definir: fixture própria maior para validar instalação acima de4GiB ou completar telas/navegação. A fixture de514,9MiB não valida PKG acima de4GiB, assim como download5GiB não comprova instalação. Preparar espaço, fonte própria e roteiro antes de iniciar qualquer novo ensaio.
+O ensaio posterior acima de4GiB também foi concluído no mesmo b43 e aprovado: fixture própria CRML00004/1.00,5375524864bytes, com transferência/instalação/hash integral, abertura/notificação e preservação após reabrir. [Resultado](TESTE_PKG_ACIMA_4GIB.md).
+
+Próxima etapa recomendada: deixar inequívocas as ações de baixar, instalar e excluir pelo controle, incluindo foco da lista, rótulos e confirmação; depois concluir telas/configurações. A exclusão da origem22 seguida de instalação21 mostrou uma necessidade de clareza de fluxo, sem comprovar falha do instalador. Preparar melhoria local e roteiro sem alterar credenciais, TLS, fonte21/23 ou remover aplicativos. Publicar esse próximo ajuste somente após novo teste/aprovação.
 
 Atualizações/DLC/substituição permanecem bloqueados; definir o alcance antes de implementá-los. Perda de energia e remoção a quente não são garantidas. Cada mudança futura deve continuar local até teste e aprovação explícita do usuário; esta lista não autoriza publicação automática nem presume funcionalidades validadas.
+
+
+## Próximo ensaio escolhido localmente
+
+Após o usuário pedir o que falta e prosseguir com a etapa recomendada, iniciada preparação de fixture própria CRML00004/1.00 acima de4GiB. PKG5375524864bytes, executável só de notificação e5GiB de dados neutros. Empacotador original falhou no espaço da tabela PlayGo; rebuild isolado com correção de reserva gerou pacote que passou no validador original e parser local. Tarefa22 adicionada para transferência/checagem antes de instalação pelo controle. Gerenciador b43 e origem21 preservados, sem publicação de alterações futuras. [Roteiro local e limites](TESTE_PKG_ACIMA_4GIB.md).
+
+
+## Ensaio grande concluído localmente
+
+Fixture própria5375524864bytes da tarefa23 instalada/consultada/hash completo no HD, abertura/notificação e preservação integral da origem/instalado após reabrir confirmadas. Fila14 linhas intacta. Etapa nova ainda aguarda aprovação de publicação. Próximo foco recomendado: tornar mais claras as ações de download, instalação e exclusão no console e concluir telas/configurações, mantendo os limites de segurança e as origens21/23. Não iniciar limpeza ou publicar automaticamente. [Resultado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json).
+
+
+## Aprovação da etapa23 e sequência
+
+Publicação do ciclo23 autorizada expressamente pelo usuário. Preparação futura de clareza das ações/telas autorizada localmente, sem aprovação automática de publicação. Pacotes21/23 preservados; seleção explícita do destino, USB, extração, atualizações/DLC/substituição e demais testes de robustez continuam no planejamento.

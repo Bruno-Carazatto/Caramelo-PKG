@@ -2,6 +2,7 @@
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
+- [Instalação própria acima de4GiB23 — ciclo completo aprovado](TESTE_PKG_ACIMA_4GIB.md)
 - [Instalação completa21 no b43 — abertura/notificação e preservação confirmadas](TESTE_INSTALACAO_COMPLETA_B43.md)
 - [B43 aprovado — remover somente o aplicativo de teste, mantendo o PKG](versoes/b43.md)
 - [B42 local — parada e registro residual separados](versoes/b42.md)

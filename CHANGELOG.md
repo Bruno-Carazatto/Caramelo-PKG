@@ -4,6 +4,15 @@ A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositóri
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.
 
+## Evidência adicional no b43 — instalação própria acima de4GiB aprovada
+
+- Fixture CRML00004/1.00 da tarefa23:5375524864bytes, confirmação pelo controle, BGFT completo, consulta do título e SHA-256 integral instalado/origem corretos no HD.
+- Usuário confirmou abertura/notificação; após reabrir, arquivos integralmente relidos/hash original,14 linhas da fila idênticas e nenhuma repetição automática observada.
+- Preparação local: modo de fixture5GiB, patch isolado LGPL-3.0 para reserva PlayGo do empacotador, validador original e servidor de arquivo único com Range acima de4GiB. A falha original foi no computador, não no console.
+- Histórico preservado: origem22 excluída pelo painel de limpeza, pacote21 instalado em seguida; fonte5GiB restaurada para23. Não atribuir erro de64bits ao instalador por essa sequência.
+- FTP SIZE retornou módulo32bits; leituras completas e hashes comprovam tamanho real correto. Causa específica do relatório FTP não comprovada.
+- Publicação aprovada em13/12/2026. Sem novo build do gerenciador, alteração da Release ou limpeza das origens21/23. [Resultados e limites](docs/TESTE_PKG_ACIMA_4GIB.md).
+
 ## Evidência adicional no b43 — instalação completa21 e abertura aprovadas
 
 - Sem código novo: fixture própria CRML00003/1.00,539885568bytes, instalada integralmente pelo controle. BGFT concluiu, nova consulta reconheceu o título; app.pkg instalado no HD e origem21 têm SHA-256 idêntico.

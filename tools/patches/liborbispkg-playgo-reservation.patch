@@ -1,0 +1,32 @@
+diff --git a/LibOrbisPkg/PKG/PkgBuilder.cs b/LibOrbisPkg/PKG/PkgBuilder.cs
+index e6bd02c..07d9187 100644
+--- a/LibOrbisPkg/PKG/PkgBuilder.cs
++++ b/LibOrbisPkg/PKG/PkgBuilder.cs
+@@ -427,13 +427,20 @@ namespace LibOrbisPkg.PKG
+         }
+         if(entry == pkg.ChunkSha)
+         {
+-          // Estimate size of PKG without the ChunkSHA
+-          long pkgSize = Align(
+-            (long)pkg.Header.body_offset + pkg.Entries.Sum(x => Align(x.Length, 16)),
+-            0x80000) + pfsSize;
+-          // Add the size of the chunk SHAs, plus an extra 16 bytes for good measure
+-          pkgSize += ((pkgSize + 16) / 0x10000) * 4;
+-          e.DataSize = (uint)(pkgSize / 0x10000L) * 4;
++          // Account for the metadata table and the hash table itself before
++          // aligning the body. Iterate until reserving hashes no longer grows it.
++          long fixedBody = checked((long)pkg.Header.body_offset + pkg.Entries.Sum(x =>
++            Align(x == pkg.Metas ? (long)pkg.Entries.Count * 32 : x.Length, 16)));
++          long reserved = 0;
++          for (int pass = 0; ; pass++)
++          {
++            long packageSize = checked(Align(checked(fixedBody + Align(reserved, 16)), 0x80000) + pfsSize);
++            long required = checked((packageSize / 0x10000L) * 4);
++            if (required <= reserved) break;
++            if (pass >= 31) throw new Exception("PlayGo allocation did not converge");
++            reserved = required;
++          }
++          e.DataSize = checked((uint)reserved);
+         }
+ 
+         dataOffset = Align(dataOffset + e.DataSize, 16);

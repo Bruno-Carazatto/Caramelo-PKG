@@ -1,0 +1,108 @@
+{
+  "date_local": "2026-12-13",
+  "manager_version": "0.1.42",
+  "manager_build": 43,
+  "phase": "own_above4gib_install_transfer_title_and_full_installed_hash_verified_launch_pending",
+  "download_id": 23,
+  "title_id": "CRML00004",
+  "app_version": "1.00",
+  "system_task_id": 268435706,
+  "user_confirmed_native_package_review": true,
+  "state": "system_reported",
+  "busy": false,
+  "error": "",
+  "progress": {
+    "bits": 6095242,
+    "bytes": 5375524864,
+    "total": 5375524864,
+    "bytes_total": 5375524864,
+    "length_total": 5375524864,
+    "preparing_percent": 100,
+    "local_copy_percent": 100
+  },
+  "before_install_title_query": {
+    "return": "0x00000000",
+    "present": false
+  },
+  "after_transfer_title_query": {
+    "return": "0x00000000",
+    "present": true
+  },
+  "installed": {
+    "path": "/mnt/ext0/user/app/CRML00004/app.pkg",
+    "bytes": 5375524864,
+    "sha256": "ed1a9982df7ea8e80a41f409938b46643c90664534bbd8a9b5b411675e197fc0",
+    "matches_expected": true
+  },
+  "source_full_hash_verified_after_download": "ed1a9982df7ea8e80a41f409938b46643c90664534bbd8a9b5b411675e197fc0",
+  "source_full_hash_repeated_after_install": false,
+  "source_after_install_header_and_SFO_size_verified": true,
+  "source23_done_no_delete_pending": true,
+  "old13_queue_rows_unchanged": true,
+  "task23_stable_fields_preserved_volatile_stats_reset": {
+    "avg": [
+      32202696,
+      0
+    ],
+    "accepted": [
+      4,
+      0
+    ],
+    "ranges": [
+      true,
+      false
+    ]
+  },
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "source_http_range_samples_above_uint32": [
+    "[21:29:54.403] pkg-source | pkg-source: response status=206 start=4296015872 end=4312793087 total=5375524864",
+    "[21:30:41.106] pkg-source | pkg-source: response status=206 start=5369757696 end=5375524863 total=5375524864"
+  ],
+  "selected_logs": [
+    "[21:25:22.289] main | native-install: prepare download=23",
+    "[21:26:01.939] main | native-install: consent download=23 checked=1",
+    "[21:26:17.845] main | native-install: discard download=23 matched=1",
+    "[21:26:19.326] main | native-install: prepare download=23",
+    "[21:26:27.841] main | native-install: consent download=23 checked=1",
+    "[21:26:29.189] main | native-install: consent download=23 checked=0",
+    "[21:26:29.471] main | native-install: consent download=23 checked=1",
+    "[21:26:29.737] main | native-install: consent download=23 checked=0",
+    "[21:26:30.086] main | native-install: consent download=23 checked=1",
+    "[21:26:30.468] main | native-install: consent download=23 checked=0",
+    "[21:26:30.766] main | native-install: consent download=23 checked=1",
+    "[21:26:38.900] main | native-install: confirm download=23 title=CRML00004 accepted=1",
+    "[21:26:38.908] installer | installer: title check stage=before_install title=CRML00004 result=0x00000000 present=0",
+    "[21:26:39.286] installer | installer: registered own task=268435706 title=CRML00004 bytes=5375524864",
+    "[21:30:41.348] installer | installer: title check stage=after_transfer title=CRML00004 result=0x00000000 present=1",
+    "[21:30:41.421] installer | installer: BGFT term=0x00000000",
+    "[21:30:41.421] installer | installer: AppInst term=0x00000000"
+  ],
+  "ftp_size_reporting_observation": {
+    "reported_sizes": {
+      "/data/ps4dm/downloads/Caramelo-Teste-PKG-5GiB-CRML00004.pkg": 1080557568,
+      "/mnt/ext0/user/app/CRML00004/app.pkg": 1080557568
+    },
+    "streamed_installed_bytes": 5375524864,
+    "modulo_uint32": 1080557568,
+    "cause_proven": false
+  },
+  "user_confirmed_new_homebrew_launch": false,
+  "user_confirmed_new_launch_notification": false,
+  "reopen_after_large_install_verified": false,
+  "agent_install_cancel_remove_calls": false,
+  "publication_approved": false,
+  "published": false,
+  "limits": [
+    "Own homebrew with inert5GiB input; does not validate every commercial package, patch/DLC/replacement or power loss.",
+    "AppExists/progress/installed hash do not alone prove executable launch."
+  ],
+  "evidence_sha256": {
+    "state-after-install23.json": "9f51dfb9e95af5faeb554ac44d08ac4dbd8a7109f8b73363e34cf6967c682d5b",
+    "installer-after-install23.json": "5ff1dcb8496c3fa2d00d3847c223ff4bd8e0599b09eabc8d3f993fcabc28dd0a",
+    "log-full-after-install23.txt": "2be96b35d32171a4ce4bd2f529d2227a3015892cee467ef4935c860389194f01",
+    "installed23-hash.json": "ee97f72f3fa8d30758ba31f7a915cb111c92e2178916f80eeae128cdb6105786",
+    "pkg-info-source-after-install23.json": "bf6a4f1a417b014a0bd81e6170705e6a7aa843b92f6295cdf47a50885216ea16",
+    "ftp-size-observation23.json": "0246582a2b23324f41b16bee8339979ab074f36554eb44359ba7378fd90c10f9"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "date_local": "2026-12-12",
+  "manager_build": 43,
+  "manager_version": "0.1.42",
+  "manager_rebuild_required": false,
+  "fixture_title_id": "CRML00004",
+  "fixture_content_id": "IV0000-CRML00004_00-CARAMELO5GIB0001",
+  "fixture_app_ver": "1.00",
+  "name": "Caramelo - Teste PKG 5 GiB",
+  "package": {
+    "file": "Caramelo-Large-Install-Test-1.00.pkg",
+    "bytes": 5375524864,
+    "sha256": "ed1a9982df7ea8e80a41f409938b46643c90664534bbd8a9b5b411675e197fc0",
+    "pkg_header_declared_bytes": 5375524864,
+    "above_uint32": true
+  },
+  "inert_input_bytes": 5368709120,
+  "launch_behavior": "Notification only; no file/network access; inert input never read by executable",
+  "pkg_info": {
+    "structure_valid": true,
+    "validation_scope": "header_and_PARAM_SFO",
+    "signature_checked": false,
+    "inspection_only": true,
+    "install_available": false,
+    "title": "Caramelo - Teste PKG 5 GiB",
+    "title_id": "CRML00004",
+    "content_id": "IV0000-CRML00004_00-CARAMELO5GIB0001",
+    "app_version": "1.00",
+    "category": "gd",
+    "size": 5375524864,
+    "content_type": 26,
+    "content_flags": 167772160,
+    "system_version_hex": "0x00000000",
+    "is_patch": false,
+    "is_self": false
+  },
+  "self_elf_validation": "passed",
+  "stock_pkg_validation": "passed; no ERROR or WARN",
+  "builder": {
+    "repository": "https://github.com/maxton/LibOrbisPkg",
+    "commit": "643477263b2644e0803e0f58b8726ea4e3f3b7d4",
+    "license": "LGPL-3.0; retained upstream LICENSE.txt",
+    "patch": "tools/patches/liborbispkg-playgo-reservation.patch",
+    "patch_sha256": "11a13c4ffb0922ae3feda08be2e7d47256cedef9132d460f4cb4a44b6ba93f97",
+    "original_failure": "Playgo Chunk hash file was not allocated enough space",
+    "sdk_version": "8.0.428",
+    "sdk_official_sha512_verified": true,
+    "isolated_target_framework": "net8.0; changed only temporary Core csproj files",
+    "manager_pkg_unchanged": true,
+    "published": false,
+    "test_stage": "building own5GiB fixture; not installed or queued"
+  },
+  "source_archive": {
+    "file": "Caramelo-Large-Install-Test-1.00-source.zip",
+    "bytes": 455301,
+    "sha256": "e0dcc1d4480792ae674648699260014d8191fd1e7de03fd401108151fc7c7f5a"
+  },
+  "http_range_verification": {
+    "head_size": 5375524864,
+    "range_beyond_4GiB_verified": true,
+    "last_bytes_verified": true,
+    "directory_listing": false
+  },
+  "console_download_task": 22,
+  "console_installation_started": false,
+  "console_launch_tested": false,
+  "task21_preserved": true,
+  "new_test_publication_approved": false,
+  "new_test_published": false,
+  "logs_sha256": {
+    "build/large-install-fixture.log": "c6f59bf4e4f667e7ba1d7f214179bbc93c838e4cdb9d58f688e8ee8db5e5c0b0",
+    "build/large-pkgtool-compile.log": "4fd69e69149fa4b1fdc176b4a1084206066b52ad2767005375aa9f12eb95652b",
+    "build/large-install-patched-build.log": "b864dff38f5f172ede38fbfdf250c4f31e9fc682ebf153d870bffadb3581018b",
+    "build/large-install-stock-validation.log": "c9a8543130c099bf388936febb2f0b62240b7ef143e153906992813a34457aed"
+  }
+}

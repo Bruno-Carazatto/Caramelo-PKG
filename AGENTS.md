@@ -41,6 +41,10 @@ Após confirmação da remoção pelo controle do próprio título CRML00003, í
 
 Após os testes físicos da instalação completa do homebrew próprio CRML00003/1.00 de539885568bytes pelo controle, hashes instalado/origem e preservação após reabrir, o usuário confirmou abertura normal e notificação e autorizou: “Codex, pode atualizar o nosso git”. Cobre publicar essas evidências posteriores à Release b43 e atualizar o estado/documentação sem alterar o executável, a tag ou os anexos já verificados. Não valida instalação acima de4GiB, títulos comerciais, atualizações/DLC/substituição ou novos ajustes. Origem21 continua preservada; não há autorização de limpeza nesta aprovação.
 
+## Aprovação da instalação acima de4GiB23 — 13/12/2026
+
+Usuário testou instalação pelo controle da fixture própria CRML00004/1.00,5375524864bytes, confirmou abertura/notificação e reabertura com HD; arquivos instalado/origem e SHA-256 integral preservados,14 linhas da fila idênticas e nenhuma repetição automática observada. Autorizou: “Codex, pode atualizar o nosso GitHub com a instalação acima de 4 GiB da tarefa 23, incluindo abertura, notificação e preservação após reabrir! Depois vamos para o próximo passo recomendado.” Cobre publicar evidências do ciclo23, preparação própria/ajuste isolado do empacotador, histórico da exclusão22 seguida de instalação21 e restauração23. Não autoriza apagar origens21/23, novos binários/Release nem publicar melhorias futuras de interface. O gerenciador b43 e os anexos de sua Release permanecem os já verificados. Próximo foco autorizado localmente: clareza das ações de baixar/instalar/excluir pelo controle e telas, com teste e aprovação próprios antes de publicar.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

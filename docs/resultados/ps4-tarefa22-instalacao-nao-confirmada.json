@@ -1,0 +1,115 @@
+{
+  "date_local": "2026-12-13",
+  "manager_version": "0.1.42",
+  "manager_build": 43,
+  "download_id": 22,
+  "title_id": "CRML00004",
+  "phase": "installation_not_confirmed_clarification_needed",
+  "user_report": "Instalacao terminou; Caramelo aberto",
+  "current_installer": {
+    "available": true,
+    "busy": false,
+    "state": "idle",
+    "cancel_transfer_stopped": false,
+    "title_checked": false,
+    "title_present": false,
+    "title_check_error": "0x00000000",
+    "cancel_requested": false,
+    "download_id": 0,
+    "task_id": -1,
+    "error": "",
+    "error_code": "0x00000000",
+    "system_exists": false,
+    "progress": {
+      "bits": 0,
+      "bytes": 0,
+      "total": 0,
+      "bytes_total": 0,
+      "length_total": 0,
+      "preparing_percent": 0,
+      "local_copy_percent": 0
+    },
+    "package": null,
+    "test_title_cleanup": {
+      "state": "idle",
+      "download_id": 0,
+      "title_id": "CRML00003",
+      "running": false,
+      "title_checked": false,
+      "title_present": false,
+      "uninstall_called": false,
+      "journal_warning": false,
+      "error_code": "0x00000000",
+      "message": ""
+    }
+  },
+  "current_state_after_new_opening": true,
+  "current_title_flags_are_fresh_query": false,
+  "source22_download_done": true,
+  "source22_bytes": 5375524864,
+  "source22_metadata_matches_expected": true,
+  "source22_full_hash_reverified_this_turn": false,
+  "previous13_rows_unchanged": true,
+  "task22_changed_only_volatile_download_stats": {
+    "accepted": [
+      4,
+      0
+    ],
+    "avg": [
+      27326181,
+      0
+    ],
+    "ranges": [
+      true,
+      false
+    ]
+  },
+  "full_log_matches_for_install22_or_title4": [],
+  "ftp_installed_path_checks": [
+    {
+      "path": "/mnt/ext0/user/app/CRML00004/app.pkg",
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    {
+      "path": "/user/app/CRML00004/app.pkg",
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    {
+      "path": "/mnt/ext1/user/app/CRML00004/app.pkg",
+      "error": "550 Requested action not taken. File unavailable."
+    }
+  ],
+  "ftp_own_title_directory_checks": [
+    {
+      "directory": "/mnt/ext0/user/app",
+      "own_test_entries": [
+        "CRML00003"
+      ]
+    },
+    {
+      "directory": "/user/app",
+      "own_test_entries": []
+    },
+    {
+      "directory": "/mnt/ext1/user/app",
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    {
+      "direct_retr": "/mnt/ext0/user/app/CRML00004/app.pkg",
+      "error": "550 Requested action not taken. File unavailable."
+    },
+    {
+      "direct_retr": "/user/app/CRML00004/app.pkg",
+      "error": "550 Requested action not taken. File unavailable."
+    }
+  ],
+  "extended_hd_present_and_mounted": true,
+  "absence_of_installed_file_not_equivalent_to_fresh_AppExists": true,
+  "installation_success_verified": false,
+  "installation_failure_proven": false,
+  "launch_verified": false,
+  "clarification_needed": "Did user complete download only, or explicitly confirm installation in the native package review? Did CRML00004 icon appear?",
+  "agent_install_cancel_or_remove_calls": false,
+  "publication_approved": false,
+  "published": false
+}

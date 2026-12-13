@@ -1,0 +1,68 @@
+{
+  "date_local": "2026-12-13",
+  "manager_version": "0.1.42",
+  "manager_build": 43,
+  "phase": "own_above4gib_full_install_launch_notification_and_reopen_preservation_validated",
+  "download_id": 23,
+  "title_id": "CRML00004",
+  "app_version": "1.00",
+  "user_confirmed_native_install": true,
+  "user_confirmed_launch": true,
+  "user_confirmed_notification": true,
+  "user_confirmed_reopen_with_same_hd": true,
+  "user_statement": "Abri o Caramelo - Teste PKG 5 GiB e a notificacao apareceu; reabri Caramelo com HD conectado.",
+  "before_reopen_install_task": 268435706,
+  "previous_install_progress_bytes": 5375524864,
+  "hashes_after_reopen": {
+    "installed": {
+      "path": "/mnt/ext0/user/app/CRML00004/app.pkg",
+      "bytes": 5375524864,
+      "sha256": "ed1a9982df7ea8e80a41f409938b46643c90664534bbd8a9b5b411675e197fc0",
+      "elapsed_seconds": 49.82,
+      "matches_expected": true
+    },
+    "source": {
+      "path": "/data/ps4dm/downloads/Caramelo-Teste-PKG-5GiB-CRML00004.pkg",
+      "bytes": 5375524864,
+      "sha256": "ed1a9982df7ea8e80a41f409938b46643c90664534bbd8a9b5b411675e197fc0",
+      "elapsed_seconds": 124.12,
+      "matches_expected": true
+    }
+  },
+  "source_and_installed_full_hashes_match_expected": true,
+  "all14_queue_rows_identical_after_reopen": true,
+  "old13_rows_preserved_including21": true,
+  "source23_preserved_done_no_delete_pending": true,
+  "installer_after_reopen": {
+    "state": "idle",
+    "busy": false
+  },
+  "fresh_AppExists_after_reopen": false,
+  "title_presence_evidence": "AppExists after transfer in preceding opening; installed app.pkg fully streamed after reopening; user confirmed launch and notification. Idle default flags are not a new title query.",
+  "event_check": {
+    "latest_start": "[21:36:24.207] main | PS4 Download Manager 0.1.42 test build 43",
+    "install_or_cleanup_confirmations_since_reopen": [],
+    "no_automatic_repetition_observed": true
+  },
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "console_tested": true,
+  "user_tested": true,
+  "publication_approved": true,
+  "published": true,
+  "no_cleanup_or_uninstall_performed_by_agent": true,
+  "no_new_manager_build_required": true,
+  "scope": "Own5375524864-byte notification homebrew with5GiB inert data, source stored internally and app installed on extended HD. Does not validate every title, patches/DLC/replacement, loss of power or hot removal.",
+  "evidence_sha256": {
+    "state-after-install23-reopen.json": "3e5542708b8da301ea0e95f90add74c844a5b211b1c80634ec5d037f2fb298f3",
+    "installer-after-install23-reopen.json": "1a35bab8767fc0a01b87aa2b585f61ad335d77283989ca9dec0306587d73fffa",
+    "pkg-info-after-install23-reopen.json": "bf6a4f1a417b014a0bd81e6170705e6a7aa843b92f6295cdf47a50885216ea16",
+    "log-full-after-install23-reopen.txt": "550366f512c001cd6295919919f2a113b06b68316d2ef7ea4d7dd01152a5c3b5",
+    "log-rotated-after-install23-reopen.txt": "862efe6e8a0b1e2e05973e7bd607a2893e7ffd278ae1ca735d8968d5aa765132",
+    "hashes-after-install23-reopen.json": "fc03b259897cfdd760ff6122c06364695d09163da0ba67d2bb879772ec19b698",
+    "event-check-after-install23-reopen.json": "56220ee4b50dac690fd365333a9d7a5c43dd3a790ced6ea9370722b95695a500",
+    "user-launch-confirmation23.json": "23587d50ea055ad33360825cefffeab1fed8e438ae94eac2cc0c8dd03d88934a"
+  },
+  "publication_instruction": "Codex, pode atualizar o nosso GitHub com a instalação acima de 4 GiB da tarefa 23, incluindo abertura, notificação e preservação após reabrir! Depois vamos para o próximo passo recomendado.",
+  "publication_scope": "Approved above4GiB own fixture cycle and corresponding local preparation; manager binary and Release assets unchanged."
+}

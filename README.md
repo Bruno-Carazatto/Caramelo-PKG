@@ -6,6 +6,8 @@ A versão atual aprovada é o **Caramelo PKG 0.1.42 b43**. Cancelamento da trans
 
 **Instalação completa adicional validada no mesmo b43:** homebrew próprio CRML00003/1.00 de514,9MiB instalado pelo controle no HD estendido, app.pkg e origem21 com SHA-256 idênticos, abertura/notificação confirmadas pelo usuário e ambos preservados após reabrir. Todas13 linhas da fila intactas. Evidências publicadas após nova aprovação, sem alterar o PKG da Release. [Resultados](docs/TESTE_INSTALACAO_COMPLETA_B43.md).
 
+**Instalação acima de4GiB validada no mesmo b43:** fixture própria CRML00004/1.00 da tarefa23,5375524864bytes, instalada pelo controle no HD estendido. App.pkg e origem23 relidos integralmente com SHA-256 idêntico após reabrir; usuário confirmou abertura/notificação,14 linhas da fila intactas e nenhuma repetição automática observada. Preparação, falha do empacotador e recuperação da origem22 preservadas no [registro aprovado](docs/TESTE_PKG_ACIMA_4GIB.md). Código executável do gerenciador e anexos da Release mantidos.
+
 **Downloads:** [Releases do Caramelo PKG](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases). Distribuição de PKG próprio com notas, fonte correspondente e SHA256. Releases são publicadas somente após teste e aprovação; consulte o estado real dos anexos na página da versão.
 
 <img src="assets/brand/logo.png" alt="Logo Caramelo PKG fornecida pelo usuário" width="140">
@@ -40,7 +42,7 @@ A retomada externa entre aberturas foi confirmada no mesmo b29:9109504 bytes rec
 
 O teste b31 confirmou exclusão das tarefas15 e16, incluindo o arquivo de5GiB: conteúdo, nome e recuperação do espaço. A falha b30 (conteúdo liberado, unlink pendente) foi preservada no histórico. A conferência por descriptor evita depender de lstat, que retornou ENOSYS/78 no diagnóstico físico. [Evidências e limites b31](docs/versoes/b31.md).
 
-**Exclusão do PKG pelo controle validada no armazenamento interno e HD estendido.** Cancelamento físico da transferência e remoção separada do próprio teste também foram validados no alcance do b43. Em Downloads, L2 abre revisão exclusiva para remover o aplicativo CRML00003, instalado ou incompleto, mantendo o arquivo baixado. Essa ação não é um desinstalador genérico. Não há repetição automática nem substituição de títulos. Extração, atualizações/DLC, instalação de pacotes grandes e segundo plano continuam pendentes. A instalação completa dessa fixture de514,9MiB, a partir da tarefa21 preservada, também foi validada com abertura pelo usuário; isso não valida instalação de PKG acima de4GiB.
+**Exclusão do PKG pelo controle validada no armazenamento interno e HD estendido.** Cancelamento físico da transferência e remoção separada do próprio teste também foram validados no alcance do b43. Em Downloads, L2 abre revisão exclusiva para remover o aplicativo CRML00003, instalado ou incompleto, mantendo o arquivo baixado. Essa ação não é um desinstalador genérico. Não há repetição automática nem substituição de títulos. Extração, atualizações/DLC, instalação de outros pacotes grandes e segundo plano continuam pendentes. A instalação completa dessa fixture de514,9MiB, a partir da tarefa21 preservada, também foi validada com abertura pelo usuário; o ensaio posterior acima de4GiB está registrado separadamente.
 
 ## Regra de publicação
 
