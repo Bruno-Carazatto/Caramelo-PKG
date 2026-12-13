@@ -6,6 +6,7 @@
 #include "drives.h"
 #include "fs.h"
 #include "json.h"
+#include "log.h"
 #include "native_assets.h"
 #include "version.h"
 #include <stdio.h>
@@ -20,8 +21,61 @@
 static uint32_t *fb;
 static int page, content, selected, modal, key, selected_dl;
 static char download_root[FS_PATH_MAX];
+static char notice[256];
+static int dl_snapshot(jb_t *b);
 static int destination_selected;
-static char root[FS_PATH_MAX], directory[FS_PATH_MAX], address[128], input[HTTP_URL_MAX], notice[256];
+/* A menu captures identity, not a row index. Backends still own all file guards. */
+typedef struct {
+    int id, external, delete_pending;
+    long long bytes, total;
+    char name[256], path[FS_PATH_MAX + 300];
+} download_file_t;
+static struct {download_file_t file;int choice,valid;} download_actions;
+static void download_file(const char *item, download_file_t *f)
+{
+    memset(f,0,sizeof(*f));f->id=(int)json_num(item,"id",0);
+    f->external=json_bool(item,"external",0);f->delete_pending=json_bool(item,"delete_pending",0);
+    f->bytes=json_num(item,"done",-1);f->total=json_num(item,"size",-1);
+    json_str(item,"name",f->name,sizeof(f->name));json_str(item,"stored_path",f->path,sizeof(f->path));
+}
+static void open_download_actions(const char *item)
+{
+    download_file(item,&download_actions.file);download_actions.choice=0;download_actions.valid=1;
+    modal=6;notice[0]=0;log_line("native-file-actions: open download=%d",download_actions.file.id);
+}
+static int download_action_still_matches(void)
+{
+    jb_t b;int ok=0;jb_init(&b);
+    if(dl_snapshot(&b)){
+        const char *p=json_get(b.buf,"downloads"),*item;
+        while((p=json_next(p,&item))!=NULL){
+            if(json_num(item,"id",0)!=download_actions.file.id)continue;
+            download_file_t now;download_file(item,&now);char status[24]="";json_str(item,"state",status,sizeof(status));
+            const download_file_t *old=&download_actions.file;
+            ok=!strcmp(status,"done") && now.id==old->id && now.external==old->external && now.delete_pending==old->delete_pending &&
+                now.bytes==old->bytes && now.total==old->total && !strcmp(now.name,old->name) && !strcmp(now.path,old->path);
+            break;
+        }
+    }
+    jb_free(&b);return ok;
+}
+static void download_actions_input(uint32_t b)
+{
+    if(b&UI_CIRCLE){log_line("native-file-actions: back download=%d",download_actions.file.id);modal=0;return;}
+    if((b&UI_UP) && download_actions.choice>0)download_actions.choice--;
+    if((b&UI_DOWN) && download_actions.choice<2)download_actions.choice++;
+    if(!(b&UI_CROSS))return;
+    if(download_actions.choice==2 || !download_actions.valid){log_line("native-file-actions: back download=%d",download_actions.file.id);modal=0;return;}
+    if(!download_action_still_matches()){
+        log_line("native-file-actions: refused changed download=%d",download_actions.file.id);download_actions.valid=0;download_actions.choice=2;
+        snprintf(notice,sizeof(notice),"O arquivo mudou ou saiu da fila. Volte e selecione novamente.");return;
+    }
+    notice[0]=0;
+    log_line("native-file-actions: review operation=%s download=%d",download_actions.choice==0?"install":"delete-file",download_actions.file.id);
+    if(download_actions.choice==0){native_install_prepare(download_actions.file.id);modal=4;}
+    else {native_cleanup_prepare(download_actions.file.id);modal=5;}
+}
+static char root[FS_PATH_MAX], directory[FS_PATH_MAX], address[128], input[HTTP_URL_MAX];
 static char dl_state[24], chosen_path[FS_PATH_MAX];
 static catalog_entry_t chosen;
 static const unsigned char *data;
@@ -156,11 +210,11 @@ static const char *state_label(const char *s)
     if (!strcmp(s, "running"))
         return "Baixando";
     if (!strcmp(s, "done"))
-        return "Concluído";
+        return "Download concluído";
     if (!strcmp(s, "paused"))
-        return "Pausado";
+        return "Download pausado";
     if (!strcmp(s, "failed"))
-        return "Falhou";
+        return "Falha no download";
     return "Na fila";
 }
 int native_ui_init(const char *path, const char *url)
@@ -174,6 +228,7 @@ int native_ui_init(const char *path, const char *url)
     snprintf(directory, sizeof(directory), "%s", path);
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
+    memset(&download_actions,0,sizeof(download_actions));
     native_install_init();
     native_cleanup_init();
     return 1;
@@ -184,6 +239,7 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==6){download_actions_input(b);return;}
     if(modal==5){native_cleanup_input(b);if(!native_cleanup_get()->view)modal=0;return;}
     if(modal==4){native_install_input(b);if(!native_install_get()->view)modal=0;return;}
     if(!modal && page==2 && (b&UI_TRIANGLE)){native_install_status();modal=4;notice[0]=0;return;}
@@ -408,11 +464,8 @@ void native_ui_input(uint32_t b)
                         char status[24] = "";
                         json_str(item, "state", status, sizeof(status));
                         if(b&UI_L2){native_install_test_cleanup_prepare(id);modal=4;notice[0]=0;}
-                        else if(b&UI_SQUARE){native_cleanup_prepare(id);modal=5;notice[0]=0;}
-                        else if (!strcmp(status,"done")){
-                            if(json_bool(item,"delete_pending",0))snprintf(notice,sizeof(notice),"Arquivo em limpeza. Reabra para concluir a exclusao.");
-                            else {native_install_prepare(id);modal=4;notice[0]=0;}
-                        }
+                        else if (!strcmp(status,"done"))open_download_actions(item);
+                        else if(b&UI_SQUARE)snprintf(notice,sizeof(notice),"As ações do arquivo ficam disponíveis ao concluir o download.");
                         else if (!strcmp(status, "paused"))
                             dl_resume(id);
                         else if (!strcmp(status, "failed"))
@@ -485,7 +538,8 @@ static void home(void)
 static void downloads(void)
 {
     text(96, 180, 48, WHITE, "Downloads", 1000);
-    text(96, 252, 24, MUTED, "X: instalar / pausar    Quadrado: excluir PKG    Triângulo: instalação    L2: remover teste", 1500);
+    text(96, 246, 24, WHITE, "Download concluído significa arquivo salvo. A instalação é outra etapa.", 1700);
+    text(96, 286, 21, MUTED, "X: ações / pausar / retomar    Triângulo: instalação    L2: teste CRML00003", 1700);
     jb_t b;
     int count = 0;
     selected_dl = 0;
@@ -509,7 +563,7 @@ static void downloads(void)
             int visible = i - selected + ((selected > 4) ? 4 : selected);
             if (visible >= 0 && visible < 6)
             {
-                int y = 320 + visible * 100;
+                int y = 340 + visible * 100;
                 char name[256] = "", state[24] = "", done[48], total[48], meta[160];
                 json_str(item, "name", name, sizeof(name));
                 json_str(item, "state", state, sizeof(state));
@@ -520,8 +574,10 @@ static void downloads(void)
                     rect(90, y - 5, 1740, 94, PANEL);
                     border(90, y - 5, 1740, 94, FOCUS);
                 }
-                text(112, y, 28, WHITE, name[0] ? name : "Verificando arquivo...", 1200);
-                snprintf(meta, sizeof(meta), "%s / %s   %s", done, total, state_label(state));
+                char title[320];snprintf(title,sizeof(title),"Tarefa %d   %s",(int)json_num(item,"id",0),name[0]?name:"Verificando arquivo...");
+                text(112, y, 28, WHITE, title, 1330);
+                if(i==selected && content && !strcmp(state,"done"))button(1490,y+5,285,"X  Ações",1);
+                snprintf(meta, sizeof(meta), "%s / %s   %s", done, total, json_bool(item,"delete_pending",0)?"Limpeza pendente":state_label(state));
                 text(112, y + 43, 22, MUTED, meta, 1700);
             }
             i++;
@@ -599,7 +655,7 @@ static void settings(void)
     text(96, 540, 27, MUTED, "Acesso pelo computador e smartphone", 1600);
     text(96, 590, 30, FOCUS, address, 1600);
     text(96, 675, 27, FOCUS, "OPTIONS: consultar armazenamento interno e HD estendido", 1650);
-    text(96, 735, 25, MUTED, "Downloads: X analisa PKG concluido / Triângulo acompanha a instalação.",
+    text(96, 735, 25, MUTED, "Downloads: X abre ações; cada operação tem sua revisão.",
          1650);
 }
 static void storage_screen(void)
@@ -698,7 +754,7 @@ static void installation_screen(void)
         text(225,265,34,WHITE,u->review.title,1400);
         snprintf(line,sizeof(line),"TITLE ID: %s",u->review.title_id);text(225,340,28,FOCUS,line,1400);
         snprintf(line,sizeof(line),"Content ID: %s",u->review.content_id);text(225,390,24,MUTED,line,1400);
-        size_text(size,sizeof(size),(long long)u->review.size);snprintf(line,sizeof(line),"Versão: %s     Tamanho: %s",u->review.app_version,size);text(225,445,27,WHITE,line,1400);
+        size_text(size,sizeof(size),(long long)u->review.size);snprintf(line,sizeof(line),"Versão: %s     Tamanho: %s     Tarefa: %d",u->review.app_version,size,u->review_id);text(225,445,27,WHITE,line,1400);
         text(225,510,23,MUTED,"A assinatura não foi verificada pelo Caramelo.",1400);
         text(225,550,23,MUTED,"O sistema escolhe o destino. Mantenha o Caramelo aberto.",1400);
         text(225,590,22,MUTED,"Apenas aplicativo base novo; sem substituir títulos instalados.",1400);
@@ -747,7 +803,7 @@ static void installation_screen(void)
 static void cleanup_screen(void)
 {
     const native_cleanup_t *u=native_cleanup_get();char line[256],size[48];
-    text(225,185,40,WHITE,u->view==NCLEAN_REVIEW?"Excluir pacote baixado?":u->content_released?"Espaço do pacote liberado":"Estado da limpeza",1400);
+    text(225,185,40,WHITE,u->view==NCLEAN_REVIEW?"Excluir arquivo baixado?":u->content_released?"Espaço do pacote liberado":"Estado da limpeza",1400);
     text(225,280,32,WHITE,u->file.name,1400);
     if(u->file.id){size_text(size,sizeof(size),u->file.bytes);if(u->file.index<0)snprintf(line,sizeof(line),"Tarefa: %d    Armazenamento interno    Tamanho: %s",u->file.id,size);else snprintf(line,sizeof(line),"Tarefa: %d    HD estendido %d    Tamanho: %s",u->file.id,u->file.index+1,size);text(225,355,26,FOCUS,line,1400);}
     if(u->view==NCLEAN_REVIEW){
@@ -755,7 +811,7 @@ static void cleanup_screen(void)
         text(225,495,25,MUTED,"O aplicativo instalado e seus dados serão preservados.",1400);
         text(225,545,24,MUTED,u->file.index<0?"O arquivo interno será removido ao confirmar.":"O espaço é liberado agora; o nome vazio é removido ao reabrir.",1400);
         snprintf(line,sizeof(line),"[%c] Quero excluir este pacote baixado.   Quadrado: marcar",u->consent?'X':' ');text(225,630,25,u->consent?FOCUS:WHITE,line,1400);
-        button(225,735,270,"Voltar",u->choice==0);button(580,735,470,"Excluir pacote",u->choice==1);
+        button(225,735,270,"Voltar",u->choice==0);button(580,735,620,"Excluir arquivo baixado",u->choice==1);
         text(225,825,22,MUTED,"Esquerda/direita: escolher    X: selecionar    O: voltar sem excluir",1400);
     }else{
         if(u->content_released && u->file.index<0){text(225,465,25,WHITE,"O pacote baixado foi removido do armazenamento interno.",1400);text(225,525,25,FOCUS,"O aplicativo instalado foi preservado.",1400);}
@@ -763,6 +819,20 @@ static void cleanup_screen(void)
         text(225,735,24,MUTED,"X / O: voltar à fila. Nenhum aplicativo foi desinstalado.",1400);
     }
     if(u->message[0])text(225,880,21,FOCUS,u->message,1400);
+}
+static void download_actions_screen(void)
+{
+    char line[256],size[48];const download_file_t *f=&download_actions.file;
+    text(225,185,40,WHITE,"Arquivo baixado: escolha uma ação",1400);
+    text(225,275,30,WHITE,f->name,1400);
+    size_text(size,sizeof(size),f->bytes);snprintf(line,sizeof(line),"Tarefa %d    %s    %s",f->id,size,f->external?"HD estendido":"Armazenamento interno");
+    text(225,345,26,FOCUS,line,1400);
+    text(225,410,25,WHITE,f->delete_pending?"Limpeza pendente. Reabra com o mesmo HD para concluir.":"Download concluído: arquivo salvo. Instalar exige outra confirmação.",1400);
+    text(225,465,23,MUTED,"Cada ação abre sua própria revisão antes de qualquer confirmação.",1400);
+    button(225,545,1320,"Instalar no PS4",download_actions.choice==0);
+    button(225,650,1320,"Excluir arquivo baixado",download_actions.choice==1);
+    button(225,755,1320,"Voltar à fila",download_actions.choice==2);
+    text(225,845,22,MUTED,"Cima/baixo: escolher    X: abrir revisão    O: voltar sem alterar",1400);
 }
 void native_ui_draw(uint32_t *pixels)
 {
@@ -795,7 +865,8 @@ void native_ui_draw(uint32_t *pixels)
     if (notice[0])
         text(96, 972, 21, FOCUS, notice, 1700);
     rect(96, 1012, 1728, 1, 0x292c35);
-    text(96, 1028, 20, MUTED, "Direcional / X selecionar / O voltar / L1-R1 menu / OPTIONS armazenamento",
+    text(96, 1028, 20, MUTED, page==2 && !modal && !content?"Seta para baixo: entrar na fila / X no arquivo: abrir ações":
+         "Direcional / X selecionar / O voltar / L1-R1 menu / OPTIONS armazenamento",
          1270);
     char space[100], amount[48];
     long long free_bytes = fs_free_bytes(root);
@@ -806,7 +877,9 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if (modal == 5)
+        if (modal == 6)
+            download_actions_screen();
+        else if (modal == 5)
             cleanup_screen();
         else if (modal == 4)
             installation_screen();
@@ -841,7 +914,8 @@ void native_ui_draw(uint32_t *pixels)
                 text(225,550,23,FOCUS,slots_text,1400);
                 text(225,590,21,MUTED,"Nome fisico gerado automaticamente; o nome do link fica na fila.",1400);
             }
-            button(225, 665, 450, "X   Iniciar download", 1);
+            text(225,625,22,WHITE,"Baixar salva o arquivo. Para instalar, escolha uma ação em Downloads.",1400);
+            button(225, 685, 520, "X   Baixar arquivo", 1);
             text(225, 780, 26, MUTED, "O   Cancelar", 1400);
         }
         if (notice[0])

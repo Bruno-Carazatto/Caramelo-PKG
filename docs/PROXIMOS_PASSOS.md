@@ -1,5 +1,13 @@
 # Próximos passos após o b43
 
+## Atualização após b44 aprovado
+
+O ciclo próprio acima de4GiB foi concluído no b43 e publicado; a clareza das ações foi testada/aprovada no b44, incluindo revisão/Voltar e exclusão interna24 persistente. As pendências anteriores abaixo são históricas.
+
+Próximo passo recomendado: completar PKGs Baixados como biblioteca dos pacotes gerenciados pelo Caramelo, com tarefa, tamanho, estado e acesso às ações nomeadas. Aplicativos instalados exigem catálogo próprio e não devem ser inferidos da presença de um .pkg. Implementação futura local e novo teste/aprovação antes de publicar.
+
+Restam telas/configurações e fontes, catálogo de instalados, legibilidade/resolução, seleção de destinos quando suportada/USB, extração, cenários de erro de rede/espaço e uso prolongado/segundo plano. Atualizações/DLC/substituição precisam de escopo e ensaios próprios; não são liberados por esta aprovação.
+
 Estado confirmado: download interno/HD, múltiplas conexões, pausa/retomada, recuperação externa entre aberturas, teste5GiB/hash, instalação de homebrew próprio pela web/controle e limpeza interna/externa no alcance das evidências. B40 e sua primeira Release publicados; b43 testado e aprovado para publicação/Release com remoção específica do teste; nenhuma promessa de compatibilidade integral fora do ambiente registrado.
 
 | Ordem | Etapa | Critério de conclusão |

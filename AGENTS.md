@@ -45,6 +45,10 @@ Após os testes físicos da instalação completa do homebrew próprio CRML00003
 
 Usuário testou instalação pelo controle da fixture própria CRML00004/1.00,5375524864bytes, confirmou abertura/notificação e reabertura com HD; arquivos instalado/origem e SHA-256 integral preservados,14 linhas da fila idênticas e nenhuma repetição automática observada. Autorizou: “Codex, pode atualizar o nosso GitHub com a instalação acima de 4 GiB da tarefa 23, incluindo abertura, notificação e preservação após reabrir! Depois vamos para o próximo passo recomendado.” Cobre publicar evidências do ciclo23, preparação própria/ajuste isolado do empacotador, histórico da exclusão22 seguida de instalação21 e restauração23. Não autoriza apagar origens21/23, novos binários/Release nem publicar melhorias futuras de interface. O gerenciador b43 e os anexos de sua Release permanecem os já verificados. Próximo foco autorizado localmente: clareza das ações de baixar/instalar/excluir pelo controle e telas, com teste e aprovação próprios antes de publicar.
 
+## Aprovação b44 — 13/12/2026
+
+Após testar ações nomeadas na tarefa24 pelo controle, voltar da revisão sem instalar, confirmar exclusão e reabrir com o mesmo HD, usuário autorizou: “Codex, pode atualizar o nosso git, depois me diga o que ainda falta para concluir o nosso projeto, e logo em seguida vamos para o próximo passo recomendado!”. Cobre0.1.43/b44 e evidências: arquivo/nome/tarefa24 ausentes,14 outras linhas idênticas, origens21/23 presentes, vídeo/controle sem erros e nenhuma operação repetida na nova abertura. Não valida instalação nova ou exclusão externa pelo novo menu b44; hashes21/23 e apps instalados não foram relidos neste ensaio. Distribuição própria em Releases segue autorizada para esta versão aprovada, preservando b43 para retorno. Próximas alterações permanecem locais até novo teste/aprovação.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

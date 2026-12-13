@@ -1,5 +1,9 @@
 # Estado atual e próximos passos
 
+**Atualização vigente: b44/0.1.43, APP_VER0.53, aprovado em13/12/2026.** Menu nomeado/Voltar, revisão de instalação sem instalar e exclusão interna24 pelo controle testados; persistência confirmada,14 outras tarefas idênticas e origens21/23 presentes. Vídeo/controle sem erros; pixelização permanece. [Evidência](resultados/ps4-b44-acoes-tarefa24-reabertura.json). Os registros b43 e anteriores abaixo são históricos, com escopo limitado aos respectivos testes.
+
+**Próximo foco local recomendado:** aba PKGs Baixados como biblioteca de pacotes gerenciados, com tarefa/tamanho/estado e acesso às mesmas ações nomeadas. Distinguir arquivos baixados de aplicativos instalados; manter arquivos externos ao gerenciador fora das ações. Depois: configurações/fontes, catálogo de instalados, resolução, destinos/USB, extração e robustez. Não apagar21/23.
+
 **Versão aprovada:0.1.42/b43**, publicação e Release autorizadas em12/12/2026. [Remoção do próprio teste pelo controle](versoes/b43.md). Após remover CRML00003 com confirmação separada, AppExists indicou ausência, usuário confirmou ícone removido e reabertura preservou o PKG21/hash e todas13 linhas da fila. Ambiente: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004, APP_VER0.52. Referências históricas abaixo são evidências no alcance de cada ensaio; não implicam reteste integral em todo build.
 
 | Área | Estado e evidência |

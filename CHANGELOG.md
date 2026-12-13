@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 0.1.43 b44 — ações nomeadas pelo controle aprovadas
+
+- Conclusão do download distinguida da instalação, ID real da tarefa e menu Instalar/Excluir arquivo baixado/Voltar. Guardas de identidade mantidas; abrir menu não instala nem exclui.
+- Testes no computador, validação de PKG e controle/renderizador passaram. Usuário testou revisão24/Voltar sem instalar e exclusão com consentimento. Nome físico/tarefa24 ausentes e14 outras tarefas idênticas antes/depois de reabrir, origens21/23 presentes e nenhum novo evento de operação após reabrir.
+- Mantidos permissões/TLS/TITLE_ID e bloqueios de substituição. Sem polimento de resolução, nova instalação física ou exclusão externa pelo menu neste ensaio. [Evidências](docs/versoes/b44.md).
+- Publicação autorizada em13/12/2026; versões seguintes exigem teste/aprovação próprios.
+
 A linha de base inicial é o código técnico 0.1.16/b17. A marca do repositório é Caramelo PKG; o executável e os PKGs históricos ainda usam PS4 Download Manager. Esta organização documental não altera o comportamento do aplicativo.
 
 O histórico anterior ao Git foi reconstruído a partir de registros existentes. Não representa commits feitos nas datas de cada teste.

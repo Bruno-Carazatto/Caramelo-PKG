@@ -1,0 +1,51 @@
+{
+  "version": "0.1.43",
+  "build": 44,
+  "queue_count": 14,
+  "queue_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    21,
+    23
+  ],
+  "task24_absent_from_queue": true,
+  "task24_physical_name_absent": true,
+  "remaining_rows_exactly_preserved": true,
+  "changed_rows": [],
+  "sources21_23_present_by_ftp_listing": {
+    "21": true,
+    "23": true
+  },
+  "pending_delete_ids": [],
+  "action_events_after_reopen": [],
+  "user_tested_actions": true,
+  "user_reported_reopen": true,
+  "approved_for_publication": true,
+  "published": false,
+  "date": "2026-12-13",
+  "task24_bytes": 6619136,
+  "task24_sha256_before_deletion": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+  "user_test": "Ações24: Voltar; revisão de instalação seguida de Voltar sem instalar; exclusão confirmada; reabertura.",
+  "installer_idle": true,
+  "native_video_error": 0,
+  "native_pad_error": 0,
+  "limitations": [
+    "Only task24 internal deletion tested in b44 flow.",
+    "No new install or extended-drive deletion tested in b44.",
+    "Sources21/23 presence checked; full hashes and installed apps not reread.",
+    "No power-loss or hot-removal validation."
+  ],
+  "sanitization": "LAN addresses and personal host paths omitted; original raw evidence retained locally.",
+  "approval_date": "2026-12-13",
+  "publication_status": "approved_prepared_locally"
+}

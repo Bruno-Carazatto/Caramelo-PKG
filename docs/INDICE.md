@@ -1,5 +1,7 @@
 # Memória do Caramelo PKG
 
+- [B44 aprovado — ações nomeadas, Voltar e exclusão interna24 persistente](versoes/b44.md)
+
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.
 
 - [Instalação própria acima de4GiB23 — ciclo completo aprovado](TESTE_PKG_ACIMA_4GIB.md)

@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Versão aprovada atual: Caramelo PKG 0.1.43/b44.** Na fila, X abre ações nomeadas: Instalar no PS4, Excluir arquivo baixado e Voltar à fila. Usuário testou revisão/Voltar sem instalar e exclusão da cópia interna24 pelo controle; após reabrir, arquivo/tarefa24 ausentes e14 outras linhas idênticas, com origens21/23 presentes. [Resultado e limites](docs/versoes/b44.md). Histórico abaixo preserva o alcance dos ensaios anteriores; instalação nova/exclusão externa pelo novo menu não foram repetidas no b44.
+
 Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
 
 A versão atual aprovada é o **Caramelo PKG 0.1.42 b43**. Cancelamento da transferência e remoção do aplicativo de teste são ações separadas: o próprio CRML00003 foi removido pelo controle com confirmação específica, consulta posterior indicou título ausente e o usuário confirmou que o ícone desapareceu. Após reabrir, o PKG da tarefa21 manteve tamanho e SHA-256, as outras12 tarefas ficaram intactas e não houve repetição automática nos logs. Histórico das falhas b41–b42 preservado. Publicação e Release autorizadas em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7; imagem pixelada conhecida.

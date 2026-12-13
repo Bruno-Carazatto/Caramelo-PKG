@@ -25,6 +25,10 @@ with ZipFile(archive) as bundle:
 lines = []
 for path in sorted(DIST.glob("*")):
     if path.suffix in (".pkg", ".zip"):
-        lines.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n")
+        digest = hashlib.sha256()
+        with path.open("rb") as source:
+            for block in iter(lambda: source.read(1024 * 1024), b""):
+                digest.update(block)
+        lines.append(f"{digest.hexdigest()}  {path.name}\n")
 (DIST / "SHA256SUMS").write_text("".join(lines))
 print(archive)

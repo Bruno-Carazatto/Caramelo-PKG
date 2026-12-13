@@ -1,0 +1,75 @@
+{
+  "date_local": "2026-12-13",
+  "version": "0.1.43",
+  "build": 44,
+  "app_ver": "0.53",
+  "title_id": "PSDM00004",
+  "state": "local_candidate",
+  "planned": true,
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_code_commit": "acaf8a3ffec2018c1ab723bbaefb1da5cee112b0",
+  "official_release": "v0.1.42-b43",
+  "changes": [
+    "Named file actions before the existing separate reviews",
+    "Explicit Download concluido state; actual task number shown",
+    "Square in completed queue opens same menu instead of going directly to deletion",
+    "Stable ID/name/path/size/state recheck before dispatch; no row-index redirect",
+    "Logs record menu and action IDs, not paths/tokens",
+    "Streaming checksums for large local files"
+  ],
+  "preserved": [
+    "Backend installation/deletion/consent guards",
+    "Permissions/TLS/context and TITLE_ID",
+    "Existing apps and sources21/23"
+  ],
+  "host_tests": {
+    "full_regression": "passed before final action-event logging refinement",
+    "final_native_renderer_and_controller": "passed after final logging changes",
+    "asan_ubsan_native_ui": "passed; leak detection disabled under execution environment",
+    "pkg_self_elf_layout_and_stock_validator": "passed",
+    "renderer_snapshots": "CPU renderer with mocked OS; not HDMI screenshots",
+    "hash_packaging_streaming": "passed: existing5375524864-byte fixture checksum matches prior full verification"
+  },
+  "disposable_preparation": {
+    "date_local": "2026-12-13",
+    "test_download_id": 24,
+    "name": "DESCARTAVEL-Teste-Acoes-b44.pkg",
+    "bytes": 6619136,
+    "sha256": "22e325891942e83bb93e1ad1d78e7ca77f787ebe2d671e740fbbfb2ede1bf65a",
+    "source": "own CRML00002 fixture; disposable download copy only",
+    "prior14_rows_unchanged": true,
+    "source21_and23_preserved": true,
+    "manager_current_build": 43,
+    "b44_test_pending": true,
+    "install_or_delete_called_by_agent": false,
+    "published": false
+  },
+  "artifact": {
+    "name": "Caramelo-PKG-0.1.43-b44-test.pkg",
+    "bytes": 6619136,
+    "sha256": "d678f30bf26218bbe8731b6fc0021146785bb8b8e0db9e1d15987dee6d18f523"
+  },
+  "initial_local_failures": [
+    "Native compile caught missing forward declaration; corrected",
+    "Adaptation of an old consent test accidentally reentered menu helper; corrected test sequence",
+    "Temporary SDK absent after session reset; restored official hash-verified inputs without system install"
+  ],
+  "known_limits": [
+    "Native PS4 test pending",
+    "Existing pixelation/resolution not changed",
+    "Downloaded files are not an installed-title catalog",
+    "One confirmed installation per opening remains",
+    "No source21/23 deletion authorized in this test"
+  ],
+  "logs_sha256": {
+    "build/host/b44-regression.log": "70bb27ce17301d545ceeb228b00d33c0da64132fce1f1717078e9d4a4dfd0f8b",
+    "build/host/b44-ui-final.log": "4ce5cb8b3fd6720791a93d36bd69907e57bbad3063eaf5e0d57163dda453a48d",
+    "build/host/b44-ui-asan.log": "cad30c16fa787348d75d82afe559c1e740ce4f10e69bb959aa496811b25d41e9",
+    "build/ps4-b44.log": "44697a90cd71fa5172c9cad9c52e704245348deae7d5413cc163c038306361cc"
+  }
+}

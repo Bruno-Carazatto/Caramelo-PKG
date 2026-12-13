@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B44 aprovado: menu nomeado elimina atalhos diretos ambíguos, sem causa única comprovada para seleção incorreta anterior. Teste24 registrou open_relative22/unlink_relative1, contornados pelas alternativas absolutas já validadas no b40; exclusão final e persistência passaram. Sem alteração de permissões/TLS ou regressão física observada no cenário testado. [Registro](versoes/b44.md).
+
 Ciclo23 acima de4GiB aprovado:5375524864bytes efetivamente lidos tanto no instalado quanto na origem, SHA-256 original idêntico, abertura/notificação e reabertura confirmadas,14 linhas intactas. FTP SIZE reportou1080557568 (módulo32bits); isso não é truncamento do pacote, como comprovado pela leitura integral/hash. Falha PlayGo original foi no empacotador do computador; patch isolado/validação e histórico da exclusão22 seguidos de instalação21 estão preservados. [Consolidado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json), [roteiro](TESTE_PKG_ACIMA_4GIB.md).
 
 Ensaio local acima de4GiB13/12: logs confirmaram exclusão da origem22 pelo painel native-cleanup e instalação do pacote21/CRML00003 de514,9MiB em seguida. Instalação do CRML00004 ainda não testada; não confundir seleção de ação com regressão comprovada do instalador. Restauração isolada em tarefa23, preservando21 e sem repetir instalação por API. [Registro](resultados/ps4-tarefa22-excluida-tarefa21-instalada.json).

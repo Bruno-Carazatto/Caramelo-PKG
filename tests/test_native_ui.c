@@ -17,6 +17,9 @@
 
 static int adds, pauses, resumes;
 static const char *state = "running";
+static int fake_hide_row,fake_extra_row;
+static const char *fake_row_name="Pacote de teste do renderizador";
+static long long fake_row_size=6619136;
 int dl_add(const char *url, const char *dir, const char *name, int conns, int insecure,
            const http_opts_t *opts, char *err, size_t n)
 {
@@ -53,11 +56,11 @@ int dl_retry(int id, int insecure)
 void dl_state_json(jb_t *b)
 {
     jb_printf(b, "\"downloads\":[");
-    if (adds)
-        jb_printf(b,
-                  "{\"id\":7,\"name\":\"Pacote de teste do "
-                  "renderizador\",\"state\":\"%s\",\"done\":2048,\"size\":4096}",
-                  state);
+    if(adds && !fake_hide_row){
+        if(fake_extra_row)jb_printf(b,"{\"id\":8,\"name\":\"Outro arquivo\",\"state\":\"done\",\"size\":1,\"done\":1},");
+        jb_printf(b,"{\"id\":7,\"name\":");jb_str(b,fake_row_name);
+        jb_printf(b,",\"state\":\"%s\",\"done\":%lld,\"size\":%lld}",state,!strcmp(state,"done")?fake_row_size:2048LL,!strcmp(state,"done")?fake_row_size:4096LL);
+    }
     jb_printf(b, "]");
 }
 /* Native renderer/controller test only: no platform registration occurs here. */
@@ -145,6 +148,9 @@ static void draw(const char *name)
     }
     assert(!fclose(f));
 }
+/* Named menu is separate from the existing review/consent being exercised. */
+static void open_install_review(void){native_ui_input(UI_CROSS);native_ui_input(UI_CROSS);}
+static void open_cleanup_review(void){native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);}
 int main(void)
 {
     assert(mkdir("build/screenshots", 0755) == 0 || errno == EEXIST);
@@ -198,6 +204,19 @@ int main(void)
     /* Completed queue entry -> explicit native installation review. */
     state="done";assert(native_ui_init(path,"http://192.0.2.10:8130"));
     native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_DOWN);draw("b36-concluido");
+    /* Opening named actions/Back never prepares, installs, verifies or deletes. */
+    native_ui_input(UI_SQUARE);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_OPTIONS);
+    assert(!install_prepares && !install_confirms && !clean_deletes && !clean_verifies);
+    draw("b44-acoes-arquivo");native_ui_input(UI_CIRCLE);
+    native_ui_input(UI_CROSS);native_ui_input(UI_DOWN);draw("b44-acao-excluir-nomeada");native_ui_input(UI_CIRCLE);
+    native_ui_input(UI_CROSS);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+    assert(!install_prepares && !clean_deletes);
+    native_ui_input(UI_CROSS);fake_hide_row=1;native_ui_input(UI_CROSS);assert(!install_prepares && !clean_deletes);draw("b44-arquivo-removido-do-menu");native_ui_input(UI_CROSS);fake_hide_row=0;
+    native_ui_input(UI_CROSS);fake_row_name="Arquivo renomeado";native_ui_input(UI_CROSS);assert(!install_prepares && !clean_deletes);native_ui_input(UI_CROSS);fake_row_name="Pacote de teste do renderizador";
+    native_ui_input(UI_CROSS);fake_row_size++;native_ui_input(UI_CROSS);assert(!install_prepares && !clean_deletes);native_ui_input(UI_CROSS);fake_row_size--;
+    {char longfile[512];memset(longfile,'M',511);longfile[511]=0;fake_row_name=longfile;native_ui_input(UI_CROSS);draw("b44-nome-longo-acoes");native_ui_input(UI_CIRCLE);fake_row_name="Pacote de teste do renderizador";}
+    native_ui_input(UI_CROSS);state="running";native_ui_input(UI_CROSS);assert(!install_prepares && !clean_deletes);native_ui_input(UI_CROSS);state="done";
+    fake_row_name="Caramelo-Teste-PKG-5GiB-CRML00004.pkg";fake_row_size=5375524864LL;draw("b44-fila-5gib");native_ui_input(UI_CROSS);draw("b44-acoes-5gib");native_ui_input(UI_CIRCLE);fake_row_name="Pacote de teste do renderizador";fake_row_size=6619136;
     native_ui_input(UI_L2);assert(native_install_get()->view==NINSTALL_TEST_REVIEW && !native_install_get()->test_choice && !native_install_get()->test_consent);draw("b43-revisao-remocao-teste");
     native_ui_input(UI_OPTIONS);assert(!title_confirms);native_ui_input(UI_CROSS);assert(title_discards==1 && !title_confirms);
     native_ui_input(UI_L2);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!title_confirms);
@@ -208,10 +227,10 @@ int main(void)
     title_state="done";draw("b43-titulo-ausente");
     native_ui_input(UI_CROSS);assert(title_confirms==1 && !install_confirms && !install_cancels && !clean_deletes);
     native_ui_input(UI_L2);title_state="expired";native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(title_confirms==1 && !native_install_get()->test_valid);if(native_install_get()->view)native_ui_input(UI_CIRCLE);
-    native_ui_input(UI_CROSS);assert(native_install_get()->view==NINSTALL_REVIEW);
+    open_install_review();assert(native_install_get()->view==NINSTALL_REVIEW);
     assert(install_prepares==1 && install_confirms==0 && !native_install_get()->choice && !native_install_get()->consent);
     draw("b36-conferir-pkg");native_ui_input(UI_CROSS);assert(install_discards==1 && !install_confirms);
-    native_ui_input(UI_CROSS);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+    open_install_review();native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
     assert(!install_confirms && native_install_get()->view==NINSTALL_REVIEW);
     native_ui_input(UI_OPTIONS);assert(native_install_get()->view==NINSTALL_REVIEW);
     native_ui_input(UI_SQUARE);assert(native_install_get()->consent);draw("b36-confirmar-instalacao");
@@ -244,39 +263,41 @@ int main(void)
     native_ui_input(UI_CROSS);assert(!install_acks);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(install_acks==1);
     native_ui_input(UI_CIRCLE);
     /* Same download but another frontend replaced the token: refuse and require a new review. */
-    native_ui_input(UI_CROSS);snprintf(fake_token,sizeof(fake_token),"other-browser-token");
+    open_install_review();snprintf(fake_token,sizeof(fake_token),"other-browser-token");
     native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
     assert(install_confirms==1 && !native_install_get()->review_valid);native_ui_input(UI_CIRCLE);install_state="idle";
     /* Expired/remote-replaced reviews retain the original identity and cannot start. */
-    native_ui_input(UI_CROSS);install_state="expired";draw("b36-confirmacao-expirada");native_ui_input(UI_RIGHT);native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(install_confirms==1);
-    install_state="idle";native_ui_input(UI_CROSS);fake_download=8;snprintf(fake_token,sizeof(fake_token),"other-browser-token");draw("b36-confirmacao-alterada");
+    open_install_review();install_state="expired";draw("b36-confirmacao-expirada");native_ui_input(UI_RIGHT);native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(install_confirms==1);
+    install_state="idle";open_install_review();fake_download=8;snprintf(fake_token,sizeof(fake_token),"other-browser-token");draw("b36-confirmacao-alterada");
     assert(native_install_get()->review_id==7 && !native_install_get()->review_valid);native_ui_input(UI_CIRCLE);assert(install_confirms==1);
-    fake_download=7;install_state="idle";fake_reject=1;native_ui_input(UI_CROSS);draw("b36-pacote-recusado");assert(strstr(native_install_get()->message,"bloqueado"));assert(install_confirms==1);fake_reject=0;
+    fake_download=7;install_state="idle";fake_reject=1;open_install_review();draw("b36-pacote-recusado");assert(strstr(native_install_get()->message,"bloqueado"));assert(install_confirms==1);fake_reject=0;
     native_ui_input(UI_CIRCLE);assert(native_ui_init(path,"http://192.0.2.10:8130"));
     native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_R1);
     /* Native cleanup uses a separate, default-Back confirmation and preserves installation. */
     assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_DOWN);draw("b37-fila");
-    native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_REVIEW && !native_cleanup_get()->choice && !native_cleanup_get()->consent);
+    open_cleanup_review();assert(native_cleanup_get()->view==NCLEAN_REVIEW && !native_cleanup_get()->choice && !native_cleanup_get()->consent);
     draw("b37-conferir-exclusao");native_ui_input(UI_CROSS);assert(!clean_deletes && !clean_verifies && !native_cleanup_get()->view);
-    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!clean_deletes && !clean_verifies);
+    open_cleanup_review();native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!clean_deletes && !clean_verifies);
     native_ui_input(UI_OPTIONS);assert(native_cleanup_get()->view==NCLEAN_REVIEW);
     native_ui_input(UI_SQUARE);assert(native_cleanup_get()->consent);draw("b37-confirmar-exclusao");
     native_ui_input(UI_CROSS);assert(clean_deletes==1 && clean_verifies==1 && native_cleanup_get()->content_released);draw("b37-reabrir-para-concluir");
-    native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT && !native_cleanup_get()->valid);draw("b37-exclusao-pendente");native_ui_input(UI_CIRCLE);
-    clean_pending=0;clean_pinned=1;native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT && !native_cleanup_get()->valid);draw("b37-arquivo-reservado");native_ui_input(UI_CIRCLE);clean_pinned=0;
-    native_ui_input(UI_SQUARE);clean_changed++;native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && clean_verifies==1 && !native_cleanup_get()->valid);native_ui_input(UI_CIRCLE);clean_changed=0;
+    native_ui_input(UI_CROSS);open_cleanup_review();assert(native_cleanup_get()->view==NCLEAN_RESULT && !native_cleanup_get()->valid);draw("b37-exclusao-pendente");native_ui_input(UI_CIRCLE);
+    clean_pending=0;clean_pinned=1;open_cleanup_review();assert(native_cleanup_get()->view==NCLEAN_RESULT && !native_cleanup_get()->valid);draw("b37-arquivo-reservado");native_ui_input(UI_CIRCLE);clean_pinned=0;
+    open_cleanup_review();clean_changed++;native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && clean_verifies==1 && !native_cleanup_get()->valid);native_ui_input(UI_CIRCLE);clean_changed=0;
     /* A change during verification is rejected by the backend recheck, not deleted. */
-    native_ui_input(UI_SQUARE);clean_change_on_verify=1;native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);native_ui_input(UI_CIRCLE);clean_change_on_verify=clean_changed=0;
-    clean_verify_fail=1;native_ui_input(UI_SQUARE);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);draw("b37-hd-indisponivel");native_ui_input(UI_CIRCLE);clean_verify_fail=0;
+    open_cleanup_review();clean_change_on_verify=1;native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);native_ui_input(UI_CIRCLE);clean_change_on_verify=clean_changed=0;
+    clean_verify_fail=1;open_cleanup_review();native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(clean_deletes==1 && !native_cleanup_get()->content_released);draw("b37-hd-indisponivel");native_ui_input(UI_CIRCLE);clean_verify_fail=0;
     clean_internal=1;{int verifies=clean_verifies;
-    native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_REVIEW && native_cleanup_get()->file.index==-1);draw("b38-interno-revisao");
+    open_cleanup_review();assert(native_cleanup_get()->view==NCLEAN_REVIEW && native_cleanup_get()->file.index==-1);draw("b38-interno-revisao");
     native_ui_input(UI_CROSS);assert(clean_verifies==verifies);
-    native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!native_cleanup_get()->content_released);
+    open_cleanup_review();native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!native_cleanup_get()->content_released);
     native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(native_cleanup_get()->content_released && clean_verifies==verifies);draw("b38-interno-excluido");native_ui_input(UI_CIRCLE);
     }clean_internal=0;
-    clean_reject=1;native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT);native_ui_input(UI_CIRCLE);clean_reject=0;
-    state="running";native_ui_input(UI_SQUARE);assert(native_cleanup_get()->view==NCLEAN_RESULT);native_ui_input(UI_CIRCLE);state="done";
+    clean_reject=1;open_cleanup_review();assert(native_cleanup_get()->view==NCLEAN_RESULT);native_ui_input(UI_CIRCLE);clean_reject=0;
+    state="running";{int old=clean_deletes;native_ui_input(UI_SQUARE);assert(!native_cleanup_get()->view && clean_deletes==old);}state="done";
     assert(install_confirms==1 && install_cancels==1);assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_R1);
+    assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_R1);native_ui_input(UI_DOWN);
+    native_ui_input(UI_CROSS);fake_extra_row=1;native_ui_input(UI_CROSS);assert(native_install_get()->review_id==7 && native_install_get()->view==NINSTALL_REVIEW);native_ui_input(UI_CIRCLE);fake_extra_row=0;
     // Long untrusted names and URLs must not write past the framebuffer.
     char longname[128];
     memset(longname, 'M', 127);
