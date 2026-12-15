@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 0.1.47 b48 — importação de listas aprovada em15/12/2026
+
+- Configurações: consulta de lista JSON em worker, limite64KiB/200 entradas, validação integral, prévia de novos/repetidos/nomes/endereços e consentimento separado. Nenhum PKG baixado automaticamente.
+- Plano em memória e revisão do catálogo evitam importação parcial/sobrescrita de alteração concorrente; fontes repetidas preservam nomes existentes. Parser privado reforçado para campos ignorados, UTF-8/NUL/profundidade/tipos.
+- PS4: usuário testou prévia/Voltar, importação de2 fontes próprias, persistência após reabrir, repetição0 novos/3 repetidos/2 total e lista inválida recusada inteira.16 tarefas idênticas em todas as conferências; nenhum GET de PKG registrado pela fixture.
+- Regressão e testes relevantes/25 casos HTTP/ASan/UBSan/PKG passaram no computador; distinguir cobertura local do alcance físico. Fonte temporária encerrada, links e fila preservados. [Evidências e limites](docs/versoes/b48.md).
+
 ## 0.1.46 b47 — gestão de fontes aprovada em15/12/2026
 
 - Quadrado no Início abre Editar nome/Remover fonte/Voltar; X mantém preparação do download. Configurações inclui Gerenciar links.

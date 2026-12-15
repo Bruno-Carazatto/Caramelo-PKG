@@ -1,0 +1,38 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.47",
+  "build": 48,
+  "catalog_count": 2,
+  "catalog_names_urls_order_exactly_preserved": true,
+  "valid_entry_from_invalid_batch_absent": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 1249,
+    "buttons": 0,
+    "page": 3
+  },
+  "log_delta_method": "Latest retained exact line from previous snapshot used as anchor; prefix changed because log response is a rolling window.",
+  "events_since_previous_check": [
+    "[04:39:41.816] main | list-import: URL keyboard opened",
+    "[04:41:14.471] main | list-import: fetch requested",
+    "[04:41:14.475] list import | list-import: fetch finished state=4 bytes=155"
+  ],
+  "error_state_observed": true,
+  "new_confirm_event_observed": false,
+  "user_report": "Lista inválida recusada: Use um link HTTP ou HTTPS sem espacos, usuario ou senha.",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no import confirmation, catalog writes, downloads or FTP/hash reread by agent.",
+  "log_anchor": "[04:37:55.186] main | fs: space path=/data/ps4dm/downloads fd=36 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=101893775 available=93221783",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

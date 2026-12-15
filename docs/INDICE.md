@@ -1,5 +1,9 @@
 # Memória do Caramelo PKG
 
+- [B48 aprovado — importação/persistência/deduplicação e recusa integral](versoes/b48.md)
+
+- [B48 local — importar lista JSON com prévia; teste físico pendente](versoes/b48.md)
+
 - [B47 aprovado — renomeação/remoção de fonte e persistência](versoes/b47.md)
 
 - [B47 local — editar nome e remover fonte com confirmação; teste físico pendente](versoes/b47.md)

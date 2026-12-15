@@ -57,6 +57,10 @@ Após teste da biblioteca/filtros/menu e Voltar b45, configurações b46 e cadas
 
 Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o avanço do b47, incluindo a renomeação, a remoção da fonte e a preservação das 16 tarefas após reabrir! Publique também o PKG em Releases. Depois vamos para o próximo passo recomendado.” Cobre0.1.46/b47: edição/cancelamento/renomeação de fonte própria, URL e nome persistentes após reabrir, revisão/cancelamento/remoção e catálogo vazio persistente,16 linhas idênticas. Inclui histórico das tentativas25/26 falhadas0bytes por servidor temporário encerrado; não atribuir adição à gestão de metadados. Não foram repetidos hashes físicos de todos os arquivos/apps neste ensaio. Fonte removida era somente o link; origens21/23/apps e tarefas25/26 preservados. Autoriza Release própria com fonte/notas/SHA256. Alterações futuras ficam locais até novo teste/aprovação.
 
+## Aprovação b48 — 15/12/2026
+
+Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o b48 e publicar o PKG em Releases, incluindo importação, persistência, deduplicação, recusa da lista inválida e preservação das 16 tarefas! Depois vamos para o próximo passo recomendado.” Cobre0.1.47/b48 e ciclo de lista própria HTTP: prévia/cancelamento, importação confirmada pelo controle,2 fontes preservadas após reabrir, repetição sem duplicar e recusa integral de lista mista inválida,16 tarefas idênticas. Nenhum GET de PKG pelo PS4 no servidor de fixture; servidor encerrado. Não foram relidos hashes integrais de arquivos/apps nem testados fisicamente todos os erros/HTTPS/concorrência. Autoriza Release com PKG próprio, fonte sanitizada/notas/SHA256; preservar2 fontes importadas,16 tarefas e arquivos/apps. Novas mudanças continuam locais até novo teste/aprovação.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

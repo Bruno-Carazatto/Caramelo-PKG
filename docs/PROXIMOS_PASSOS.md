@@ -1,5 +1,9 @@
 # Próximos passos após o b43
 
+## Após b48 aprovado — 15/12/2026
+
+Importação com prévia/consentimento e recusa integral concluída no alcance registrado. Próximo foco recomendado localmente: editar o endereço de uma fonte pelo controle, mantendo seu nome e pedindo revisão da URL nova antes de salvar; necessário para links expirados/movidos. Recusar URL inválida, duplicada ou fonte alterada, sem baixar/instalar/apagar arquivos ou tarefas. Depois: relatórios de diagnóstico, catálogo real de instalados e demais pendências abaixo. Futuras alterações exigem teste/aprovação próprios.
+
 ## Após b47 aprovado — 15/12/2026
 
 Editar nome e remover fonte pelo controle, cancelamentos e persistência concluídos no alcance do b47. Próxima etapa autorizada localmente: importar lista JSON de links por URL pelo controle, com tamanho limitado, validação integral, prévia das entradas e confirmação antes de acrescentar; rejeitar entrada inválida sem importação parcial e preservar catálogo/downloads/apps. Sem baixar PKGs automaticamente ou publicar a próxima versão sem teste/aprovação. Demais pendências abaixo continuam no planejamento.

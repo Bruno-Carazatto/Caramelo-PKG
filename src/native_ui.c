@@ -2,6 +2,7 @@
 #include "native_install.h"
 #include "native_cleanup.h"
 #include "catalog.h"
+#include "list_import.h"
 #include "dl.h"
 #include "drives.h"
 #include "fs.h"
@@ -81,6 +82,7 @@ static char dl_state[24];
 static catalog_entry_t chosen;
 static catalog_entry_t source_entry;
 static int source_choice,source_remove_choice,source_consent;
+static int import_choice,import_consent,import_first;
 static void source_focus(void)
 {
     page=0;content=1;selected=0;
@@ -294,6 +296,7 @@ int native_ui_init(const char *path, const char *url)
     notice[0] = 0;
     memset(&download_actions,0,sizeof(download_actions));
     memset(&source_entry,0,sizeof(source_entry));source_choice=source_remove_choice=source_consent=0;
+    list_import_cancel();import_choice=import_consent=import_first=0;
     native_install_init();
     native_cleanup_init();
     return 1;
@@ -304,6 +307,26 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==11){
+        list_import_view_t view;list_import_snapshot(&view,import_first);
+        if(b&UI_CIRCLE){list_import_cancel();modal=0;notice[0]=0;return;}
+        if(view.state==LIST_PREVIEW){
+            if((b&UI_UP) && import_first)import_first--;
+            if((b&UI_DOWN) && import_first+1<view.added)import_first++;
+            if(b&UI_LEFT)import_choice=0;
+            if(b&UI_RIGHT)import_choice=1;
+            if(b&UI_SQUARE)import_consent=!import_consent;
+            if(b&UI_CROSS){
+                if(!import_choice){list_import_cancel();modal=0;notice[0]=0;}
+                else if(!import_consent)snprintf(notice,sizeof(notice),"Marque a confirmação com Quadrado antes de importar.");
+                else{char error[192]="";list_import_confirm(error,sizeof(error));notice[0]=0;import_consent=import_choice=0;}
+            }
+        }else if((view.state==LIST_DONE || view.state==LIST_ERROR) && (b&UI_CROSS)){
+            int done=view.state==LIST_DONE;list_import_cancel();modal=0;notice[0]=0;
+            if(done){page=0;content=1;selected=0;snprintf(notice,sizeof(notice),"Lista importada. Selecione um link para preparar o download.");}
+        }
+        return;
+    }
     if(modal==7 || modal==9){source_input(b);return;}
     if(modal==6){download_actions_input(b);return;}
     if(modal==5){native_cleanup_input(b);if(!native_cleanup_get()->view)modal=0;return;}
@@ -344,7 +367,7 @@ void native_ui_input(uint32_t b)
         return;
     }
 
-    if (modal == 1 || modal == 8)
+    if (modal == 1 || modal == 8 || modal == 10)
     {
         int total = (int)strlen(keys);
         if (b & UI_CIRCLE)
@@ -378,6 +401,11 @@ void native_ui_input(uint32_t b)
         if (b & UI_OPTIONS)
         {
             char err[192] = "";
+            if(modal==10){
+                if(list_import_start(input,err,sizeof(err))){modal=11;import_choice=import_consent=import_first=0;notice[0]=0;}
+                else snprintf(notice,sizeof(notice),"%s",err);
+                return;
+            }
             if(modal==8){
                 if(catalog_rename_checked(&source_entry,input,err,sizeof(err))){
                     modal=0;source_focus();snprintf(notice,sizeof(notice),"Nome da fonte salvo. O link foi preservado.");
@@ -563,7 +591,7 @@ void native_ui_input(uint32_t b)
         else if (page == 3)
         {
             if(b & UI_UP){if(selected)selected--;else content=0;}
-            if((b & UI_DOWN) && selected<3)selected++;
+            if((b & UI_DOWN) && selected<4)selected++;
             if(b & UI_CROSS){
                 notice[0]=0;
                 if(selected==0){
@@ -575,10 +603,13 @@ void native_ui_input(uint32_t b)
                 }else if(selected==2){
                     page=1;content=1;selected=0;pkg_filter=0;
                     log_line("native-settings: library opened");
-                }else{
+                }else if(selected==3){
                     page=0;content=1;selected=0;
                     snprintf(notice,sizeof(notice),"Selecione uma fonte e pressione Quadrado para gerenciar.");
                     log_line("native-settings: sources opened");
+                }else{
+                    modal=10;key=0;snprintf(input,sizeof(input),"https://");
+                    log_line("list-import: URL keyboard opened");
                 }
             }
         }
@@ -727,11 +758,11 @@ static void files(void)
 static void settings(void)
 {
     text(96,180,48,WHITE,"Configurações",1500);
-    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links"};
-    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nomes ou remover fontes do catálogo"};
-    for(int i=0;i<4;i++){
-        int y=310+i*135;
-        if(content && selected==i){rect(90,y-16,640,125,PANEL);border(90,y-16,640,125,FOCUS);}
+    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links"};
+    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nomes ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar"};
+    for(int i=0;i<5;i++){
+        int y=310+i*113;
+        if(content && selected==i){rect(90,y-12,640,100,PANEL);border(90,y-12,640,100,FOCUS);}
         text(112,y,30,WHITE,names[i],590);
         text(112,y+50,21,MUTED,descriptions[i],590);
     }
@@ -966,7 +997,34 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if(modal==7 || modal==9){
+        if(modal==11){
+            list_import_view_t view;list_import_snapshot(&view,import_first);
+            text(225,185,40,WHITE,"Importar lista de links",1400);
+            char summary[192];
+            if(view.state==LIST_FETCHING || view.state==LIST_CANCELLING){
+                text(225,285,30,WHITE,"Consultando a lista...",1400);
+                snprintf(summary,sizeof(summary),"Recebidos: %d bytes / limite: 64 KiB",view.bytes);text(225,350,24,MUTED,summary,1400);
+                text(225,440,24,MUTED,"O cancela. O catálogo permanece inalterado até sua confirmação.",1400);
+            }else if(view.state==LIST_PREVIEW){
+                snprintf(summary,sizeof(summary),"%d novos / %d repetidos / %d links no catálogo após importar",view.added,view.duplicates,view.total);
+                text(225,270,25,FOCUS,summary,1400);
+                text(225,325,22,MUTED,"Fontes existentes mantidas. Nenhum PKG será baixado automaticamente.",1400);
+                if(!view.added)text(225,395,26,WHITE,"Todos os links já estão no catálogo.",1400);
+                for(int i=0;i<view.visible;i++){
+                    text(225,370+i*55,24,WHITE,view.names[i],1400);
+                    text(225,399+i*55,17,MUTED,view.links[i],1400);
+                }
+                text(225,665,21,MUTED,"Cima/baixo: percorrer os links novos",1400);
+                snprintf(summary,sizeof(summary),"[%c] Confirmo adicionar os links desta lista.   Quadrado: marcar",import_consent?'X':' ');
+                text(225,710,23,import_consent?FOCUS:WHITE,summary,1400);
+                button(225,785,330,"Voltar",!import_choice);button(640,785,700,"Importar lista",import_choice);
+            }else{
+                text(225,290,30,WHITE,view.state==LIST_DONE?"Importação concluída":"Lista não importada",1400);
+                text(225,390,25,MUTED,view.message,1400);
+                text(225,520,23,WHITE,"X ou O: voltar",1400);
+            }
+        }
+        else if(modal==7 || modal==9){
             text(225,185,40,WHITE,modal==7?"Gerenciar fonte":"Remover fonte do catálogo?",1400);
             text(225,270,30,WHITE,source_entry.name,1400);
             char link[HTTP_URL_MAX];snprintf(link,sizeof(link),"%s",source_entry.url);
@@ -995,9 +1053,9 @@ void native_ui_draw(uint32_t *pixels)
             installation_screen();
         else if (modal == 3)
             storage_screen();
-        else if (modal == 1 || modal == 8)
+        else if (modal == 1 || modal == 8 || modal == 10)
         {
-            text(225, 185, 40, WHITE, modal==8?"Editar nome da fonte":"Adicionar link ao PS4", 1400);
+            text(225, 185, 40, WHITE, modal==8?"Editar nome da fonte":modal==10?"URL da lista JSON":"Adicionar link ao PS4", 1400);
             size_t len = strlen(input);
             const char *tail = input + (len > 95 ? len - 95 : 0);
             text(225, 270, 25, FOCUS, tail, 1400);
@@ -1009,7 +1067,7 @@ void native_ui_draw(uint32_t *pixels)
                 rect(x, y, 105, 56, i == key ? BLUE : PANEL);
                 text(x + 35, y + 3, 30, WHITE, c, 70);
             }
-            text(225, 870, 22, MUTED, modal==8?"X digita / Quadrado apaga / Triângulo espaço / OPTIONS salva / O cancela":"X digita / Quadrado apaga / OPTIONS salva / O cancela", 1420);
+            text(225, 870, 22, MUTED, modal==8?"X digita / Quadrado apaga / Triângulo espaço / OPTIONS salva / O cancela":modal==10?"X digita / Quadrado apaga / OPTIONS consulta / O cancela":"X digita / Quadrado apaga / OPTIONS salva / O cancela", 1420);
         }
         else
         {

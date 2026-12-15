@@ -1,0 +1,37 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.47",
+  "build": 48,
+  "catalog_empty": true,
+  "catalog_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 836,
+    "buttons": 0,
+    "page": 3
+  },
+  "events_since_last_startup": [
+    "[04:28:18.190] main | list-import: URL keyboard opened",
+    "[04:29:30.792] main | list-import: fetch requested",
+    "[04:29:30.796] list import | list-import: fetch finished state=2 bytes=262"
+  ],
+  "user_report": "Prévia2 novos/1 repetido/2 total; cancelou com O.",
+  "import_confirm_event_observed": false,
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no writes, import confirmation or download requested by agent. No FTP/hash reread.",
+  "limits": [
+    "Cancel does not emit a separate event in b48; user report and unchanged catalog support the observed cancellation."
+  ],
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

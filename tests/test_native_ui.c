@@ -1,4 +1,5 @@
 #include "catalog.h"
+#include "list_import.h"
 #include "dl.h"
 #include "drives.h"
 #include "fs.h"
@@ -15,6 +16,15 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+/* Transport behavior tested separately; render/consent uses a controlled list. */
+static int fake_import_state,fake_import_starts,fake_import_confirms;
+int list_import_start(const char *url,char *err,size_t n){
+    if(!catalog_url_valid(url)){snprintf(err,n,"URL invalida.");return 0;}
+    fake_import_starts++;fake_import_state=LIST_FETCHING;return 1;
+}
+void list_import_cancel(void){fake_import_state=LIST_IDLE;}
+void list_import_snapshot(list_import_view_t *out,int first){memset(out,0,sizeof(*out));out->state=fake_import_state;out->busy=fake_import_state==LIST_FETCHING;out->bytes=120;out->added=2;out->duplicates=1;out->total=3;out->first=first;out->visible=2;snprintf(out->names[0],CATALOG_NAME,"Fonte propria A");snprintf(out->names[1],CATALOG_NAME,"Fonte propria B");snprintf(out->links[0],256,"https://example.com/own-a.pkg");snprintf(out->links[1],256,"https://example.com/own-b.pkg");snprintf(out->message,sizeof(out->message),"Mensagem do teste");}
+int list_import_confirm(char *err,size_t n){(void)err;(void)n;assert(fake_import_state==LIST_PREVIEW);fake_import_confirms++;fake_import_state=LIST_DONE;return 1;}
 static int adds, pauses, resumes;
 static const char *state = "running";
 static const char *fake_downloads_override;
@@ -441,7 +451,7 @@ int main(void)
         native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);
         assert(catalog_get(0,&current) && !strcmp(current.name,"Caf"));
         /* Manage shortcut on fourth settings row clamps and opens source list. */
-        native_ui_input(UI_L1);native_ui_input(UI_DOWN);for(int i=0;i<50;i++){native_ui_input(UI_DOWN);}
+        native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);
         draw("b47-configuracoes-gerenciar");native_ui_input(UI_CROSS);assert(native_ui_page()==0);
         /* Empty-source state and last removal remain usable; Square cannot remove Add. */
         assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_DOWN);
@@ -452,6 +462,22 @@ int main(void)
         native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);native_ui_input(UI_CIRCLE);draw("b47-fontes-vazio");
         catalog_init(path);assert(catalog_count()==0);
         assert(adds==old_adds && install_confirms==old_confirms && clean_deletes==old_deletes && clean_verifies==old_verifies && title_confirms==old_titles);
+    }
+    /* Import consults first, previews, and never confirms via OPTIONS/implicit X. */
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_count=catalog_count();
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);native_ui_input(UI_DOWN);
+        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}draw("b48-configuracoes-importar");native_ui_input(UI_CROSS);draw("b48-importar-url");
+        native_ui_input(UI_OPTIONS);assert(!fake_import_starts);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        native_ui_input(UI_CROSS);keyboard_type_suffix("example.com/list.json");native_ui_input(UI_OPTIONS);assert(fake_import_starts==1);draw("b48-importar-consultando");
+        native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);assert(!fake_import_confirms);
+        fake_import_state=LIST_PREVIEW;draw("b48-importar-previa");native_ui_input(UI_OPTIONS);assert(!fake_import_confirms);
+        native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(!fake_import_confirms);draw("b48-importar-sem-consentimento");
+        native_ui_input(UI_CIRCLE);assert(fake_import_state==LIST_IDLE && catalog_count()==old_count);
+        native_ui_input(UI_CROSS);keyboard_type_suffix("example.com/list.json");native_ui_input(UI_OPTIONS);fake_import_state=LIST_PREVIEW;
+        native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b48-importar-confirmacao");native_ui_input(UI_CROSS);assert(fake_import_confirms==1);draw("b48-importar-concluido");
+        native_ui_input(UI_CROSS);assert(native_ui_page()==0 && fake_import_state==LIST_IDLE);
+        assert(adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && catalog_count()==old_count);
     }
     free(memory);
     char file[1024];

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+**Atual:b48/0.1.47**, aprovado em15/12/2026. [Ciclo e limites](b48.md). Pendências anteriores preservadas como histórico.
+
+Candidato local: [b48/0.1.47](b48.md), importação de lista com prévia/consentimento; testes locais concluídos, físico/aprovação pendentes.
+
 **Atual:b47/0.1.46**, aprovado em15/12/2026. [Gestão de fontes e evidências](b47.md). Estados anteriores abaixo preservados como histórico.
 
 Candidato local: [b47/0.1.46](b47.md), gestão de fontes, testes no computador concluídos; console/aprovação/publicação pendentes.

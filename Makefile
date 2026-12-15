@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/native_cleanup.c src/native_install.c src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
+CORE := src/native_cleanup.c src/native_install.c src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/list_import.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -108,6 +108,9 @@ test: host $(GEN)/native_assets.h
 	PS4DM_TEST_INTERNAL_AT_ERROR=22 PS4DM_TEST_INTERNAL_UNLINK_ERROR=1 python3 tests/test_native_cleanup_api.py
 	PS4DM_TEST_INTERNAL_UNLINK_ERROR=13 python3 tests/test_native_cleanup_api.py
 	PS4DM_TEST_INTERNAL_UNLINK_ERROR=2 python3 tests/test_native_cleanup_api.py
+
+	$(CC_HOST) $(HOST_FLAGS) src/list_import.c src/catalog.c src/json.c src/http.c src/util.c src/log.c tests/test_list_import.c -pthread -o $(BUILD)/test_list_import
+	python3 tests/test_list_import.py
 
 ps4: $(GEN)/web_index.h $(GEN)/certs_pem.h $(GEN)/brand_logo.h $(GEN)/native_assets.h
 	python3 tools/build_ps4.py

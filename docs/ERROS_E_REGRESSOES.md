@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B48 aprovado: prévia, cancelamento, importação, persistência, repetição e recusa integral passaram no PS4 para lista própria pequena por HTTP. Validação inicial só inspecionava campos conhecidos; reforçada no computador para conferir JSON integral/UTF-8/NUL/profundidade/tipo de nome. Erro de indentação do getter corrigido antes de testes. Janela móvel do log exige âncora retida, pois comparação de prefixo pode incluir confirmações antigas. [Registro](versoes/b48.md).
+
 B47 aprovado: gestão de metadados passou no PS4 com catálogo/nome/URL e16 tarefas preservadas nos cenários descritos. Tentativas de download25/26 falharam0bytes/no answer0x8041013d porque o servidor temporário estava encerrado; logs de adição/retry separados das ações de fonte, sem atribuir causa de seleção. Scratch exclusivo e recusa de identidade alterada testados no computador; nenhuma falha física de gravação observada no ciclo. [Registro](versoes/b47.md).
 
 B45/b46 aprovados em15/12/2026. B45: preparação restrita não criou loopback; repetição autorizada passou; falha de compile por indentação de teste corrigida, execução acidental de binário antigo descartada como evidência. B46: seleção do último item após deduplicação corrigida para URL exata; teste de múltiplas URLs passou no computador, sem relato físico dessa falha. Cadastro/persistência/entrada única passaram no PS4; não atribuir esse ensaio de uma URL ao teste de seleção entre várias. [B45](versoes/b45.md), [b46](versoes/b46.md).

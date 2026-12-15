@@ -19,5 +19,13 @@ int catalog_add(const char *url, const char *name, char *err, size_t n);
  * These operations only persist catalog.json; downloads/files/apps are untouched. */
 int catalog_rename_checked(const catalog_entry_t *expected, const char *name, char *err, size_t n);
 int catalog_remove_checked(const catalog_entry_t *expected, char *err, size_t n);
+typedef struct catalog_import_plan catalog_import_plan_t;
+/* Preview never writes. Commit refuses any catalog revision change since preview. */
+int catalog_url_valid(const char *url);
+catalog_import_plan_t *catalog_import_preview(const char *json,char *err,size_t n);
+void catalog_import_plan_free(catalog_import_plan_t *plan);
+void catalog_import_plan_counts(const catalog_import_plan_t *plan,int *added,int *duplicates,int *total);
+int catalog_import_plan_entry(const catalog_import_plan_t *plan,int index,catalog_entry_t *out);
+int catalog_import_plan_commit(catalog_import_plan_t *plan,char *err,size_t n);
 void catalog_json(jb_t *b);
 #endif

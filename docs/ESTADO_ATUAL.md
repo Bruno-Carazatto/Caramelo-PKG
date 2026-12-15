@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**Vigente:b48/0.1.47 aprovado**, APP_VER0.57/TITLE_ID PSDM00004. Ciclo físico de lista própria HTTP: prévia/cancelamento, importação de2 fontes, persistência ao reabrir, repetição sem duplicar e recusa integral de lista inválida, preservando16 tarefas e sem baixar PKGs. Nenhum novo hash integral de arquivos/apps ou reteste físico de todos os erros/TLS. Fonte temporária encerrada; fontes importadas mantidas. [B48](versoes/b48.md).
+
 **Vigente:b47/0.1.46 aprovado**, APP_VER0.56/TITLE_ID PSDM00004. Fonte própria renomeada com URL preservada após reabrir, depois removida com revisão/consentimento; catálogo vazio persistente e16 linhas da fila intactas. Teste físico não incluiu nova leitura/hash de todos os arquivos/apps. Origem21/23 e tarefas25/26 preservadas. [B47](versoes/b47.md). Próximo foco local: importação de lista pelo controle com prévia/validação/confirmação, sem downloads automáticos; futuras alterações exigem testes/aprovação próprios.
 
 **Estado vigente em15/12/2026:0.1.45/b46 aprovado**, incluindo histórico b45. Biblioteca/filtros/menu e Voltar testados; configurações/consulta/teclado/biblioteca confirmados pelo usuário. Uma URL foi cadastrada pelo controle, preservada após reabrir e mantida única ao repetir;14 tarefas idênticas e nenhuma transferência nova. Fonte temporária encerrada; origens21/23 e link salvo mantidos. [Evidências e limites](versoes/b46.md).
@@ -192,3 +194,11 @@ Fonte própria t.pkg renomeada para Teste, URL preservada e nome mantido após r
 ## Publicação b47 concluída — 15/12/2026
 
 Código59f8571 e Release v0.1.46-b47 publicados. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. B46 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação. [Manifesto](resultados/github-b47-release.json). Próximas mudanças continuam locais até novo teste/aprovação.
+
+## B48 local — importação com prévia pelo controle
+
+Nova consulta de lista JSON por URL em worker, limite64KiB/200 entradas, validação integral, prévia de nomes/endereços/novos/repetidos, consentimento separado e commit condicionado à revisão do catálogo. Nenhum PKG baixado automaticamente. Testes locais e build preparados; execução no PS4/aprovação pendentes. Oficial permanece b47. [Roteiro](versoes/b48.md).
+
+## B48 — ciclo de importação pelo controle confirmado, local
+
+Usuário testou prévia/cancelamento, importação de2 links próprios, persistência após reabrir, repetição sem duplicar e lista inválida recusada sem importar a parte válida. Catálogo2 e16 tarefas idênticos nas conferências; vídeo/controle sem erro, nenhum download de PKG iniciado no ensaio. Servidor temporário encerrado; fontes importadas mantidas. Sem hashes físicos novos dos arquivos/apps. B48 continua local, sem autorização de publicação; oficial b47 mantido. [Consolidado](resultados/ps4-b48-ciclo-importacao.json).

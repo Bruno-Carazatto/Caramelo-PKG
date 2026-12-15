@@ -10,9 +10,11 @@
 #include <strings.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <stdint.h>
 
 static catalog_entry_t entries[CATALOG_MAX];
 static int count, blocked;
+static uint64_t revision;
 static char file[FS_PATH_MAX];
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 
@@ -64,7 +66,7 @@ static int append(catalog_entry_t *next, int *len, const char *url, const char *
         snprintf(e->name, sizeof(e->name), "PKG sem nome");
     return 1;
 }
-static int parse(catalog_entry_t *next, int *len, const char *input, char *err, size_t n)
+static int parse_counted(catalog_entry_t *next, int *len, const char *input, int *seen, char *err, size_t n)
 {
     const char *p = json_get(input, "items"), *item;
     if (!p || *p != '[')
@@ -100,8 +102,10 @@ static int parse(catalog_entry_t *next, int *len, const char *input, char *err, 
             snprintf(err, n, "Link ausente, invalido ou muito longo.");
             return 0;
         }
-        if (!json_str(item, "name", name, sizeof(name)))
+        if (!json_str(item, "name", name, sizeof(name))){
+            if(seen && json_get(item,"name")){snprintf(err,n,"O nome da fonte deve ser texto.");return 0;}
             name[0] = 0;
+        }
         if (strlen(name) >= sizeof(e.name))
         {
             snprintf(err, n, "Nome muito longo.");
@@ -109,8 +113,11 @@ static int parse(catalog_entry_t *next, int *len, const char *input, char *err, 
         }
         memcpy(e.url, url, strlen(url) + 1);
         memcpy(e.name, name, strlen(name) + 1);
+        if(seen)for(const unsigned char *c=(const unsigned char *)e.name;*c;c++)
+            if(*c<32 || *c==127){snprintf(err,n,"Nome da lista contem caracteres de controle.");return 0;}
         if (!append(next, len, e.url, e.name, err, n))
             return 0;
+        if(seen)(*seen)++;
         p = after;
         while (isspace((unsigned char)*p))
             p++;
@@ -148,6 +155,10 @@ static int parse(catalog_entry_t *next, int *len, const char *input, char *err, 
     }
     return 1;
 }
+static int parse(catalog_entry_t *next,int *len,const char *input,char *err,size_t n)
+{
+    return parse_counted(next,len,input,NULL,err,n);
+}
 static int commit(catalog_entry_t *next, int len, char *err, size_t n)
 {
     jb_t b;
@@ -174,6 +185,7 @@ static int commit(catalog_entry_t *next, int len, char *err, size_t n)
     {
         memcpy(entries, next, (size_t)len * sizeof(*next));
         count = len;
+        revision++;
     }
     jb_free(&b);
     return ok;
@@ -183,6 +195,7 @@ void catalog_init(const char *state_dir)
     pthread_mutex_lock(&lock);
     count = 0;
     blocked = 0;
+    revision++;
     if (snprintf(file, sizeof(file), "%s/catalog.json", state_dir) >= (int)sizeof(file))
         blocked = 1;
     FILE *f = blocked ? NULL : fopen(file, "rb");
@@ -320,4 +333,130 @@ int catalog_rename_checked(const catalog_entry_t *expected,const char *name,char
 int catalog_remove_checked(const catalog_entry_t *expected,char *err,size_t n)
 {
     return change_checked(expected,NULL,1,err,n);
+}
+
+/* Strict bounded JSON for untrusted list documents; C strings cannot represent NUL. */
+static const unsigned char *list_ws(const unsigned char *p)
+{
+    while(*p==' ' || *p=='\t' || *p=='\r' || *p=='\n')p++;
+    return p;
+}
+static int list_hex4(const unsigned char **cursor,unsigned *out)
+{
+    const unsigned char *p=*cursor;unsigned v=0;
+    for(int i=0;i<4;i++){
+        unsigned c=*p++,h;
+        if(c>='0' && c<='9')h=c-'0';
+        else if(c>='a' && c<='f')h=c-'a'+10;
+        else if(c>='A' && c<='F')h=c-'A'+10;
+        else return 0;
+        v=(v<<4)|h;
+    }
+    *cursor=p;*out=v;return 1;
+}
+static const unsigned char *list_string(const unsigned char *p)
+{
+    if(*p++!='"')return NULL;
+    while(*p && *p!='"'){
+        unsigned c=*p++;
+        if(c<32)return NULL;
+        if(c=='\\'){
+            c=*p++;if(!c)return NULL;
+            if(c=='u'){
+                unsigned cp;if(!list_hex4(&p,&cp) || !cp)return NULL;
+                if(cp>=0xd800 && cp<=0xdbff){
+                    if(p[0]!='\\' || p[1]!='u')return NULL;
+                    p+=2;unsigned low;if(!list_hex4(&p,&low) || low<0xdc00 || low>0xdfff)return NULL;
+                }else if(cp>=0xdc00 && cp<=0xdfff)return NULL;
+            }else if(!strchr("\"\\/bfnrt",(int)c))return NULL;
+        }else if(c>=128){
+            int extra;unsigned cp,min;
+            if(c>=0xc2 && c<=0xdf){extra=1;cp=c&31;min=0x80;}
+            else if(c>=0xe0 && c<=0xef){extra=2;cp=c&15;min=0x800;}
+            else if(c>=0xf0 && c<=0xf4){extra=3;cp=c&7;min=0x10000;}
+            else return NULL;
+            for(int i=0;i<extra;i++){unsigned tail=*p++;if((tail&0xc0)!=0x80)return NULL;cp=(cp<<6)|(tail&63);}
+            if(cp<min || cp>0x10ffff || (cp>=0xd800 && cp<=0xdfff))return NULL;
+        }
+    }
+    return *p=='"'?p+1:NULL;
+}
+static const unsigned char *list_value(const unsigned char *p,int depth)
+{
+    if(depth>64)return NULL;
+    p=list_ws(p);
+    if(*p=='"')return list_string(p);
+    if(*p=='{' || *p=='['){
+        int object=*p=='{';unsigned close=object?'}':']';p=list_ws(p+1);
+        if(*p==close)return p+1;
+        for(;;){
+            if(object){p=list_string(p);if(!p)return NULL;p=list_ws(p);if(*p++!=':')return NULL;}
+            p=list_value(p,depth+1);if(!p)return NULL;p=list_ws(p);
+            if(*p==close)return p+1;
+            if(*p++!=',')return NULL;
+            p=list_ws(p);
+        }
+    }
+    if(!strncmp((const char *)p,"true",4))return p+4;
+    if(!strncmp((const char *)p,"false",5))return p+5;
+    if(!strncmp((const char *)p,"null",4))return p+4;
+    if(*p=='-')p++;
+    if(*p=='0')p++;
+    else{if(*p<'1' || *p>'9')return NULL;while(*p>='0' && *p<='9')p++;}
+    if(*p=='.'){p++;if(*p<'0' || *p>'9')return NULL;while(*p>='0' && *p<='9')p++;}
+    if(*p=='e' || *p=='E'){p++;if(*p=='+' || *p=='-')p++;if(*p<'0' || *p>'9')return NULL;while(*p>='0' && *p<='9')p++;}
+    return p;
+}
+static int list_document_valid(const char *input)
+{
+    if(!input)return 0;
+    const unsigned char *end=list_value((const unsigned char *)input,0);
+    return end && !*list_ws(end);
+}
+
+struct catalog_import_plan {
+    catalog_entry_t entries[CATALOG_MAX];
+    uint64_t revision;
+    int base, count, seen, consumed;
+};
+int catalog_url_valid(const char *url){return url && url_ok(url);}
+catalog_import_plan_t *catalog_import_preview(const char *input,char *err,size_t n)
+{
+    if(!list_document_valid(input)){snprintf(err,n,"JSON invalido, profundo demais ou com texto nao suportado.");return NULL;}
+    catalog_import_plan_t *p=calloc(1,sizeof(*p));
+    catalog_entry_t *incoming=calloc(CATALOG_MAX,sizeof(*incoming));
+    if(!p || !incoming){snprintf(err,n,"Sem memoria para analisar a lista.");free(p);free(incoming);return NULL;}
+    int len=0,seen=0;
+    int ok=input && parse_counted(incoming,&len,input,&seen,err,n);
+    if(ok)for(int i=0;ok && i<len;i++)for(const unsigned char *c=(const unsigned char *)incoming[i].name;*c;c++)
+        if(*c<32 || *c==127){snprintf(err,n,"Nome da lista contem caracteres de controle.");ok=0;break;}
+    if(ok && (seen<1 || seen>CATALOG_MAX)){snprintf(err,n,"A lista deve conter entre 1 e 200 entradas.");ok=0;}
+    if(ok){
+        pthread_mutex_lock(&lock);
+        if(blocked){snprintf(err,n,"Catalogo existente indisponivel; consulte o log.");ok=0;}
+        else{
+            memcpy(p->entries,entries,sizeof(entries));p->base=p->count=count;p->revision=revision;p->seen=seen;
+            for(int i=0;ok && i<len;i++)ok=append(p->entries,&p->count,incoming[i].url,incoming[i].name,err,n);
+        }
+        pthread_mutex_unlock(&lock);
+    }
+    free(incoming);if(!ok){free(p);return NULL;}return p;
+}
+void catalog_import_plan_free(catalog_import_plan_t *p){free(p);}
+void catalog_import_plan_counts(const catalog_import_plan_t *p,int *added,int *duplicates,int *total)
+{
+    *added=p?p->count-p->base:0;*duplicates=p?p->seen-(p->count-p->base):0;*total=p?p->count:0;
+}
+int catalog_import_plan_entry(const catalog_import_plan_t *p,int i,catalog_entry_t *out)
+{
+    if(!p || i<0 || i>=p->count-p->base)return 0;
+    *out=p->entries[p->base+i];return 1;
+}
+int catalog_import_plan_commit(catalog_import_plan_t *p,char *err,size_t n)
+{
+    pthread_mutex_lock(&lock);int ok=0;
+    if(!p || p->consumed)snprintf(err,n,"Previa expirada; consulte a lista novamente.");
+    else if(blocked || p->revision!=revision){snprintf(err,n,"O catalogo mudou. Consulte e revise a lista novamente.");p->consumed=1;}
+    else{p->consumed=1;ok=p->count==p->base?1:commit(p->entries,p->count,err,n);}
+    pthread_mutex_unlock(&lock);return ok;
 }

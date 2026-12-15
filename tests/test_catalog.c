@@ -51,6 +51,30 @@ static void test_metadata_changes(void)
     assert(!catalog_rename_checked(&now,"refused",err,sizeof(err)));assert(!catalog_remove_checked(&now,err,sizeof(err)));
     char value[32]={0};f=fopen(path,"rb");assert(f);assert(fread(value,1,sizeof(value)-1,f)==15);fclose(f);assert(!strcmp(value,"broken original"));unlink(path);rmdir(dir);
 }
+static void test_import_plans(void)
+{
+    char dir[]="/tmp/catalog-plan.XXXXXX",err[192]="",file[1024];assert(mkdtemp(dir));catalog_init(dir);
+    assert(catalog_add("https://example.com/a.pkg","Old name",err,sizeof(err)));
+    const char *body="{\"items\":[{\"url\":\"https://example.com/a.pkg\",\"name\":\"Do not replace\"},{\"url\":\"https://example.com/b.pkg\",\"name\":\"B\"},{\"url\":\"https://example.com/b.pkg\",\"name\":\"Duplicate B\"}]}";
+    catalog_import_plan_t *p=catalog_import_preview(body,err,sizeof(err));assert(p);
+    int added,duplicates,total;catalog_import_plan_counts(p,&added,&duplicates,&total);assert(added==1 && duplicates==2 && total==2 && catalog_count()==1);
+    catalog_entry_t e;assert(catalog_import_plan_entry(p,0,&e) && !strcmp(e.name,"B"));assert(!catalog_import_plan_entry(p,1,&e));
+    assert(catalog_add("https://example.com/c.pkg","C",err,sizeof(err)));assert(!catalog_import_plan_commit(p,err,sizeof(err)));catalog_import_plan_free(p);assert(catalog_count()==2);
+    p=catalog_import_preview(body,err,sizeof(err));assert(p && catalog_import_plan_commit(p,err,sizeof(err)));assert(!catalog_import_plan_commit(p,err,sizeof(err)));catalog_import_plan_free(p);
+    catalog_init(dir);assert(catalog_count()==3 && catalog_get(0,&e) && !strcmp(e.name,"Old name"));
+    p=catalog_import_preview(body,err,sizeof(err));assert(p);catalog_import_plan_counts(p,&added,&duplicates,&total);assert(added==0 && duplicates==3 && total==3);
+    snprintf(file,sizeof(file),"%s/catalog.json.tmp",dir);assert(!mkdir(file,0700));assert(catalog_import_plan_commit(p,err,sizeof(err)));catalog_import_plan_free(p);assert(!rmdir(file));
+    assert(!catalog_import_preview("{\"items\":[]}",err,sizeof(err)));
+    const char *malformed[]={"{\"ignored\":truuue,\"items\":[{\"url\":\"https://example.com/x\"}]}","{\"items\":[{\"url\":\"https://example.com/\\u0000x\"}]}","{\"items\":[{\"url\":\"https://example.com/x\",\"name\":123}]}","{\"items\":[{\"url\":\"https://example.com/\\x\"}]}"};
+    for(unsigned i=0;i<sizeof(malformed)/sizeof(*malformed);i++)assert(!catalog_import_preview(malformed[i],err,sizeof(err)));
+    for(int i=0;i<256;i++){char tiny[4]={(char)i,0,0,0};catalog_import_plan_t *probe=catalog_import_preview(tiny,err,sizeof(err));assert(!probe);}
+
+    assert(!catalog_import_preview("{\"items\":[{\"url\":\"https://example.com/new.pkg\"},{\"url\":\"javascript:bad\"}]}",err,sizeof(err)));assert(catalog_count()==3);
+    p=catalog_import_preview("{\"items\":[{\"url\":\"https://example.com/d.pkg\"}]}",err,sizeof(err));assert(p);catalog_init(dir);assert(!catalog_import_plan_commit(p,err,sizeof(err)));catalog_import_plan_free(p);
+    p=catalog_import_preview("{\"items\":[{\"url\":\"https://example.com/d.pkg\"}]}",err,sizeof(err));assert(p);
+    snprintf(file,sizeof(file),"%s/catalog.json.tmp",dir);assert(!mkdir(file,0700));assert(!catalog_import_plan_commit(p,err,sizeof(err)));catalog_import_plan_free(p);assert(!rmdir(file));assert(catalog_count()==3);
+    snprintf(file,sizeof(file),"%s/catalog.json",dir);unlink(file);rmdir(dir);
+}
 int main(void)
 {
     char dir[] = "/tmp/catalog-test.XXXXXX", file[1024], err[192] = "";
@@ -121,6 +145,7 @@ int main(void)
     assert(!catalog_add("https://example.com/no-write.pkg", "", err, sizeof(err)));
     assert(catalog_count() == 0);
     test_metadata_changes();
+    test_import_plans();
     puts("test_catalog: persistence, deduplication, invalid batch rollback, malformed input, URL validation, "
          "capacity, write refusal and corrupt-file preservation passed");
     return 0;

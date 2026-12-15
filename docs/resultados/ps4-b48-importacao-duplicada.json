@@ -1,0 +1,36 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.47",
+  "build": 48,
+  "catalog_count": 2,
+  "catalog_names_urls_order_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 538,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[04:36:36.012] main | list-import: URL keyboard opened",
+    "[04:37:33.541] main | list-import: fetch requested",
+    "[04:37:33.545] list import | list-import: fetch finished state=2 bytes=262",
+    "[04:37:51.077] main | list-import: confirm accepted=1"
+  ],
+  "confirm_accepted_event_observed": true,
+  "user_report": "Prévia0 novos/3 repetidos/2 total; confirmou pelo controle.",
+  "invalid_list_test": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no writes, import confirmation, downloads or FTP/hash reread by agent.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

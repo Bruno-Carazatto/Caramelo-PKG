@@ -1,0 +1,55 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.47",
+  "build": 48,
+  "catalog_count": 2,
+  "catalog_matches_two_expected_unique_entries": true,
+  "catalog": {
+    "items": [
+      {
+        "url": "http://192.0.2.9:8131/a.pkg",
+        "name": "Caramelo - Teste de instalacao"
+      },
+      {
+        "url": "http://192.0.2.9:8131/b.pkg",
+        "name": "Caramelo - Teste do controle"
+      }
+    ]
+  },
+  "duplicate_name_did_not_overwrite_first_entry": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 1362,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[04:28:18.190] main | list-import: URL keyboard opened",
+    "[04:29:30.792] main | list-import: fetch requested",
+    "[04:29:30.796] list import | list-import: fetch finished state=2 bytes=262",
+    "[04:31:54.311] main | list-import: URL keyboard opened",
+    "[04:33:02.797] main | list-import: fetch requested",
+    "[04:33:02.802] list import | list-import: fetch finished state=2 bytes=262",
+    "[04:33:17.203] main | list-import: confirm accepted=1"
+  ],
+  "confirm_accepted_event_observed": true,
+  "user_report": "Confirmou importação pelo controle, voltou ao Início e viu os dois links.",
+  "reopen_persistence": "pending",
+  "duplicate_only_import": "pending",
+  "invalid_list_test": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no import confirmation, writes, downloads or FTP/hash reread by agent.",
+  "sanitization": "Real LAN addresses replaced with documentation addresses; originals retained locally.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

@@ -1,0 +1,46 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.47",
+  "build": 48,
+  "planned": true,
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_tested": true,
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "observed_scenarios": [
+    "Preview2 new/1 repeated/2 total, cancellation with unchanged empty catalog.",
+    "Explicit import through pad, exact two expected names/URLs; no package download.",
+    "Close/reopen preserved two catalog entries and16 queue rows.",
+    "Repeat list0 new/3 repeated/2 total, confirm accepted, same exact catalog and16 rows.",
+    "Invalid mixed batch refused state4/155 bytes; valid prefix not added and catalog/16 rows unchanged."
+  ],
+  "final_catalog_count": 2,
+  "final_queue_count": 16,
+  "final_queue_rows_exactly_preserved": true,
+  "partial_import_absent": true,
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "video_error": 0,
+  "pad_error": 0,
+  "fixture_server_stopped": true,
+  "ps4_pkg_get_requests_observed": 0,
+  "scope": "User pad actions; agent read-only HTTP checks. No FTP/full physical hashes of downloaded files/apps reread. No agent import/cancel/confirm POST.",
+  "limits": [
+    "Physical validation applies to described small own HTTP list only.",
+    "Size/depth/UTF-8/error/race/HTTPS behavior not all re-exercised physically; refer to host tests and historical TLS validation.",
+    "No extra reopen after duplicate-only/invalid-list steps; prior successful import reopen passed.",
+    "Imported source endpoints belong to temporary test server, now stopped; reactivate own server before any future transfer."
+  ],
+  "official_release": "v0.1.46-b47",
+  "evidence": [
+    "ps4-b48-previa-cancelada.json",
+    "ps4-b48-lista-importada.json",
+    "ps4-b48-importacao-reabertura.json",
+    "ps4-b48-importacao-duplicada.json",
+    "ps4-b48-lista-invalida-recusada.json"
+  ],
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}
