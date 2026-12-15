@@ -23,9 +23,11 @@
   ],
   "user_tested": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only GET; no new FTP/hash or file changes.",
   "next_step": "Configurações pelo controle: navegação para armazenamento, cadastro de link e biblioteca; desenvolver localmente.",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "cf559ba5a4b6e49dc8570664d2240168efff0c17",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.45-b46"
 }

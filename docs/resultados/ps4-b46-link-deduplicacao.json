@@ -23,7 +23,7 @@
   "duplicate_save_event_observed": true,
   "duplicate_url_console_test": "passed",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "limitations": [
     "Single-entry catalog: selecting an older URL among multiple distinct entries remains host-tested only.",
     "No second reopen after duplicate save; initial successful save persistence already verified.",
@@ -33,5 +33,7 @@
   "date_local": "2026-12-13",
   "sanitization": "Actual URL/LAN address omitted; original raw state/catalog retained only locally.",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "cf559ba5a4b6e49dc8570664d2240168efff0c17",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.45-b46"
 }

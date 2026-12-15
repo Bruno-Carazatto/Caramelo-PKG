@@ -46,9 +46,11 @@
   "reopen_persistence": "passed",
   "duplicate_url_console_test": "pending",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only HTTP GET; no download/file modification or FTP/hash reread.",
   "sanitization": "Real LAN address replaced with documentation address; originals retained locally.",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "cf559ba5a4b6e49dc8570664d2240168efff0c17",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.45-b46"
 }

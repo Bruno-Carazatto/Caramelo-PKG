@@ -16,3 +16,7 @@ Release b43: [v0.1.42-b43](https://github.com/Bruno-Carazatto/Caramelo-PKG/relea
 ## Publicação b44 concluída
 
 Código2ec4aa4 e [Release v0.1.43-b44](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.43-b44) publicados após aprovação. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte sanitizada correspondente, notas e checksums. b43 preservado para retorno. [Manifesto](resultados/github-b44-release.json). Nenhuma limpeza do console nesta publicação.
+
+## Publicação b45/b46 confirmada — 15/12/2026
+
+Código cf559ba e Release v0.1.45-b46 publicados; tag aponta ao mesmo código. Seis anexos baixados e tamanho/SHA-256 conferidos: PKG/fonte b46 atuais, PKG/fonte b45 históricos, notas e checksums. B44 preservado para retorno. Nenhuma alteração de runtime após teste, nenhuma modificação de arquivos do PS4 nesta publicação. [Manifesto verificado](resultados/github-b46-release.json). Resultados publicados no alcance de cada ensaio; versões futuras continuam exigindo teste e aprovação próprios.

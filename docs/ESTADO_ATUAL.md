@@ -174,3 +174,7 @@ Usuário testou e confirmou configurações. Logs físicos confirmaram abertura 
 ## B46 — cadastro/persistência/deduplicação física confirmados, local
 
 Uma URL de fixture própria foi digitada/salva pelo controle, manteve-se idêntica após reabrir e permaneceu entrada única após cadastro repetido, com evento saved count=1.14 tarefas preservadas e nenhuma transferência iniciada. Seleção de URL antiga entre várias distintas continua testada apenas no computador. Fonte temporária encerrada após ensaio; nenhum pacote/tarefa/link excluído do PS4. b45/b46 aguardam autorização explícita para publicação. [Registro](versoes/b46.md).
+
+## Publicação b45/b46 confirmada — 15/12/2026
+
+Código cf559ba e Release v0.1.45-b46 publicados; tag aponta ao mesmo código. Seis anexos baixados e tamanho/SHA-256 conferidos: PKG/fonte b46 atuais, PKG/fonte b45 históricos, notas e checksums. B44 preservado para retorno. Nenhuma alteração de runtime após teste, nenhuma modificação de arquivos do PS4 nesta publicação. [Manifesto verificado](resultados/github-b46-release.json). Resultados publicados no alcance de cada ensaio; versões futuras continuam exigindo teste e aprovação próprios.
