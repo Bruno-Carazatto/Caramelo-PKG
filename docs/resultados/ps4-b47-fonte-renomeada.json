@@ -1,0 +1,61 @@
+{
+  "version": "0.1.46",
+  "build": 47,
+  "catalog_count": 1,
+  "name_is_Teste": true,
+  "url_unchanged": true,
+  "catalog": {
+    "items": [
+      {
+        "url": "http://192.0.2.9:8131/t.pkg",
+        "name": "Teste"
+      }
+    ]
+  },
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 985,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[03:51:27.428] main | native-catalog: source menu opened",
+    "[03:51:29.438] main | native-catalog: source menu closed",
+    "[03:51:53.464] main | native-catalog: keyboard closed without saving",
+    "[03:51:57.675] main | native-catalog: source menu opened",
+    "[03:52:05.151] main | native-catalog: source menu closed",
+    "[03:52:47.394] main | native-catalog: source menu opened",
+    "[03:52:48.398] main | native-catalog: name review opened",
+    "[03:52:49.382] main | native-catalog: keyboard closed without saving",
+    "[03:52:51.740] main | native-catalog: source menu closed",
+    "[03:53:11.931] main | native-catalog: source menu opened",
+    "[03:53:14.750] main | native-catalog: source menu closed",
+    "[03:53:19.485] main | native-catalog: source menu opened",
+    "[03:53:26.609] main | native-catalog: source menu closed",
+    "[03:56:29.251] main | native-catalog: source menu opened",
+    "[03:56:35.062] main | native-catalog: name review opened",
+    "[03:56:38.348] main | native-catalog: keyboard closed without saving",
+    "[03:56:40.996] main | native-catalog: source menu closed",
+    "[03:56:41.874] main | native-catalog: source menu opened",
+    "[03:56:48.543] main | native-catalog: name review opened",
+    "[03:57:16.560] main | native-catalog: source renamed"
+  ],
+  "rename_success_event_observed": true,
+  "user_report": "Cancelou edição e depois renomeou t.pkg para Teste pelo controle.",
+  "reopen_persistence": "pending",
+  "source_removal_test": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no catalog write, download, install, delete or FTP/hash reread by agent.",
+  "sanitization": "Real LAN address replaced with documentation address; originals remain local.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

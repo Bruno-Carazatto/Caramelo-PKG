@@ -388,8 +388,8 @@ int main(void)
         native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
         native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);native_ui_input(UI_CIRCLE);
         assert(native_ui_page()==3 && catalog_count()==old_count+1 && adds==old_adds);
-        /* Last row clamps; opens library with All, not destructive shortcuts. */
-        native_ui_input(UI_DOWN);for(int i=0;i<30;i++){native_ui_input(UI_DOWN);}
+        /* Third settings row opens library with All, not destructive shortcuts. */
+        native_ui_input(UI_DOWN);
         draw("b46-configuracoes-biblioteca");native_ui_input(UI_CROSS);assert(native_ui_page()==1);draw("b46-configuracoes-biblioteca-aberta");
         native_ui_input(UI_CIRCLE);native_ui_input(UI_L1);assert(native_ui_page()==0);
         native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_UP);
@@ -404,6 +404,54 @@ int main(void)
         assert(native_ui_page()==0 && catalog_count()==old_count && adds==old_adds);
         native_ui_input(UI_CROSS);assert(adds==old_adds);draw("b46-link-duplicado-confirmacao");
         native_ui_input(UI_CROSS);assert(adds==old_adds+1); /* Fake dl_add asserts exact original URL. */
+    }
+    /* Source metadata: independent menu, keyboard and explicit remove consent. */
+    {
+        int old_adds=adds,old_confirms=install_confirms,old_deletes=clean_deletes,old_verifies=clean_verifies,old_titles=title_confirms;
+        catalog_entry_t original,current;assert(catalog_get(0,&original));int count=catalog_count();
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_DOWN);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);native_ui_input(UI_RIGHT);native_ui_input(UI_SQUARE);draw("b47-fonte-acoes");native_ui_input(UI_CIRCLE);
+        assert(catalog_count()==count && adds==old_adds);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);draw("b47-editar-nome");
+        for(size_t i=0;i<strlen(original.name);i++)native_ui_input(UI_SQUARE);
+        keyboard_type_suffix("Caramelo");native_ui_input(UI_TRIANGLE); /* name space */
+        native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);assert(catalog_get(0,&current) && !strcmp(current.name,original.name));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);
+        for(size_t i=0;i<strlen(original.name);i++)native_ui_input(UI_SQUARE);
+        native_ui_input(UI_OPTIONS);assert(catalog_get(0,&current) && !strcmp(current.name,original.name));draw("b47-nome-vazio-recusado");
+        keyboard_type_suffix("Novo");native_ui_input(UI_OPTIONS);assert(catalog_get(0,&current) && !strcmp(current.name,"Novo") && !strcmp(current.url,original.url));draw("b47-nome-salvo");
+        catalog_init(path);assert(catalog_get(0,&current) && !strcmp(current.name,"Novo"));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);draw("b47-remover-revisao");
+        native_ui_input(UI_CROSS);assert(catalog_count()==count); /* Back default */
+        native_ui_input(UI_CROSS);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(catalog_count()==count);draw("b47-remover-sem-consentimento");
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);assert(catalog_count()==count);
+        /* Remote rename after capture must make removal fail, even after consent. */
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        assert(catalog_rename_checked(&current,"Mudou fora",err,sizeof(err)));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(catalog_count()==count);draw("b47-fonte-alterada-recusada");native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
+        assert(catalog_get(0,&current) && !strcmp(current.name,"Mudou fora"));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b47-remover-consentimento");native_ui_input(UI_CROSS);
+        assert(catalog_count()==count-1);catalog_init(path);assert(catalog_count()==count-1);draw("b47-fonte-removida");
+        assert(catalog_get(0,&current) && strcmp(current.url,original.url));
+        /* Edit review rejects a changed source; cannot overwrite the newer name. */
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);assert(catalog_rename_checked(&current,"Mais recente",err,sizeof(err)));native_ui_input(UI_OPTIONS);
+        assert(catalog_get(0,&current) && !strcmp(current.name,"Mais recente"));native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
+        /* UTF-8 backspace removes whole last code point, not half a character. */
+        assert(catalog_rename_checked(&current,"Café",err,sizeof(err)));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);
+        assert(catalog_get(0,&current) && !strcmp(current.name,"Caf"));
+        /* Manage shortcut on fourth settings row clamps and opens source list. */
+        native_ui_input(UI_L1);native_ui_input(UI_DOWN);for(int i=0;i<50;i++){native_ui_input(UI_DOWN);}
+        draw("b47-configuracoes-gerenciar");native_ui_input(UI_CROSS);assert(native_ui_page()==0);
+        /* Empty-source state and last removal remain usable; Square cannot remove Add. */
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_DOWN);
+        while(catalog_count()){
+            native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+            native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+        }
+        native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);native_ui_input(UI_CIRCLE);draw("b47-fontes-vazio");
+        catalog_init(path);assert(catalog_count()==0);
+        assert(adds==old_adds && install_confirms==old_confirms && clean_deletes==old_deletes && clean_verifies==old_verifies && title_confirms==old_titles);
     }
     free(memory);
     char file[1024];

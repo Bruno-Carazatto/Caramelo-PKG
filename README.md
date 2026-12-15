@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Atualização vigente:0.1.46/b47 aprovado em15/12/2026.** Gestão de fontes pelo controle: Quadrado abre edição de nome e remoção do link com confirmação separada; URL, downloads e apps preservados pelo escopo da operação. Usuário testou renomeação/persistência e remoção/persistência: catálogo vazio e16 tarefas idênticas após reabrir. Não foram repetidos hashes integrais de arquivos/apps no ensaio. [B47](docs/versoes/b47.md). Os estados b46 e anteriores abaixo são históricos.
+
 Repositório oficial do Caramelo PKG: código, aprendizados, falhas, fontes e evolução do gerenciador para PS4 desbloqueado.
 
 **Versão aprovada:0.1.45/b46**, com histórico b45 aprovado em15/12/2026. Biblioteca PKGs Baixados com filtros por destino e ações nomeadas; Configurações navegáveis pelo controle, consulta de armazenamento e cadastro de links. Usuário testou biblioteca/filtros/Voltar e cadastro de uma URL pelo controle: manteve-se após reabrir e não duplicou ao salvar novamente.14 tarefas preservadas, vídeo/controle sem erros diagnósticos e nenhuma transferência iniciada nesse ensaio. [B45](docs/versoes/b45.md), [b46](docs/versoes/b46.md).

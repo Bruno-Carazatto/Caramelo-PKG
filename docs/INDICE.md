@@ -1,5 +1,9 @@
 # Memória do Caramelo PKG
 
+- [B47 aprovado — renomeação/remoção de fonte e persistência](versoes/b47.md)
+
+- [B47 local — editar nome e remover fonte com confirmação; teste físico pendente](versoes/b47.md)
+
 - [B46 aprovado — configurações, cadastro, persistência e deduplicação](versoes/b46.md)
 - [B45 aprovado — biblioteca de pacotes gerenciados](versoes/b45.md)
 

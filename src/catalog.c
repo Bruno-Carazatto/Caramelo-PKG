@@ -9,6 +9,7 @@
 #include <string.h>
 #include <strings.h>
 #include <unistd.h>
+#include <fcntl.h>
 
 static catalog_entry_t entries[CATALOG_MAX];
 static int count, blocked;
@@ -154,7 +155,11 @@ static int commit(catalog_entry_t *next, int len, char *err, size_t n)
     body(&b, next, len);
     char tmp[FS_PATH_MAX + 8];
     snprintf(tmp, sizeof(tmp), "%s.tmp", file);
-    FILE *f = b.failed ? NULL : fopen(tmp, "wb");
+    /* Never follow/reuse a preexisting scratch file: it may refer to user data. */
+    int fd=b.failed?-1:open(tmp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+    int owned=fd>=0;
+    FILE *f=fd>=0?fdopen(fd,"wb"):NULL;
+    if(fd>=0 && !f)close(fd);
     int ok = f && fwrite(b.buf, 1, b.len, f) == b.len;
     if (f && fclose(f) != 0)
         ok = 0;
@@ -162,7 +167,7 @@ static int commit(catalog_entry_t *next, int len, char *err, size_t n)
         ok = rename(tmp, file) == 0;
     if (!ok)
     {
-        unlink(tmp);
+        if(owned)unlink(tmp);
         snprintf(err, n, "Nao foi possivel salvar o catalogo no console.");
     }
     else
@@ -266,4 +271,53 @@ int catalog_add(const char *url, const char *name, char *err, size_t n)
     int ok = !b.failed && catalog_import(b.buf, err, n);
     jb_free(&b);
     return ok;
+}
+
+/* Metadata-only transaction. commit publishes memory only after rename succeeds. */
+static int change_checked(const catalog_entry_t *expected, const char *name, int remove,
+                          char *err, size_t n)
+{
+    char clean[CATALOG_NAME];
+    if(!expected || strnlen(expected->url,sizeof(expected->url))==sizeof(expected->url) ||
+       strnlen(expected->name,sizeof(expected->name))==sizeof(expected->name)){
+        snprintf(err,n,"Fonte invalida; volte e selecione novamente.");return 0;
+    }
+    if(!remove){
+        size_t len=name?strnlen(name,CATALOG_NAME):0;
+        if(!len || len>=CATALOG_NAME){snprintf(err,n,"Use um nome entre 1 e 127 bytes.");return 0;}
+        for(size_t i=0;i<len;i++)if((unsigned char)name[i]<32 || (unsigned char)name[i]==127){
+            snprintf(err,n,"O nome nao pode conter caracteres de controle.");return 0;
+        }
+        size_t start=0;while(start<len && name[start]==' ')start++;
+        while(len>start && name[len-1]==' ')len--;
+        if(len==start){snprintf(err,n,"Digite um nome para a fonte.");return 0;}
+        memcpy(clean,name+start,len-start);clean[len-start]=0;
+    }
+    pthread_mutex_lock(&lock);
+    int at=-1,ok=0;
+    if(blocked)snprintf(err,n,"Catalogo existente indisponivel; consulte o log.");
+    else{
+        for(int i=0;i<count;i++)if(!strcmp(entries[i].url,expected->url)){at=i;break;}
+        if(at<0 || strcmp(entries[at].name,expected->name))
+            snprintf(err,n,"A fonte mudou ou foi removida. Volte e selecione novamente.");
+        else{
+            catalog_entry_t *next=malloc(sizeof(entries));
+            if(!next)snprintf(err,n,"Sem memoria para o catalogo.");
+            else{
+                memcpy(next,entries,sizeof(entries));int len=count;
+                if(remove){len--;memmove(next+at,next+at+1,(size_t)(len-at)*sizeof(*next));}
+                else snprintf(next[at].name,sizeof(next[at].name),"%s",clean);
+                ok=commit(next,len,err,n);free(next);
+            }
+        }
+    }
+    pthread_mutex_unlock(&lock);return ok;
+}
+int catalog_rename_checked(const catalog_entry_t *expected,const char *name,char *err,size_t n)
+{
+    return change_checked(expected,name,0,err,n);
+}
+int catalog_remove_checked(const catalog_entry_t *expected,char *err,size_t n)
+{
+    return change_checked(expected,NULL,1,err,n);
 }

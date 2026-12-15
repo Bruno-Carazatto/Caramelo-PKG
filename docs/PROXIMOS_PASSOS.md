@@ -1,5 +1,9 @@
 # Próximos passos após o b43
 
+## Após b47 aprovado — 15/12/2026
+
+Editar nome e remover fonte pelo controle, cancelamentos e persistência concluídos no alcance do b47. Próxima etapa autorizada localmente: importar lista JSON de links por URL pelo controle, com tamanho limitado, validação integral, prévia das entradas e confirmação antes de acrescentar; rejeitar entrada inválida sem importação parcial e preservar catálogo/downloads/apps. Sem baixar PKGs automaticamente ou publicar a próxima versão sem teste/aprovação. Demais pendências abaixo continuam no planejamento.
+
 ## Prioridade vigente após b45/b46 aprovados — 15/12/2026
 
 Biblioteca por destino, ações nomeadas, configurações básicas e cadastro/persistência/deduplicação de link passaram no alcance registrado. Faltam, para o objetivo original:

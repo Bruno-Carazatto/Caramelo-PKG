@@ -1,0 +1,32 @@
+{
+  "version": "0.1.46",
+  "build": 47,
+  "uptime": 31,
+  "last_startup": "[03:58:46.182] main | PS4 Download Manager 0.1.46 test build 47",
+  "catalog_count": 1,
+  "name_is_Teste": true,
+  "catalog_and_url_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 62,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [],
+  "user_reported_reopen_with_same_hd": true,
+  "source_removal_test": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only HTTP GET; no writes, download, install, delete or FTP/hash reread.",
+  "date_local": "2026-12-15",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

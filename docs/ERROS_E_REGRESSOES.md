@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B47 aprovado: gestão de metadados passou no PS4 com catálogo/nome/URL e16 tarefas preservadas nos cenários descritos. Tentativas de download25/26 falharam0bytes/no answer0x8041013d porque o servidor temporário estava encerrado; logs de adição/retry separados das ações de fonte, sem atribuir causa de seleção. Scratch exclusivo e recusa de identidade alterada testados no computador; nenhuma falha física de gravação observada no ciclo. [Registro](versoes/b47.md).
+
 B45/b46 aprovados em15/12/2026. B45: preparação restrita não criou loopback; repetição autorizada passou; falha de compile por indentação de teste corrigida, execução acidental de binário antigo descartada como evidência. B46: seleção do último item após deduplicação corrigida para URL exata; teste de múltiplas URLs passou no computador, sem relato físico dessa falha. Cadastro/persistência/entrada única passaram no PS4; não atribuir esse ensaio de uma URL ao teste de seleção entre várias. [B45](versoes/b45.md), [b46](versoes/b46.md).
 
 B44 aprovado: menu nomeado elimina atalhos diretos ambíguos, sem causa única comprovada para seleção incorreta anterior. Teste24 registrou open_relative22/unlink_relative1, contornados pelas alternativas absolutas já validadas no b40; exclusão final e persistência passaram. Sem alteração de permissões/TLS ou regressão física observada no cenário testado. [Registro](versoes/b44.md).

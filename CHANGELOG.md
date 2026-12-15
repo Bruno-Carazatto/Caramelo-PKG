@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 0.1.46 b47 — gestão de fontes aprovada em15/12/2026
+
+- Quadrado no Início abre Editar nome/Remover fonte/Voltar; X mantém preparação do download. Configurações inclui Gerenciar links.
+- Renomear preserva URL; remover atua somente no catálogo, com revisão/Voltar inicial, consentimento e confirmação. Identidade URL/nome reconferida sob mutex; scratch exclusivo sem reutilizar symlink/hardlink.
+- Usuário testou cancelamentos, renomeação t.pkg→Teste e persistência; depois removeu a fonte e reabriu: catálogo vazio e16 tarefas idênticas. Vídeo/controle sem erro, sem operações repetidas. Não relidos hashes integrais de arquivos/apps nesse ciclo.
+- Histórico preservado: novas tentativas25/26 falharam0bytes por servidor de fixture já encerrado;14 linhas originais intactas. Nenhuma limpeza automática.
+- Regressão completa, testes de catálogo/controlador/ASan/UBSan e validação do PKG passaram. [Evidências e limites](docs/versoes/b47.md).
+
 ## 0.1.45 b46 / histórico 0.1.44 b45 — publicação aprovada em15/12/2026
 
 - B45: biblioteca PKGs Baixados com filtros Todos/Interno/HD estendido, tarefa/tamanho/destino e ações nomeadas; usuário confirmou lista/filtros/menu e Voltar, fila14 linhas intacta.

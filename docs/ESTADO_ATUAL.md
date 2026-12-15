@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**Vigente:b47/0.1.46 aprovado**, APP_VER0.56/TITLE_ID PSDM00004. Fonte própria renomeada com URL preservada após reabrir, depois removida com revisão/consentimento; catálogo vazio persistente e16 linhas da fila intactas. Teste físico não incluiu nova leitura/hash de todos os arquivos/apps. Origem21/23 e tarefas25/26 preservadas. [B47](versoes/b47.md). Próximo foco local: importação de lista pelo controle com prévia/validação/confirmação, sem downloads automáticos; futuras alterações exigem testes/aprovação próprios.
+
 **Estado vigente em15/12/2026:0.1.45/b46 aprovado**, incluindo histórico b45. Biblioteca/filtros/menu e Voltar testados; configurações/consulta/teclado/biblioteca confirmados pelo usuário. Uma URL foi cadastrada pelo controle, preservada após reabrir e mantida única ao repetir;14 tarefas idênticas e nenhuma transferência nova. Fonte temporária encerrada; origens21/23 e link salvo mantidos. [Evidências e limites](versoes/b46.md).
 
 Código/testes/PKG anteriores preservados: nenhuma alteração de runtime depois do teste. Regressão completa b45 e testes relevantes b46 passaram. Não inferir catálogo de instalados, presença física de todos os pacotes, novas instalações/exclusões ou rechecagem de hashes21/23 nesse ensaio. Os registros abaixo são históricos e suas pendências podem ter sido concluídas depois.
@@ -178,3 +180,11 @@ Uma URL de fixture própria foi digitada/salva pelo controle, manteve-se idênti
 ## Publicação b45/b46 confirmada — 15/12/2026
 
 Código cf559ba e Release v0.1.45-b46 publicados; tag aponta ao mesmo código. Seis anexos baixados e tamanho/SHA-256 conferidos: PKG/fonte b46 atuais, PKG/fonte b45 históricos, notas e checksums. B44 preservado para retorno. Nenhuma alteração de runtime após teste, nenhuma modificação de arquivos do PS4 nesta publicação. [Manifesto verificado](resultados/github-b46-release.json). Resultados publicados no alcance de cada ensaio; versões futuras continuam exigindo teste e aprovação próprios.
+
+## B47 local — gestão de fontes pelo controle
+
+Implementados edição de nome e remoção de fonte com revisão/consentimento, identidade URL/nome reconferida sob mutex e persistência atômica sem reutilizar scratch preexistente. Quadrado no Início gerencia fonte, X mantém download; Configurações inclui Gerenciar links. Regressão, testes nativos/catálogo/ASan/UBSan e PKG passaram no computador; console e aprovação pendentes. Nenhum dado do PS4 alterado na preparação. Oficial continua b46/8b5a14e. [Candidato](versoes/b47.md).
+
+## B47 — ciclo de gestão da fonte confirmado pelo usuário, local
+
+Fonte própria t.pkg renomeada para Teste, URL preservada e nome mantido após reabrir; revisão de remoção cancelada e depois confirmada pelo controle, catálogo vazio mantido após nova abertura.16 tarefas idênticas nas comparações, nenhum delete_pending, instalador ocioso e vídeo/controle sem erro. Sem releitura integral/hash físico dos arquivos/apps nesse ciclo. B47 não publicado, aguardando autorização explícita; b46 oficial preservado. [Evidências e limites](versoes/b47.md).

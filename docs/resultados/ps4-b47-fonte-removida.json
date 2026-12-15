@@ -1,0 +1,42 @@
+{
+  "date_local": "2026-12-15",
+  "version": "0.1.46",
+  "build": 47,
+  "catalog_count": 0,
+  "catalog_empty": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "removed_task_ids": [],
+  "added_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 314,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[04:00:13.000] main | native-catalog: source menu opened",
+    "[04:00:21.597] main | native-catalog: remove review opened",
+    "[04:00:40.009] main | native-catalog: source menu closed",
+    "[04:00:48.715] main | native-catalog: source menu opened",
+    "[04:00:49.885] main | native-catalog: remove review opened",
+    "[04:00:57.281] main | native-catalog: source removed count=0"
+  ],
+  "source_removed_event_observed": true,
+  "user_report": "Cancelou revisão e depois confirmou remoção da fonte Teste pelo controle.",
+  "reopen_persistence": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no download, file operation, installation, catalog write or FTP/hash reread by agent.",
+  "limits": [
+    "Queue preservation checked; no new physical hashes of downloaded files or installed apps.",
+    "No explicit separate cancel event in remove review; cancellation reported by user, two review openings visible in logs."
+  ],
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

@@ -53,6 +53,10 @@ Após testar ações nomeadas na tarefa24 pelo controle, voltar da revisão sem 
 
 Após teste da biblioteca/filtros/menu e Voltar b45, configurações b46 e cadastro de uma URL pelo controle, persistência após reabrir e repetição sem duplicar, usuário autorizou: “codex, pode atualizar o nosso git, depois logo em seguida me diga o que falta para conseguirmos finalizar o nosso projeto!”. Cobre biblioteca0.1.44/b45, configurações0.1.45/b46 e evidências no alcance registrado:14 tarefas preservadas, vídeo/controle sem erros, nenhuma transferência nova e servidor temporário encerrado. Seleção de URL antiga entre várias diferentes segue testada somente no computador; não inferir nova instalação/exclusão pelos menus b45/b46 nem hashes físicos reread neste ensaio. Autoriza publicação e distribuição própria com fonte/notas/checksums conforme política de Releases já aprovada. Preservar origens21/23, link salvo e aplicativos instalados. Próximas mudanças exigem teste/aprovação próprios.
 
+## Aprovação b47 — 15/12/2026
+
+Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o avanço do b47, incluindo a renomeação, a remoção da fonte e a preservação das 16 tarefas após reabrir! Publique também o PKG em Releases. Depois vamos para o próximo passo recomendado.” Cobre0.1.46/b47: edição/cancelamento/renomeação de fonte própria, URL e nome persistentes após reabrir, revisão/cancelamento/remoção e catálogo vazio persistente,16 linhas idênticas. Inclui histórico das tentativas25/26 falhadas0bytes por servidor temporário encerrado; não atribuir adição à gestão de metadados. Não foram repetidos hashes físicos de todos os arquivos/apps neste ensaio. Fonte removida era somente o link; origens21/23/apps e tarefas25/26 preservados. Autoriza Release própria com fonte/notas/SHA256. Alterações futuras ficam locais até novo teste/aprovação.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

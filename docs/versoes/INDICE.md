@@ -1,5 +1,9 @@
 # Histórico de versões
 
+**Atual:b47/0.1.46**, aprovado em15/12/2026. [Gestão de fontes e evidências](b47.md). Estados anteriores abaixo preservados como histórico.
+
+Candidato local: [b47/0.1.46](b47.md), gestão de fontes, testes no computador concluídos; console/aprovação/publicação pendentes.
+
 **Atual:b46/0.1.45**, aprovado em15/12/2026, incluindo biblioteca b45/0.1.44. [B46](b46.md), [b45](b45.md). Registros abaixo preservam o estado de cada ensaio anterior.
 
 **Atual: [b44/0.1.43](b44.md)** — ações nomeadas aprovadas; revisão/Voltar e exclusão24 persistente no console. Histórico anterior preservado abaixo.
