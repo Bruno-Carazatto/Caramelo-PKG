@@ -30,9 +30,11 @@
   "new_confirm_event_observed": false,
   "user_report": "Lista inválida recusada: Use um link HTTP ou HTTPS sem espacos, usuario ou senha.",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only GET; no import confirmation, catalog writes, downloads or FTP/hash reread by agent.",
   "log_anchor": "[04:37:55.186] main | fs: space path=/data/ps4dm/downloads fd=36 result=0 errno=0 version=537068824 block_size=4096 blocks=108399909 free=101893775 available=93221783",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "a546fcb4737a40d184a8a23364d409801a831013",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.47-b48"
 }

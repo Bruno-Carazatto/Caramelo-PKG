@@ -25,8 +25,10 @@
   "duplicate_only_import": "pending",
   "invalid_list_test": "pending",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only GET; no import confirmation, catalog writes, downloads or FTP/hash reread.",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "a546fcb4737a40d184a8a23364d409801a831013",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.47-b48"
 }

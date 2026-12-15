@@ -24,3 +24,7 @@ Código cf559ba e Release v0.1.45-b46 publicados; tag aponta ao mesmo código. S
 ## Publicação b47 concluída — 15/12/2026
 
 Código59f8571 e Release v0.1.46-b47 publicados. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. B46 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação. [Manifesto](resultados/github-b47-release.json). Próximas mudanças continuam locais até novo teste/aprovação.
+
+## Publicação b48 concluída — 15/12/2026
+
+Código a546fcb e [Release v0.1.47-b48](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.47-b48) publicados após aprovação explícita. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. [Manifesto verificado](resultados/github-b48-release.json). B47 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação; próximas mudanças permanecem locais até novo teste/aprovação.

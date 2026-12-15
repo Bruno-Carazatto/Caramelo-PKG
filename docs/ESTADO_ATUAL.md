@@ -202,3 +202,7 @@ Nova consulta de lista JSON por URL em worker, limite64KiB/200 entradas, valida�
 ## B48 — ciclo de importação pelo controle confirmado, local
 
 Usuário testou prévia/cancelamento, importação de2 links próprios, persistência após reabrir, repetição sem duplicar e lista inválida recusada sem importar a parte válida. Catálogo2 e16 tarefas idênticos nas conferências; vídeo/controle sem erro, nenhum download de PKG iniciado no ensaio. Servidor temporário encerrado; fontes importadas mantidas. Sem hashes físicos novos dos arquivos/apps. B48 continua local, sem autorização de publicação; oficial b47 mantido. [Consolidado](resultados/ps4-b48-ciclo-importacao.json).
+
+## Publicação b48 concluída — 15/12/2026
+
+Código a546fcb e [Release v0.1.47-b48](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.47-b48) publicados após aprovação explícita. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. [Manifesto verificado](resultados/github-b48-release.json). B47 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação; próximas mudanças permanecem locais até novo teste/aprovação.

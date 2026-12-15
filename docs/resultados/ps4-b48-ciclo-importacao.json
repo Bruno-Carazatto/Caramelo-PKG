@@ -8,7 +8,7 @@
   "console_tested": true,
   "user_tested": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "observed_scenarios": [
     "Preview2 new/1 repeated/2 total, cancellation with unchanged empty catalog.",
     "Explicit import through pad, exact two expected names/URLs; no package download.",
@@ -42,5 +42,7 @@
     "ps4-b48-lista-invalida-recusada.json"
   ],
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "a546fcb4737a40d184a8a23364d409801a831013",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.47-b48"
 }
