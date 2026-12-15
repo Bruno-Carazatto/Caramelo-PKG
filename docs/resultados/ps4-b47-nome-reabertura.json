@@ -24,9 +24,11 @@
   "user_reported_reopen_with_same_hd": true,
   "source_removal_test": "pending",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only HTTP GET; no writes, download, install, delete or FTP/hash reread.",
   "date_local": "2026-12-15",
   "publication_approval_date": "2026-12-15",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "59f85710cd1ded1b75fb091716037e48369a931f",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.46-b47"
 }

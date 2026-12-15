@@ -188,3 +188,7 @@ Implementados edição de nome e remoção de fonte com revisão/consentimento, 
 ## B47 — ciclo de gestão da fonte confirmado pelo usuário, local
 
 Fonte própria t.pkg renomeada para Teste, URL preservada e nome mantido após reabrir; revisão de remoção cancelada e depois confirmada pelo controle, catálogo vazio mantido após nova abertura.16 tarefas idênticas nas comparações, nenhum delete_pending, instalador ocioso e vídeo/controle sem erro. Sem releitura integral/hash físico dos arquivos/apps nesse ciclo. B47 não publicado, aguardando autorização explícita; b46 oficial preservado. [Evidências e limites](versoes/b47.md).
+
+## Publicação b47 concluída — 15/12/2026
+
+Código59f8571 e Release v0.1.46-b47 publicados. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. B46 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação. [Manifesto](resultados/github-b47-release.json). Próximas mudanças continuam locais até novo teste/aprovação.

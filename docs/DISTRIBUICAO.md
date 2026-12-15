@@ -20,3 +20,7 @@ Código2ec4aa4 e [Release v0.1.43-b44](https://github.com/Bruno-Carazatto/Carame
 ## Publicação b45/b46 confirmada — 15/12/2026
 
 Código cf559ba e Release v0.1.45-b46 publicados; tag aponta ao mesmo código. Seis anexos baixados e tamanho/SHA-256 conferidos: PKG/fonte b46 atuais, PKG/fonte b45 históricos, notas e checksums. B44 preservado para retorno. Nenhuma alteração de runtime após teste, nenhuma modificação de arquivos do PS4 nesta publicação. [Manifesto verificado](resultados/github-b46-release.json). Resultados publicados no alcance de cada ensaio; versões futuras continuam exigindo teste e aprovação próprios.
+
+## Publicação b47 concluída — 15/12/2026
+
+Código59f8571 e Release v0.1.46-b47 publicados. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. B46 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação. [Manifesto](resultados/github-b47-release.json). Próximas mudanças continuam locais até novo teste/aprovação.
