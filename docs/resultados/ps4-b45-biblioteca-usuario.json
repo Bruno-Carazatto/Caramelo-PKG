@@ -1,0 +1,31 @@
+{
+  "version": "0.1.44",
+  "build": 45,
+  "user_report": "Tudo está corretamente; vamos prosseguir. Resposta ao roteiro de lista/filtros/menu e Voltar sem operação.",
+  "queue_count": 14,
+  "rows_identical_to_readiness": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 1166,
+    "buttons": 0,
+    "page": 1
+  },
+  "installer_idle": true,
+  "events": [
+    "[22:39:44.000] main | native-library: filter=1",
+    "[22:39:44.279] main | native-library: filter=2",
+    "[22:39:45.947] main | native-library: filter=1",
+    "[22:39:46.412] main | native-library: filter=0",
+    "[22:40:10.206] main | native-file-actions: open download=21",
+    "[22:40:14.361] main | native-file-actions: back download=21"
+  ],
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GET; no new FTP/hash or file changes.",
+  "next_step": "Configurações pelo controle: navegação para armazenamento, cadastro de link e biblioteca; desenvolver localmente.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

@@ -1,14 +1,12 @@
 # Caramelo PKG
 
-**Versão aprovada atual: Caramelo PKG 0.1.43/b44.** Na fila, X abre ações nomeadas: Instalar no PS4, Excluir arquivo baixado e Voltar à fila. Usuário testou revisão/Voltar sem instalar e exclusão da cópia interna24 pelo controle; após reabrir, arquivo/tarefa24 ausentes e14 outras linhas idênticas, com origens21/23 presentes. [Resultado e limites](docs/versoes/b44.md). Histórico abaixo preserva o alcance dos ensaios anteriores; instalação nova/exclusão externa pelo novo menu não foram repetidas no b44.
+Repositório oficial do Caramelo PKG: código, aprendizados, falhas, fontes e evolução do gerenciador para PS4 desbloqueado.
 
-Repositório oficial do projeto Caramelo PKG: código, aprendizados, falhas, acertos, fontes, testes e evolução de um gerenciador de downloads para PS4 desbloqueado.
+**Versão aprovada:0.1.45/b46**, com histórico b45 aprovado em15/12/2026. Biblioteca PKGs Baixados com filtros por destino e ações nomeadas; Configurações navegáveis pelo controle, consulta de armazenamento e cadastro de links. Usuário testou biblioteca/filtros/Voltar e cadastro de uma URL pelo controle: manteve-se após reabrir e não duplicou ao salvar novamente.14 tarefas preservadas, vídeo/controle sem erros diagnósticos e nenhuma transferência iniciada nesse ensaio. [B45](docs/versoes/b45.md), [b46](docs/versoes/b46.md).
 
-A versão atual aprovada é o **Caramelo PKG 0.1.42 b43**. Cancelamento da transferência e remoção do aplicativo de teste são ações separadas: o próprio CRML00003 foi removido pelo controle com confirmação específica, consulta posterior indicou título ausente e o usuário confirmou que o ícone desapareceu. Após reabrir, o PKG da tarefa21 manteve tamanho e SHA-256, as outras12 tarefas ficaram intactas e não houve repetição automática nos logs. Histórico das falhas b41–b42 preservado. Publicação e Release autorizadas em12/12/2026. Ambiente PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7; imagem pixelada conhecida.
+Ambiente validado: PS4 12.52/Hen Loader LP v1.0 baseado em GoldHEN2.4b18.7. TITLE_ID PSDM00004/APP_VER0.55. Pixelização conhecida, polimento pendente. Biblioteca mostra pacotes gerenciados, não aplicativos instalados nem todos os arquivos do console. Teste de seleção de URL antiga entre várias diferentes realizado somente no computador. Sem novas instalações/exclusões físicas no ensaio b45/b46.
 
-**Instalação completa adicional validada no mesmo b43:** homebrew próprio CRML00003/1.00 de514,9MiB instalado pelo controle no HD estendido, app.pkg e origem21 com SHA-256 idênticos, abertura/notificação confirmadas pelo usuário e ambos preservados após reabrir. Todas13 linhas da fila intactas. Evidências publicadas após nova aprovação, sem alterar o PKG da Release. [Resultados](docs/TESTE_INSTALACAO_COMPLETA_B43.md).
-
-**Instalação acima de4GiB validada no mesmo b43:** fixture própria CRML00004/1.00 da tarefa23,5375524864bytes, instalada pelo controle no HD estendido. App.pkg e origem23 relidos integralmente com SHA-256 idêntico após reabrir; usuário confirmou abertura/notificação,14 linhas da fila intactas e nenhuma repetição automática observada. Preparação, falha do empacotador e recuperação da origem22 preservadas no [registro aprovado](docs/TESTE_PKG_ACIMA_4GIB.md). Código executável do gerenciador e anexos da Release mantidos.
+Ensaios anteriores preservados: download5GiB/hash, recuperação entre aberturas, instalação de homebrew próprio pelo controle e instalação própria acima de4GiB no HD com abertura/notificação/hash e preservação após reabrir. Não validam títulos comerciais, atualizações/DLC/substituição, repouso, remoção a quente ou perda de energia. [Estado e limites](docs/ESTADO_ATUAL.md).
 
 **Downloads:** [Releases do Caramelo PKG](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases). Distribuição de PKG próprio com notas, fonte correspondente e SHA256. Releases são publicadas somente após teste e aprovação; consulte o estado real dos anexos na página da versão.
 
@@ -19,7 +17,7 @@ A versão atual aprovada é o **Caramelo PKG 0.1.42 b43**. Cancelamento da trans
 | Preciso consultar | Documento |
 | --- | --- |
 | O que funciona e o que falta | [Estado atual](docs/ESTADO_ATUAL.md) |
-| Cada versão, inclusive falhas | [Histórico b1–b43](docs/versoes/INDICE.md) |
+| Cada versão, inclusive falhas | [Histórico b1–b46](docs/versoes/INDICE.md) |
 | Mudanças em ordem de versão | [Changelog](CHANGELOG.md) |
 | Erros conhecidos e regressões | [Catálogo de erros](docs/ERROS_E_REGRESSOES.md) |
 | O que aprendemos | [Aprendizados](docs/APRENDIZADOS.md) |

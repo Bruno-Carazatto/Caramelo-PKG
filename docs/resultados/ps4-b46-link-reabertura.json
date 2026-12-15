@@ -1,0 +1,54 @@
+{
+  "version": "0.1.45",
+  "build": 46,
+  "uptime": 48,
+  "last_startup": "[23:00:12.454] main | PS4 Download Manager 0.1.45 test build 46",
+  "catalog_count": 1,
+  "catalog_exactly_preserved": true,
+  "catalog": {
+    "items": [
+      {
+        "url": "http://192.0.2.9:8131/t.pkg",
+        "name": "t.pkg"
+      }
+    ]
+  },
+  "queue_count": 14,
+  "queue_exactly_preserved": true,
+  "queue_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    21,
+    23
+  ],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 94,
+    "buttons": 0,
+    "page": 0
+  },
+  "action_events_since_last_startup": [],
+  "user_reported_reopen": true,
+  "reopen_persistence": "passed",
+  "duplicate_url_console_test": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only HTTP GET; no download/file modification or FTP/hash reread.",
+  "sanitization": "Real LAN address replaced with documentation address; originals retained locally.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

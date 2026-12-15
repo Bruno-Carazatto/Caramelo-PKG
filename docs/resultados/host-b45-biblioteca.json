@@ -1,0 +1,59 @@
+{
+  "date_local": "2026-12-13",
+  "version": "0.1.44",
+  "build": 45,
+  "app_ver": "0.54",
+  "title_id": "PSDM00004",
+  "planned": true,
+  "implemented_locally": true,
+  "native_renderer_controller_tests_passed": true,
+  "asan_ubsan_passed": true,
+  "leak_detection": false,
+  "full_regression": "passed_exit_0",
+  "pkg_build_and_validation": "passed",
+  "console_tested": false,
+  "user_tested": false,
+  "publication_approved": false,
+  "published": false,
+  "official_release": "v0.1.43-b44",
+  "official_main": "336206acbea9bb88a58838add8997bdda88cfa19",
+  "pkg": {
+    "name": "Caramelo-PKG-0.1.44-b45-test.pkg",
+    "bytes": 6619136,
+    "sha256": "6eafbf5223b5bb62111d89f0703576500b18cb29f81399a6730275e446a791a1"
+  },
+  "scope": [
+    "PKGs Baixados shows completed managed .pkg tasks only, case insensitive.",
+    "All/internal/extended filters; 5 visible rows with scrolling and task ID/size/destination.",
+    "Reuse b44 named actions and backend checks; pending cleanup cannot open new actions.",
+    "No filesystem browser in this tab; arbitrary filesystem access remains web/API.",
+    "No new installed-app catalog, automatic file inspection, permissions/TLS/destination/backend changes.",
+    "Final UI-only copy changed after instrumented run; current normal renderer tested and PS4 PKG rebuilt."
+  ],
+  "limits": [
+    "No physical b45 boot/navigation or filtering validation.",
+    "No claim of installed apps or file existence from queue listing.",
+    "Pixelation unchanged; updates/DLC/replacement blocked.",
+    "Sources21/23 preserved; no PS4 mutation in b45 preparation."
+  ],
+  "test_cases": [
+    "mixed rows/extension filtering",
+    "internal/external/empty filters",
+    "stable ID to existing review",
+    "Back without install/delete/verify",
+    "pending cleanup refuses actions",
+    "disappearance after menu open",
+    "scrolling >screen count",
+    "255-byte name and >4GiB metadata",
+    "framebuffer boundary canaries"
+  ],
+  "preparation_failures": [
+    "Restricted loopback test setup failed; rerun allowed loopback.",
+    "Misleading indentation in two test loops fixed.",
+    "Old test executable ran after failed compile; result excluded; rebuilt current candidate and reran."
+  ],
+  "host_tested": true,
+  "regression_log_sha256": "5bf06ffc495da163279f4c17a61d45e61dbf27646dfbfa51ad163445d3f037a0",
+  "final_native_ui_log_sha256": "3a0df38f28fcbbbca9bd26caaeeb759edc7d39c1b28b7aa72a01e9414a2bd95b",
+  "pkg_validation_log_sha256": "55e6554527edd56172af9a75fddfe04bc1ad47bd72317e7d125187dd5706845a"
+}

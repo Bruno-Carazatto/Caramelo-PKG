@@ -49,6 +49,10 @@ Usuário testou instalação pelo controle da fixture própria CRML00004/1.00,53
 
 Após testar ações nomeadas na tarefa24 pelo controle, voltar da revisão sem instalar, confirmar exclusão e reabrir com o mesmo HD, usuário autorizou: “Codex, pode atualizar o nosso git, depois me diga o que ainda falta para concluir o nosso projeto, e logo em seguida vamos para o próximo passo recomendado!”. Cobre0.1.43/b44 e evidências: arquivo/nome/tarefa24 ausentes,14 outras linhas idênticas, origens21/23 presentes, vídeo/controle sem erros e nenhuma operação repetida na nova abertura. Não valida instalação nova ou exclusão externa pelo novo menu b44; hashes21/23 e apps instalados não foram relidos neste ensaio. Distribuição própria em Releases segue autorizada para esta versão aprovada, preservando b43 para retorno. Próximas alterações permanecem locais até novo teste/aprovação.
 
+## Aprovação b45/b46 — 15/12/2026
+
+Após teste da biblioteca/filtros/menu e Voltar b45, configurações b46 e cadastro de uma URL pelo controle, persistência após reabrir e repetição sem duplicar, usuário autorizou: “codex, pode atualizar o nosso git, depois logo em seguida me diga o que falta para conseguirmos finalizar o nosso projeto!”. Cobre biblioteca0.1.44/b45, configurações0.1.45/b46 e evidências no alcance registrado:14 tarefas preservadas, vídeo/controle sem erros, nenhuma transferência nova e servidor temporário encerrado. Seleção de URL antiga entre várias diferentes segue testada somente no computador; não inferir nova instalação/exclusão pelos menus b45/b46 nem hashes físicos reread neste ensaio. Autoriza publicação e distribuição própria com fonte/notas/checksums conforme política de Releases já aprovada. Preservar origens21/23, link salvo e aplicativos instalados. Próximas mudanças exigem teste/aprovação próprios.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

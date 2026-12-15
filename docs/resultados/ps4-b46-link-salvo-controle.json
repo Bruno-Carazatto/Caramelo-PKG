@@ -1,0 +1,44 @@
+{
+  "version": "0.1.45",
+  "build": 46,
+  "catalog_count": 1,
+  "catalog": {
+    "items": [
+      {
+        "url": "http://192.0.2.9:8131/t.pkg",
+        "name": "t.pkg"
+      }
+    ]
+  },
+  "exact_expected_url_present": true,
+  "queue_count": 14,
+  "queue_exactly_preserved": true,
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 1276,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[22:50:19.307] main | dl: 14 download(s) in the queue",
+    "[22:50:27.651] main | native-settings: storage opened",
+    "[22:50:30.980] main | native-settings: link keyboard opened",
+    "[22:50:32.841] main | native-catalog: keyboard closed without saving",
+    "[22:50:35.502] main | native-settings: library opened",
+    "[22:51:03.842] main | native-settings: link keyboard opened",
+    "[22:51:14.977] main | native-catalog: keyboard closed without saving",
+    "[22:51:45.136] main | native-settings: storage opened",
+    "[22:56:55.400] main | native-settings: link keyboard opened",
+    "[22:58:43.730] main | native-catalog: link saved count=1"
+  ],
+  "reopen_persistence": "pending",
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only HTTP GET; no source file/hash checks or PS4 modifications.",
+  "sanitization": "LAN address replaced with documentation address; original retained only locally.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

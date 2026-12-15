@@ -1,5 +1,8 @@
 # Memória do Caramelo PKG
 
+- [B46 aprovado — configurações, cadastro, persistência e deduplicação](versoes/b46.md)
+- [B45 aprovado — biblioteca de pacotes gerenciados](versoes/b45.md)
+
 - [B44 aprovado — ações nomeadas, Voltar e exclusão interna24 persistente](versoes/b44.md)
 
 Comece pelo estado atual e pelo catálogo de erros. Use os registros por versão para recuperar contexto antes de repetir uma alteração.

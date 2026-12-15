@@ -17,6 +17,7 @@
 
 static int adds, pauses, resumes;
 static const char *state = "running";
+static const char *fake_downloads_override;
 static int fake_hide_row,fake_extra_row;
 static const char *fake_row_name="Pacote de teste do renderizador";
 static long long fake_row_size=6619136;
@@ -55,6 +56,7 @@ int dl_retry(int id, int insecure)
 }
 void dl_state_json(jb_t *b)
 {
+    if(fake_downloads_override){jb_printf(b,"\"downloads\":%s",fake_downloads_override);return;}
     jb_printf(b, "\"downloads\":[");
     if(adds && !fake_hide_row){
         if(fake_extra_row)jb_printf(b,"{\"id\":8,\"name\":\"Outro arquivo\",\"state\":\"done\",\"size\":1,\"done\":1},");
@@ -135,6 +137,8 @@ static void draw(const char *name)
     native_ui_draw(memory + 1);
     assert(memory[0] == 0x1234abcd && memory[NATIVE_WIDTH * NATIVE_HEIGHT + 1] == 0x1234abcd);
     if(getenv("PS4DM_NATIVE_NO_CAPTURE"))return;
+    const char *prefix=getenv("PS4DM_NATIVE_CAPTURE_PREFIX");
+    if(prefix && strncmp(name,prefix,strlen(prefix)))return;
     char file[160];
     snprintf(file, sizeof(file), "build/screenshots/native-%s.ppm", name);
     FILE *f = fopen(file, "wb");
@@ -151,6 +155,18 @@ static void draw(const char *name)
 /* Named menu is separate from the existing review/consent being exercised. */
 static void open_install_review(void){native_ui_input(UI_CROSS);native_ui_input(UI_CROSS);}
 static void open_cleanup_review(void){native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);}
+/* Exercise the visible keyboard with pad presses, without a test-only setter. */
+static void keyboard_type_suffix(const char *suffix)
+{
+    const char *layout="1234567890-_abcdefghijklmnopqrstuvwxyz.:/?=&%#+@ABCDEFGHIJKLMNOPQRSTUVWXYZ!$'()*,;~[]^`{}|<>\\\"";
+    int at=0;
+    for(const char *p=suffix;*p;p++){
+        const char *target=strchr(layout,*p);assert(target);int next=(int)(target-layout);
+        while(at<next){native_ui_input(UI_RIGHT);at++;}
+        while(at>next){native_ui_input(UI_LEFT);at--;}
+        native_ui_input(UI_CROSS);
+    }
+}
 int main(void)
 {
     assert(mkdir("build/screenshots", 0755) == 0 || errno == EEXIST);
@@ -307,6 +323,88 @@ int main(void)
     native_ui_input(UI_DOWN);
     native_ui_input(UI_RIGHT);
     draw("nome-longo");
+    /* Library filters managed completed .pkg only; actions use stable task identity. */
+    {
+        int prepares=install_prepares, confirms=install_confirms, deletes=clean_deletes, verifies=clean_verifies;
+        const char *mixed="[{\"id\":8,\"name\":\"Ativo.pkg\",\"state\":\"running\",\"external\":false},{\"id\":9,\"name\":\"dados.bin\",\"state\":\"done\"},{\"id\":10,\"name\":\"Teste-HD.PkG\",\"state\":\"done\",\"external\":true,\"size\":5375524864,\"done\":5375524864},{\"id\":7,\"name\":\"Teste-Interno.pkg\",\"state\":\"done\",\"external\":false,\"size\":6619136,\"done\":6619136}]";
+        fake_downloads_override=mixed;state="done";install_state="idle";
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_DOWN);
+        draw("b45-biblioteca-todos");
+        native_ui_input(UI_RIGHT);draw("b45-biblioteca-interno");
+        for(int i=0;i<50;i++)native_ui_input(UI_DOWN);
+        native_ui_input(UI_CROSS);draw("b45-biblioteca-acoes");
+        assert(install_prepares==prepares && clean_deletes==deletes);native_ui_input(UI_CROSS);
+        assert(native_install_get()->review_id==7 && install_prepares==prepares+1);native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_CROSS);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        assert(native_cleanup_get()->view==NCLEAN_REVIEW && native_cleanup_get()->file.id==7);native_ui_input(UI_CIRCLE);
+        assert(install_confirms==confirms && clean_deletes==deletes && clean_verifies==verifies);
+        native_ui_input(UI_RIGHT);draw("b45-biblioteca-hd");native_ui_input(UI_CROSS);draw("b45-biblioteca-hd-acoes");native_ui_input(UI_CIRCLE);
+        /* O returns to tabs; left/right on tabs switch pages, not the filter. */
+        native_ui_input(UI_CIRCLE);native_ui_input(UI_RIGHT);assert(native_ui_page()==2);
+        /* Empty, active and non-PKG rows never dispatch installation or deletion. */
+        fake_downloads_override="[{\"id\":7,\"name\":\"Ativo.pkg\",\"state\":\"running\"},{\"id\":9,\"name\":\"dados.bin\",\"state\":\"done\"}]";
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_DOWN);draw("b45-biblioteca-vazia");native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);
+        assert(install_prepares==prepares+1 && clean_deletes==deletes);
+        /* Pending cleanup stays visible and cannot open new actions. */
+        fake_downloads_override="[{\"id\":7,\"name\":\"Pendente.pkg\",\"state\":\"done\",\"delete_pending\":true}]";
+        native_ui_input(UI_CROSS);draw("b45-biblioteca-limpeza-pendente");native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);
+        assert(install_prepares==prepares+1 && clean_deletes==deletes && clean_verifies==verifies);
+        /* Library menu rejects a row that disappeared; cannot target replacement. */
+        fake_downloads_override=mixed;native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+        fake_downloads_override="[]";native_ui_input(UI_CROSS);draw("b45-biblioteca-alterada");native_ui_input(UI_CIRCLE);
+        assert(install_prepares==prepares+1 && clean_deletes==deletes);
+        /* More rows than fit, very long names, and >4 GiB render within bounds. */
+        jb_t many;jb_init(&many);jb_printf(&many,"[");
+        char huge[256];memset(huge,'L',sizeof(huge)-5);memcpy(huge+sizeof(huge)-5,".pkg",5);
+        for(int i=0;i<14;i++){if(i)jb_printf(&many,",");jb_printf(&many,"{\"id\":%d,\"name\":",100+i);jb_str(&many,i==13?huge:"Pacote para rolagem.pkg");jb_printf(&many,",\"state\":\"done\",\"external\":true,\"size\":5375524864,\"done\":5375524864}");}jb_printf(&many,"]");
+        fake_downloads_override=many.buf;assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_R1);native_ui_input(UI_DOWN);
+        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}
+        draw("b45-biblioteca-rolagem-nome-longo");
+        for(int i=0;i<20;i++){native_ui_input(UI_UP);}
+        draw("b45-biblioteca-foco-menu");
+        fake_downloads_override=NULL;jb_free(&many);
+        assert(install_confirms==confirms && clean_deletes==deletes && clean_verifies==verifies);
+    }
+    /* Settings routes are reversible; open/Back never starts a side effect. */
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_confirms=install_confirms,old_verifies=clean_verifies;
+        int old_prepares=install_prepares,old_titles=title_confirms,old_count=catalog_count();
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));
+        native_ui_input(UI_L1);assert(native_ui_page()==3);draw("b46-configuracoes-menu");
+        native_ui_input(UI_DOWN);draw("b46-configuracoes-armazenamento");
+        native_ui_input(UI_CROSS);draw("b46-configuracoes-espaco");native_ui_input(UI_SQUARE);native_ui_input(UI_CIRCLE);
+        assert(clean_verifies==old_verifies && adds==old_adds && clean_deletes==old_deletes);
+        native_ui_input(UI_DOWN);draw("b46-configuracoes-links");native_ui_input(UI_CROSS);draw("b46-configuracoes-teclado");
+        native_ui_input(UI_CIRCLE);assert(native_ui_page()==3 && catalog_count()==old_count);
+        /* Invalid HTTPS prefix: remain in keyboard, no catalog or transfer change. */
+        native_ui_input(UI_CROSS);native_ui_input(UI_OPTIONS);
+        assert(native_ui_page()==3 && catalog_count()==old_count && adds==old_adds);draw("b46-configuracoes-link-invalido");
+        keyboard_type_suffix("example.com/settings-test.pkg");native_ui_input(UI_OPTIONS);
+        assert(native_ui_page()==0 && catalog_count()==old_count+1 && adds==old_adds);
+        catalog_entry_t entry;assert(catalog_get(old_count,&entry));assert(!strcmp(entry.url,"https://example.com/settings-test.pkg"));
+        draw("b46-link-salvo-inicio");
+        catalog_init(path);assert(catalog_count()==old_count+1 && catalog_get(old_count,&entry));assert(!strcmp(entry.url,"https://example.com/settings-test.pkg"));
+        /* No saving on O, including partially typed content. */
+        native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);native_ui_input(UI_CIRCLE);
+        assert(native_ui_page()==3 && catalog_count()==old_count+1 && adds==old_adds);
+        /* Last row clamps; opens library with All, not destructive shortcuts. */
+        native_ui_input(UI_DOWN);for(int i=0;i<30;i++){native_ui_input(UI_DOWN);}
+        draw("b46-configuracoes-biblioteca");native_ui_input(UI_CROSS);assert(native_ui_page()==1);draw("b46-configuracoes-biblioteca-aberta");
+        native_ui_input(UI_CIRCLE);native_ui_input(UI_L1);assert(native_ui_page()==0);
+        native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_UP);
+        native_ui_input(UI_RIGHT);assert(native_ui_page()==0); /* Up returned focus to tabs. */
+        assert(clean_verifies==old_verifies && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_confirms && install_prepares==old_prepares && title_confirms==old_titles);
+    }
+    /* Saving an existing URL must select it, not the most recently appended link. */
+    {
+        int old_count=catalog_count(),old_adds=adds;
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        keyboard_type_suffix("example.com/renderer-test.pkg");native_ui_input(UI_OPTIONS);
+        assert(native_ui_page()==0 && catalog_count()==old_count && adds==old_adds);
+        native_ui_input(UI_CROSS);assert(adds==old_adds);draw("b46-link-duplicado-confirmacao");
+        native_ui_input(UI_CROSS);assert(adds==old_adds+1); /* Fake dl_add asserts exact original URL. */
+    }
     free(memory);
     char file[1024];
     snprintf(file, sizeof(file), "%s/catalog.json", path);

@@ -1,0 +1,37 @@
+{
+  "version": "0.1.45",
+  "build": 46,
+  "catalog_count": 1,
+  "catalog_exactly_preserved": true,
+  "exact_expected_url_present": true,
+  "queue_count": 14,
+  "queue_exactly_preserved": true,
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 604,
+    "buttons": 0,
+    "page": 0
+  },
+  "events_since_last_startup": [
+    "[23:02:22.564] main | native-settings: link keyboard opened",
+    "[23:03:30.834] main | native-catalog: link saved count=1"
+  ],
+  "duplicate_save_event_observed": true,
+  "duplicate_url_console_test": "passed",
+  "publication_approved": true,
+  "published": false,
+  "limitations": [
+    "Single-entry catalog: selecting an older URL among multiple distinct entries remains host-tested only.",
+    "No second reopen after duplicate save; initial successful save persistence already verified.",
+    "No FTP/full file hashes or installed-app reread in this step."
+  ],
+  "scope": "Read-only HTTP GET; no agent-triggered download/install/delete or catalog write.",
+  "date_local": "2026-12-13",
+  "sanitization": "Actual URL/LAN address omitted; original raw state/catalog retained only locally.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

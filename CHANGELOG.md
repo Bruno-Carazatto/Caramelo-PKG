@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 0.1.45 b46 / histórico 0.1.44 b45 — publicação aprovada em15/12/2026
+
+- B45: biblioteca PKGs Baixados com filtros Todos/Interno/HD estendido, tarefa/tamanho/destino e ações nomeadas; usuário confirmou lista/filtros/menu e Voltar, fila14 linhas intacta.
+- B46: Configurações navegáveis pelo controle, rotas para armazenamento, teclado de link e biblioteca; versão/pasta/endereço visíveis. Salvar retorna ao Início; cancelar não salva. Seleção da URL exata após deduplicação corrigida/testada no computador.
+- PS4: URL própria digitada/salva pelo controle, preservada após reabrir e entrada única após repetição;14 tarefas idênticas e nenhuma transferência iniciada. Fonte temporária encerrada; nenhuma origem/aplicativo excluído.
+- Regressão completa passou no b45; testes nativos/catálogo/ASan/UBSan e validação do PKG b46 passaram no computador. Seleção de URL antiga entre várias distintas permanece testada apenas no computador. Pixelização, catálogo de instalados, fontes completas, relatórios, USB, extração e robustez continuam pendentes.
+- [B45](docs/versoes/b45.md), [b46 e evidências](docs/versoes/b46.md). Aprovação não libera publicação automática de versões seguintes.
+
 ## 0.1.43 b44 — ações nomeadas pelo controle aprovadas
 
 - Conclusão do download distinguida da instalação, ID real da tarefa e menu Instalar/Excluir arquivo baixado/Voltar. Guardas de identidade mantidas; abrir menu não instala nem exclui.

@@ -24,6 +24,7 @@ static char download_root[FS_PATH_MAX];
 static char notice[256];
 static int dl_snapshot(jb_t *b);
 static int destination_selected;
+static int pkg_filter; /* 0 all, 1 internal, 2 extended; files remain queue-owned. */
 /* A menu captures identity, not a row index. Backends still own all file guards. */
 typedef struct {
     int id, external, delete_pending;
@@ -75,8 +76,8 @@ static void download_actions_input(uint32_t b)
     if(download_actions.choice==0){native_install_prepare(download_actions.file.id);modal=4;}
     else {native_cleanup_prepare(download_actions.file.id);modal=5;}
 }
-static char root[FS_PATH_MAX], directory[FS_PATH_MAX], address[128], input[HTTP_URL_MAX];
-static char dl_state[24], chosen_path[FS_PATH_MAX];
+static char root[FS_PATH_MAX], address[128], input[HTTP_URL_MAX];
+static char dl_state[24];
 static catalog_entry_t chosen;
 static const unsigned char *data;
 static const char keys[] =
@@ -205,6 +206,28 @@ static int dl_snapshot(jb_t *b)
     jb_printf(b, "}");
     return !b->failed;
 }
+static int library_matches(const char *item)
+{
+    char name[256]="",state[24]="";
+    if(!json_str(item,"name",name,sizeof(name)) || !json_str(item,"state",state,sizeof(state)) || strcmp(state,"done"))return 0;
+    size_t n=strlen(name);
+    if(n<4 || name[n-4]!='.' || (name[n-3]!='p' && name[n-3]!='P') ||
+       (name[n-2]!='k' && name[n-2]!='K') || (name[n-1]!='g' && name[n-1]!='G'))return 0;
+    int external=json_bool(item,"external",0);
+    return !pkg_filter || (pkg_filter==1 && !external) || (pkg_filter==2 && external);
+}
+static int library_count(const char *snapshot)
+{
+    const char *p=json_get(snapshot,"downloads"),*item;int count=0;
+    while((p=json_next(p,&item))!=NULL)if(library_matches(item))count++;
+    return count;
+}
+static const char *library_item(const char *snapshot,int index)
+{
+    const char *p=json_get(snapshot,"downloads"),*item;int at=0;
+    while((p=json_next(p,&item))!=NULL)if(library_matches(item) && at++==index)return item;
+    return NULL;
+}
 static const char *state_label(const char *s)
 {
     if (!strcmp(s, "running"))
@@ -225,7 +248,7 @@ int native_ui_init(const char *path, const char *url)
     page = content = selected = modal = key = 0;
     snprintf(root, sizeof(root), "%s", path);
     snprintf(download_root,sizeof(download_root),"%s",path);destination_selected=0;
-    snprintf(directory, sizeof(directory), "%s", path);
+    pkg_filter = 0;
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
     memset(&download_actions,0,sizeof(download_actions));
@@ -283,6 +306,8 @@ void native_ui_input(uint32_t b)
         int total = (int)strlen(keys);
         if (b & UI_CIRCLE)
         {
+            log_line("native-catalog: keyboard closed without saving");
+            notice[0] = 0;
             modal = 0;
             return;
         }
@@ -308,8 +333,13 @@ void native_ui_input(uint32_t b)
             if (catalog_add(input, "", err, sizeof(err)))
             {
                 modal = 0;
+                page = 0;
                 content = 1;
                 selected = catalog_count() - 1;
+                /* Deduplication can return an older link; focus that exact URL. */
+                for(int i=0;i<catalog_count();i++)
+                    if(catalog_get(i,&chosen) && !strcmp(chosen.url,input)){selected=i;break;}
+                log_line("native-catalog: link saved count=%d",catalog_count());
                 snprintf(notice, sizeof(notice), "Link salvo no PS4. Selecione para preparar o download.");
             }
             else
@@ -352,15 +382,7 @@ void native_ui_input(uint32_t b)
     }
     if (b & UI_CIRCLE)
     {
-        if (page == 1 && content && strcmp(directory, root))
-        {
-            char *slash = strrchr(directory, '/');
-            if (slash)
-                *slash = 0;
-            selected = 0;
-        }
-        else
-            content = 0;
+        content = 0;
         return;
     }
     if (b & (UI_L1 | UI_R1))
@@ -413,7 +435,31 @@ void native_ui_input(uint32_t b)
                 }
             }
         }
-        else if (page == 1 || page == 2)
+        else if (page == 1)
+        {
+            if (b & (UI_LEFT | UI_RIGHT))
+            {
+                pkg_filter = (pkg_filter + ((b & UI_LEFT) ? 2 : 1)) % 3;
+                selected = 0;notice[0] = 0;
+                log_line("native-library: filter=%d",pkg_filter);
+            }
+            if (b & UI_UP) {if(selected)selected--;else content=0;}
+            if (b & UI_DOWN) selected++;
+            jb_t snapshot;
+            if(dl_snapshot(&snapshot)){
+                int count=library_count(snapshot.buf);
+                if(selected>=count)selected=count?count-1:0;
+                if(b & (UI_CROSS | UI_SQUARE)){
+                    const char *item=library_item(snapshot.buf,selected);
+                    if(item){
+                        if(json_bool(item,"delete_pending",0))snprintf(notice,sizeof(notice),"Conteúdo liberado. Reabra o Caramelo com o mesmo HD para concluir a limpeza.");
+                        else open_download_actions(item);
+                    }
+                }
+            }
+            jb_free(&snapshot);
+        }
+        else if (page == 2)
         {
             if (b & UI_UP)
             {
@@ -427,38 +473,14 @@ void native_ui_input(uint32_t b)
             if ((b & UI_CROSS) || (page==2 && (b&(UI_SQUARE|UI_L2))))
             {
                 jb_t snapshot;
-                jb_init(&snapshot);
-                char error[192] = "";
-                int ok = page == 1 ? fs_list_json(directory, &snapshot, error, sizeof(error)) : 0;
-                if (page == 2)
-                {
-                    jb_free(&snapshot);
-                    ok = dl_snapshot(&snapshot);
-                }
-                const char *p = ok ? json_get(snapshot.buf, page == 1 ? "entries" : "downloads") : NULL,
+                int ok = dl_snapshot(&snapshot);
+                const char *p = ok ? json_get(snapshot.buf, "downloads") : NULL,
                            *item;
                 int at = 0;
                 while ((p = json_next(p, &item)) != NULL)
                 {
                     if (at++ != selected)
                         continue;
-                    if (page == 1 && json_bool(item, "dir", 0))
-                    {
-                        char name[FS_PATH_MAX], next[FS_PATH_MAX];
-                        if (json_str(item, "name", name, sizeof(name)))
-                        {
-                            size_t a = strlen(directory), z = strlen(name);
-                            if (a + z + 2 < sizeof(next))
-                            {
-                                memcpy(next, directory, a);
-                                next[a] = '/';
-                                memcpy(next + a + 1, name, z + 1);
-                                snprintf(directory, sizeof(directory), "%s", next);
-                                selected = 0;
-                            }
-                        }
-                    }
-                    else if (page == 2)
                     {
                         int id = (int)json_num(item, "id", 0);
                         char status[24] = "";
@@ -478,8 +500,24 @@ void native_ui_input(uint32_t b)
                 jb_free(&snapshot);
             }
         }
-        else if (b & UI_UP)
-            content = 0;
+        else if (page == 3)
+        {
+            if(b & UI_UP){if(selected)selected--;else content=0;}
+            if((b & UI_DOWN) && selected<2)selected++;
+            if(b & UI_CROSS){
+                notice[0]=0;
+                if(selected==0){
+                    drive_selected=1;refresh_drives();modal=3;
+                    log_line("native-settings: storage opened");
+                }else if(selected==1){
+                    modal=1;key=0;snprintf(input,sizeof(input),"https://");
+                    log_line("native-settings: link keyboard opened");
+                }else{
+                    page=1;content=1;selected=0;pkg_filter=0;
+                    log_line("native-settings: library opened");
+                }
+            }
+        }
     }
     if ((b & UI_TRIANGLE) && page == 0)
     {
@@ -589,74 +627,61 @@ static void downloads(void)
 }
 static void files(void)
 {
-    text(96, 180, 48, WHITE, "PKGs Baixados", 1200);
-    text(96, 250, 22, MUTED, directory, 1700);
-    jb_t b;
-    jb_init(&b);
-    char err[192] = "";
-    chosen_path[0] = 0;
-    if (!fs_list_json(directory, &b, err, sizeof(err)))
-    {
-        text(96, 345, 26, MUTED, err, 1700);
-        jb_free(&b);
-        return;
-    }
-    const char *p = json_get(b.buf, "entries"), *item, *scan = p;
-    int count = 0, i = 0;
-    while ((scan = json_next(scan, &item)) != NULL)
-        count++;
-    if (selected >= count)
-        selected = count ? count - 1 : 0;
-    while ((p = json_next(p, &item)) != NULL)
-    {
-        char name[FS_PATH_MAX] = "";
-        json_str(item, "name", name, sizeof(name));
-        int dir = json_bool(item, "dir", 0);
-        if (i == selected && dir)
-        {
-            size_t a = strlen(directory), len = strlen(name);
-            if (a + len + 2 < sizeof(chosen_path))
-            {
-                memcpy(chosen_path, directory, a);
-                chosen_path[a] = '/';
-                memcpy(chosen_path + a + 1, name, len + 1);
+    text(96,180,48,WHITE,"PKGs Baixados",1500);
+    text(96,246,24,WHITE,"Pacotes baixados pelo Caramelo. Escolha um arquivo para ver as ações.",1700);
+    const char *filters[]={"Todos","Interno","HD estendido"};
+    for(int i=0;i<3;i++)button(96+i*315,294,295,filters[i],pkg_filter==i);
+    jb_t b;int count=0,loaded=dl_snapshot(&b);
+    if(loaded){
+        count=library_count(b.buf);
+        if(selected>=count)selected=count?count-1:0;
+        char summary[96];snprintf(summary,sizeof(summary),count==1?"%d pacote neste filtro":"%d pacotes neste filtro",count);
+        text(1195,306,22,MUTED,summary,590);
+        const char *p=json_get(b.buf,"downloads"),*item;int i=0;
+        while((p=json_next(p,&item))!=NULL){
+            if(!library_matches(item))continue;
+            int visible=i-selected+((selected>3)?3:selected);
+            if(visible>=0 && visible<5){
+                int y=390+visible*100;char name[256]="",size[48],title[320],meta[180];
+                json_str(item,"name",name,sizeof(name));size_text(size,sizeof(size),json_num(item,"size",-1));
+                if(i==selected && content){rect(90,y-5,1740,94,PANEL);border(90,y-5,1740,94,FOCUS);}
+                snprintf(title,sizeof(title),"Tarefa %d   %s",(int)json_num(item,"id",0),name);
+                text(112,y,28,WHITE,title,1320);text(1510,y+2,24,WHITE,size,280);
+                int pending=json_bool(item,"delete_pending",0);
+                snprintf(meta,sizeof(meta),"%s / %s",json_bool(item,"external",0)?"HD estendido":"Armazenamento interno",pending?"Limpeza pendente":"Download concluído");
+                text(112,y+43,22,MUTED,meta,1300);
+                if(i==selected && content && !pending)text(1510,y+43,22,FOCUS,"X  Ações",280);
             }
+            i++;
         }
-        int visible = i - selected + ((selected > 5) ? 5 : selected);
-        if (visible >= 0 && visible < 7)
-        {
-            int y = 325 + visible * 82;
-            if (i == selected && content)
-            {
-                rect(90, y - 5, 1740, 75, PANEL);
-                border(90, y - 5, 1740, 75, FOCUS);
-            }
-            text(112, y, 26, WHITE, name, 1350);
-            char size[48];
-            size_text(size, sizeof(size), json_num(item, "size", 0));
-            text(1510, y, 23, MUTED, dir ? "Pasta /" : size, 280);
-        }
-        i++;
-    }
-    if (!count)
-        text(96, 355, 30, MUTED, "Esta pasta está vazia.", 1600);
-    text(96, 940, 21, MUTED,
-         "X abre pastas / O volta / Os arquivos exibidos ainda não representam PKGs instalados.", 1700);
+    }else text(96,390,28,MUTED,"Não foi possível consultar os pacotes. Tente novamente.",1700);
     jb_free(&b);
+    if(loaded && !count)text(96,450,28,MUTED,"Nenhum PKG concluído neste filtro. Consulte a aba Downloads.",1700);
+    text(96,940,22,MUTED,"Esquerda/direita: filtrar / X: ações / O: voltar ao menu",1700);
+    text(96,905,20,MUTED,"Excluir um pacote baixado não remove o aplicativo instalado.",1700);
 }
 static void settings(void)
 {
-    text(96, 180, 48, WHITE, "Configurações", 1500);
-    char version[128];
-    snprintf(version, sizeof(version), "Caramelo PKG %s / build %d", PSDM_VERSION, PSDM_BUILD);
-    text(96, 300, 34, WHITE, version, 1600);
-    text(96, 385, 27, MUTED, "Pasta dos downloads", 1600);
-    text(96, 435, 28, WHITE, root, 1650);
-    text(96, 540, 27, MUTED, "Acesso pelo computador e smartphone", 1600);
-    text(96, 590, 30, FOCUS, address, 1600);
-    text(96, 675, 27, FOCUS, "OPTIONS: consultar armazenamento interno e HD estendido", 1650);
-    text(96, 735, 25, MUTED, "Downloads: X abre ações; cada operação tem sua revisão.",
-         1650);
+    text(96,180,48,WHITE,"Configurações",1500);
+    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados"};
+    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos"};
+    for(int i=0;i<3;i++){
+        int y=310+i*145;
+        if(content && selected==i){rect(90,y-16,640,125,PANEL);border(90,y-16,640,125,FOCUS);}
+        text(112,y,30,WHITE,names[i],590);
+        text(112,y+50,21,MUTED,descriptions[i],590);
+    }
+    rect(785,290,1035,600,PANEL);
+    char version[128];snprintf(version,sizeof(version),"Caramelo PKG %s / build %d",PSDM_VERSION,PSDM_BUILD);
+    text(815,320,30,WHITE,version,960);
+    text(815,403,22,MUTED,"Pasta interna dos downloads",960);
+    text(815,443,25,WHITE,root,960);
+    text(815,525,22,MUTED,"Acesso pelo computador e smartphone",960);
+    text(815,565,28,FOCUS,address,960);
+    text(815,665,23,WHITE,"O destino do download é escolhido para cada pacote.",960);
+    text(815,713,22,MUTED,"O PS4 escolhe onde instalar os aplicativos.",960);
+    text(815,761,22,MUTED,"Excluir um PKG baixado preserva o aplicativo instalado.",960);
+    text(96,930,22,MUTED,"Cima/baixo: escolher / X: abrir / O: voltar ao menu",1700);
 }
 static void storage_screen(void)
 {
@@ -862,10 +887,10 @@ void native_ui_draw(uint32_t *pixels)
         downloads();
     else
         settings();
-    if (notice[0])
+    if (notice[0] && !modal)
         text(96, 972, 21, FOCUS, notice, 1700);
     rect(96, 1012, 1728, 1, 0x292c35);
-    text(96, 1028, 20, MUTED, page==2 && !modal && !content?"Seta para baixo: entrar na fila / X no arquivo: abrir ações":
+    text(96, 1028, 20, MUTED, (page==1 || page==2 || page==3) && !modal && !content?(page==3?"Seta para baixo: entrar nas configurações / X: abrir opção":"Seta para baixo: entrar na lista / X no arquivo: abrir ações"):
          "Direcional / X selecionar / O voltar / L1-R1 menu / OPTIONS armazenamento",
          1270);
     char space[100], amount[48];

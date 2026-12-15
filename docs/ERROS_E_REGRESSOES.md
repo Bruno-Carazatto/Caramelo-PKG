@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B45/b46 aprovados em15/12/2026. B45: preparação restrita não criou loopback; repetição autorizada passou; falha de compile por indentação de teste corrigida, execução acidental de binário antigo descartada como evidência. B46: seleção do último item após deduplicação corrigida para URL exata; teste de múltiplas URLs passou no computador, sem relato físico dessa falha. Cadastro/persistência/entrada única passaram no PS4; não atribuir esse ensaio de uma URL ao teste de seleção entre várias. [B45](versoes/b45.md), [b46](versoes/b46.md).
+
 B44 aprovado: menu nomeado elimina atalhos diretos ambíguos, sem causa única comprovada para seleção incorreta anterior. Teste24 registrou open_relative22/unlink_relative1, contornados pelas alternativas absolutas já validadas no b40; exclusão final e persistência passaram. Sem alteração de permissões/TLS ou regressão física observada no cenário testado. [Registro](versoes/b44.md).
 
 Ciclo23 acima de4GiB aprovado:5375524864bytes efetivamente lidos tanto no instalado quanto na origem, SHA-256 original idêntico, abertura/notificação e reabertura confirmadas,14 linhas intactas. FTP SIZE reportou1080557568 (módulo32bits); isso não é truncamento do pacote, como comprovado pela leitura integral/hash. Falha PlayGo original foi no empacotador do computador; patch isolado/validação e histórico da exclusão22 seguidos de instalação21 estão preservados. [Consolidado](resultados/ps4-tarefa23-abertura-reabertura-acima4gib.json), [roteiro](TESTE_PKG_ACIMA_4GIB.md).

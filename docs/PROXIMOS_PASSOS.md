@@ -1,5 +1,19 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b45/b46 aprovados — 15/12/2026
+
+Biblioteca por destino, ações nomeadas, configurações básicas e cadastro/persistência/deduplicação de link passaram no alcance registrado. Faltam, para o objetivo original:
+
+1. Fontes e configurações completas: editar/remover/importar lista de links pelo controle, relatório de diagnóstico/bugs com dados sensíveis removidos, clareza do destino por download.
+2. Catálogo de aplicativos realmente instalados e metadados, separado dos arquivos baixados; implementar consulta suportada sem editar banco do sistema.
+3. Operações de arquivos pelo controle: copiar, mover, renomear e excluir no alcance das permissões reais; limpeza completa do HD em uso continua limitada à remoção do nome após reabrir.
+4. Legibilidade/resolução e navegação: polir imagem na TV, foco/rolagem/nomes longos e todos os fluxos com testes físicos.
+5. Destinos de instalação quando suportados e USB exFAT/FAT32, capacidade e limites; não inferir que download para HD escolhe destino da instalação.
+6. Extração de compactados com progresso, espaço e erros; atualmente desabilitada.
+7. Robustez: falhas de rede/espaço, uso prolongado/segundo plano, recuperação de interrupções e distribuição final com documentação/retorno de versão.
+
+Próxima etapa recomendada: gestão da lista de links pelo controle, começando por editar nome e remover uma fonte com confirmação separada, preservando arquivos baixados e aplicativos. Desenvolver/testar localmente apenas após continuação solicitada; não publicar mudanças futuras automaticamente. Atualizações/DLC/substituição ficam fora do alcance validado e exigem definição e ensaios próprios. Histórico do planejamento anterior preservado abaixo.
+
 ## Atualização após b44 aprovado
 
 O ciclo próprio acima de4GiB foi concluído no b43 e publicado; a clareza das ações foi testada/aprovada no b44, incluindo revisão/Voltar e exclusão interna24 persistente. As pendências anteriores abaixo são históricas.

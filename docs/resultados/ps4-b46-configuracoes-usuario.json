@@ -1,0 +1,50 @@
+{
+  "date_local": "2026-12-13",
+  "version": "0.1.45",
+  "build": 46,
+  "user_report": "Testei e está tudo de acordo.",
+  "user_report_scope": "Confirmação geral do roteiro de configurações; não confirma isoladamente cadastro persistente real, URL duplicada, instalação ou exclusão.",
+  "queue_count": 14,
+  "rows_identical_to_b45": true,
+  "queue_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    21,
+    23
+  ],
+  "pending_delete_ids": [],
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 347,
+    "buttons": 0,
+    "page": 0
+  },
+  "installer_idle": true,
+  "events_since_last_startup": [
+    "[22:50:27.651] main | native-settings: storage opened",
+    "[22:50:30.980] main | native-settings: link keyboard opened",
+    "[22:50:32.841] main | native-catalog: keyboard closed without saving",
+    "[22:50:35.502] main | native-settings: library opened",
+    "[22:51:03.842] main | native-settings: link keyboard opened",
+    "[22:51:14.977] main | native-catalog: keyboard closed without saving",
+    "[22:51:45.136] main | native-settings: storage opened"
+  ],
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only HTTP GET. No FTP/hash reread or file changes.",
+  "publication_approval_date": "2026-12-15",
+  "publication_status": "approved_prepared_locally"
+}

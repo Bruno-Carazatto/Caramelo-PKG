@@ -1,5 +1,9 @@
 # Estado atual e próximos passos
 
+**Estado vigente em15/12/2026:0.1.45/b46 aprovado**, incluindo histórico b45. Biblioteca/filtros/menu e Voltar testados; configurações/consulta/teclado/biblioteca confirmados pelo usuário. Uma URL foi cadastrada pelo controle, preservada após reabrir e mantida única ao repetir;14 tarefas idênticas e nenhuma transferência nova. Fonte temporária encerrada; origens21/23 e link salvo mantidos. [Evidências e limites](versoes/b46.md).
+
+Código/testes/PKG anteriores preservados: nenhuma alteração de runtime depois do teste. Regressão completa b45 e testes relevantes b46 passaram. Não inferir catálogo de instalados, presença física de todos os pacotes, novas instalações/exclusões ou rechecagem de hashes21/23 nesse ensaio. Os registros abaixo são históricos e suas pendências podem ter sido concluídas depois.
+
 **Atualização vigente: b44/0.1.43, APP_VER0.53, aprovado em13/12/2026.** Menu nomeado/Voltar, revisão de instalação sem instalar e exclusão interna24 pelo controle testados; persistência confirmada,14 outras tarefas idênticas e origens21/23 presentes. Vídeo/controle sem erros; pixelização permanece. [Evidência](resultados/ps4-b44-acoes-tarefa24-reabertura.json). Os registros b43 e anteriores abaixo são históricos, com escopo limitado aos respectivos testes.
 
 **Próximo foco local recomendado:** aba PKGs Baixados como biblioteca de pacotes gerenciados, com tarefa/tamanho/estado e acesso às mesmas ações nomeadas. Distinguir arquivos baixados de aplicativos instalados; manter arquivos externos ao gerenciador fora das ações. Depois: configurações/fontes, catálogo de instalados, resolução, destinos/USB, extração e robustez. Não apagar21/23.
@@ -158,3 +162,15 @@ Usuário autorizou publicar o ensaio23, abertura/notificação e preservação a
 ## Publicação b44 concluída
 
 Código2ec4aa4 e [Release v0.1.43-b44](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.43-b44) publicados após aprovação. Tag aponta ao código aprovado; quatro anexos baixados e tamanhos/SHA-256 conferidos: PKG próprio, fonte sanitizada correspondente, notas e checksums. b43 preservado para retorno. [Manifesto](resultados/github-b44-release.json). Nenhuma limpeza do console nesta publicação.
+
+## Continuação local após b44
+
+B45: usuário confirmou biblioteca/filtros/menu e Voltar; logs open21/back21 e14 linhas intactas. Sem autorização de publicação. B46: configurações navegáveis implementadas/testadas no computador, PKG próprio preparado; teste físico e aprovação pendentes. Oficial permanece b44. [B45](versoes/b45.md), [b46](versoes/b46.md).
+
+## B46 — navegação confirmada pelo usuário, local
+
+Usuário testou e confirmou configurações. Logs físicos confirmaram abertura de armazenamento, teclado/cancelamento e biblioteca.14 tarefas idênticas ao b45, instalador ocioso, vídeo/controle sem erro. Cadastro persistente real/URL duplicada não observados no console. b45/b46 não publicados, sem autorização explícita de publicação; oficial b44 mantido. [Registro](versoes/b46.md).
+
+## B46 — cadastro/persistência/deduplicação física confirmados, local
+
+Uma URL de fixture própria foi digitada/salva pelo controle, manteve-se idêntica após reabrir e permaneceu entrada única após cadastro repetido, com evento saved count=1.14 tarefas preservadas e nenhuma transferência iniciada. Seleção de URL antiga entre várias distintas continua testada apenas no computador. Fonte temporária encerrada após ensaio; nenhum pacote/tarefa/link excluído do PS4. b45/b46 aguardam autorização explícita para publicação. [Registro](versoes/b46.md).
