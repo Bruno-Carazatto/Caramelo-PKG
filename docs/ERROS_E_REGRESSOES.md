@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B50 aprovado: relatório/JSON/privacidade e16 tarefas preservadas após reabrir no alcance registrado. Durante preparo, GCC acusou possível truncamento no texto; limitado antes do build final. Teste antigo que selecionava a última opção foi ajustado para Importar após adicionar Relatório como sexta linha. Indicadores de acesso externo distinguidos do interno/HD ausente. Capacidade ao vivo muda SHA do JSON sem indicar regressão. Log bruto não integra relatório; campos permitidos são validados separadamente. [Registro](versoes/b50.md).
+
 B49 aprovado em16/12/2026: fonte editada/cancelada/persistente e recusas de duplicada/inválida preservaram16 tarefas. Log mantém sessões e validação inicial da URL não registra recusa própria; distinguir relato de erro do usuário, estado final lido por API e eventos de gravação. Limites de teste e identidade ABA preservados; publicação autorizada após teste físico. [Registro](versoes/b49.md).
 
 B48 aprovado: prévia, cancelamento, importação, persistência, repetição e recusa integral passaram no PS4 para lista própria pequena por HTTP. Validação inicial só inspecionava campos conhecidos; reforçada no computador para conferir JSON integral/UTF-8/NUL/profundidade/tipo de nome. Erro de indentação do getter corrigido antes de testes. Janela móvel do log exige âncora retida, pois comparação de prefixo pode incluir confirmações antigas. [Registro](versoes/b48.md).

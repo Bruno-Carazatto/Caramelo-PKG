@@ -1,0 +1,72 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.49",
+  "build": 50,
+  "user_report": "Duas páginas corretas com2 fontes/16 tarefas; atualizou com X e voltou com O.",
+  "catalog_count": 2,
+  "catalog_names_URLs_order_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved_before_and_after_report_download": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "queue_states": {
+    "done": 14,
+    "failed": 2
+  },
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 402,
+    "buttons": 0,
+    "page": 3
+  },
+  "log_anchor": "[04:12:53.554] main | notify: Caramelo PKG: interface nativa iniciada. Use o direcional e X",
+  "diagnostic_events": [
+    "[04:14:41.484] main | diagnostics: local preview opened",
+    "[04:15:15.801] main | diagnostics: local preview refreshed",
+    "[04:15:18.941] main | diagnostics: local preview refreshed",
+    "[04:15:19.250] main | diagnostics: local preview refreshed",
+    "[04:15:19.525] main | diagnostics: local preview refreshed"
+  ],
+  "report": {
+    "HTTP_status": 200,
+    "bytes": 1623,
+    "sha256": "b545b9f9229a97cf8db98c8a62a60afc3940ef54ffdc9ab0c98186be3504629c",
+    "filename": "Caramelo-diagnostico-b50.json",
+    "content_type": "application/json; charset=utf-8",
+    "cache_control": "no-store",
+    "schema": 1,
+    "counts_match_state": true,
+    "fixed_field_sets_and_state_allowlists_checked": true,
+    "known_source_task_names_URLs_paths_hosts_and_free_error_text_absent": true,
+    "private_addresses_and_absolute_paths_absent": true,
+    "raw_logs_included": false,
+    "automatic_upload": false,
+    "queried_via": "API GET from agent, not manual browser download action"
+  },
+  "user_native_report_tested": true,
+  "console_JSON_download_tested": true,
+  "manual_browser_download_tested_by_user": false,
+  "reopen_persistence_tested": false,
+  "publication_approved": true,
+  "published": false,
+  "scope": "Read-only GETs. JSON saved locally on agent computer only; no PS4 writes, transfers, installs, deletion or FTP/full-file hash reread. No third-party upload.",
+  "raw_evidence_sha256": {
+    "after-native-report-state.json": "0a3a7db899f9c9f745113148896a48d59a2ba13999db8101edb5c624f50afd79",
+    "after-native-report-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18",
+    "after-native-report-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "after-native-report-storage.json": "e962797575f44d68859331f376a46d36c22bf250adca1ca62cf7cd2dfe8b1ee2",
+    "after-native-report-log.txt": "336af25aeb92c2606b33124f23abf63feced1dea55323aa84970a7e1317444e1",
+    "after-json-download-state.json": "a9d765731fd0efa6806f7b24bb816045e85866c711e76ace2ce1c9f2e919bb40",
+    "after-json-download-log.txt": "c8b657be16540af9bfea0155c20d9a47f1338bdcabf23a362ff1389ecbf9ce74",
+    "after-json-download-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "downloaded-report-b50.json": "b545b9f9229a97cf8db98c8a62a60afc3940ef54ffdc9ab0c98186be3504629c",
+    "downloaded-report-headers.json": "4044c44be7b4b9a800c94b872d2970c720fe07a3c78ac735cd17aab0011b822d"
+  },
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

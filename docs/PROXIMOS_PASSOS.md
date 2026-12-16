@@ -1,5 +1,10 @@
 # Próximos passos após o b43
 
+## Após b50 aprovado — 16/12/2026
+
+Relatório pelo controle e JSON/privacidade/preservação concluídos no alcance registrado. Próximo foco recomendado localmente: catálogo de aplicativos realmente instalados, começando por investigação de consulta somente leitura suportada e confirmação do estado pelo sistema. Distinguir metadados remanescentes de presença reconhecida pelo PS4; não editar banco do sistema nem inferir inventário completo pela fila de downloads. Preservar fontes/16 tarefas/arquivos/apps, APIs de instalação e permissões/TLS. Desenvolvimento/testes locais permitidos; publicar mudanças futuras somente após novo teste/aprovação. Outras pendências permanecem abaixo.
+
+
 ## Após b49 aprovado — 16/12/2026
 
 Gestão de fontes pelo controle (nome, URL, remoção e importação) concluída no alcance dos ciclos registrados. Próxima etapa recomendada localmente: relatório de diagnóstico para consulta pelo controle e download na página web, com versão/contagens/estados/erros técnicos e dados sensíveis removidos por construção. Não transmitir automaticamente, não incluir URLs/tokens/cookies/nomes/caminhos/IPs reais nem log bruto. Usuário poderá revisar e escolher compartilhar manualmente. Testar sanitização e preservação de catálogo/fila, publicar somente após novo teste/aprovação. Catálogo real de instalados e demais pendências abaixo continuam planejados.

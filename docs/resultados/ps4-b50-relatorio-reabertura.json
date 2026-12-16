@@ -1,0 +1,83 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.49",
+  "build": 50,
+  "stage": "reopen_persistence_and_new_diagnostic_JSON",
+  "user_report": "Fechou e reabriu com mesmo HD conectado.",
+  "catalog_count": 2,
+  "catalog_names_URLs_order_exactly_preserved": true,
+  "first_source_URL_suffix": "/a-b49.pkg",
+  "second_source_URL_suffix": "/b.pkg",
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved_from_initial_b50_and_after_new_report": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 157,
+    "buttons": 0,
+    "page": 0
+  },
+  "reopen_observation": {
+    "uptime_seconds": 52,
+    "frames": 105,
+    "queue_load_marker": "[04:19:13.027] main | dl: 16 download(s) in the queue",
+    "source_or_report_UI_events_after_latest_queue_load": []
+  },
+  "new_report": {
+    "HTTP_status": 200,
+    "bytes": 1623,
+    "sha256": "3127ee5bb796bd7a6c608c9ff90f1718aa02bfcac9e8054e6041159f25ad1d7e",
+    "filename": "Caramelo-diagnostico-b50.json",
+    "cache_control": "no-store",
+    "schema_and_field_sets_match_validated_previous_report": true,
+    "sources": 2,
+    "queue_total": 16,
+    "queue_done": 14,
+    "queue_failed": 2,
+    "privacy_checks_passed": true,
+    "changes_from_previous_report": [
+      {
+        "slot": 0,
+        "field": "free_bytes",
+        "previous": 381843009536,
+        "current": 381842976768
+      }
+    ],
+    "other_sections_and_fields_preserved": true,
+    "raw_logs_included": false,
+    "automatic_upload": false,
+    "queried_via": "Agent API GET, not manual user browser action"
+  },
+  "user_reopen_tested": true,
+  "reopen_preservation_observed": true,
+  "new_report_generation_after_reopen_observed": true,
+  "publication_approved": true,
+  "published": false,
+  "limits": [
+    "Native report pages not re-exercised by user after this reopen; prior opening pages/refresh/Back passed.",
+    "No manual browser download action by user; physical HTTP download tested by agent.",
+    "No storage write/transfer/install/delete verification or FTP/full file/app hash reread in this cycle.",
+    "Capacity is a live value; JSON hash may differ between calls."
+  ],
+  "scope": "Read-only GETs and local files only. No PS4 mutation or third-party upload.",
+  "raw_evidence_sha256": {
+    "after-report-reopen-state.json": "fdea8060ed18a04dd68b3bcd77be154319823a05e1c4c8cd66783fae09658e79",
+    "after-report-reopen-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18",
+    "after-report-reopen-log.txt": "6718455a208b587f45f56e9d71b5ddc18a3510d7e2446b8d9e16848901c2d287",
+    "after-report-reopen-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "after-report-reopen-storage.json": "499523a43179387f6e1b3f5115d8f425585bb084730de38856f2b902451a5519",
+    "after-reopen-json-log.txt": "a407b1148ccd731d8274ff8fcb3d2fee9df792f0b83c52370a4b47040a33f7bd",
+    "after-reopen-json-state.json": "d47d600a60bbbbacb449793919b0ac6255e35df62f140a62ea1cc71c525ca0e9",
+    "after-reopen-json-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "reopened-report-headers.json": "82f49808839f42013d7e63c08f6601f1dd2a0a589930e9fcee8606414407a555",
+    "reopened-report-b50.json": "3127ee5bb796bd7a6c608c9ff90f1718aa02bfcac9e8054e6041159f25ad1d7e"
+  },
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

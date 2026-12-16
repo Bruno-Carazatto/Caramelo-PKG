@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## 0.1.49/b50 — aprovado em16/12/2026
+
+- Relatório por campos permitidos: versão, contagens, estados/códigos técnicos e armazenamento; nenhum URL/nome/caminho/host/credencial/log bruto ou envio automático.
+- Controle: Configurações > Relatório, duas páginas, X atualiza, O volta. Web: download JSON somente GET, attachment/no-store. Consulta sem novo teste de escrita/instalação.
+- Usuário testou páginas/atualizar/voltar e reabertura; agente conferiu JSON HTTP200/schema1, privacidade,2 fontes/16 tarefas idênticas antes/depois e após reabrir. Novo JSON preservou métricas e refletiu capacidade ao vivo.
+- Testes direcionados de módulo/controle/ASan/UBSan, integração do relatório, regressão web/API e PKG passaram; make test completo não repetido no b50. Distinguir alcance físico de fixtures no computador. Clique manual de download pelo usuário e fault injection físico não exercitados. [Evidências e limites](docs/versoes/b50.md).
+
+
 ## 0.1.48/b49 — aprovado em16/12/2026
 
 - Editar URL da fonte pelo controle com revisão/consentimento separado; preservar nome e URLs das tarefas já criadas. Recusar URL inválida, colisão, identidade alterada e falha de gravação, com persistência atômica.

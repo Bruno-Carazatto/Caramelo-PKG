@@ -1,5 +1,7 @@
 # Memória do Caramelo PKG
 
+- [B50 aprovado — relatório/JSON/privacidade e16 tarefas preservadas](versoes/b50.md)
+
 - [B49 aprovado — URL editável, persistência, recusas e16 tarefas preservadas](versoes/b49.md)
 
 - [B48 aprovado — importação/persistência/deduplicação e recusa integral](versoes/b48.md)

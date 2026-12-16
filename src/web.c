@@ -3,6 +3,7 @@
 #include "installer.h"
 #include "drives.h"
 #include "catalog.h"
+#include "diagnostics.h"
 #include "native_display.h"
 #include "dl.h"
 #include "fs.h"
@@ -28,6 +29,10 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <unistd.h>
+
+#define REPORT_STR_(v) #v
+#define REPORT_STR(v) REPORT_STR_(v)
+#define PS4DM_REPORT_BUILD REPORT_STR(PSDM_BUILD)
 
 #define LOG_TAIL  32768
 #define HEAD_MAX  16384
@@ -457,6 +462,11 @@ static void handle(int fd)
         respond(fd, 200, "text/plain", "Access-Control-Allow-Origin: *\r\n", "ps4dm-ok", 8);
     } else if (!strcmp(target, "/api/state")) {
         send_state(fd, head);
+    } else if (!strcmp(target,"/api/report") && !strcmp(method,"GET")) {
+        diagnostic_t snapshot;diagnostics_collect(&snapshot);jb_t b;jb_init(&b);diagnostics_json(&snapshot,&b);
+        if(b.failed)respond(fd,409,"text/plain",NULL,"report unavailable",18);
+        else respond(fd,200,"application/json; charset=utf-8","Content-Disposition: attachment; filename=\"Caramelo-diagnostico-b" PS4DM_REPORT_BUILD ".json\"\r\n",b.buf,b.len);
+        jb_free(&b);
     } else if (!strcmp(target, "/api/log")) {
         send_log(fd, query);
     } else if (!strncmp(target, "/api/downloads", 14) && (target[14] == 0 || target[14] == '/')) {

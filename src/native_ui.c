@@ -2,6 +2,7 @@
 #include "native_install.h"
 #include "native_cleanup.h"
 #include "catalog.h"
+#include "diagnostics.h"
 #include "list_import.h"
 #include "dl.h"
 #include "drives.h"
@@ -85,6 +86,8 @@ static int source_choice,source_remove_choice,source_consent;
 static int source_url_first;
 static char source_pending[HTTP_URL_MAX];
 static int import_choice,import_consent,import_first;
+static diagnostic_t diagnostic_snapshot;
+static int diagnostic_page;
 static void source_focus(void)
 {
     page=0;content=1;selected=0;
@@ -331,6 +334,12 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==14){
+        if(b&UI_CIRCLE){modal=0;notice[0]=0;return;}
+        if(b&(UI_LEFT|UI_RIGHT))diagnostic_page=!diagnostic_page;
+        if(b&UI_CROSS){diagnostics_collect(&diagnostic_snapshot);log_line("diagnostics: local preview refreshed");}
+        return;
+    }
     if(modal==11){
         list_import_view_t view;list_import_snapshot(&view,import_first);
         if(b&UI_CIRCLE){list_import_cancel();modal=0;notice[0]=0;return;}
@@ -621,7 +630,7 @@ void native_ui_input(uint32_t b)
         else if (page == 3)
         {
             if(b & UI_UP){if(selected)selected--;else content=0;}
-            if((b & UI_DOWN) && selected<4)selected++;
+            if((b & UI_DOWN) && selected<5)selected++;
             if(b & UI_CROSS){
                 notice[0]=0;
                 if(selected==0){
@@ -637,9 +646,12 @@ void native_ui_input(uint32_t b)
                     page=0;content=1;selected=0;
                     snprintf(notice,sizeof(notice),"Selecione uma fonte e pressione Quadrado para gerenciar.");
                     log_line("native-settings: sources opened");
-                }else{
+                }else if(selected==4){
                     modal=10;key=0;snprintf(input,sizeof(input),"https://");
                     log_line("list-import: URL keyboard opened");
+                }else{
+                    diagnostics_collect(&diagnostic_snapshot);diagnostic_page=0;modal=14;
+                    log_line("diagnostics: local preview opened");
                 }
             }
         }
@@ -788,13 +800,13 @@ static void files(void)
 static void settings(void)
 {
     text(96,180,48,WHITE,"Configurações",1500);
-    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links"};
-    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar"};
-    for(int i=0;i<5;i++){
-        int y=310+i*113;
-        if(content && selected==i){rect(90,y-12,640,100,PANEL);border(90,y-12,640,100,FOCUS);}
+    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links","Relatório de diagnóstico"};
+    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar","Revisar estados e baixar pela página web"};
+    for(int i=0;i<6;i++){
+        int y=300+i*97;
+        if(content && selected==i){rect(90,y-8,640,88,PANEL);border(90,y-8,640,88,FOCUS);}
         text(112,y,30,WHITE,names[i],590);
-        text(112,y+50,21,MUTED,descriptions[i],590);
+        text(112,y+43,21,MUTED,descriptions[i],590);
     }
     rect(785,290,1035,600,PANEL);
     char version[128];snprintf(version,sizeof(version),"Caramelo PKG %s / build %d",PSDM_VERSION,PSDM_BUILD);
@@ -807,6 +819,37 @@ static void settings(void)
     text(815,713,22,MUTED,"O PS4 escolhe onde instalar os aplicativos.",960);
     text(815,761,22,MUTED,"Excluir um PKG baixado preserva o aplicativo instalado.",960);
     text(96,930,22,MUTED,"Cima/baixo: escolher / X: abrir / O: voltar ao menu",1700);
+}
+static void diagnostic_screen(void)
+{
+    diagnostic_t *d=&diagnostic_snapshot;char line[256];
+    text(225,185,40,WHITE,"Relatório de diagnóstico",1400);
+    snprintf(line,sizeof(line),"Caramelo %s / b%d    Página %d de 2",PSDM_VERSION,PSDM_BUILD,diagnostic_page+1);
+    text(225,250,25,FOCUS,line,1400);
+    if(!diagnostic_page){
+        snprintf(line,sizeof(line),"Fontes: %d / Tarefas: %d%s",d->sources,d->total,d->queue_available?"":" (fila indisponível)");text(225,330,27,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Concluídas: %d / Pausadas: %d / Falharam: %d",d->done,d->paused,d->failed);text(225,390,26,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Ativas ou aguardando: %d / Outros estados: %d",d->active,d->other);text(225,450,25,MUTED,line,1400);
+        snprintf(line,sizeof(line),"Limpezas pendentes: %d",d->pending_delete);text(225,510,25,MUTED,line,1400);
+        snprintf(line,sizeof(line),"Interface: %s / Vídeo: 0x%08x / Controle: 0x%08x",d->native_available?"disponível":"indisponível",(unsigned)d->video_error,(unsigned)d->pad_error);text(225,570,24,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Instalador: %.23s / Ocupado: %s / Código: %.15s",d->installer_state,d->installer_busy?"sim":"não",d->installer_error);text(225,630,24,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Erros TLS: %d / Páginas HTML: %d / TLS sem verificação: %d",d->cert_errors,d->page_errors,d->insecure_tasks);text(225,690,24,MUTED,line,1400);
+    }else{
+        const char *names[]={"Interno","HD estendido 1","HD estendido 2"};
+        for(int i=0;i<DIAGNOSTIC_VOLUMES;i++){
+            diagnostic_volume_t *v=&d->volumes[i];int y=320+i*140;char free[48],total[48];size_text(free,sizeof(free),v->free);size_text(total,sizeof(total),v->total);
+            snprintf(line,sizeof(line),"%s: %s / %s livres de %s",names[i],v->present?"detectado":"não detectado",free,total);text(225,y,25,WHITE,line,1400);
+            snprintf(line,sizeof(line),"Estado: %.31s / errno: %d / Teste explícito: %.23s (%d)",v->status,v->error,v->write_test,v->write_error);text(225,y+45,22,MUTED,line,1400);
+            if(!i)snprintf(line,sizeof(line),"Consulta interna de capacidade; nenhum novo teste de escrita.");
+            else if(!v->present)snprintf(line,sizeof(line),"Volume ausente nesta abertura. Conecte antes de reabrir o Caramelo.");
+            else snprintf(line,sizeof(line),"Teste inicial: %s / Em uso: %s / Escrita validada: %s",v->startup_passed?"passou":v->startup_attempted?"falhou":"não executado",v->runtime_ready?"preparado":"indisponível",v->runtime_verified?"sim":"não");
+            text(225,y+80,21,MUTED,line,1400);
+        }
+        text(225,750,23,MUTED,"A consulta não executa um novo teste de escrita ou instalação.",1400);
+    }
+    text(225,810,22,WHITE,"Sem nomes, links, caminhos ou log bruto. Nenhum envio automático.",1400);
+    text(225,850,22,MUTED,"Baixe o JSON em Configurações na página web e revise antes de compartilhar.",1400);
+    text(225,900,21,FOCUS,"Esquerda/direita: página / X: atualizar / O: voltar",1400);
 }
 static void storage_screen(void)
 {
@@ -1027,7 +1070,8 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if(modal==11){
+        if(modal==14)diagnostic_screen();
+        else if(modal==11){
             list_import_view_t view;list_import_snapshot(&view,import_first);
             text(225,185,40,WHITE,"Importar lista de links",1400);
             char summary[192];

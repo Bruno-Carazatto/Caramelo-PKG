@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Atualização vigente:0.1.49/b50 aprovado em16/12/2026.** Relatório em duas páginas pelo controle e download JSON por campos permitidos, sem URLs/nomes/caminhos/log bruto ou envio automático. Usuário testou páginas/atualizar/voltar e reabertura; agente validou download HTTP/privacidade e preservação de2 fontes/16 tarefas. [B50 e limites](docs/versoes/b50.md). Versões anteriores abaixo são históricas.
+
 **Atualização vigente:0.1.48/b49 aprovado em16/12/2026.** Editar URL de fonte pelo controle com revisão/consentimento. Usuário testou cancelamento, gravação preservando nome, persistência ao reabrir, recusa de URL duplicada e inválida; duas fontes e16 tarefas preservadas. Não houve transferência pela nova URL nem releitura/hash integral de arquivos/apps neste ciclo. [B49 e limites](docs/versoes/b49.md). Versões anteriores abaixo são históricas.
 
 **Atualização vigente:0.1.47/b48 aprovado em15/12/2026.** Importação de lista JSON pelo controle com consulta em segundo plano, prévia e confirmação. Usuário validou cancelamento, importação de2 fontes, preservação após reabrir, repetição sem duplicar e lista inválida recusada sem importação parcial, mantendo16 tarefas. Não houve download de PKG nesse ensaio. [B48](docs/versoes/b48.md). Estados anteriores abaixo são históricos; limites físicos continuam explícitos.

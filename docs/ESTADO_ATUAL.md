@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**B50/0.1.49 aprovado em16/12/2026**, APP_VER0.59/TITLE_ID PSDM00004: páginas/atualizar/voltar pelo usuário, JSON/privacidade por GET do agente e2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](versoes/b50.md). Publicação/Release autorizadas; confirmação remota registrada após verificar anexos. B49 preservado para retorno.
+
 **B49/0.1.48 aprovado pelo usuário em16/12/2026**, APP_VER0.58/TITLE_ID PSDM00004: cancelamento, gravação de URL preservando nome, persistência após reabrir, recusa de duplicada e inválida; duas fontes e16 linhas da fila preservadas. [Evidências e limites](versoes/b49.md). Publicação/Release autorizadas, confirmação remota registrada após verificar anexos. B48 preservado para retorno.
 
 **Vigente:b48/0.1.47 aprovado**, APP_VER0.57/TITLE_ID PSDM00004. Ciclo físico de lista própria HTTP: prévia/cancelamento, importação de2 fontes, persistência ao reabrir, repetição sem duplicar e recusa integral de lista inválida, preservando16 tarefas e sem baixar PKGs. Nenhum novo hash integral de arquivos/apps ou reteste físico de todos os erros/TLS. Fonte temporária encerrada; fontes importadas mantidas. [B48](versoes/b48.md).

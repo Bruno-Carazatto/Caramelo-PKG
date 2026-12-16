@@ -1,0 +1,47 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.49",
+  "build": 50,
+  "stage": "preflight_before_user_diagnostic_report_test",
+  "user_report": "Instalou b50 e abriu com HD conectado.",
+  "catalog_count": 2,
+  "catalog_names_URLs_order_exactly_preserved_from_b49": true,
+  "first_source_URL_suffix": "/a-b49.pkg",
+  "second_source_URL_suffix": "/b.pkg",
+  "queue_count": 16,
+  "queue_states": {
+    "done": 14,
+    "failed": 2
+  },
+  "all_16_rows_exactly_preserved_from_b49": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 93,
+    "buttons": 0,
+    "page": 0
+  },
+  "extended_drive_detected": true,
+  "extended_capacity_readable": true,
+  "scope": "Read-only GETs for preflight. No report endpoint query, native report test, mutation, transfer, install, delete, storage write verification or FTP/full-file hash reread.",
+  "console_boot_observed": true,
+  "user_report_UI_tested": false,
+  "report_download_tested_on_console": false,
+  "publication_approved": true,
+  "published": false,
+  "raw_evidence_sha256": {
+    "ready-state.json": "b4127b1ec07a62de9bd7b0e9a32497ac985d3e004ae101ed6e4f4ffca8ec74f8",
+    "ready-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18",
+    "ready-storage.json": "e962797575f44d68859331f376a46d36c22bf250adca1ca62cf7cd2dfe8b1ee2",
+    "ready-log.txt": "241c1d5586ca3dba94469141dfdf1b62a4e278411452583eb073d482c8d14e73",
+    "ready-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a"
+  },
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

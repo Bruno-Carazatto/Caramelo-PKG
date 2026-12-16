@@ -1,4 +1,5 @@
 #include "catalog.h"
+#include "diagnostics.h"
 #include "list_import.h"
 #include "dl.h"
 #include "drives.h"
@@ -16,6 +17,13 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+static int diagnostic_calls;
+int diagnostics_collect(diagnostic_t *d){
+    diagnostic_calls++;memset(d,0,sizeof(*d));d->sources=catalog_count();d->queue_available=1;d->total=16;d->done=14;d->failed=2;d->native_available=1;
+    snprintf(d->installer_state,sizeof(d->installer_state),"idle");snprintf(d->installer_error,sizeof(d->installer_error),"0x00000000");
+    for(int i=0;i<DIAGNOSTIC_VOLUMES;i++){d->volumes[i].present=i!=2;d->volumes[i].free=i==2?-1:5375524864LL;d->volumes[i].total=i==2?-1:998211010560LL;snprintf(d->volumes[i].status,sizeof(d->volumes[i].status),"available");snprintf(d->volumes[i].write_test,sizeof(d->volumes[i].write_test),"not_run");}
+    return 1;
+}
 /* Transport behavior tested separately; render/consent uses a controlled list. */
 static int fake_import_state,fake_import_starts,fake_import_confirms;
 int list_import_start(const char *url,char *err,size_t n){
@@ -467,7 +475,7 @@ int main(void)
     {
         int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_count=catalog_count();
         assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);native_ui_input(UI_DOWN);
-        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}draw("b48-configuracoes-importar");native_ui_input(UI_CROSS);draw("b48-importar-url");
+        for(int i=0;i<4;i++){native_ui_input(UI_DOWN);}draw("b48-configuracoes-importar");native_ui_input(UI_CROSS);draw("b48-importar-url");
         native_ui_input(UI_OPTIONS);assert(!fake_import_starts);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
         native_ui_input(UI_CROSS);keyboard_type_suffix("example.com/list.json");native_ui_input(UI_OPTIONS);assert(fake_import_starts==1);draw("b48-importar-consultando");
         native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);assert(!fake_import_confirms);
@@ -509,6 +517,18 @@ int main(void)
         assert(catalog_get(0,&now) && !strcmp(now.name,"Nome remoto"));draw("b49-url-fonte-mudou");
         native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs);
+    }
+    /* Diagnostic view is read-only: navigation/refresh cannot trigger queue actions. */
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count();
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);
+        for(int i=0;i<6;i++)native_ui_input(UI_DOWN);
+        draw("b50-configuracoes-relatorio");int calls=diagnostic_calls;
+        native_ui_input(UI_CROSS);assert(diagnostic_calls==calls+1);draw("b50-relatorio-resumo");
+        native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);assert(diagnostic_calls==calls+1);
+        native_ui_input(UI_RIGHT);draw("b50-relatorio-armazenamento");native_ui_input(UI_CROSS);assert(diagnostic_calls==calls+2);
+        native_ui_input(UI_LEFT);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);
     }
     free(memory);
     char file[1024];

@@ -1,0 +1,49 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.49",
+  "build": 50,
+  "planned": true,
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_validated": true,
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "physical_scope": "User native diagnostic pages/refresh/Back and reopen; agent HTTP JSON downloads/privacy checks and catalog/queue comparisons.",
+  "steps": {
+    "initial_preservation": "passed;2 sources/16 exact queue rows",
+    "native_UI": "user confirmed2 pages with2 sources/16 tasks, X refresh and O Back",
+    "JSON_download": "passed HTTP200/schema1/correct download headers/no-store/allowlist privacy",
+    "reopen": "passed;2 sources/names/URLs/order and16 rows unchanged",
+    "new_JSON_after_reopen": "passed;only live internal free capacity changed"
+  },
+  "sources": 2,
+  "queue": {
+    "count": 16,
+    "states": {
+      "done": 14,
+      "failed": 2
+    },
+    "all_rows_exactly_equal_at_all_checks": true,
+    "pending_delete_ids": []
+  },
+  "references": [
+    "host-b50-diagnostico.json",
+    "ps4-b50-preparado-relatorio.json",
+    "ps4-b50-relatorio-controle-json.json",
+    "ps4-b50-relatorio-reabertura.json"
+  ],
+  "limits": [
+    "Native report pages not re-exercised by user after this reopen; prior opening pages/refresh/Back passed.",
+    "No manual browser download action by user; physical HTTP download tested by agent.",
+    "No storage write/transfer/install/delete verification or FTP/full file/app hash reread in this cycle.",
+    "Capacity is a live value; JSON hash may differ between calls.",
+    "Snapshots of sections are not atomic across activity.",
+    "No physical fault injection/concurrent activity/OOM/long-use test; host fixture secret injection tests are separate.",
+    "Known pixelation and other project backlog remain."
+  ],
+  "no_automatic_upload_or_PS4_mutation_by_agent": true,
+  "official_release_unchanged": "v0.1.48-b49",
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

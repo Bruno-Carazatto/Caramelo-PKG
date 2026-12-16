@@ -1,5 +1,7 @@
 # Histórico de versões
 
+**Atual:b50/0.1.49**, aprovado em16/12/2026: relatório pelo controle, JSON/privacidade por GET,2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](b50.md).
+
 **Atual:b49/0.1.48**, aprovado em16/12/2026: edição de URL, cancelamento, persistência e recusas testados no PS4;16 tarefas preservadas. [Evidências e limites](b49.md).
 
 **Atual:b48/0.1.47**, aprovado em15/12/2026. [Ciclo e limites](b48.md). Pendências anteriores preservadas como histórico.
