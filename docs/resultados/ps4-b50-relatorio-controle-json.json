@@ -53,7 +53,7 @@
   "manual_browser_download_tested_by_user": false,
   "reopen_persistence_tested": false,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only GETs. JSON saved locally on agent computer only; no PS4 writes, transfers, installs, deletion or FTP/full-file hash reread. No third-party upload.",
   "raw_evidence_sha256": {
     "after-native-report-state.json": "0a3a7db899f9c9f745113148896a48d59a2ba13999db8101edb5c624f50afd79",
@@ -68,5 +68,7 @@
     "downloaded-report-headers.json": "4044c44be7b4b9a800c94b872d2970c720fe07a3c78ac735cd17aab0011b822d"
   },
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "5026ad4879b7fad471df5c438fa5573d0dbb8b90",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.49-b50"
 }

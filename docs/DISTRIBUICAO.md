@@ -32,3 +32,7 @@ Código a546fcb e [Release v0.1.47-b48](https://github.com/Bruno-Carazatto/Caram
 ## Publicação b49 concluída — 16/12/2026
 
 Código 9624c84 e [Release v0.1.48-b49](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.48-b49) publicados após aprovação explícita. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. [Manifesto verificado](resultados/github-b49-release.json). B48 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação; próximas mudanças ficam locais até novo teste/aprovação.
+
+## Publicação b50 concluída — 16/12/2026
+
+Código 5026ad4 e [Release v0.1.49-b50](https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.49-b50) publicados após aprovação explícita. Tag aponta ao código aprovado; quatro anexos baixados e tamanho/SHA-256 conferidos: PKG próprio, fonte correspondente sanitizada, notas e checksums. [Manifesto verificado](resultados/github-b50-release.json). B49 preservado para retorno. Nenhum dado do PS4 alterado nesta publicação; próximas mudanças ficam locais até novo teste/aprovação.

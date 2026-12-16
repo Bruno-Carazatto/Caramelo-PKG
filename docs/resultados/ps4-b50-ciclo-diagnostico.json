@@ -8,7 +8,7 @@
   "console_validated": true,
   "user_tested": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "physical_scope": "User native diagnostic pages/refresh/Back and reopen; agent HTTP JSON downloads/privacy checks and catalog/queue comparisons.",
   "steps": {
     "initial_preservation": "passed;2 sources/16 exact queue rows",
@@ -45,5 +45,7 @@
   "no_automatic_upload_or_PS4_mutation_by_agent": true,
   "official_release_unchanged": "v0.1.48-b49",
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "5026ad4879b7fad471df5c438fa5573d0dbb8b90",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.49-b50"
 }

@@ -58,7 +58,7 @@
   "reopen_preservation_observed": true,
   "new_report_generation_after_reopen_observed": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "limits": [
     "Native report pages not re-exercised by user after this reopen; prior opening pages/refresh/Back passed.",
     "No manual browser download action by user; physical HTTP download tested by agent.",
@@ -79,5 +79,7 @@
     "reopened-report-b50.json": "3127ee5bb796bd7a6c608c9ff90f1718aa02bfcac9e8054e6041159f25ad1d7e"
   },
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "5026ad4879b7fad471df5c438fa5573d0dbb8b90",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.49-b50"
 }
