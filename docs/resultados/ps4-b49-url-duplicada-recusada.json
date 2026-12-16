@@ -41,7 +41,7 @@
   "invalid_URL_console_tested": false,
   "scope": "Read-only API. No agent catalog mutation, transfer, installation, deletion or full file/app hash reread.",
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "raw_evidence_sha256": {
     "after-url-collision-log.txt": "73073914aa27725aec6ac53cd9e6a82ab509ad156382a8f4bbd6ee1228a1b0f4",
     "after-url-collision-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18",
@@ -50,5 +50,7 @@
     "after-url-collision-state.json": "f6a2b556682ace27682c6160b673d26ed0448a5cba6bae0a02b33cfcb97f1018"
   },
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "9624c848b3377c4d3e0d883542767980b5e4b92f",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.48-b49"
 }

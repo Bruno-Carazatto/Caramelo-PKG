@@ -8,7 +8,7 @@
   "console_validated": true,
   "user_tested": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "physical_scope": "Own-source metadata editing using console controller, local HTTP addresses. No transfers from edited URL.",
   "steps": {
     "cancel_edit": "passed; original URL/name preserved",
@@ -68,5 +68,7 @@
   ],
   "scope_of_agent": "Read-only PS4 API queries and local evidence/docs; no GitHub changes or release.",
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "9624c848b3377c4d3e0d883542767980b5e4b92f",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.48-b49"
 }

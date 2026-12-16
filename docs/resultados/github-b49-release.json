@@ -1,0 +1,35 @@
+{
+  "date_local": "2026-12-16",
+  "code_commit": "9624c848b3377c4d3e0d883542767980b5e4b92f",
+  "tag": "v0.1.48-b49",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.48-b49",
+  "prerelease": true,
+  "assets": [
+    {
+      "name": "Caramelo-PKG-0.1.48-b49-source.zip",
+      "bytes": 9377216,
+      "sha256": "20c155fecac880f7cb4f46bc615a10c82d97d58a5ea26cbe2b587b53c324cd6a",
+      "verified_by_download": true
+    },
+    {
+      "name": "Caramelo-PKG-0.1.48-b49-test.pkg",
+      "bytes": 6619136,
+      "sha256": "2c01601cf623644a966367524f55acee8425babcdf488ce22663d7efc40c260b",
+      "verified_by_download": true
+    },
+    {
+      "name": "NOTAS-b49.md",
+      "bytes": 1767,
+      "sha256": "0b27c891b93b8889270f56340fef5304f844283fa3d40cadeeb6932ef3887a43",
+      "verified_by_download": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 279,
+      "sha256": "b1dcdcee8971b51da5ed18549e26a895c2d774fe8986335204924021d5c5f0a6",
+      "verified_by_download": true
+    }
+  ],
+  "approved": true,
+  "published": true
+}

@@ -46,7 +46,7 @@
   "console_boot_observed": true,
   "user_URL_edit_tested": false,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "raw_evidence_sha256": {
     "ready-state.json": "29c73720b7022c41eed26c5bb5f0af4f6e9ee9ccf1fbab45f898f880e2e12604",
     "ready-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18",
@@ -55,5 +55,7 @@
     "ready-catalog.json": "5dd55655a582ad062a247ce18a0cbc3a2d23f2b0c7d47771a5b0045883f28773"
   },
   "approval_date_local": "2026-12-16",
-  "publication_status": "approved_prepared_locally"
+  "publication_status": "published",
+  "code_commit": "9624c848b3377c4d3e0d883542767980b5e4b92f",
+  "release_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/releases/tag/v0.1.48-b49"
 }
