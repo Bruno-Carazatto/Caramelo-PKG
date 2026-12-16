@@ -287,7 +287,7 @@ int catalog_add(const char *url, const char *name, char *err, size_t n)
 }
 
 /* Metadata-only transaction. commit publishes memory only after rename succeeds. */
-static int change_checked(const catalog_entry_t *expected, const char *name, int remove,
+static int change_checked(const catalog_entry_t *expected, const char *name, int operation,
                           char *err, size_t n)
 {
     char clean[CATALOG_NAME];
@@ -295,7 +295,8 @@ static int change_checked(const catalog_entry_t *expected, const char *name, int
        strnlen(expected->name,sizeof(expected->name))==sizeof(expected->name)){
         snprintf(err,n,"Fonte invalida; volte e selecione novamente.");return 0;
     }
-    if(!remove){
+    if(operation==2 && (!name || !url_ok(name))){snprintf(err,n,"Use um link HTTP ou HTTPS sem espacos, usuario ou senha.");return 0;}
+    if(operation==0){
         size_t len=name?strnlen(name,CATALOG_NAME):0;
         if(!len || len>=CATALOG_NAME){snprintf(err,n,"Use um nome entre 1 e 127 bytes.");return 0;}
         for(size_t i=0;i<len;i++)if((unsigned char)name[i]<32 || (unsigned char)name[i]==127){
@@ -313,12 +314,17 @@ static int change_checked(const catalog_entry_t *expected, const char *name, int
         for(int i=0;i<count;i++)if(!strcmp(entries[i].url,expected->url)){at=i;break;}
         if(at<0 || strcmp(entries[at].name,expected->name))
             snprintf(err,n,"A fonte mudou ou foi removida. Volte e selecione novamente.");
+        else if(operation==2 && !strcmp(entries[at].url,name))ok=1;
         else{
+            int duplicate=0;
+            if(operation==2)for(int i=0;i<count;i++)if(i!=at && !strcmp(entries[i].url,name))duplicate=1;
+            if(duplicate){snprintf(err,n,"Esse link ja pertence a outra fonte. Nenhuma fonte foi alterada.");pthread_mutex_unlock(&lock);return 0;}
             catalog_entry_t *next=malloc(sizeof(entries));
             if(!next)snprintf(err,n,"Sem memoria para o catalogo.");
             else{
                 memcpy(next,entries,sizeof(entries));int len=count;
-                if(remove){len--;memmove(next+at,next+at+1,(size_t)(len-at)*sizeof(*next));}
+                if(operation==1){len--;memmove(next+at,next+at+1,(size_t)(len-at)*sizeof(*next));}
+                else if(operation==2)snprintf(next[at].url,sizeof(next[at].url),"%s",name);
                 else snprintf(next[at].name,sizeof(next[at].name),"%s",clean);
                 ok=commit(next,len,err,n);free(next);
             }
@@ -333,6 +339,11 @@ int catalog_rename_checked(const catalog_entry_t *expected,const char *name,char
 int catalog_remove_checked(const catalog_entry_t *expected,char *err,size_t n)
 {
     return change_checked(expected,NULL,1,err,n);
+}
+
+int catalog_relink_checked(const catalog_entry_t *expected,const char *url,char *err,size_t n)
+{
+    return change_checked(expected,url,2,err,n);
 }
 
 /* Strict bounded JSON for untrusted list documents; C strings cannot represent NUL. */

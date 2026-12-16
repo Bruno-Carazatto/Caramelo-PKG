@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B49 aprovado em16/12/2026: fonte editada/cancelada/persistente e recusas de duplicada/inválida preservaram16 tarefas. Log mantém sessões e validação inicial da URL não registra recusa própria; distinguir relato de erro do usuário, estado final lido por API e eventos de gravação. Limites de teste e identidade ABA preservados; publicação autorizada após teste físico. [Registro](versoes/b49.md).
+
 B48 aprovado: prévia, cancelamento, importação, persistência, repetição e recusa integral passaram no PS4 para lista própria pequena por HTTP. Validação inicial só inspecionava campos conhecidos; reforçada no computador para conferir JSON integral/UTF-8/NUL/profundidade/tipo de nome. Erro de indentação do getter corrigido antes de testes. Janela móvel do log exige âncora retida, pois comparação de prefixo pode incluir confirmações antigas. [Registro](versoes/b48.md).
 
 B47 aprovado: gestão de metadados passou no PS4 com catálogo/nome/URL e16 tarefas preservadas nos cenários descritos. Tentativas de download25/26 falharam0bytes/no answer0x8041013d porque o servidor temporário estava encerrado; logs de adição/retry separados das ações de fonte, sem atribuir causa de seleção. Scratch exclusivo e recusa de identidade alterada testados no computador; nenhuma falha física de gravação observada no ciclo. [Registro](versoes/b47.md).

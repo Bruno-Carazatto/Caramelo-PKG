@@ -1,0 +1,72 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.48",
+  "build": 49,
+  "planned": true,
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_validated": true,
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "physical_scope": "Own-source metadata editing using console controller, local HTTP addresses. No transfers from edited URL.",
+  "steps": {
+    "cancel_edit": "passed; original URL/name preserved",
+    "confirm_edit": "passed; only first URL changed from a.pkg to a-b49.pkg",
+    "reopen": "passed; new URL/name/second source persisted",
+    "duplicate_URL": "refused; prior catalog intact",
+    "invalid_HTTP_prefix": "refused by user report; final catalog intact"
+  },
+  "queue": {
+    "count": 16,
+    "all_rows_exactly_equal_to_initial_b49_baseline": true,
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      21,
+      23,
+      25,
+      26
+    ],
+    "pending_delete_ids": []
+  },
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 635,
+    "buttons": 0,
+    "page": 0
+  },
+  "installer_idle": true,
+  "references": [
+    "host-b49-url.json",
+    "ps4-b49-preparado-edicao-url.json",
+    "ps4-b49-edicao-url-cancelada.json",
+    "ps4-b49-url-salva.json",
+    "ps4-b49-url-reabertura.json",
+    "ps4-b49-url-duplicada-recusada.json",
+    "ps4-b49-url-invalida-recusada.json"
+  ],
+  "limits": [
+    "No extra reopen after duplicate and invalid attempts; persistence of confirmed URL passed earlier.",
+    "No full hash reread of stored files or installed apps during this metadata cycle.",
+    "Temporary fixture server remains stopped; edited link not tested as transfer source.",
+    "Not all validation boundaries, long URLs, credentials, concurrent edits, scratch failure, HTTPS or abnormal shutdown physically re-exercised.",
+    "ABA identical remove/recreate source identity limitation remains.",
+    "Known native image pixelation remains."
+  ],
+  "scope_of_agent": "Read-only PS4 API queries and local evidence/docs; no GitHub changes or release.",
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

@@ -17,6 +17,8 @@ int catalog_import(const char *body, char *err, size_t n);
 int catalog_add(const char *url, const char *name, char *err, size_t n);
 /* Compare full URL/name under the catalog lock, never a stale row index.
  * These operations only persist catalog.json; downloads/files/apps are untouched. */
+/* Change only this captured source URL; reject collision/stale name or URL. */
+int catalog_relink_checked(const catalog_entry_t *expected, const char *url, char *err, size_t n);
 int catalog_rename_checked(const catalog_entry_t *expected, const char *name, char *err, size_t n);
 int catalog_remove_checked(const catalog_entry_t *expected, char *err, size_t n);
 typedef struct catalog_import_plan catalog_import_plan_t;

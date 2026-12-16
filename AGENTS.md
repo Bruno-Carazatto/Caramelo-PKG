@@ -61,6 +61,10 @@ Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o avanço do b47
 
 Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o b48 e publicar o PKG em Releases, incluindo importação, persistência, deduplicação, recusa da lista inválida e preservação das 16 tarefas! Depois vamos para o próximo passo recomendado.” Cobre0.1.47/b48 e ciclo de lista própria HTTP: prévia/cancelamento, importação confirmada pelo controle,2 fontes preservadas após reabrir, repetição sem duplicar e recusa integral de lista mista inválida,16 tarefas idênticas. Nenhum GET de PKG pelo PS4 no servidor de fixture; servidor encerrado. Não foram relidos hashes integrais de arquivos/apps nem testados fisicamente todos os erros/HTTPS/concorrência. Autoriza Release com PKG próprio, fonte sanitizada/notas/SHA256; preservar2 fontes importadas,16 tarefas e arquivos/apps. Novas mudanças continuam locais até novo teste/aprovação.
 
+## Aprovação b49 — 16/12/2026
+
+Usuário autorizou: “Codex, pode atualizar o nosso GitHub com o b49 e publicar o PKG em Releases, incluindo cancelamento, edição da URL, persistência, recusas e preservação das 16 tarefas! Depois vamos para o próximo passo recomendado.” Cobre0.1.48/b49: cancelamento da edição, confirmação da URL própria de a.pkg para a-b49.pkg preservando nome, persistência após reabrir com mesmo HD, recusa de URL duplicada e prefixo HTTP inválido, duas fontes e16 linhas da fila preservadas. Sem nova reabertura após os dois últimos erros, releitura/hash integral de arquivos/apps ou transferência pela nova URL; servidor temporário continua encerrado. Limites físicos/TLS/concorrência/ABA/pixelização registrados. Autoriza Release com PKG próprio, fonte correspondente sanitizada/notas/SHA256; preservar fontes/16 tarefas/arquivos/apps e b48 para retorno. Próximas mudanças ficam locais até teste e aprovação próprios.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

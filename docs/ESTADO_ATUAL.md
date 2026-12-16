@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**B49/0.1.48 aprovado pelo usuário em16/12/2026**, APP_VER0.58/TITLE_ID PSDM00004: cancelamento, gravação de URL preservando nome, persistência após reabrir, recusa de duplicada e inválida; duas fontes e16 linhas da fila preservadas. [Evidências e limites](versoes/b49.md). Publicação/Release autorizadas, confirmação remota registrada após verificar anexos. B48 preservado para retorno.
+
 **Vigente:b48/0.1.47 aprovado**, APP_VER0.57/TITLE_ID PSDM00004. Ciclo físico de lista própria HTTP: prévia/cancelamento, importação de2 fontes, persistência ao reabrir, repetição sem duplicar e recusa integral de lista inválida, preservando16 tarefas e sem baixar PKGs. Nenhum novo hash integral de arquivos/apps ou reteste físico de todos os erros/TLS. Fonte temporária encerrada; fontes importadas mantidas. [B48](versoes/b48.md).
 
 **Vigente:b47/0.1.46 aprovado**, APP_VER0.56/TITLE_ID PSDM00004. Fonte própria renomeada com URL preservada após reabrir, depois removida com revisão/consentimento; catálogo vazio persistente e16 linhas da fila intactas. Teste físico não incluiu nova leitura/hash de todos os arquivos/apps. Origem21/23 e tarefas25/26 preservadas. [B47](versoes/b47.md). Próximo foco local: importação de lista pelo controle com prévia/validação/confirmação, sem downloads automáticos; futuras alterações exigem testes/aprovação próprios.

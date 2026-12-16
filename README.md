@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Atualização vigente:0.1.48/b49 aprovado em16/12/2026.** Editar URL de fonte pelo controle com revisão/consentimento. Usuário testou cancelamento, gravação preservando nome, persistência ao reabrir, recusa de URL duplicada e inválida; duas fontes e16 tarefas preservadas. Não houve transferência pela nova URL nem releitura/hash integral de arquivos/apps neste ciclo. [B49 e limites](docs/versoes/b49.md). Versões anteriores abaixo são históricas.
+
 **Atualização vigente:0.1.47/b48 aprovado em15/12/2026.** Importação de lista JSON pelo controle com consulta em segundo plano, prévia e confirmação. Usuário validou cancelamento, importação de2 fontes, preservação após reabrir, repetição sem duplicar e lista inválida recusada sem importação parcial, mantendo16 tarefas. Não houve download de PKG nesse ensaio. [B48](docs/versoes/b48.md). Estados anteriores abaixo são históricos; limites físicos continuam explícitos.
 
 **Atualização vigente:0.1.46/b47 aprovado em15/12/2026.** Gestão de fontes pelo controle: Quadrado abre edição de nome e remoção do link com confirmação separada; URL, downloads e apps preservados pelo escopo da operação. Usuário testou renomeação/persistência e remoção/persistência: catálogo vazio e16 tarefas idênticas após reabrir. Não foram repetidos hashes integrais de arquivos/apps no ensaio. [B47](docs/versoes/b47.md). Os estados b46 e anteriores abaixo são históricos.

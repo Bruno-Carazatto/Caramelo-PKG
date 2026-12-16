@@ -82,6 +82,8 @@ static char dl_state[24];
 static catalog_entry_t chosen;
 static catalog_entry_t source_entry;
 static int source_choice,source_remove_choice,source_consent;
+static int source_url_first;
+static char source_pending[HTTP_URL_MAX];
 static int import_choice,import_consent,import_first;
 static void source_focus(void)
 {
@@ -98,12 +100,34 @@ static void source_input(uint32_t b)
     if(modal==7){
         if(b & UI_CIRCLE){modal=0;notice[0]=0;log_line("native-catalog: source menu closed");return;}
         if((b&UI_UP) && source_choice)source_choice--;
-        if((b&UI_DOWN) && source_choice<2)source_choice++;
+        if((b&UI_DOWN) && source_choice<3)source_choice++;
         if(b&UI_CROSS){
             notice[0]=0;
             if(source_choice==0){modal=8;key=0;snprintf(input,sizeof(input),"%s",source_entry.name);log_line("native-catalog: name review opened");}
-            else if(source_choice==1){modal=9;source_remove_choice=source_consent=0;log_line("native-catalog: remove review opened");}
+            else if(source_choice==1){modal=12;key=0;snprintf(input,sizeof(input),"%s",source_entry.url);log_line("native-catalog: URL keyboard opened");}
+            else if(source_choice==2){modal=9;source_remove_choice=source_consent=0;log_line("native-catalog: remove review opened");}
             else{modal=0;log_line("native-catalog: source menu closed");}
+        }
+    }else if(modal==13){
+        if(b&UI_CIRCLE){modal=12;notice[0]=0;source_consent=source_remove_choice=0;return;}
+        if((b&UI_UP) && source_url_first)source_url_first--;
+        size_t visible=strcspn(source_pending,"?#");
+        if((b&UI_DOWN) && (size_t)(source_url_first+1)*90<visible)source_url_first++;
+        if(b&UI_SQUARE)source_consent=!source_consent;
+        if(b&UI_LEFT)source_remove_choice=0;
+        if(b&UI_RIGHT)source_remove_choice=1;
+        if(b&UI_CROSS){
+            if(!source_remove_choice){modal=12;notice[0]=0;source_consent=0;return;}
+            if(!source_consent){snprintf(notice,sizeof(notice),"Marque a confirmação com Quadrado antes de salvar.");return;}
+            char error[192]="";
+            if(catalog_relink_checked(&source_entry,source_pending,error,sizeof(error))){
+                snprintf(source_entry.url,sizeof(source_entry.url),"%s",source_pending);
+                modal=0;source_focus();snprintf(notice,sizeof(notice),"URL salva. Nome, downloads e aplicativos preservados.");
+                log_line("native-catalog: source URL saved");
+            }else{
+                snprintf(notice,sizeof(notice),"%s",error);source_consent=source_remove_choice=0;
+                log_line("native-catalog: source URL refused");
+            }
         }
     }else if(modal==9){
         if(b&UI_CIRCLE){modal=7;notice[0]=0;return;}
@@ -327,7 +351,7 @@ void native_ui_input(uint32_t b)
         }
         return;
     }
-    if(modal==7 || modal==9){source_input(b);return;}
+    if(modal==7 || modal==9 || modal==13){source_input(b);return;}
     if(modal==6){download_actions_input(b);return;}
     if(modal==5){native_cleanup_input(b);if(!native_cleanup_get()->view)modal=0;return;}
     if(modal==4){native_install_input(b);if(!native_install_get()->view)modal=0;return;}
@@ -367,14 +391,14 @@ void native_ui_input(uint32_t b)
         return;
     }
 
-    if (modal == 1 || modal == 8 || modal == 10)
+    if (modal == 1 || modal == 8 || modal == 10 || modal == 12)
     {
         int total = (int)strlen(keys);
         if (b & UI_CIRCLE)
         {
             log_line("native-catalog: keyboard closed without saving");
             notice[0] = 0;
-            modal = modal==8?7:0;
+            modal = (modal==8 || modal==12)?7:0;
             return;
         }
         if (b & UI_LEFT)
@@ -401,6 +425,12 @@ void native_ui_input(uint32_t b)
         if (b & UI_OPTIONS)
         {
             char err[192] = "";
+            if(modal==12){
+                if(!catalog_url_valid(input)){snprintf(notice,sizeof(notice),"Use um link HTTP ou HTTPS sem espaços, usuário ou senha.");return;}
+                snprintf(source_pending,sizeof(source_pending),"%s",input);
+                modal=13;source_remove_choice=source_consent=source_url_first=0;notice[0]=0;
+                log_line("native-catalog: URL review opened");return;
+            }
             if(modal==10){
                 if(list_import_start(input,err,sizeof(err))){modal=11;import_choice=import_consent=import_first=0;notice[0]=0;}
                 else snprintf(notice,sizeof(notice),"%s",err);
@@ -759,7 +789,7 @@ static void settings(void)
 {
     text(96,180,48,WHITE,"Configurações",1500);
     const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links"};
-    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nomes ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar"};
+    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar"};
     for(int i=0;i<5;i++){
         int y=310+i*113;
         if(content && selected==i){rect(90,y-12,640,100,PANEL);border(90,y-12,640,100,FOCUS);}
@@ -1024,6 +1054,27 @@ void native_ui_draw(uint32_t *pixels)
                 text(225,520,23,WHITE,"X ou O: voltar",1400);
             }
         }
+        else if(modal==13){
+            text(225,185,40,WHITE,"Conferir nova URL",1400);
+            text(225,260,30,WHITE,source_entry.name,1400);
+            char old[HTTP_URL_MAX];snprintf(old,sizeof(old),"%s",source_entry.url);
+            char *q=strpbrk(old,"?#");if(q)*q=0;
+            text(225,320,22,MUTED,"URL atual (parâmetros ocultos):",1400);
+            text(225,355,22,MUTED,old,1400);
+            text(225,410,24,WHITE,"Nova URL (cima/baixo para percorrer; parâmetros ocultos):",1400);
+            size_t limit=strcspn(source_pending,"?#");
+            for(int i=0;i<3;i++){
+                size_t at=(size_t)(source_url_first+i)*90;char line[91]="";
+                if(at<limit){size_t len=limit-at;if(len>90)len=90;memcpy(line,source_pending+at,len);line[len]=0;}
+                text(225,450+i*32,22,FOCUS,line,1400);
+            }
+            text(225,570,24,MUTED,"Altera só a fonte. Tarefas existentes mantêm a URL anterior.",1400);
+            text(225,610,24,MUTED,"Nome, arquivos baixados e aplicativos serão mantidos.",1400);
+            char consent[160];snprintf(consent,sizeof(consent),"[%c] Confirmo salvar a nova URL.   Quadrado: marcar",source_consent?'X':' ');
+            text(225,675,24,source_consent?FOCUS:WHITE,consent,1400);
+            button(225,745,330,"Voltar",!source_remove_choice);button(640,745,700,"Salvar URL",source_remove_choice);
+            text(225,850,22,MUTED,"O: editar / X: confirmar a opção selecionada",1400);
+        }
         else if(modal==7 || modal==9){
             text(225,185,40,WHITE,modal==7?"Gerenciar fonte":"Remover fonte do catálogo?",1400);
             text(225,270,30,WHITE,source_entry.name,1400);
@@ -1031,9 +1082,10 @@ void native_ui_draw(uint32_t *pixels)
             char *query=strpbrk(link,"?#");if(query)*query=0;
             text(225,325,22,MUTED,link,1400);
             if(modal==7){
-                button(225,435,1280,"Editar nome",source_choice==0);
-                button(225,540,1280,"Remover fonte",source_choice==1);
-                button(225,645,1280,"Voltar",source_choice==2);
+                button(225,410,1280,"Editar nome",source_choice==0);
+                button(225,505,1280,"Editar URL",source_choice==1);
+                button(225,600,1280,"Remover fonte",source_choice==2);
+                button(225,695,1280,"Voltar",source_choice==3);
                 text(225,790,23,MUTED,"Cima/baixo: escolher / X: abrir / O: voltar",1400);
             }else{
                 text(225,420,27,WHITE,"Remove somente este link da sua lista.",1400);
@@ -1053,9 +1105,9 @@ void native_ui_draw(uint32_t *pixels)
             installation_screen();
         else if (modal == 3)
             storage_screen();
-        else if (modal == 1 || modal == 8 || modal == 10)
+        else if (modal == 1 || modal == 8 || modal == 10 || modal == 12)
         {
-            text(225, 185, 40, WHITE, modal==8?"Editar nome da fonte":modal==10?"URL da lista JSON":"Adicionar link ao PS4", 1400);
+            text(225, 185, 40, WHITE, modal==12?"Editar URL da fonte":modal==8?"Editar nome da fonte":modal==10?"URL da lista JSON":"Adicionar link ao PS4", 1400);
             size_t len = strlen(input);
             const char *tail = input + (len > 95 ? len - 95 : 0);
             text(225, 270, 25, FOCUS, tail, 1400);
@@ -1067,7 +1119,7 @@ void native_ui_draw(uint32_t *pixels)
                 rect(x, y, 105, 56, i == key ? BLUE : PANEL);
                 text(x + 35, y + 3, 30, WHITE, c, 70);
             }
-            text(225, 870, 22, MUTED, modal==8?"X digita / Quadrado apaga / Triângulo espaço / OPTIONS salva / O cancela":modal==10?"X digita / Quadrado apaga / OPTIONS consulta / O cancela":"X digita / Quadrado apaga / OPTIONS salva / O cancela", 1420);
+            text(225, 870, 22, MUTED, modal==12?"X digita / Quadrado apaga / OPTIONS revisa / O cancela":modal==8?"X digita / Quadrado apaga / Triângulo espaço / OPTIONS salva / O cancela":modal==10?"X digita / Quadrado apaga / OPTIONS consulta / O cancela":"X digita / Quadrado apaga / OPTIONS salva / O cancela", 1420);
         }
         else
         {

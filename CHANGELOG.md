@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 0.1.48/b49 — aprovado em16/12/2026
+
+- Editar URL da fonte pelo controle com revisão/consentimento separado; preservar nome e URLs das tarefas já criadas. Recusar URL inválida, colisão, identidade alterada e falha de gravação, com persistência atômica.
+- Usuário testou cancelamento, confirmação de a.pkg para a-b49.pkg, persistência ao reabrir, recusa de duplicada e prefixo inválido. Duas fontes e16 linhas da fila preservadas, sem exclusões pendentes.
+- Regressão completa, catálogo/controle e25 casos HTTP com ASan/UBSan e empacotamento passaram no computador. Não inferir transferência pela nova URL, hashes físicos de arquivos/apps, reteste de todos os limites/TLS/concorrência ou nova reabertura após os dois últimos erros. [Evidências e limites](docs/versoes/b49.md).
+
+
 ## 0.1.47 b48 — importação de listas aprovada em15/12/2026
 
 - Configurações: consulta de lista JSON em worker, limite64KiB/200 entradas, validação integral, prévia de novos/repetidos/nomes/endereços e consentimento separado. Nenhum PKG baixado automaticamente.

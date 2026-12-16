@@ -67,7 +67,7 @@ def main():
     if args.native_install_fixture:label="Caramelo - Teste do controle"
     if args.cancel_install_fixture:label="Caramelo - Teste de cancelamento"
     if args.large_install_fixture:label="Caramelo - Teste PKG 5 GiB"
-    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.57"
+    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.58"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")

@@ -51,6 +51,38 @@ static void test_metadata_changes(void)
     assert(!catalog_rename_checked(&now,"refused",err,sizeof(err)));assert(!catalog_remove_checked(&now,err,sizeof(err)));
     char value[32]={0};f=fopen(path,"rb");assert(f);assert(fread(value,1,sizeof(value)-1,f)==15);fclose(f);assert(!strcmp(value,"broken original"));unlink(path);rmdir(dir);
 }
+static void test_relink(void)
+{
+    char dir[]="/tmp/catalog-relink.XXXXXX",err[192]="",file[1024],tmp[1024];assert(mkdtemp(dir));catalog_init(dir);
+    const char *old="https://example.com/old.pkg?token=old",*url="https://example.com/new.pkg?token=new#part";
+    assert(catalog_add(old,"Meu homebrew",err,sizeof(err)));assert(catalog_add("https://example.com/b.pkg","Outro",err,sizeof(err)));
+    catalog_entry_t e,now,other;assert(catalog_get(0,&e) && catalog_get(1,&other));
+    const char *invalid[]={NULL,"","https://","file:///a.pkg","ftp://example.com/a.pkg","https://u:p@example.com/a.pkg","https://example.com/a pkg","https://example.com/a\n.pkg"};
+    for(unsigned i=0;i<sizeof(invalid)/sizeof(*invalid);i++)assert(!catalog_relink_checked(&e,invalid[i],err,sizeof(err)));
+    assert(!catalog_relink_checked(NULL,url,err,sizeof(err)));
+    assert(!catalog_relink_checked(&e,other.url,err,sizeof(err)) && catalog_count()==2);
+    snprintf(file,sizeof(file),"%s/catalog.json.tmp",dir);assert(!mkdir(file,0700));
+    assert(!catalog_relink_checked(&e,url,err,sizeof(err)));catalog_init(dir);assert(catalog_get(0,&now) && !strcmp(now.url,old));assert(!rmdir(file));
+    /* An unchanged URL does not touch disk or invalidate a pending import. */
+    catalog_import_plan_t *plan=catalog_import_preview("{\"items\":[{\"url\":\"https://example.com/c.pkg\"}]}",err,sizeof(err));assert(plan);
+    assert(catalog_relink_checked(&e,old,err,sizeof(err)));assert(catalog_import_plan_commit(plan,err,sizeof(err)));catalog_import_plan_free(plan);
+    plan=catalog_import_preview("{\"items\":[{\"url\":\"https://example.com/d.pkg\"}]}",err,sizeof(err));assert(plan);
+    assert(catalog_relink_checked(&e,url,err,sizeof(err)));assert(!catalog_import_plan_commit(plan,err,sizeof(err)));catalog_import_plan_free(plan);
+    assert(!catalog_relink_checked(&e,"https://example.com/stale.pkg",err,sizeof(err)));
+    catalog_init(dir);assert(catalog_get(0,&now) && !strcmp(now.url,url) && !strcmp(now.name,e.name));
+    assert(catalog_rename_checked(&now,"Novo nome",err,sizeof(err)));assert(!catalog_relink_checked(&now,old,err,sizeof(err)));
+    assert(catalog_get(0,&now));
+    /* Scratch symlink is neither followed nor removed by a URL change. */
+    snprintf(tmp,sizeof(tmp),"%s/installed.pkg",dir);FILE *f=fopen(tmp,"wb");assert(f);fputs("keep",f);fclose(f);
+    assert(!symlink("installed.pkg",file));assert(!catalog_relink_checked(&now,old,err,sizeof(err)));assert(!unlink(file));
+    f=fopen(tmp,"rb");assert(f);char marker[5]={0};assert(fread(marker,1,4,f)==4 && !strcmp(marker,"keep"));fclose(f);assert(!unlink(tmp));
+    /* Maximum URL survives reopen with exact query, no truncation. */
+    char longurl[HTTP_URL_MAX+1];memset(longurl,'a',sizeof(longurl));memcpy(longurl,"https://example.com/",20);longurl[HTTP_URL_MAX]=0;
+    assert(!catalog_relink_checked(&now,longurl,err,sizeof(err)));longurl[HTTP_URL_MAX-1]=0;
+    assert(catalog_relink_checked(&now,longurl,err,sizeof(err)));catalog_init(dir);assert(catalog_get(0,&now) && !strcmp(now.url,longurl));
+    assert(catalog_remove_checked(&now,err,sizeof(err)));assert(!catalog_relink_checked(&now,old,err,sizeof(err)));
+    snprintf(file,sizeof(file),"%s/catalog.json",dir);unlink(file);rmdir(dir);
+}
 static void test_import_plans(void)
 {
     char dir[]="/tmp/catalog-plan.XXXXXX",err[192]="",file[1024];assert(mkdtemp(dir));catalog_init(dir);
@@ -146,6 +178,7 @@ int main(void)
     assert(catalog_count() == 0);
     test_metadata_changes();
     test_import_plans();
+    test_relink();
     puts("test_catalog: persistence, deduplication, invalid batch rollback, malformed input, URL validation, "
          "capacity, write refusal and corrupt-file preservation passed");
     return 0;

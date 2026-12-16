@@ -1,5 +1,7 @@
 # Histórico de versões
 
+**Atual:b49/0.1.48**, aprovado em16/12/2026: edição de URL, cancelamento, persistência e recusas testados no PS4;16 tarefas preservadas. [Evidências e limites](b49.md).
+
 **Atual:b48/0.1.47**, aprovado em15/12/2026. [Ciclo e limites](b48.md). Pendências anteriores preservadas como histórico.
 
 Candidato local: [b48/0.1.47](b48.md), importação de lista com prévia/consentimento; testes locais concluídos, físico/aprovação pendentes.

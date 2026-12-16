@@ -431,16 +431,16 @@ int main(void)
         native_ui_input(UI_OPTIONS);assert(catalog_get(0,&current) && !strcmp(current.name,original.name));draw("b47-nome-vazio-recusado");
         keyboard_type_suffix("Novo");native_ui_input(UI_OPTIONS);assert(catalog_get(0,&current) && !strcmp(current.name,"Novo") && !strcmp(current.url,original.url));draw("b47-nome-salvo");
         catalog_init(path);assert(catalog_get(0,&current) && !strcmp(current.name,"Novo"));
-        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);draw("b47-remover-revisao");
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);draw("b47-remover-revisao");
         native_ui_input(UI_CROSS);assert(catalog_count()==count); /* Back default */
         native_ui_input(UI_CROSS);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(catalog_count()==count);draw("b47-remover-sem-consentimento");
         native_ui_input(UI_SQUARE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);assert(catalog_count()==count);
         /* Remote rename after capture must make removal fail, even after consent. */
-        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
         assert(catalog_rename_checked(&current,"Mudou fora",err,sizeof(err)));
         native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);assert(catalog_count()==count);draw("b47-fonte-alterada-recusada");native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
         assert(catalog_get(0,&current) && !strcmp(current.name,"Mudou fora"));
-        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b47-remover-consentimento");native_ui_input(UI_CROSS);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b47-remover-consentimento");native_ui_input(UI_CROSS);
         assert(catalog_count()==count-1);catalog_init(path);assert(catalog_count()==count-1);draw("b47-fonte-removida");
         assert(catalog_get(0,&current) && strcmp(current.url,original.url));
         /* Edit review rejects a changed source; cannot overwrite the newer name. */
@@ -456,7 +456,7 @@ int main(void)
         /* Empty-source state and last removal remain usable; Square cannot remove Add. */
         assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_DOWN);
         while(catalog_count()){
-            native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+            native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
             native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
         }
         native_ui_input(UI_SQUARE);native_ui_input(UI_OPTIONS);native_ui_input(UI_CIRCLE);draw("b47-fontes-vazio");
@@ -478,6 +478,37 @@ int main(void)
         native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b48-importar-confirmacao");native_ui_input(UI_CROSS);assert(fake_import_confirms==1);draw("b48-importar-concluido");
         native_ui_input(UI_CROSS);assert(native_ui_page()==0 && fake_import_state==LIST_IDLE);
         assert(adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && catalog_count()==old_count);
+    }
+    /* URL edits require a separate review and must not start a transfer/install. */
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms;
+        assert(catalog_add("https://example.com/old.pkg?token=old","Nome preservado",err,sizeof(err)));
+        assert(catalog_add("https://example.com/other.pkg","Outro",err,sizeof(err)));
+        int count=catalog_count();catalog_entry_t before,now;assert(catalog_get(0,&before));
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_DOWN);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);draw("b49-editar-url");
+        for(size_t i=0;i<strlen(before.url);i++)native_ui_input(UI_SQUARE);
+        native_ui_input(UI_OPTIONS);assert(catalog_get(0,&now) && !strcmp(now.url,before.url));draw("b49-url-invalida");
+        keyboard_type_suffix("https://example.com/new.pkg?token=private#part");native_ui_input(UI_OPTIONS);draw("b49-url-revisao");
+        native_ui_input(UI_OPTIONS);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+        assert(catalog_get(0,&now) && !strcmp(now.url,before.url));draw("b49-url-sem-confirmacao");
+        native_ui_input(UI_SQUARE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
+        assert(catalog_get(0,&now) && !strcmp(now.url,before.url));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        for(size_t i=0;i<strlen(before.url);i++)native_ui_input(UI_SQUARE);
+        keyboard_type_suffix("https://example.com/new.pkg?token=private#part");native_ui_input(UI_OPTIONS);
+        native_ui_input(UI_CROSS); /* default Back edits again without saving */
+        assert(catalog_get(0,&now) && !strcmp(now.url,before.url));native_ui_input(UI_OPTIONS);
+        native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);draw("b49-url-confirmar");native_ui_input(UI_CROSS);
+        assert(catalog_get(0,&now) && !strcmp(now.url,"https://example.com/new.pkg?token=private#part") && !strcmp(now.name,before.name));draw("b49-url-salva");
+        catalog_init(path);assert(catalog_get(0,&now) && !strcmp(now.url,"https://example.com/new.pkg?token=private#part"));
+        /* Captured old name cannot overwrite a concurrently changed source. */
+        native_ui_input(UI_SQUARE);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);
+        native_ui_input(UI_OPTIONS);assert(catalog_rename_checked(&now,"Nome remoto",err,sizeof(err)));
+        native_ui_input(UI_SQUARE);native_ui_input(UI_RIGHT);native_ui_input(UI_CROSS);
+        assert(catalog_get(0,&now) && !strcmp(now.name,"Nome remoto"));draw("b49-url-fonte-mudou");
+        native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);native_ui_input(UI_CIRCLE);
+        assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs);
     }
     free(memory);
     char file[1024];

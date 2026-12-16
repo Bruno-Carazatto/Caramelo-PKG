@@ -1,0 +1,52 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.48",
+  "build": 49,
+  "stage": "user_cancelled_URL_edit",
+  "user_report": "Alterou a.pkg para a-b49.pkg, cancelou com O e fechou menu com O.",
+  "catalog_count": 2,
+  "original_URL_preserved": true,
+  "names_urls_order_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 482,
+    "buttons": 0,
+    "page": 0
+  },
+  "log_comparison": "Latest retained exact line from baseline used as rolling-window anchor.",
+  "log_anchor": "[03:21:11.059] main | notify: Caramelo PKG: interface nativa iniciada. Use o direcional e X",
+  "catalog_events": [
+    "[03:23:30.308] main | native-catalog: source menu opened",
+    "[03:23:34.963] main | native-catalog: URL keyboard opened",
+    "[03:24:22.694] main | native-catalog: URL review opened",
+    "[03:24:38.209] main | native-catalog: URL review opened",
+    "[03:24:41.503] main | native-catalog: keyboard closed without saving",
+    "[03:24:42.783] main | native-catalog: source menu closed"
+  ],
+  "new_URL_save_event_observed": false,
+  "observation": "Two URL-review opened events also observed before keyboard closed without saving; exact intermediate button choices are not inferred from these events.",
+  "scope": "Read-only API. No writes, transfer, installation, deletion or FTP/full-file hash reread by agent. Intermediate typed URL taken from user report.",
+  "user_cancel_tested": true,
+  "confirm_URL_edit_tested": false,
+  "reopen_URL_persistence_tested": false,
+  "publication_approved": true,
+  "published": false,
+  "raw_evidence_sha256": {
+    "after-keyboard-cancel-state.json": "86523ab97a9cb838be0ab9cbf99152f71546c61040b93f3b4faa82225384db64",
+    "after-keyboard-cancel-storage.json": "86e7f24aaa8353c671b4dd80d038f77b2db3a1311b5a71ee26767cb0bfd298ee",
+    "after-keyboard-cancel-catalog.json": "5dd55655a582ad062a247ce18a0cbc3a2d23f2b0c7d47771a5b0045883f28773",
+    "after-keyboard-cancel-log.txt": "0d8fb356a5ebe74addf535e2a571aed29927be80f80a74ef8cadcae7241405a9",
+    "after-keyboard-cancel-install-status.json": "1f9592791a4665847eca473e6c0049dbda65f514291b94ef531fb60477107d18"
+  },
+  "approval_date_local": "2026-12-16",
+  "publication_status": "approved_prepared_locally"
+}

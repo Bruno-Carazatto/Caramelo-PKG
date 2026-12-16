@@ -1,5 +1,10 @@
 # Próximos passos após o b43
 
+## Após b49 aprovado — 16/12/2026
+
+Gestão de fontes pelo controle (nome, URL, remoção e importação) concluída no alcance dos ciclos registrados. Próxima etapa recomendada localmente: relatório de diagnóstico para consulta pelo controle e download na página web, com versão/contagens/estados/erros técnicos e dados sensíveis removidos por construção. Não transmitir automaticamente, não incluir URLs/tokens/cookies/nomes/caminhos/IPs reais nem log bruto. Usuário poderá revisar e escolher compartilhar manualmente. Testar sanitização e preservação de catálogo/fila, publicar somente após novo teste/aprovação. Catálogo real de instalados e demais pendências abaixo continuam planejados.
+
+
 ## Após b48 aprovado — 15/12/2026
 
 Importação com prévia/consentimento e recusa integral concluída no alcance registrado. Próximo foco recomendado localmente: editar o endereço de uma fonte pelo controle, mantendo seu nome e pedindo revisão da URL nova antes de salvar; necessário para links expirados/movidos. Recusar URL inválida, duplicada ou fonte alterada, sem baixar/instalar/apagar arquivos ou tarefas. Depois: relatórios de diagnóstico, catálogo real de instalados e demais pendências abaixo. Futuras alterações exigem teste/aprovação próprios.
