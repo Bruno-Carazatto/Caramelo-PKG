@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 0.1.50/b51 — aprovado para Git em18/12/2026, sem Release
+
+- Inventário inicial somente leitura antes dos workers, metadados/origem/duplicação e consulta pelo controle/API. Registro do sistema não consultado.
+- Usuário testou navegação/retorno/reabertura;44 candidatos(13 internos/31 HD1),43 metadados válidos/1 indisponível errno2,2 fontes/16 tarefas preservadas. Relatório privado não inclui títulos/IDs do inventário.
+- Fixtures/ASan/UBSan/UI/API/PKG passaram no computador no alcance registrado; make test completo não repetido. Falhas locais de EXDEV e retorno de bytes do leitor preservadas. [Evidências](docs/versoes/b51.md).
+- Extração removida do escopo por decisão do usuário. Referência Kelvin Ries estudada sem importação de código. Futuras Releases exigem autorização específica; b51 sem publicação de PKG.
+
 ## 0.1.49/b50 — aprovado em16/12/2026
 
 - Relatório por campos permitidos: versão, contagens, estados/códigos técnicos e armazenamento; nenhum URL/nome/caminho/host/credencial/log bruto ou envio automático.

@@ -67,7 +67,7 @@ def main():
     if args.native_install_fixture:label="Caramelo - Teste do controle"
     if args.cancel_install_fixture:label="Caramelo - Teste de cancelamento"
     if args.large_install_fixture:label="Caramelo - Teste PKG 5 GiB"
-    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.59"
+    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.60"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -80,7 +80,7 @@ def main():
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "sce_sys").mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
-    sources = ["boot_probe"] if minimal else "diagnostics native_cleanup native_install installer install_backend pkg_http pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog list_import native_ui native_display drives drive_boot drive_runtime".split()
+    sources = ["boot_probe"] if minimal else "apps diagnostics native_cleanup native_install installer install_backend pkg_http pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog list_import native_ui native_display drives drive_boot drive_runtime".split()
     objects = []
     abi_flags = [] if minimal else ["-include", ROOT / "src/orbis_abi.h"]
     if fixture:abi_flags += ["-DPS4DM_INSTALL_FIXTURE"]

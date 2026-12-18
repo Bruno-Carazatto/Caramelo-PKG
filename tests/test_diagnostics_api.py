@@ -4,6 +4,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -13,6 +14,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 ROOT=Path(__file__).resolve().parent.parent
 BASE='http://127.0.0.1:8130'
+BUILD=int(re.search(r'PSDM_BUILD (\d+)',(ROOT/'src/version.h').read_text()).group(1))
 DATA=bytes(range(256))*32
 class Source(BaseHTTPRequestHandler):
     def do_HEAD(self): self.send_response(200);self.send_header('Content-Length',str(len(DATA)));self.end_headers()
@@ -45,13 +47,14 @@ def main():
                     url=f'http://127.0.0.1:{server.server_port}/SECRET-DOWNLOAD.pkg?token=SECRET-TOKEN'
                     api('/api/downloads',{'url':url,'dir':str(root/'downloads'),'connections':1})
                     wait(lambda:any(x['state']=='done' for x in api('/api/state')['downloads']))
+                    inventory=api('/api/apps');assert inventory['scope']=='initial_package_inventory' and inventory['captured'] and not inventory['system_registration_checked'] and len(inventory['roots'])==3
                     before=api('/api/state')['downloads'];catalog_before=(state/'catalog.json').read_bytes();queue_before=(state/'queue.json').read_bytes() if (state/'queue.json').exists() else None
                     output=root/'downloads'/'SECRET-DOWNLOAD.pkg';assert output.read_bytes()==DATA
                     for _ in range(3):
                         with urlopen(BASE+'/api/report',timeout=5) as f:
-                            raw=f.read();assert 'application/json' in f.headers['Content-Type'];assert 'attachment;' in f.headers['Content-Disposition'] and 'b50.json' in f.headers['Content-Disposition'];assert 'no-store' in f.headers['Cache-Control']
+                            raw=f.read();assert 'application/json' in f.headers['Content-Type'];assert 'attachment;' in f.headers['Content-Disposition'] and f'b{BUILD}.json' in f.headers['Content-Disposition'];assert 'no-store' in f.headers['Cache-Control']
                         report=json.loads(raw);text=raw.decode()
-                        assert report['schema']==1 and report['build']==50 and report['sources']==1
+                        assert report['schema']==1 and report['build']==BUILD and report['sources']==1
                         assert report['queue']['available'] and report['queue']['total']==report['queue']['done']==1
                         assert report['privacy']=={'mode':'allowlist_v1','raw_logs_included':False,'automatic_upload':False}
                         assert len(report['storage'])==3 and report['storage'][0]['free_bytes']>0
@@ -60,7 +63,7 @@ def main():
                     try:api('/api/report',{})
                     except HTTPError as e:assert e.code in (403,404)
                     else:raise AssertionError('Report endpoint must not accept POST')
-                    assert api('/api/state')['downloads']==before and api('/api/catalog')==catalog
+                    assert api('/api/state')['downloads']==before and api('/api/catalog')==catalog and api('/api/apps')==inventory
                     assert (state/'catalog.json').read_bytes()==catalog_before
                     if queue_before is not None:assert (state/'queue.json').read_bytes()==queue_before
                     assert output.read_bytes()==DATA and hashlib.sha256(marker.read_bytes()).hexdigest()==marker_hash

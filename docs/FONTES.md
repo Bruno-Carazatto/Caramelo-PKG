@@ -34,3 +34,11 @@ Os demais links de código, estudos de PKG e evidências permanecem em [Estudo P
 - [Itemzflow utils.cpp](https://github.com/LightningMods/Itemzflow/blob/main/itemzflow/source/utils.cpp): caminhos /mnt/ext0 e /mnt/ext1 para pacotes; referência de arquitetura, sem transplantar contexto de credenciais ou presumir compatibilidade de libc.
 - [musl openat](https://github.com/OpenOrbis/musl/blob/master/src/fcntl/openat.c), [mkdirat](https://github.com/OpenOrbis/musl/blob/master/src/stat/mkdirat.c) e [unlinkat](https://github.com/OpenOrbis/musl/blob/master/src/unistd/unlinkat.c): wrappers e stubs PS4; a troca para chamada nativa não resolveu o EINVAL observado.
 - O usuário forneceu uma lista ampla de links homebrew; priorizados OpenOrbis, Itemzflow e documentação de filesystem. Não houve auditoria completa de todos os projetos, nem incorporação de seus binários.
+
+## Inventário inicial b51 — 16/12/2026
+
+[Estudo e referências com commit](ESTUDO_APLICATIVOS_INSTALADOS.md). PS4 Plugins Manager MIT e Itemzflow GPL3 consultados; nenhum código executado/importado. Listagens reais somente por FTP, com dados privados fora da publicação.
+
+## Referência adicional solicitada em18/12/2026
+
+[PS4 Download Manager — kelvinries](https://github.com/kelvinries/PS4-Download-Manager), GPL3, commitb99ba91fc7951a6e72f90dfb4722850c49ae5ed2. [Estudo, diferenças, utilidade e limites](ESTUDO_PS4DM_KELVINRIES.md). Código não executado/importado. Extração fora do escopo do Caramelo.

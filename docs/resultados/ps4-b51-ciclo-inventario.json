@@ -1,0 +1,53 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.50",
+  "build": 51,
+  "planned": true,
+  "implemented_locally": true,
+  "host_tested": true,
+  "console_validated": true,
+  "user_tested": true,
+  "publication_approved": true,
+  "published": false,
+  "physical_scope": "Initial fixed-root package candidate capture; user inventory navigation/Back; agent API snapshot, privacy and queue/catalog checks; user reopen and new capture. Not system-confirmed installed catalog.",
+  "steps": {
+    "preflight": "passed;2 sources/16 exact queue rows",
+    "initial_capture": "44 candidates,13 internal/31 external;43 metadata valid/1 unavailable errno2;no duplicates/limits",
+    "native_navigation": "user opened/scrolled/returned with O",
+    "after_navigation_preservation": "2 sources/16 rows exactly equal",
+    "reopen": "44 item snapshots/root states/order unchanged;2 sources/16 rows equal",
+    "report_privacy": "passed before/after reopen; schema1/b51,2 sources/16 tasks, no inventory titles/IDs or known sensitive values"
+  },
+  "sources": 2,
+  "queue": {
+    "count": 16,
+    "states": {
+      "done": 14,
+      "failed": 2
+    },
+    "all_rows_exactly_equal_at_every_check": true,
+    "pending_delete_ids": []
+  },
+  "references": [
+    "host-b51-inventario.json",
+    "ps4-b51-preparado-inventario.json",
+    "ps4-b51-inventario-controle.json",
+    "ps4-b51-inventario-reabertura.json"
+  ],
+  "limits": [
+    "Candidates remain unconfirmed by system registry/license/launch.",
+    "Metadata errno2 candidate unchanged; not proof of corruption or removal.",
+    "Native inventory UI not navigated again in this reopened session; prior user navigation passed.",
+    "No whole-file/app hash reread, storage write or install/transfer/removal validation.",
+    "Raw third-party title data stays in local drafts.",
+    "Full pkg_inspect structural metadata checks are not cryptographic full-file integrity checks.",
+    "No measured startup latency or adverse/concurrent physical stress tests.",
+    "No captured snapshot refresh without reopening, no icons/patch/DLC totals.",
+    "Known pixelation remains."
+  ],
+  "official_release_unchanged": "v0.1.49-b50",
+  "no_agent_PS4_mutation": true,
+  "approval_date_local": "2026-12-18",
+  "publication_status": "approved_prepared_locally",
+  "release_authorized": false
+}

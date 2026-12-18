@@ -1,5 +1,10 @@
 # Política de atualizações
 
+## Regra vigente — 18/12/2026
+
+Publicar código/documentação aprovados no Git é separado de publicar PKG. Antes de criar/publicar uma Release (inclusive rascunho remoto ou anexos), perguntar se o usuário autoriza, com versão/arquivos concretos preparados. Autorização de atualizar GitHub, teste ou instalação do PKG não libera upload de binários. B51 foi aprovado para Git sem Release. Preservar PKG/fonte/checksums locais do b51; última Release permanece b50. Autorizações antigas abaixo são históricas e não liberam futuras Releases.
+
+
 O repositório oficial só será atualizado depois que Bruno testar as alterações e aprová-las explicitamente. Esta regra abrange código, documentação, resultados, histórico e releases futuros. A importação inicial está autorizada pelo pedido de criação do repositório; não constitui aprovação automática das próximas versões.
 
 ## Fluxo

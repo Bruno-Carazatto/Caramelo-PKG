@@ -4,6 +4,7 @@
 #include "drives.h"
 #include "catalog.h"
 #include "diagnostics.h"
+#include "apps.h"
 #include "native_display.h"
 #include "dl.h"
 #include "fs.h"
@@ -462,6 +463,8 @@ static void handle(int fd)
         respond(fd, 200, "text/plain", "Access-Control-Allow-Origin: *\r\n", "ps4dm-ok", 8);
     } else if (!strcmp(target, "/api/state")) {
         send_state(fd, head);
+    } else if (!strcmp(target,"/api/apps") && !strcmp(method,"GET")) {
+        jb_t b;jb_init(&b);apps_json(&b);respond_json(fd,200,&b);jb_free(&b);
     } else if (!strcmp(target,"/api/report") && !strcmp(method,"GET")) {
         diagnostic_t snapshot;diagnostics_collect(&snapshot);jb_t b;jb_init(&b);diagnostics_json(&snapshot,&b);
         if(b.failed)respond(fd,409,"text/plain",NULL,"report unavailable",18);

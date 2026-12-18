@@ -1,5 +1,7 @@
 # Histórico de versões
 
+**Atual:b51/0.1.50**, aprovado para Git em18/12/2026, sem Release:44 candidatos preservados após reabrir, navegação,2 fontes/16 tarefas e relatório privado; registro do sistema não consultado. [Evidências](b51.md).
+
 **Atual:b50/0.1.49**, aprovado em16/12/2026: relatório pelo controle, JSON/privacidade por GET,2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](b50.md).
 
 **Atual:b49/0.1.48**, aprovado em16/12/2026: edição de URL, cancelamento, persistência e recusas testados no PS4;16 tarefas preservadas. [Evidências e limites](b49.md).

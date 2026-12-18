@@ -1,5 +1,6 @@
 #include "catalog.h"
 #include "diagnostics.h"
+#include "apps.h"
 #include "list_import.h"
 #include "dl.h"
 #include "drives.h"
@@ -17,6 +18,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+int apps_count(void){return 8;}
+int apps_get(int i,apps_entry_t *e){if(i<0||i>=8)return 0;memset(e,0,sizeof(*e));snprintf(e->title_id,sizeof(e->title_id),"CRML%05d",i);e->source=i%3;e->metadata_ok=i%2;snprintf(e->package.title,sizeof(e->package.title),"Homebrew próprio %d",i);snprintf(e->package.app_version,sizeof(e->package.app_version),"1.00");e->package.size=5375524864ULL;return 1;}
+int apps_root(int i,apps_root_t *out){memset(out,0,sizeof(*out));out->opened=i!=2;return 1;}
 static int diagnostic_calls;
 int diagnostics_collect(diagnostic_t *d){
     diagnostic_calls++;memset(d,0,sizeof(*d));d->sources=catalog_count();d->queue_available=1;d->total=16;d->done=14;d->failed=2;d->native_available=1;
@@ -528,6 +532,15 @@ int main(void)
         native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);assert(diagnostic_calls==calls+1);
         native_ui_input(UI_RIGHT);draw("b50-relatorio-armazenamento");native_ui_input(UI_CROSS);assert(diagnostic_calls==calls+2);
         native_ui_input(UI_LEFT);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);
+    }
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count();
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
+        draw("b51-configuracoes-inventario");native_ui_input(UI_CROSS);draw("b51-inventario-inicial");
+        native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);
+        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}draw("b51-inventario-rolagem");
+        native_ui_input(UI_UP);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);
     }
     free(memory);

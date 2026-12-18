@@ -1,5 +1,10 @@
 # Distribuição e retenção local
 
+## Regra vigente — 18/12/2026
+
+Publicar código/documentação aprovados no Git é separado de publicar PKG. Antes de criar/publicar uma Release (inclusive rascunho remoto ou anexos), perguntar se o usuário autoriza, com versão/arquivos concretos preparados. Autorização de atualizar GitHub, teste ou instalação do PKG não libera upload de binários. B51 foi aprovado para Git sem Release. Preservar PKG/fonte/checksums locais do b51; última Release permanece b50. Autorizações antigas abaixo são históricas e não liberam futuras Releases.
+
+
 A partir do b40, utilizar GitHub Releases para PKGs próprios aprovados: notas da versão, PKG, fonte correspondente sanitizada e SHA256SUMS. Código e documentação permanecem no Git; não adicionar binários de PKG ao histórico. Packages atende registries de dependências e não é o formato escolhido para este instalador.
 
 Publicar como versão de teste/pré-lançamento enquanto existirem limites funcionais. Nenhum upload automático de versão futura: primeiro teste físico e aprovação explícita. Falhas históricas permanecem na documentação; não anunciar builds que falharam como recomendados. Verificar tamanho/hash do anexo remoto antes de remover a cópia local. Fonte deve corresponder ao código do PKG e preservar licenças, com evidências públicas sanitizadas.

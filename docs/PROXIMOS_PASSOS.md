@@ -1,5 +1,19 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b51 — 18/12/2026
+
+B51 aprovado para Git sem Release. Extração de compactados retirada do escopo; itens antigos abaixo preservam planejamento histórico e não são requisitos atuais. Release de PKG exige pergunta/autorização específica, independente da publicação de código.
+
+1. Confirmar candidatos pelo registro do sistema, sem conflito com instalação/limpeza, e construir catálogo de instalados com estados honestos/metadados disponíveis.
+2. Completar operações gerais de arquivos pelo controle: copiar/mover/renomear/excluir no alcance das permissões reais; downloads/PKGs possuem ações próprias já testadas.
+3. Polir resolução/legibilidade/foco/rolagem/nomes longos no PS4 e consolidar configurações/destinos.
+4. Validar USB exFAT/FAT32, capacidade/limites e escolha de destino de instalação quando suportada; HD estendido de download não equivale a destino de instalação escolhido.
+5. Robustez: rede interrompida, disco cheio, uso prolongado, recuperação e testes físicos adicionais; segundo plano requer etapa própria, ainda não validada.
+6. Consolidar documentação/testes/distribuição final e versões de retorno. Atualizações/DLC/substituição permanecem fora do fluxo validado; não assumir suporte geral.
+
+Referência adicional: [estudo Kelvin Ries](ESTUDO_PS4DM_KELVINRIES.md). Daemon/pareamento/provedores são ideias de estudo, não funcionalidades automaticamente incorporadas. Próximo passo local recomendado: consulta AppExists somente leitura, explicitamente acionada e serializada com o instalador, sem registrar/iniciar/remover tarefas.
+
+
 ## Após b50 aprovado — 16/12/2026
 
 Relatório pelo controle e JSON/privacidade/preservação concluídos no alcance registrado. Próximo foco recomendado localmente: catálogo de aplicativos realmente instalados, começando por investigação de consulta somente leitura suportada e confirmação do estado pelo sistema. Distinguir metadados remanescentes de presença reconhecida pelo PS4; não editar banco do sistema nem inferir inventário completo pela fila de downloads. Preservar fontes/16 tarefas/arquivos/apps, APIs de instalação e permissões/TLS. Desenvolvimento/testes locais permitidos; publicar mudanças futuras somente após novo teste/aprovação. Outras pendências permanecem abaixo.

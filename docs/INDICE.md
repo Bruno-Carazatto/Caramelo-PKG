@@ -1,5 +1,9 @@
 # Memória do Caramelo PKG
 
+- [Referência Kelvin Ries e decisão de retirar extração](ESTUDO_PS4DM_KELVINRIES.md)
+
+- [B51 aprovado para Git — captura/reabertura e privacidade, sem Release](versoes/b51.md)
+
 - [B50 aprovado — relatório/JSON/privacidade e16 tarefas preservadas](versoes/b50.md)
 
 - [B49 aprovado — URL editável, persistência, recusas e16 tarefas preservadas](versoes/b49.md)

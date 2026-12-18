@@ -1,0 +1,130 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.50",
+  "build": 51,
+  "user_report": "Abriu inventário, percorreu lista, voltou com O e deixou aberto.",
+  "catalog_count": 2,
+  "catalog_names_URLs_order_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved_before_and_after_inventory_and_report_queries": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 580,
+    "buttons": 0,
+    "page": 3
+  },
+  "inventory": {
+    "scope": "initial_package_inventory",
+    "captured": true,
+    "candidates": 44,
+    "by_slot": {
+      "internal": 13,
+      "ext0": 31,
+      "ext1": 0
+    },
+    "root_diagnostics": [
+      {
+        "slot": 0,
+        "opened": true,
+        "errno": 0,
+        "entries": 13,
+        "limited": false
+      },
+      {
+        "slot": 1,
+        "opened": true,
+        "errno": 0,
+        "entries": 31,
+        "limited": false
+      },
+      {
+        "slot": 2,
+        "opened": false,
+        "errno": 2,
+        "entries": 0,
+        "limited": false
+      }
+    ],
+    "metadata_read_and_structurally_valid": 43,
+    "metadata_unavailable": 1,
+    "metadata_unavailable_errno_counts": {
+      "2": 1
+    },
+    "duplicate_title_IDs": 0,
+    "own_entries": [
+      {
+        "title_id": "PSDM00004",
+        "slot": 1,
+        "metadata_valid": true,
+        "version": "0.60"
+      },
+      {
+        "title_id": "CRML00003",
+        "slot": 1,
+        "metadata_valid": true,
+        "version": "1.00"
+      },
+      {
+        "title_id": "CRML00004",
+        "slot": 1,
+        "metadata_valid": true,
+        "version": "1.00"
+      }
+    ],
+    "system_registration_checked": false,
+    "all_candidates_registration_not_checked": true,
+    "no_root_limit_hit": true
+  },
+  "report_regression": {
+    "HTTP_status": 200,
+    "bytes": 1623,
+    "sha256": "c8c362065f6ac1fc9b5b016dcd71a3fbdfd0fc2ec923fa18b8c8fd96909c782f",
+    "sources": 2,
+    "queue_total": 16,
+    "build": 51,
+    "privacy_allowlist": true,
+    "known_inventory_titles_IDs_and_content_IDs_absent": true,
+    "source_names_URLs_paths_hosts_and_private_addresses_absent": true,
+    "automatic_upload": false
+  },
+  "log_comparison": "Latest retained exact line from preflight used as rolling-window anchor.",
+  "log_anchor": "[04:40:11.217] main | notify: Caramelo PKG: interface nativa iniciada. Use o direcional e X",
+  "inventory_events": [
+    "[04:41:49.930] main | apps: initial inventory view opened count=44"
+  ],
+  "user_inventory_navigation_tested": true,
+  "console_startup_capture_observed": true,
+  "reopen_inventory_preservation_tested": false,
+  "publication_approved": true,
+  "published": false,
+  "limits": [
+    "Candidates are not confirmed installations; registry/license/launch not checked.",
+    "One candidate package unavailable at capture with errno2; not proof of corruption or removal.",
+    "No whole file/app hashes reread; existing PKG structural metadata parser only.",
+    "No measured capture latency or all-controller-path coverage inferred from general navigation.",
+    "No third-party names/IDs in this public-facing summary; raw inventory stays local."
+  ],
+  "scope": "Read-only API GETs; no catalog mutation, transfers, installs, removal, write verification or FTP/full-file hash reread.",
+  "raw_evidence_sha256": {
+    "after-inventory-ui-apps.json": "56341903b2d434fa443c3529243a5971ae764aae42aca1b8b778838366d30596",
+    "after-inventory-ui-log.txt": "60f9f49d346832be75ae0744549a396ef959e6999cf4195bc56fc3659c07820a",
+    "after-inventory-ui-state.json": "28823cd5783baeb18d5d99def578de1a6d7489de7c289b8e7b3c3afd6efd2389",
+    "after-inventory-ui-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "after-inventory-ui-storage.json": "10fda22cc91112795bf4955b6c5f20927ab22ac6dc01f6abda33655ee5a8a155",
+    "after-inventory-checks-log.txt": "b24f1fe206e14523a102109af7c4b810599bbd5bb87df3ad7028ec5086d3b870",
+    "after-inventory-checks-state.json": "7275b650c2ad80af81098a4dd3033626f027ed5a84b6f1692c4406ca935921dc",
+    "after-inventory-checks-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "report-after-inventory.json": "c8c362065f6ac1fc9b5b016dcd71a3fbdfd0fc2ec923fa18b8c8fd96909c782f",
+    "report-after-inventory-headers.json": "5f40628fd36be33e55d4cf900ca68efadb2155e675160af6ffef14a7c0e3e5ff"
+  },
+  "approval_date_local": "2026-12-18",
+  "publication_status": "approved_prepared_locally",
+  "release_authorized": false
+}

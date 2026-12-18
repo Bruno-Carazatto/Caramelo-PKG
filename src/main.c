@@ -8,6 +8,7 @@
 #include "http.h"
 #include "log.h"
 #include "permissions.h"
+#include "apps.h"
 #include "settings.h"
 #include "storage.h"
 #include "util.h"
@@ -116,6 +117,9 @@ int main(void)
     }
     if (!storage_ok)
         log_line("main: storage write check failed; consult storage diagnostics before downloading");
+#ifndef PS4DM_ORBIS
+    apps_capture();
+#endif
     http_log_trust_context("after storage permissions");
     fs_set_roots(roots, 1);
     /* External bootstrap completed before profile selection. No namespace or

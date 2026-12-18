@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B51 aprovado para Git, sem Release:44 candidatos/captura/navegação/reabertura e privacidade preservados. Um app.pkg indisponível na captura com errno2 não comprova corrupção/remoção. Registro/licença/abertura ainda não consultados. EXDEV da fixture e retorno booleano indevido do leitor corrigidos no preparo e mantidos no histórico. [Registro](versoes/b51.md).
+
 B50 aprovado: relatório/JSON/privacidade e16 tarefas preservadas após reabrir no alcance registrado. Durante preparo, GCC acusou possível truncamento no texto; limitado antes do build final. Teste antigo que selecionava a última opção foi ajustado para Importar após adicionar Relatório como sexta linha. Indicadores de acesso externo distinguidos do interno/HD ausente. Capacidade ao vivo muda SHA do JSON sem indicar regressão. Log bruto não integra relatório; campos permitidos são validados separadamente. [Registro](versoes/b50.md).
 
 B49 aprovado em16/12/2026: fonte editada/cancelada/persistente e recusas de duplicada/inválida preservaram16 tarefas. Log mantém sessões e validação inicial da URL não registra recusa própria; distinguir relato de erro do usuário, estado final lido por API e eventos de gravação. Limites de teste e identidade ABA preservados; publicação autorizada após teste físico. [Registro](versoes/b49.md).

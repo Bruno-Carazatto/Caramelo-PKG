@@ -1,0 +1,113 @@
+{
+  "date_local": "2026-12-16",
+  "version": "0.1.50",
+  "build": 51,
+  "stage": "inventory_capture_and_preservation_after_reopen",
+  "user_report": "Fechou e reabriu Caramelo com mesmo HD conectado.",
+  "catalog_count": 2,
+  "catalog_names_URLs_order_exactly_preserved": true,
+  "queue_count": 16,
+  "all_16_rows_exactly_preserved_before_and_after_new_inventory_report": true,
+  "changed_task_ids": [],
+  "added_task_ids": [],
+  "removed_task_ids": [],
+  "pending_delete_ids": [],
+  "installer_idle": true,
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 125,
+    "buttons": 0,
+    "page": 0
+  },
+  "new_session": {
+    "uptime_seconds": 28,
+    "frames": 57,
+    "queue_load_marker": "[04:46:21.734] main | dl: 16 download(s) in the queue",
+    "inventory_or_catalog_UI_events": []
+  },
+  "inventory": {
+    "candidate_count": 44,
+    "by_slot": {
+      "internal": 13,
+      "ext0": 31,
+      "ext1": 0
+    },
+    "root_diagnostics": [
+      {
+        "slot": 0,
+        "opened": true,
+        "errno": 0,
+        "entries": 13,
+        "limited": false
+      },
+      {
+        "slot": 1,
+        "opened": true,
+        "errno": 0,
+        "entries": 31,
+        "limited": false
+      },
+      {
+        "slot": 2,
+        "opened": false,
+        "errno": 2,
+        "entries": 0,
+        "limited": false
+      }
+    ],
+    "entries_metadata_flags_and_order_exactly_preserved": true,
+    "metadata_valid": 43,
+    "metadata_unavailable": 1,
+    "metadata_unavailable_errno_counts": {
+      "2": 1
+    },
+    "duplicate_title_IDs": 0,
+    "system_registration_checked": false,
+    "all_registration_not_checked": true
+  },
+  "new_report": {
+    "HTTP_status": 200,
+    "bytes": 1623,
+    "sha256": "c8c362065f6ac1fc9b5b016dcd71a3fbdfd0fc2ec923fa18b8c8fd96909c782f",
+    "schema": 1,
+    "build": 51,
+    "sources": 2,
+    "queue_total": 16,
+    "privacy_allowlist": true,
+    "inventory_titles_IDs_content_IDs_absent": true,
+    "known_source_task_names_URLs_paths_hosts_and_private_addresses_absent": true,
+    "raw_logs_included": false,
+    "automatic_upload": false,
+    "download_filename": "Caramelo-diagnostico-b51.json",
+    "cache_control": "no-store"
+  },
+  "user_reopen_tested": true,
+  "new_inventory_capture_observed": true,
+  "publication_approved": true,
+  "published": false,
+  "limits": [
+    "Candidates remain unconfirmed by system registry/license/launch.",
+    "Metadata errno2 candidate unchanged; not proof of corruption or removal.",
+    "Native inventory UI not navigated again in this reopened session; prior user navigation passed.",
+    "No whole-file/app hash reread, storage write or install/transfer/removal validation.",
+    "Raw third-party title data stays in local drafts."
+  ],
+  "scope": "Read-only GETs and local evidence only; no PS4 writes or external upload.",
+  "raw_evidence_sha256": {
+    "after-inventory-reopen-log.txt": "2f3cc12dc86f1278fa6abf6a61e0990dff022387e0c5a6868ad894232c4f2a6a",
+    "after-inventory-reopen-storage.json": "7f778ec80ad2e58a1669c70f1f891f308f20da370440af9f2018988f5be1dca5",
+    "after-inventory-reopen-apps.json": "56341903b2d434fa443c3529243a5971ae764aae42aca1b8b778838366d30596",
+    "after-inventory-reopen-state.json": "53d6b0a806e2b4ad3d8eb8f386dbd811465c7d4723d30e91c8ba8961540a8d7d",
+    "after-inventory-reopen-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "after-reopen-inventory-checks-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a",
+    "after-reopen-inventory-checks-log.txt": "20fafd5bcf1c3908cc604cf2cd39379ffe48c53a62880819cb5bd3228b1f5dca",
+    "after-reopen-inventory-checks-state.json": "7f06a2fa5af7a6141954ed3b5200c0c78a16f5c5a29f0dfde3d4a9f776861bcf",
+    "report-after-inventory-reopen-headers.json": "5f40628fd36be33e55d4cf900ca68efadb2155e675160af6ffef14a7c0e3e5ff",
+    "report-after-inventory-reopen.json": "c8c362065f6ac1fc9b5b016dcd71a3fbdfd0fc2ec923fa18b8c8fd96909c782f"
+  },
+  "approval_date_local": "2026-12-18",
+  "publication_status": "approved_prepared_locally",
+  "release_authorized": false
+}

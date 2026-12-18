@@ -1,5 +1,9 @@
 # Estado atual e próximos passos
 
+**B51/0.1.50 aprovado para Git em18/12/2026, sem Release**, APP_VER0.60/TITLE_ID PSDM00004.44 candidatos(13 internos/31 HD1),43 metadados válidos/1 indisponível, navegação e captura idêntica após reabrir;2 fontes/16 tarefas preservadas e relatório privado. Registro do sistema ainda não consultado. [Evidências e limites](versoes/b51.md). PKG local preservado; última Release b50.
+
+**Escopo vigente:** extração de compactados excluída. Código aprovado e Release de PKG têm autorizações separadas; perguntar antes de criar/publicar cada futura Release. [Referência Kelvin Ries](ESTUDO_PS4DM_KELVINRIES.md). Próximo foco: consulta somente leitura ao registro do PS4, serializada com o instalador.
+
 **B50/0.1.49 aprovado em16/12/2026**, APP_VER0.59/TITLE_ID PSDM00004: páginas/atualizar/voltar pelo usuário, JSON/privacidade por GET do agente e2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](versoes/b50.md). Publicação/Release autorizadas; confirmação remota registrada após verificar anexos. B49 preservado para retorno.
 
 **B49/0.1.48 aprovado pelo usuário em16/12/2026**, APP_VER0.58/TITLE_ID PSDM00004: cancelamento, gravação de URL preservando nome, persistência após reabrir, recusa de duplicada e inválida; duas fontes e16 linhas da fila preservadas. [Evidências e limites](versoes/b49.md). Publicação/Release autorizadas, confirmação remota registrada após verificar anexos. B48 preservado para retorno.

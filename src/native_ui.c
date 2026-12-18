@@ -3,6 +3,7 @@
 #include "native_cleanup.h"
 #include "catalog.h"
 #include "diagnostics.h"
+#include "apps.h"
 #include "list_import.h"
 #include "dl.h"
 #include "drives.h"
@@ -88,6 +89,7 @@ static char source_pending[HTTP_URL_MAX];
 static int import_choice,import_consent,import_first;
 static diagnostic_t diagnostic_snapshot;
 static int diagnostic_page;
+static int apps_first;
 static void source_focus(void)
 {
     page=0;content=1;selected=0;
@@ -334,6 +336,12 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==15){
+        if(b&UI_CIRCLE){modal=0;notice[0]=0;return;}
+        if((b&UI_UP) && apps_first)apps_first--;
+        if((b&UI_DOWN) && apps_first+5<apps_count())apps_first++;
+        return;
+    }
     if(modal==14){
         if(b&UI_CIRCLE){modal=0;notice[0]=0;return;}
         if(b&(UI_LEFT|UI_RIGHT))diagnostic_page=!diagnostic_page;
@@ -630,7 +638,7 @@ void native_ui_input(uint32_t b)
         else if (page == 3)
         {
             if(b & UI_UP){if(selected)selected--;else content=0;}
-            if((b & UI_DOWN) && selected<5)selected++;
+            if((b & UI_DOWN) && selected<6)selected++;
             if(b & UI_CROSS){
                 notice[0]=0;
                 if(selected==0){
@@ -649,9 +657,11 @@ void native_ui_input(uint32_t b)
                 }else if(selected==4){
                     modal=10;key=0;snprintf(input,sizeof(input),"https://");
                     log_line("list-import: URL keyboard opened");
-                }else{
+                }else if(selected==5){
                     diagnostics_collect(&diagnostic_snapshot);diagnostic_page=0;modal=14;
                     log_line("diagnostics: local preview opened");
+                }else{
+                    apps_first=0;modal=15;log_line("apps: initial inventory view opened count=%d",apps_count());
                 }
             }
         }
@@ -800,13 +810,13 @@ static void files(void)
 static void settings(void)
 {
     text(96,180,48,WHITE,"Configurações",1500);
-    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links","Relatório de diagnóstico"};
-    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar","Revisar estados e baixar pela página web"};
-    for(int i=0;i<6;i++){
-        int y=300+i*97;
-        if(content && selected==i){rect(90,y-8,640,88,PANEL);border(90,y-8,640,88,FOCUS);}
-        text(112,y,30,WHITE,names[i],590);
-        text(112,y+43,21,MUTED,descriptions[i],590);
+    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links","Relatório de diagnóstico","Inventário de aplicativos"};
+    const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar","Revisar estados e baixar pela página web","Consulta inicial dos pacotes encontrados"};
+    for(int i=0;i<7;i++){
+        int y=282+i*84;
+        if(content && selected==i){rect(90,y-7,640,78,PANEL);border(90,y-7,640,78,FOCUS);}
+        text(112,y,28,WHITE,names[i],590);
+        text(112,y+40,19,MUTED,descriptions[i],590);
     }
     rect(785,290,1035,600,PANEL);
     char version[128];snprintf(version,sizeof(version),"Caramelo PKG %s / build %d",PSDM_VERSION,PSDM_BUILD);
@@ -819,6 +829,23 @@ static void settings(void)
     text(815,713,22,MUTED,"O PS4 escolhe onde instalar os aplicativos.",960);
     text(815,761,22,MUTED,"Excluir um PKG baixado preserva o aplicativo instalado.",960);
     text(96,930,22,MUTED,"Cima/baixo: escolher / X: abrir / O: voltar ao menu",1700);
+}
+static void apps_screen(void)
+{
+    char line[256];int count=apps_count(),opened=0;
+    text(225,185,40,WHITE,"Inventário inicial de aplicativos",1400);
+    for(int i=0;i<APPS_ROOTS;i++){apps_root_t root;apps_root(i,&root);opened+=root.opened;}
+    snprintf(line,sizeof(line),"%d candidatos / %d de 3 diretórios consultados",count,opened);text(225,255,26,FOCUS,line,1400);
+    text(225,307,23,MUTED,"Arquivos encontrados ao abrir. Registro no sistema ainda não consultado.",1400);
+    if(!count){text(225,410,27,WHITE,opened?"Nenhum pacote candidato encontrado.":"Não foi possível consultar os diretórios de aplicativos.",1400);}
+    for(int i=0;i<5 && apps_first+i<count;i++){
+        apps_entry_t e;apps_get(apps_first+i,&e);int y=365+i*88;char size[48];
+        text(225,y,26,WHITE,e.metadata_ok?e.package.title:e.title_id,1400);
+        size_text(size,sizeof(size),e.metadata_ok?(long long)e.package.size:-1);
+        snprintf(line,sizeof(line),"%.9s / %s / v%.15s / %s%s%s",e.title_id,!e.source?"Interno":e.source==1?"HD1":"HD2",e.metadata_ok?e.package.app_version:"?",size,e.metadata_ok?"":" / metadados indisponíveis",e.duplicate?" / ID duplicado":"");text(225,y+37,20,MUTED,line,1400);
+    }
+    text(225,842,22,MUTED,"Não confirma instalação/abertura e não oferece exclusão ou instalação.",1400);
+    text(225,884,22,FOCUS,"Cima/baixo: percorrer / O: voltar / Reabra com o HD para nova consulta",1400);
 }
 static void diagnostic_screen(void)
 {
@@ -1070,7 +1097,8 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if(modal==14)diagnostic_screen();
+        if(modal==15)apps_screen();
+        else if(modal==14)diagnostic_screen();
         else if(modal==11){
             list_import_view_t view;list_import_snapshot(&view,import_first);
             text(225,185,40,WHITE,"Importar lista de links",1400);

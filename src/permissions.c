@@ -2,6 +2,7 @@
 #include "log.h"
 #include "path.h"
 #include "drive_boot.h"
+#include "apps.h"
 
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_GOLDHEN)
 #include <errno.h>
@@ -229,6 +230,9 @@ int permissions_init(void)
     active = 1;
     preserve_extended_roots();
     preserve_mount_view();
+#ifdef PS4DM_ORBIS
+    apps_capture(); /* Fixed read-only startup snapshot, before namespace restoration/workers. */
+#endif
     if (!drive_boot_provision(saved_credentials.cr_uid,saved_credentials.cr_rgid)) {
         startup_fatal=1;
         log_line("permissions: external directory preparation refused; startup must abort");
