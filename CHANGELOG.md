@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.1.53/b54 — aprovado para Git em18/12/2026, sem Release
+
+- Arquivos dos downloads pelo controle, troca de armazenamento,navegação de captura e detalhes somente leitura. Sem novas transições de credenciais/runtime filesystem pelo navegador;captura limitada/imutável.
+- Usuário testou navegação/detalhes/retorno preservando seleção e aviso parcial do HD1.2 fontes/16 linhas,inventário e nova captura idênticos após reabrir:11 internos/255 no HD1,sem inferir listagem completa. Registro não consultado,instalador ocioso/vídeo/controle sem erros.
+- Testes host/UI/ASan/UBSan/API/permissões/boot/PKG e falhas locais/limites preservados;subpastas/links/limites só cobertos em fixtures neste ciclo. [B54](docs/versoes/b54.md). Sem Release/upload de PKG.
+
 ## 0.1.52/b53 — aprovado para Git em18/12/2026, sem Release
 
 - Catálogo de aplicativos pelo controle, filtros por armazenamento/reconhecimento, seleção/rolagem e detalhes somente leitura; consulta Quadrado permanece explícita/global.

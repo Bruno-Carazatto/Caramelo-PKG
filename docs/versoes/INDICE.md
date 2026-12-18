@@ -1,5 +1,7 @@
 # Histórico de versões
 
+**Atual:b54/0.1.53**, aprovado para Git em18/12/2026 sem Release:navegação/detalhes de arquivos,captura limitada no HD1 e2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](b54.md).
+
 **Atual:b53/0.1.52**, aprovado para Git em18/12/2026 sem Release: filtros/detalhes/retorno pelo controle,2 fontes/16 tarefas preservadas e registro não consultado após reabrir. [Evidências e limites](b53.md).
 
 **Atual:b52/0.1.51**, aprovado para Git em18/12/2026 sem Release: consulta ao registro pelo controle e2 fontes/16 tarefas preservadas após reabrir, resultado volátil reiniciado corretamente. [Evidências e limites](b52.md).

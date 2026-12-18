@@ -1,5 +1,7 @@
 # Memória do Caramelo PKG
 
+- [B54 aprovado para Git sem Release — arquivos/detalhes pelo controle e preservação após reabrir](versoes/b54.md)
+
 - [B53 aprovado para Git sem Release — filtros/detalhes pelo controle e preservação após reabrir](versoes/b53.md)
 
 - [B52 aprovado para Git, sem Release — registro pelo controle e preservação após reabrir](versoes/b52.md)

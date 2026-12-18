@@ -1,0 +1,106 @@
+{
+  "observed_at_utc": "2026-12-18T05:29:27.005928+00:00",
+  "phase": "b54 preflight before controller file navigation",
+  "checks": {
+    "b54_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "other_inventory_metadata_exact": true,
+    "registry_idle": true,
+    "all_rows_not_checked": true,
+    "installer_idle": true,
+    "native_no_errors": true,
+    "browser_read_only_snapshot": true
+  },
+  "preservation_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "self_versions": [
+    "0.63"
+  ],
+  "browser_roots": [
+    {
+      "slot": 0,
+      "captured": true,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "examined": 11,
+      "nodes": 12,
+      "types": {
+        "1": 1,
+        "2": 11
+      },
+      "entry_errors": {
+        "0": 12
+      },
+      "root_node": {
+        "id": 0,
+        "parent": -1,
+        "type": 1,
+        "name": "",
+        "size": -1,
+        "errno": 0,
+        "scanned": true,
+        "limited": false
+      },
+      "top_level_entries": 11
+    },
+    {
+      "slot": 1,
+      "captured": true,
+      "available": true,
+      "errno": 0,
+      "limited": true,
+      "examined": 255,
+      "nodes": 256,
+      "types": {
+        "1": 1,
+        "2": 255
+      },
+      "entry_errors": {
+        "0": 256
+      },
+      "root_node": {
+        "id": 0,
+        "parent": -1,
+        "type": 1,
+        "name": "",
+        "size": -1,
+        "errno": 0,
+        "scanned": true,
+        "limited": true
+      },
+      "top_level_entries": 255
+    },
+    {
+      "slot": 2,
+      "captured": true,
+      "available": false,
+      "errno": 2,
+      "limited": false,
+      "examined": 0,
+      "nodes": 0,
+      "types": {},
+      "entry_errors": {},
+      "root_node": null,
+      "top_level_entries": 0
+    }
+  ],
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 288,
+    "buttons": 0,
+    "page": 3
+  },
+  "actions_by_agent": "GET only; no query, transfer, installation, deletion or write tests",
+  "limits": "Preflight only; controller file navigation not yet tested, no full physical file/app hashes reread; no b54 publication or Release approval.",
+  "record_context": "Historical observation before publication approval; subsequent Git-only approval recorded in versoes/b54.md."
+}

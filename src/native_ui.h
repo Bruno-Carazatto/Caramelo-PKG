@@ -25,6 +25,7 @@ void native_ui_input(uint32_t buttons);
 void native_ui_draw(uint32_t *pixels);
 int native_ui_page(void);
 #ifdef PS4DM_TEST_NATIVE_UI
+void native_ui_test_files(int *slot,int *folder,int *count,int *selected_id,int *detail);
 void native_ui_test_apps(int *storage,int *status,int *count,int *selected_index,int *detail);
 #endif
 #endif

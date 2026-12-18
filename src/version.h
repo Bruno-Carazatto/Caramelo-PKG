@@ -1,7 +1,7 @@
 #ifndef VERSION_H
 #define VERSION_H
 #define PSDM_NAME "PS4 Download Manager"
-#define PSDM_VERSION "0.1.52"
-#define PSDM_BUILD 53
+#define PSDM_VERSION "0.1.53"
+#define PSDM_BUILD 54
 #define PSDM_PORT 8130
 #endif

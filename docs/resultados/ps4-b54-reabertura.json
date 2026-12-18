@@ -1,0 +1,92 @@
+{
+  "observed_at_utc": "2026-12-18T05:32:10.984269+00:00",
+  "phase": "b54 reopened with same HD, user reports no other actions",
+  "checks": {
+    "b54_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "app_inventory_exact": true,
+    "registry_not_consulted": true,
+    "registry_counters_zero": true,
+    "installer_idle": true,
+    "native_no_errors": true,
+    "browser_read_only_snapshot": true
+  },
+  "all_preservation_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "browser_roots": [
+    {
+      "slot": 0,
+      "captured": true,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "nodes": 12,
+      "top_level_entries": 11,
+      "types": {
+        "1": 1,
+        "2": 11
+      },
+      "entry_errors": {
+        "0": 12
+      },
+      "snapshot_exact": true,
+      "top_level_names_added_count": 0,
+      "top_level_names_absent_from_new_capture_count": 0,
+      "common_top_level_metadata_changes_count": 0
+    },
+    {
+      "slot": 1,
+      "captured": true,
+      "available": true,
+      "errno": 0,
+      "limited": true,
+      "nodes": 256,
+      "top_level_entries": 255,
+      "types": {
+        "1": 1,
+        "2": 255
+      },
+      "entry_errors": {
+        "0": 256
+      },
+      "snapshot_exact": true,
+      "top_level_names_added_count": 0,
+      "top_level_names_absent_from_new_capture_count": 0,
+      "common_top_level_metadata_changes_count": 0
+    },
+    {
+      "slot": 2,
+      "captured": true,
+      "available": false,
+      "errno": 2,
+      "limited": false,
+      "nodes": 0,
+      "top_level_entries": 0,
+      "types": {},
+      "entry_errors": {},
+      "snapshot_exact": true,
+      "top_level_names_added_count": 0,
+      "top_level_names_absent_from_new_capture_count": 0,
+      "common_top_level_metadata_changes_count": 0
+    }
+  ],
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 70,
+    "buttons": 0,
+    "page": 0
+  },
+  "uptime": 35,
+  "actions_by_agent": "GET only; no query, transfer, install, deletion or write tests",
+  "limits": "No physical file/app hashes reread or independent full directory listing. Partial HD snapshot cannot establish deletion or full contents. Snapshot identity/order changes do not alone prove loss; physical reserved names can change at startup. No b54 publication or Release approval.",
+  "record_context": "Historical observation before publication approval; subsequent Git-only approval recorded in versoes/b54.md."
+}

@@ -1,5 +1,7 @@
 # Distribuição e retenção local
 
+B54/0.1.53 aprovado somente para Git em18/12/2026,expressamente sem publicar PKG em Releases. Conservar PKG/fonte/checksums locais;última Release continua b50. Cada futura Release exige autorização específica,independente de aprovação de código.
+
 B53/0.1.52 aprovado somente para Git em18/12/2026, expressamente sem publicar PKG em Releases. Preservar PKG/fonte/checksums locais. Última Release continua b50; futuras Releases exigem autorização específica.
 
 B52/0.1.51 aprovado somente para Git em18/12/2026, com instrução expressa de não publicar PKG em Releases. Preservar PKG/fonte/checksums localmente; última Release é b50. Código aprovado não autoriza anexos, draft, Packages ou nova tag de distribuição.

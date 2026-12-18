@@ -1,3 +1,4 @@
+#include "file_browser.h"
 #include "permissions.h"
 #include "log.h"
 #include "path.h"
@@ -260,7 +261,12 @@ int permissions_init(void)
             log_line("permissions: bootstrap uid=%d euid=%d original_ids_match=%d",uid,euid,identities_ok);
         }
 #endif
-        if (identities_ok) drive_boot_prepare();
+        if (identities_ok) {
+            drive_boot_prepare();
+#ifdef PS4DM_ORBIS
+            file_browser_capture_extended(); /* Read-only snapshot before restoring view/workers. */
+#endif
+        }
         if (orbis_syscall(500,(uint64_t)GOLDHEN_SDK_CMD_UNJAILBREAK,&bootstrap_granted)!=0) {
             startup_fatal=1;
             log_line("permissions: bootstrap snapshot restore failed errno=%d; startup must abort",errno);

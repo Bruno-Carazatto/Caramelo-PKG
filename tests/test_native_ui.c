@@ -1,3 +1,4 @@
+#include "file_browser.h"
 #include "catalog.h"
 #include "diagnostics.h"
 #include "apps.h"
@@ -557,7 +558,7 @@ int main(void)
     }
     {
         int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count();
-        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<7;i++)native_ui_input(UI_DOWN);
         draw("b53-configuracoes-catalogo");native_ui_input(UI_CROSS);draw("b53-catalogo-inicial");int query_before=app_query_calls;
         int storage,filter,visible,index,detail;
 #define APPS_EXPECT(s,f,n,at,d) do {native_ui_test_apps(&storage,&filter,&visible,&index,&detail);assert(storage==(s) && filter==(f) && visible==(n) && index==(at) && detail==(d));} while(0)
@@ -608,6 +609,60 @@ int main(void)
         app_fixture_count=8;app_fixture_mixed=0;
 #undef APPS_EXPECT
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);
+    }
+    /* Real immutable directory capture, rendered/navigated without write callbacks. */
+    {
+        int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count(),old_queries=app_query_calls,old_pauses=pauses,old_resumes=resumes;
+        char temp[]="/tmp/caramelo-native-browser-XXXXXX";assert(mkdtemp(temp));
+        char internal[1024],external[1024],missing[1024],child[1024],nested[1024],file[1024],longname[256];
+        snprintf(internal,sizeof(internal),"%s/internal",temp);snprintf(external,sizeof(external),"%s/external",temp);snprintf(missing,sizeof(missing),"%s/absent",temp);
+        assert(!mkdir(internal,0700) && !mkdir(external,0700));
+        snprintf(child,sizeof(child),"%s/internal/A-pasta",temp);assert(!mkdir(child,0700));
+        snprintf(nested,sizeof(nested),"%s/internal/A-pasta/Aninhada",temp);assert(!mkdir(nested,0700));
+        snprintf(file,sizeof(file),"%s/internal/A-pasta/teste.txt",temp);FILE *f=fopen(file,"wb");assert(f && fwrite("own",1,3,f)==3 && !fclose(f));
+        snprintf(child,sizeof(child),"%s/internal/B-vazia",temp);assert(!mkdir(child,0700));
+        snprintf(child,sizeof(child),"%s/internal/C-limite",temp);assert(!mkdir(child,0700));
+        for(int i=0;i<9;i++){size_t len=strlen(child);assert(len+3<sizeof(child));strcat(child,"/n");assert(!mkdir(child,0700));}
+        snprintf(file,sizeof(file),"%s/internal/arquivo.bin",temp);f=fopen(file,"wb");assert(f && fwrite("keep",1,4,f)==4 && !fclose(f));
+        snprintf(file,sizeof(file),"%s/internal/link",temp);assert(!symlink("../external",file));
+        memset(longname,'W',255);longname[255]=0;snprintf(file,sizeof(file),"%s/internal/%s",temp,longname);f=fopen(file,"wb");assert(f && !fclose(f));
+        snprintf(file,sizeof(file),"%s/external/caramelo-queue-proprio.bin",temp);f=fopen(file,"wb");assert(f && !ftruncate(fileno(f),5LL*1024*1024*1024) && !fclose(f));
+        const char *roots[]={internal,external,missing};file_browser_test_capture(roots);
+        fb_root_t captured;assert(file_browser_root(0,&captured));
+        int folder_id=-1,nested_id=-1,file_id=-1,empty_id=-1,link_id=-1,long_id=-1;
+        for(int i=1;i<captured.count;i++){fb_entry_t row;assert(file_browser_get(0,i,&row));
+            if(!strcmp(row.name,"A-pasta"))folder_id=i;
+            if(!strcmp(row.name,"Aninhada"))nested_id=i;
+            if(!strcmp(row.name,"teste.txt"))file_id=i;
+            if(!strcmp(row.name,"B-vazia"))empty_id=i;
+            if(!strcmp(row.name,"link"))link_id=i;
+            if(!strcmp(row.name,longname))long_id=i;
+        }
+        assert(folder_id>0 && nested_id>0 && file_id>0 && empty_id>0 && link_id>0 && long_id>0);
+        assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
+        draw("b54-configuracoes-arquivos");native_ui_input(UI_CROSS);draw("b54-arquivos-interno");
+        int slot,folder,total,selected_id,detail;
+#define FILES_EXPECT(s,p,n,at,d) do {native_ui_test_files(&slot,&folder,&total,&selected_id,&detail);assert(slot==(s) && folder==(p) && total==(n) && selected_id==(at) && detail==(d));} while(0)
+        FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_SQUARE|UI_TRIANGLE|UI_OPTIONS|UI_L2|UI_L1|UI_R1);FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_CROSS);FILES_EXPECT(0,folder_id,2,nested_id,-1);draw("b54-arquivos-subpasta");
+        native_ui_input(UI_CROSS);FILES_EXPECT(0,nested_id,0,-1,-1);draw("b54-arquivos-vazio");native_ui_input(UI_CROSS);FILES_EXPECT(0,nested_id,0,-1,-1);
+        native_ui_input(UI_CIRCLE);FILES_EXPECT(0,folder_id,2,nested_id,-1);
+        native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);FILES_EXPECT(0,folder_id,2,file_id,file_id);draw("b54-detalhes-interno");
+        native_ui_input(UI_SQUARE|UI_TRIANGLE|UI_OPTIONS|UI_CROSS|UI_RIGHT);FILES_EXPECT(0,folder_id,2,file_id,file_id);
+        native_ui_input(UI_CIRCLE);FILES_EXPECT(0,folder_id,2,file_id,-1);native_ui_input(UI_CIRCLE);FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);FILES_EXPECT(0,empty_id,0,-1,-1);native_ui_input(UI_CIRCLE);FILES_EXPECT(0,0,6,empty_id,-1);
+        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}FILES_EXPECT(0,0,6,long_id,-1);
+        native_ui_input(UI_CROSS);FILES_EXPECT(0,0,6,long_id,long_id);draw("b54-detalhes-nome-longo");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_UP);FILES_EXPECT(0,0,6,link_id,-1);native_ui_input(UI_CROSS);draw("b54-detalhes-link-nao-seguido");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_RIGHT);FILES_EXPECT(1,0,1,1,-1);draw("b54-arquivos-hd");native_ui_input(UI_CROSS);draw("b54-detalhes-5gib");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_RIGHT);FILES_EXPECT(2,0,0,-1,-1);draw("b54-arquivos-hd-ausente");native_ui_input(UI_CROSS);FILES_EXPECT(2,0,0,-1,-1);
+        native_ui_input(UI_RIGHT);FILES_EXPECT(0,0,6,folder_id,-1);native_ui_input(UI_LEFT);FILES_EXPECT(2,0,0,-1,-1);
+        native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies && app_query_calls==old_queries && pauses==old_pauses && resumes==old_resumes);
+        snprintf(file,sizeof(file),"%s/internal/arquivo.bin",temp);f=fopen(file,"rb");char check[5]={0};assert(f && fread(check,1,4,f)==4 && !fclose(f) && !strcmp(check,"keep"));
+        fs_remove_tree(temp);
+#undef FILES_EXPECT
     }
     free(memory);
     char file[1024];

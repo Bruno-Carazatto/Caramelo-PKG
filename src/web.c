@@ -1,3 +1,4 @@
+#include "file_browser.h"
 #include "web.h"
 #include "install_probe.h"
 #include "installer.h"
@@ -463,6 +464,8 @@ static void handle(int fd)
         respond(fd, 200, "text/plain", "Access-Control-Allow-Origin: *\r\n", "ps4dm-ok", 8);
     } else if (!strcmp(target, "/api/state")) {
         send_state(fd, head);
+    } else if (!strcmp(target,"/api/files/browser") && !strcmp(method,"GET")) {
+        jb_t b;jb_init(&b);file_browser_json(&b);respond_json(fd,200,&b);jb_free(&b);
     } else if (!strcmp(target,"/api/apps/check") && !strcmp(method,"POST")) {
         char error[192]="";int ok=apps_query_start(error,sizeof(error));respond_result(fd,ok,error);
     } else if (!strcmp(target,"/api/apps") && !strcmp(method,"GET")) {

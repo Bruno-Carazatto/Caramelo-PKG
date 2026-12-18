@@ -53,6 +53,13 @@ def main():
                     try:api('/api/apps/check',{'title_id':'PSDM00004'})
                     except HTTPError as e:assert e.code in (400,409)
                     else:raise AssertionError('No-candidate query unexpectedly accepted')
+                    browser=api('/api/files/browser');assert browser['read_only'] and not browser['live'] and browser['scope']=='startup_download_directories' and len(browser['roots'])==3
+                    assert browser['roots'][0]['captured'] and browser['roots'][0]['available']
+                    assert not any(x['name']=='SECRET-DOWNLOAD.pkg' for x in browser['roots'][0]['entries']) # downloaded after initial capture
+                    assert api('/api/files/browser?path=/outside&slot=99')==browser
+                    try:api('/api/files/browser',{'path':'/outside','refresh':True})
+                    except HTTPError as e:assert e.code in (403,404)
+                    else:raise AssertionError('Browser must not accept POST/refresh')
                     before=api('/api/state')['downloads'];catalog_before=(state/'catalog.json').read_bytes();queue_before=(state/'queue.json').read_bytes() if (state/'queue.json').exists() else None
                     output=root/'downloads'/'SECRET-DOWNLOAD.pkg';assert output.read_bytes()==DATA
                     for _ in range(3):
@@ -68,7 +75,7 @@ def main():
                     try:api('/api/report',{})
                     except HTTPError as e:assert e.code in (403,404)
                     else:raise AssertionError('Report endpoint must not accept POST')
-                    assert api('/api/state')['downloads']==before and api('/api/catalog')==catalog and api('/api/apps')==inventory
+                    assert api('/api/state')['downloads']==before and api('/api/catalog')==catalog and api('/api/apps')==inventory and api('/api/files/browser')==browser
                     assert (state/'catalog.json').read_bytes()==catalog_before
                     if queue_before is not None:assert (state/'queue.json').read_bytes()==queue_before
                     assert output.read_bytes()==DATA and hashlib.sha256(marker.read_bytes()).hexdigest()==marker_hash

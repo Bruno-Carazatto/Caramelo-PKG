@@ -1,3 +1,4 @@
+#include "file_browser.h"
 #include "dl.h"
 #include "drives.h"
 #include "drive_runtime.h"
@@ -120,6 +121,7 @@ int main(void)
 #ifndef PS4DM_ORBIS
     apps_capture();
 #endif
+    file_browser_capture_internal(roots[0]);
     http_log_trust_context("after storage permissions");
     fs_set_roots(roots, 1);
     /* External bootstrap completed before profile selection. No namespace or

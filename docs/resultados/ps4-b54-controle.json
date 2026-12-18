@@ -1,0 +1,61 @@
+{
+  "observed_at_utc": "2026-12-18T05:31:03.050255+00:00",
+  "phase": "b54 after controller file navigation/details",
+  "user_report": {
+    "file_navigation_and_details_tested": true,
+    "O_return_preserved_selection": true,
+    "HD1_partial_capture_notice_seen": true
+  },
+  "checks": {
+    "b54_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "inventory_exact": true,
+    "file_snapshot_exact": true,
+    "installer_unchanged_and_idle": true,
+    "native_no_errors": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "registry_state": "idle",
+  "file_roots": [
+    {
+      "slot": 0,
+      "available": true,
+      "limited": false,
+      "errno": 0,
+      "nodes": 12
+    },
+    {
+      "slot": 1,
+      "available": true,
+      "limited": true,
+      "errno": 0,
+      "nodes": 256
+    },
+    {
+      "slot": 2,
+      "available": false,
+      "limited": false,
+      "errno": 2,
+      "nodes": 0
+    }
+  ],
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 493,
+    "buttons": 0,
+    "page": 3
+  },
+  "actions_by_agent": "GET only; no transfer, query, install, deletion or write test",
+  "limits": "Controller navigation and selected row return confirmed by user, not observable via API. No physical file/app hash reread or independent full filesystem listing; snapshot equality is not live physical filesystem verification. Reopening after b54 test not yet checked. No publication or Release approval.",
+  "record_context": "Historical observation before publication approval; subsequent Git-only approval recorded in versoes/b54.md."
+}

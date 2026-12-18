@@ -1,5 +1,13 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b54 — 18/12/2026
+
+Primeira navegação somente leitura por arquivos/detalhes validada no alcance registrado,com fontes/fila/captura preservadas após reabrir. Próximo passo recomendado: ampliar a cobertura da captura do HD e organizar a apresentação dos arquivos ligados à fila e dos arquivos auxiliares,sem aumentar limites sem controle ou esconder a condição parcial. A captura física b54 atingiu255 arquivos(256 nós com raiz);paginar a interface atual sozinha não recupera entradas que ficaram fora da captura. Investigar captura segmentada/maior com orçamento explícito e identificação de vínculos,sem prometer árvore completa.
+
+Na amostra limitada do HD havia224 nomes caramelo-queue-* e31 caramelo-download-runtime-*;nome/prefixo isolado não prova que o objeto é lixo,reserva livre ou pode ser excluído. Não limpar automaticamente,não remover arquivos fora da amostra nem alterar fila/apps. Preservar2 fontes/16 tarefas e origens21/23;continuar somente leitura até testar/aprovar a nova cobertura.
+
+Depois: validar navegação em subpastas reais com fixture própria autorizada;desenhar copiar/mover/renomear com identidade,vínculos e confirmação;polir TV;validar USB/destinos suportados;robustez e consolidação final. Extração permanece excluída. Nenhuma mudança futura implementada/publicada nesta atualização;Release depende de autorização específica.
+
 ## Prioridade vigente após b53 — 18/12/2026
 
 Filtros/detalhes do catálogo e preservação após reabrir validados no alcance registrado. Próximo passo recomendado: gerenciador de arquivos pelo controle, começando por navegação somente leitura nas pastas de downloads do aplicativo em interno/HD estendido, com caminho relativo, nome, tipo e tamanho quando disponíveis. Consultar permissões/descritores reais antes de escolher caminhos; não prometer navegação irrestrita no sistema. Manter separado catálogo de aplicativos, biblioteca da fila e arquivos; sem modificar dados gerenciados pelo sistema.
