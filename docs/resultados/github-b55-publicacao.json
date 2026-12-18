@@ -1,0 +1,14 @@
+{
+  "date_local": "2026-12-18",
+  "code_commit": "1a1fcc56261c25580c199ad166e93a93a0e265b7",
+  "repository": "https://github.com/Bruno-Carazatto/Caramelo-PKG",
+  "commit_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/commit/1a1fcc56261c25580c199ad166e93a93a0e265b7",
+  "approved": true,
+  "published": true,
+  "release_authorized": false,
+  "release_created": false,
+  "PKG_uploaded": false,
+  "release_list_verified_unchanged": true,
+  "latest_release_unchanged": "v0.1.49-b50",
+  "scope": "b55 expanded startup file capture,read-only groups/details,physical user tests,preservation of two sources/sixteen tasks/fourteen path bindings after reopening.Nine new zero-byte auxiliary-pattern entries documented,no cleanup.No future changes or binary distribution authorized."
+}
