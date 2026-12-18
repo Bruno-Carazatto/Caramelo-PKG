@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.1.54/b55 — aprovado para Git em18/12/2026, sem Release
+
+- Captura ampliada a2048 nós/8192 examinados/4000ms cooperativos por raiz,grupos de fila/padrões auxiliares/outros/ambíguos e detalhes com ID da tarefa. Vínculo apenas por caminho ao abrir,não autorização de escrita/limpeza.
+- Usuário testou grupos/detalhes/O preservando seleção;2 fontes/16 linhas/inventário e14 vínculos preservados após reabrir. HD1 capturou563 e depois572 arquivos(9 novos vazios com padrão auxiliar),sem perda de entradas/metadados anteriores ou limite/erro.11 internos vinculados e3 no HD1.
+- Testes host/UI/ASan/UBSan/API/PKG e limites/falhas históricos preservados. Acúmulo de auxiliares e subpastas físicas pendentes;sem inferir integridade por caminho. [B55](docs/versoes/b55.md). Sem Release/upload de PKG.
+
 ## 0.1.53/b54 — aprovado para Git em18/12/2026, sem Release
 
 - Arquivos dos downloads pelo controle, troca de armazenamento,navegação de captura e detalhes somente leitura. Sem novas transições de credenciais/runtime filesystem pelo navegador;captura limitada/imutável.

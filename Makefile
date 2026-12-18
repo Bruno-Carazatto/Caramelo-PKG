@@ -31,6 +31,7 @@ $(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(w
 test: host $(GEN)/native_assets.h
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_FILE_BROWSER src/file_browser.c src/path.c src/util.c src/log.c src/json.c tests/test_file_browser.c -pthread -Wl,--wrap=open,--wrap=now_ms -o $(BUILD)/test_file_browser
 	python3 tests/test_file_browser.py
+	python3 tests/test_file_browser_api.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_APPS src/apps.c src/pkg_info.c src/json.c src/util.c src/log.c tests/test_apps.c -pthread -o $(BUILD)/test_apps
 	python3 tests/test_apps.py
 	$(CC_HOST) $(HOST_FLAGS) src/diagnostics.c src/json.c tests/test_diagnostics.c -o $(BUILD)/test_diagnostics

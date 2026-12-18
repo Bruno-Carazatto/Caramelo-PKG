@@ -14,7 +14,7 @@ int __wrap_open(const char *path,int flags,...)
     assert(flags&O_NOFOLLOW);opens++;return __real_open(path,flags);
 }
 long long __real_now_ms(void);
-long long __wrap_now_ms(void){static long long tick;if(getenv("FB_TEST_TIMEOUT"))return tick+=2500;return __real_now_ms();}
+long long __wrap_now_ms(void){static long long tick;if(getenv("FB_TEST_TIMEOUT"))return tick+=10000;return __real_now_ms();}
 static int descriptors(void){DIR *d=opendir("/proc/self/fd");assert(d);int n=0;while(readdir(d))n++;closedir(d);return n;}
 int main(int argc,char **argv)
 {
@@ -32,6 +32,13 @@ int main(int argc,char **argv)
             for(int i=0;i<count;i++){fb_entry_t child;assert(file_browser_get(slot,ids[i],&child));assert(child.parent==id);}
         }
     }
+    jb_t queue;jb_init(&queue);jb_printf(&queue,"{\"downloads\":[{\"id\":7,\"stored_path\":");
+    char full[2048];snprintf(full,sizeof(full),"%s/normal.bin",roots[0]);jb_str(&queue,full);
+    if(getenv("FB_TEST_AMBIGUOUS")){jb_printf(&queue,"},{\"id\":9,\"stored_path\":");jb_str(&queue,full);}
+    jb_printf(&queue,"},{\"id\":8,\"stored_path\":");snprintf(full,sizeof(full),"%s/caramelo-queue-proprio.bin",roots[1]);jb_str(&queue,full);
+    jb_printf(&queue,"},{\"id\":99,\"stored_path\":\"/outside/normal.bin\"}]}");
+    assert(!file_browser_classify_queue(NULL));assert(!file_browser_classify_queue("{}"));
+    assert(file_browser_classify_queue(queue.buf));assert(!file_browser_classify_queue(queue.buf));jb_free(&queue);
     jb_t b;jb_init(&b);file_browser_json(&b);assert(!b.failed);puts(b.buf);jb_free(&b);
     return 0;
 }

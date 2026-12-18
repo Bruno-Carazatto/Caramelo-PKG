@@ -619,7 +619,7 @@ int main(void)
         assert(!mkdir(internal,0700) && !mkdir(external,0700));
         snprintf(child,sizeof(child),"%s/internal/A-pasta",temp);assert(!mkdir(child,0700));
         snprintf(nested,sizeof(nested),"%s/internal/A-pasta/Aninhada",temp);assert(!mkdir(nested,0700));
-        snprintf(file,sizeof(file),"%s/internal/A-pasta/teste.txt",temp);FILE *f=fopen(file,"wb");assert(f && fwrite("own",1,3,f)==3 && !fclose(f));
+        snprintf(file,sizeof(file),"%s/internal/A-pasta/caramelo-download-runtime-test.bin",temp);FILE *f=fopen(file,"wb");assert(f && fwrite("own",1,3,f)==3 && !fclose(f));
         snprintf(child,sizeof(child),"%s/internal/B-vazia",temp);assert(!mkdir(child,0700));
         snprintf(child,sizeof(child),"%s/internal/C-limite",temp);assert(!mkdir(child,0700));
         for(int i=0;i<9;i++){size_t len=strlen(child);assert(len+3<sizeof(child));strcat(child,"/n");assert(!mkdir(child,0700));}
@@ -628,12 +628,17 @@ int main(void)
         memset(longname,'W',255);longname[255]=0;snprintf(file,sizeof(file),"%s/internal/%s",temp,longname);f=fopen(file,"wb");assert(f && !fclose(f));
         snprintf(file,sizeof(file),"%s/external/caramelo-queue-proprio.bin",temp);f=fopen(file,"wb");assert(f && !ftruncate(fileno(f),5LL*1024*1024*1024) && !fclose(f));
         const char *roots[]={internal,external,missing};file_browser_test_capture(roots);
+        jb_t queue;jb_init(&queue);jb_printf(&queue,"{\"downloads\":[{\"id\":21,\"stored_path\":");
+        snprintf(file,sizeof(file),"%s/internal/arquivo.bin",temp);jb_str(&queue,file);
+        jb_printf(&queue,"},{\"id\":23,\"stored_path\":");snprintf(file,sizeof(file),"%s/external/caramelo-queue-proprio.bin",temp);jb_str(&queue,file);jb_printf(&queue,"}]}");
+        assert(file_browser_classify_queue(queue.buf));jb_free(&queue);
+
         fb_root_t captured;assert(file_browser_root(0,&captured));
         int folder_id=-1,nested_id=-1,file_id=-1,empty_id=-1,link_id=-1,long_id=-1;
         for(int i=1;i<captured.count;i++){fb_entry_t row;assert(file_browser_get(0,i,&row));
             if(!strcmp(row.name,"A-pasta"))folder_id=i;
             if(!strcmp(row.name,"Aninhada"))nested_id=i;
-            if(!strcmp(row.name,"teste.txt"))file_id=i;
+            if(!strcmp(row.name,"caramelo-download-runtime-test.bin"))file_id=i;
             if(!strcmp(row.name,"B-vazia"))empty_id=i;
             if(!strcmp(row.name,"link"))link_id=i;
             if(!strcmp(row.name,longname))long_id=i;
@@ -644,7 +649,7 @@ int main(void)
         int slot,folder,total,selected_id,detail;
 #define FILES_EXPECT(s,p,n,at,d) do {native_ui_test_files(&slot,&folder,&total,&selected_id,&detail);assert(slot==(s) && folder==(p) && total==(n) && selected_id==(at) && detail==(d));} while(0)
         FILES_EXPECT(0,0,6,folder_id,-1);
-        native_ui_input(UI_SQUARE|UI_TRIANGLE|UI_OPTIONS|UI_L2|UI_L1|UI_R1);FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_SQUARE|UI_OPTIONS|UI_L2|UI_L1|UI_R1);FILES_EXPECT(0,0,6,folder_id,-1);
         native_ui_input(UI_CROSS);FILES_EXPECT(0,folder_id,2,nested_id,-1);draw("b54-arquivos-subpasta");
         native_ui_input(UI_CROSS);FILES_EXPECT(0,nested_id,0,-1,-1);draw("b54-arquivos-vazio");native_ui_input(UI_CROSS);FILES_EXPECT(0,nested_id,0,-1,-1);
         native_ui_input(UI_CIRCLE);FILES_EXPECT(0,folder_id,2,nested_id,-1);
@@ -658,6 +663,14 @@ int main(void)
         native_ui_input(UI_RIGHT);FILES_EXPECT(1,0,1,1,-1);draw("b54-arquivos-hd");native_ui_input(UI_CROSS);draw("b54-detalhes-5gib");native_ui_input(UI_CIRCLE);
         native_ui_input(UI_RIGHT);FILES_EXPECT(2,0,0,-1,-1);draw("b54-arquivos-hd-ausente");native_ui_input(UI_CROSS);FILES_EXPECT(2,0,0,-1,-1);
         native_ui_input(UI_RIGHT);FILES_EXPECT(0,0,6,folder_id,-1);native_ui_input(UI_LEFT);FILES_EXPECT(2,0,0,-1,-1);
+        native_ui_input(UI_RIGHT);FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_TRIANGLE);FILES_EXPECT(0,0,4,folder_id,-1);draw("b55-grupo-fila");
+        native_ui_input(UI_CROSS);FILES_EXPECT(0,folder_id,1,nested_id,-1);native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_TRIANGLE);FILES_EXPECT(0,0,3,folder_id,-1);native_ui_input(UI_CROSS);FILES_EXPECT(0,folder_id,2,nested_id,-1);native_ui_input(UI_DOWN);native_ui_input(UI_CROSS);draw("b55-detalhes-auxiliar");native_ui_input(UI_CIRCLE);FILES_EXPECT(0,folder_id,2,file_id,-1);native_ui_input(UI_CIRCLE);draw("b55-grupo-auxiliares");
+        native_ui_input(UI_TRIANGLE);FILES_EXPECT(0,0,5,folder_id,-1);draw("b55-grupo-outros");
+        native_ui_input(UI_TRIANGLE);FILES_EXPECT(0,0,3,folder_id,-1);native_ui_input(UI_TRIANGLE);FILES_EXPECT(0,0,6,folder_id,-1);
+        native_ui_input(UI_TRIANGLE);native_ui_input(UI_RIGHT);FILES_EXPECT(1,0,1,1,-1);native_ui_input(UI_CROSS);draw("b55-detalhes-fila");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_TRIANGLE);FILES_EXPECT(1,0,0,-1,-1);draw("b55-filtro-vazio");native_ui_input(UI_CROSS);FILES_EXPECT(1,0,0,-1,-1);
         native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies && app_query_calls==old_queries && pauses==old_pauses && resumes==old_resumes);
         snprintf(file,sizeof(file),"%s/internal/arquivo.bin",temp);f=fopen(file,"rb");char check[5]={0};assert(f && fread(check,1,4,f)==4 && !fclose(f) && !strcmp(check,"keep"));

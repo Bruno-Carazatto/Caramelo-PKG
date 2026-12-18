@@ -121,14 +121,22 @@ void native_ui_test_apps(int *storage,int *status,int *count,int *selected_index
     *selected_index=apps_visible?apps_map[apps_selected]:-1;*detail=apps_details;
 }
 #endif
-static int files_slot,files_folder,files_selected,files_first,files_detail=-1,files_count;
-static int files_ids[FB_NODES];
+static int files_slot,files_folder,files_selected,files_first,files_detail=-1,files_count,files_total,files_filter;
+static int files_ids[FB_NODES],files_all_ids[FB_NODES];
+static const char *files_groups[]={"Todos","Da fila","Auxiliares por nome","Outros sem vínculo","Vínculo ambíguo"};
 static const char *files_names[]={"Downloads internos","Downloads do HD estendido 1","Downloads do HD estendido 2"};
 static const char *files_types[]={"Indisponível","Pasta","Arquivo","Link (não seguido)","Outro (não aberto)"};
 static void files_refresh(void)
 {
-    fb_root_t state;file_browser_root(files_slot,&state);files_count=0;
-    if(state.available){int count=file_browser_list(files_slot,files_folder,files_ids,FB_NODES);if(count>0)files_count=count;}
+    int previous=files_count && files_selected<files_count?files_ids[files_selected]:-1;
+    fb_root_t state;file_browser_root(files_slot,&state);files_count=files_total=0;
+    if(state.available){int count=file_browser_list(files_slot,files_folder,files_all_ids,FB_NODES);
+        if(count>0)files_total=count;
+        for(int i=0;i<files_total;i++){fb_entry_t e;file_browser_get(files_slot,files_all_ids[i],&e);
+            if(!files_filter || e.type==FB_DIRECTORY || e.group==files_filter)files_ids[files_count++]=files_all_ids[i];
+        }
+    }
+    if(previous>=0)for(int i=0;i<files_count;i++)if(files_ids[i]==previous){files_selected=i;break;}
     if(files_selected>=files_count)files_selected=files_count?files_count-1:0;
     if(files_selected<files_first)files_first=files_selected;
     if(files_selected>=files_first+5)files_first=files_selected-4;
@@ -372,7 +380,7 @@ int native_ui_init(const char *path, const char *url)
     snprintf(download_root,sizeof(download_root),"%s",path);destination_selected=0;
     pkg_filter = 0;
     apps_first=apps_selected=apps_storage=apps_status=apps_visible=0;apps_details=-1;
-    files_slot=files_folder=files_selected=files_first=files_count=0;files_detail=-1;
+    files_slot=files_folder=files_selected=files_first=files_count=files_filter=0;files_detail=-1;
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
     memset(&download_actions,0,sizeof(download_actions));
@@ -401,8 +409,9 @@ void native_ui_input(uint32_t b)
         }
         if(b&(UI_LEFT|UI_RIGHT)){
             files_slot=(files_slot+((b&UI_LEFT)?2:1))%FB_ROOTS;
-            files_folder=files_selected=files_first=0;files_detail=-1;notice[0]=0;return;
+            files_folder=files_selected=files_first=files_count=0;files_detail=-1;notice[0]=0;return;
         }
+        if(b&UI_TRIANGLE){files_filter=(files_filter+1)%5;files_selected=files_first=files_count=0;notice[0]=0;return;}
         if((b&UI_UP) && files_selected)files_selected--;
         if((b&UI_DOWN) && files_selected+1<files_count)files_selected++;
         if((b&UI_CROSS) && files_count){
@@ -753,7 +762,7 @@ void native_ui_input(uint32_t b)
                 }else if(selected==6){
                     apps_first=apps_selected=apps_storage=apps_status=apps_visible=0;apps_details=-1;modal=15;notice[0]=0;log_line("apps: read-only catalog opened count=%d",apps_count());
                 }else{
-                    files_slot=files_folder=files_selected=files_first=files_count=0;files_detail=-1;modal=17;
+                    files_slot=files_folder=files_selected=files_first=files_count=files_filter=0;files_detail=-1;modal=17;
                     log_line("file-browser: read-only view opened");
                 }
             }
@@ -994,11 +1003,14 @@ static void files_details_screen(void)
     snprintf(line,sizeof(line),"Tipo: %s",files_types[e.type]);text(225,465,25,WHITE,line,1400);
     size_text(size,sizeof(size),e.type==FB_FILE?e.size:-1);
     snprintf(line,sizeof(line),"Tamanho: %s     Consulta de metadados: errno %d",size,e.error);text(225,520,24,WHITE,line,1400);
-    if(e.type==FB_DIRECTORY)text(225,580,24,MUTED,e.limited?"Pasta fora do limite de profundidade/tempo da captura.":"Conteúdo desta pasta não pôde ser capturado.",1400);
-    else if(e.type==FB_LINK || e.type==FB_OTHER)text(225,580,24,MUTED,"Esta entrada não é seguida nem aberta pelo gerenciador.",1400);
-    text(225,668,23,MUTED,"Nome físico capturado; o nome da tarefa pode ser diferente.",1400);
-    text(225,718,23,MUTED,"Captura ao abrir. Reabra o Caramelo para atualizar.",1400);
-    text(225,768,23,MUTED,"Nenhum conteúdo é aberto, instalado, alterado ou excluído aqui.",1400);
+    if(e.group==FB_GROUP_QUEUE)snprintf(line,sizeof(line),"Grupo: Da fila / Tarefa %d (vínculo por caminho)",e.queue_id);
+    else snprintf(line,sizeof(line),"Grupo: %s",e.group?files_groups[e.group]:"Pasta");
+    text(225,573,24,FOCUS,line,1400);
+    if(e.type==FB_DIRECTORY)text(225,622,22,MUTED,e.limited?"Pasta fora do limite de profundidade/tempo da captura.":"Conteúdo desta pasta não pôde ser capturado.",1400);
+    else if(e.type==FB_LINK || e.type==FB_OTHER)text(225,622,22,MUTED,"Esta entrada não é seguida nem aberta pelo gerenciador.",1400);
+    text(225,680,22,MUTED,"Vínculo ao abrir não comprova identidade atual ou integridade.",1400);
+    text(225,723,22,MUTED,"Padrão auxiliar não significa lixo ou autorização para excluir.",1400);
+    text(225,766,22,MUTED,"Nomes físicos; captura fixa. Reabra para atualizar.",1400);
     text(225,883,23,FOCUS,"Somente leitura / O: voltar à mesma pasta e seleção",1400);
 }
 static void files_screen(void)
@@ -1009,22 +1021,22 @@ static void files_screen(void)
     text(225,185,38,WHITE,"Arquivos dos downloads",1400);
     text(225,245,26,FOCUS,files_names[files_slot],1400);
     text(225,291,22,WHITE,relative,1400);
-    snprintf(line,sizeof(line),"%d entradas nesta pasta / captura ao abrir / somente leitura",files_count);text(225,335,22,MUTED,line,1400);
+    snprintf(line,sizeof(line),"%d/%d entradas / %s / captura ao abrir, somente leitura",files_count,files_total,files_groups[files_filter]);text(225,335,22,MUTED,line,1400);
     if(!state.available){snprintf(line,sizeof(line),"%s (errno %d).",state.captured?"Pasta indisponível na captura":"Pasta não capturada nesta abertura",state.error);text(225,440,25,WHITE,line,1400);}
-    else if(!files_count)text(225,440,25,WHITE,folder.error || !folder.scanned?"Não foi possível listar esta pasta na captura.":"Nenhuma entrada capturada nesta pasta.",1400);
+    else if(!files_count)text(225,440,25,WHITE,folder.error || !folder.scanned?"Não foi possível listar esta pasta na captura.":files_total?"Nenhuma entrada neste grupo; use Triângulo para trocar.":"Nenhuma entrada capturada nesta pasta.",1400);
     for(int i=0;i<5 && files_first+i<files_count;i++){
         int at=files_first+i,y=391+i*76;fb_entry_t e;file_browser_get(files_slot,files_ids[at],&e);
         if(at==files_selected){rect(212,y-6,1505,72,PANEL);border(212,y-6,1505,72,FOCUS);}
         text(230,y,25,WHITE,e.name,1410);
         char size[48];if(e.type==FB_DIRECTORY)snprintf(size,sizeof(size),"%s",e.scanned?"Conteúdo capturado":"Conteúdo não capturado");else size_text(size,sizeof(size),e.type==FB_FILE?e.size:-1);
-        snprintf(line,sizeof(line),"%s / %s%s",files_types[e.type],size,e.error?" / metadados incompletos":"");text(230,y+34,20,MUTED,line,1040);
+        snprintf(line,sizeof(line),"%s / %s / %s%s",files_types[e.type],size,e.group?files_groups[e.group]:"Pasta",e.error?" / metadados incompletos":"");text(230,y+34,20,MUTED,line,1040);
         text(1370,y+34,20,FOCUS,e.type==FB_DIRECTORY && e.scanned?"X  Entrar":"X  Detalhes",300);
     }
     if(folder.error || state.error){snprintf(line,sizeof(line),"Captura parcial: falha de leitura (errno %d).",folder.error?folder.error:state.error);text(225,804,21,FOCUS,line,1400);}
     else if(state.limited || folder.limited)text(225,804,21,FOCUS,"Captura parcial por limite de entradas, profundidade ou tempo.",1400);
     else text(225,804,21,MUTED,"Captura fixa; reabra para atualizar. Nomes físicos, não nomes da fila.",1400);
     text(225,847,21,FOCUS,"Esquerda/direita: armazenamento / Cima/baixo: escolher / X: entrar ou detalhes",1400);
-    text(225,887,21,FOCUS,"O: pasta anterior; na raiz, voltar às configurações",1400);
+    text(225,887,21,FOCUS,"Triângulo: grupo / O: subir ou voltar / Pastas sempre visíveis",1400);
 }
 static void diagnostic_screen(void)
 {

@@ -1,5 +1,13 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b55 — 18/12/2026
+
+Captura ampliada/grupos e preservação de2 fontes/16 tarefas/14 vínculos após reabrir validados no alcance registrado. Próximo passo recomendado: validar navegação em subpastas reais,com estrutura própria pequena e isolada no interno e HD estendido,sem modificar arquivos da fila/apps. Ciclos b54/b55 tinham somente arquivos na raiz;entrar/subir pastas continua testado apenas no computador. Definir nomes/conteúdo,limites,manifesto/hashes e limpeza separada antes de criar qualquer fixture no console. Criação de fixture é etapa futura,nenhuma foi criada nesta publicação.
+
+Depois disso,desenhar copiar/mover/renomear com identidade/vínculos/revisão/confirmação. Acúmulo de auxiliares vazios é pendência separada:9 entradas novas por reabertura no ensaio b55;investigar reservas em uso/retomadas/disponíveis,sem excluir automaticamente por prefixo ou presumir que arquivo0bytes seja descartável. Captura pode continuar parcial em outros volumes.
+
+Polimento de TV,USB/destinos,robustez e consolidação final continuam pendentes. Extração excluída;novas alterações exigem teste/aprovação próprios e cada Release depende de pergunta/autorização específica. Preservar2 fontes/16 tarefas,arquivos/apps e origens21/23.
+
 ## Prioridade vigente após b54 — 18/12/2026
 
 Primeira navegação somente leitura por arquivos/detalhes validada no alcance registrado,com fontes/fila/captura preservadas após reabrir. Próximo passo recomendado: ampliar a cobertura da captura do HD e organizar a apresentação dos arquivos ligados à fila e dos arquivos auxiliares,sem aumentar limites sem controle ou esconder a condição parcial. A captura física b54 atingiu255 arquivos(256 nós com raiz);paginar a interface atual sozinha não recupera entradas que ficaram fora da captura. Investigar captura segmentada/maior com orçamento explícito e identificação de vínculos,sem prometer árvore completa.

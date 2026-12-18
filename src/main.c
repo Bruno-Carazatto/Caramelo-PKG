@@ -138,6 +138,11 @@ int main(void)
         log_close();
         return 1;
     }
+    /* Read-only startup association; readers start only after this snapshot is sealed. */
+    jb_t browser_queue;jb_init(&browser_queue);jb_printf(&browser_queue,"{");
+    dl_state_json(&browser_queue);jb_printf(&browser_queue,"}");
+    if(!browser_queue.failed)file_browser_classify_queue(browser_queue.buf);
+    jb_free(&browser_queue);
     installer_init(state);
     if (!web_init(PSDM_PORT, log_path)) {
         dl_stop();

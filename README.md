@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Atualização vigente:0.1.54/b55 aprovada em18/12/2026, somente Git, sem Release.** Captura ampliada/grupos somente leitura e detalhes com retorno preservando grupo/seleção confirmados pelo usuário.2 fontes/16 tarefas e14 vínculos preservados após reabrir;HD1 de563 para572 arquivos por9 entradas auxiliares vazias novas,sem perda/metadados anteriores alterados,sem erros/limite atingido. [Evidências e limites](docs/versoes/b55.md). Última Release:b50.
+
 **Atualização vigente:0.1.53/b54 aprovada em18/12/2026, somente Git, sem Release.** Navegação pelos arquivos/detalhes somente leitura e retorno com seleção confirmados pelo usuário;2 fontes/16 tarefas preservadas após reabrir. Captura idêntica:11 arquivos internos/255 no HD1,parcial pelo limite;HD2 ausente. [Evidências e limites](docs/versoes/b54.md). Última Release:b50.
 
 **Atualização vigente:0.1.52/b53 aprovada em18/12/2026, somente Git, sem Release.** Catálogo pelo controle com filtros e detalhes somente leitura; usuário confirmou retorno preservando filtros/seleção.2 fontes/16 tarefas e47 candidatos/metadados preservados após reabrir, registro não consultado/contadores zerados. [Evidências e limites](docs/versoes/b53.md). Última Release:b50.
