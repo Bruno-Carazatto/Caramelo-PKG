@@ -1,5 +1,11 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b53 — 18/12/2026
+
+Filtros/detalhes do catálogo e preservação após reabrir validados no alcance registrado. Próximo passo recomendado: gerenciador de arquivos pelo controle, começando por navegação somente leitura nas pastas de downloads do aplicativo em interno/HD estendido, com caminho relativo, nome, tipo e tamanho quando disponíveis. Consultar permissões/descritores reais antes de escolher caminhos; não prometer navegação irrestrita no sistema. Manter separado catálogo de aplicativos, biblioteca da fila e arquivos; sem modificar dados gerenciados pelo sistema.
+
+Depois de validar listagem/navegação e preservação: copiar/mover/renomear arquivos de teste com revisão e confirmação, respeitando vínculos/identidade dos downloads e sem sobrescrever/apagar origens21/23. Polimento de TV, USB/destinos suportados, robustez e consolidação final continuam pendentes. Extração excluída; publicação futura requer teste/aprovação e cada Release depende de autorização separada. Nenhuma implementação futura é apresentada como pronta nesta atualização.
+
 ## Prioridade vigente após b52 — 18/12/2026
 
 Consulta explícita ao registro validada pelo controle e reinício do estado/preservação após reabrir confirmados. Próximo passo recomendado: transformar o inventário em catálogo somente leitura, com filtros por origem e reconhecimento e uma tela de detalhes com nome, TITLE_ID, versão e tamanho do pacote quando disponíveis. Manter a aba PKGs Baixados como biblioteca de arquivos; não confundir reconhecimento com integridade/licença/abertura, nem tamanho do PKG com espaço total instalado. Nenhuma remoção/instalação pelo catálogo nesta primeira etapa. Desenvolvimento futuro depende de escopo e teste/aprovação próprios.

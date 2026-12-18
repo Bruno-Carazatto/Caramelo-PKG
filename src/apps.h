@@ -15,6 +15,8 @@ void apps_json(jb_t *out);
 typedef struct {int busy,total,unique,checked,recognized,absent,errors,term_error;char state[16],message[192];} apps_query_t;
 int apps_query_start(char *err,size_t n);
 void apps_query_snapshot(apps_query_t *out);
+/* One coherent read of rows and registry summary; caller capacity >= APPS_MAX. */
+int apps_snapshot(apps_entry_t *out,int capacity,apps_query_t *summary);
 void apps_query_stop(void);
 #ifdef PS4DM_TEST_APPS
 void apps_test_capture(const char *const roots[APPS_ROOTS]);

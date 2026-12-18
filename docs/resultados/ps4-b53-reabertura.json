@@ -1,0 +1,51 @@
+{
+  "observed_at_utc": "2026-12-18T05:06:39.427488+00:00",
+  "phase": "b53 reopened with same HD, user reports no Square pressed",
+  "checks": {
+    "b53_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "inventory_metadata_exact": true,
+    "registry_idle": true,
+    "system_registration_not_checked": true,
+    "all_rows_not_checked": true,
+    "query_counters_reset": true,
+    "installer_idle": true,
+    "native_no_errors": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "candidates": 47,
+  "registration_counts": {
+    "not_checked": 47
+  },
+  "registration_query": {
+    "state": "idle",
+    "busy": false,
+    "total": 0,
+    "unique_titles": 0,
+    "checked": 0,
+    "recognized": 0,
+    "absent": 0,
+    "errors": 0,
+    "termination_error": "0x00000000",
+    "message": ""
+  },
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 81,
+    "buttons": 0,
+    "page": 0
+  },
+  "uptime": 40,
+  "agent_actions": "GET only; no registry query, transfer, installation, deletion or write test",
+  "limits": "No full physical file/app hashes reread; filter/selection reset not observable through API. No new controller navigation after reopening tested in this observation. B53 publication/Release not authorized.",
+  "record_context": "Historical test observation; subsequent Git-only approval recorded in versoes/b53.md."
+}

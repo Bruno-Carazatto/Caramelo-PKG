@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.1.52/b53 — aprovado para Git em18/12/2026, sem Release
+
+- Catálogo de aplicativos pelo controle, filtros por armazenamento/reconhecimento, seleção/rolagem e detalhes somente leitura; consulta Quadrado permanece explícita/global.
+- Usuário testou filtros/detalhes/retorno com seleção preservada; API confirmou2 fontes/16 linhas/inventário intactos e reabertura com47 candidatos não consultados/contadores zerados, sem consulta automática.
+- Testes direcionados/ASan/UBSan/API/PKG e histórico de falhas locais preservados;20 combinações/falhas/limite128/nomes longos cobertos em fixtures, sem inferir execução física de todos esses casos. [B53](docs/versoes/b53.md). PKG somente local por instrução do usuário.
+
 ## 0.1.51/b52 — aprovado para Git em18/12/2026, sem Release
 
 - Consulta explícita AppInstUtil pelo controle/API, serializada com o instalador, sem BGFT/registro de tarefas; erros distintos de ausência.

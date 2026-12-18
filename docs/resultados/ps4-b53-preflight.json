@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-12-18T05:03:01.258387+00:00",
+  "phase": "b53 preflight before controller filters/details",
+  "checks": {
+    "b53_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "other_inventory_metadata_exact": true,
+    "registry_idle": false,
+    "all_rows_not_checked": false,
+    "query_counters_zero": false,
+    "installer_idle": true,
+    "native_no_errors": true
+  },
+  "all_checks_passed": false,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "candidate_count": 47,
+  "candidates_by_slot": {
+    "0": 13,
+    "1": 34
+  },
+  "metadata_valid_count": 46,
+  "self_package_versions": [
+    "0.62"
+  ],
+  "registration_query": {
+    "state": "done",
+    "busy": false,
+    "total": 47,
+    "unique_titles": 47,
+    "checked": 47,
+    "recognized": 46,
+    "absent": 1,
+    "errors": 0,
+    "termination_error": "0x00000000",
+    "message": "Registro consultado. Nao comprova integridade, licenca ou abertura."
+  },
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 289,
+    "buttons": 0,
+    "page": 3
+  },
+  "agent_actions": "GET only; no registry query, transfer, install, removal or write test",
+  "limits": "Preflight only; b53 controller filters/details not yet tested; full app/file hashes not reread; no publication approval.",
+  "registry_observation": {
+    "state_at_first_GET": "done",
+    "requested_events_in_current_session": [
+      "[05:02:49.028] main | apps-registry: query requested count=47",
+      "[05:02:59.641] main | apps-registry: query requested count=47"
+    ],
+    "finished_events_in_current_session": [
+      "[05:02:49.057] apps registry | apps-registry: query finished state=done checked=47 recognized=46 absent=1 errors=0 term=0x00000000",
+      "[05:02:59.666] apps registry | apps-registry: query finished state=done checked=47 recognized=46 absent=1 errors=0 term=0x00000000"
+    ],
+    "trigger": "User subsequently confirmed pressing Square; see result-b53-controller.json.",
+    "initial_not_checked": "not observed in this preflight; do not claim auto-query absent or present from these observations"
+  },
+  "preservation_checks_passed": true,
+  "record_context": "Historical test observation; subsequent Git-only approval recorded in versoes/b53.md."
+}

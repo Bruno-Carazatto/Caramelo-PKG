@@ -89,7 +89,37 @@ static char source_pending[HTTP_URL_MAX];
 static int import_choice,import_consent,import_first;
 static diagnostic_t diagnostic_snapshot;
 static int diagnostic_page;
-static int apps_first;
+/* Main-thread view state only; no persistence or file operations. */
+static int apps_first,apps_selected,apps_storage,apps_status,apps_details=-1;
+static apps_entry_t apps_rows[APPS_MAX];
+static int apps_map[APPS_MAX],apps_total,apps_visible;
+static apps_query_t apps_summary;
+static const char *apps_storage_names[]={"Todos","Interno","HD estendido 1","HD estendido 2"};
+static const char *apps_status_names[]={"Todos","Reconhecido","Não reconhecido","Não consultado","Falha na consulta"};
+static int apps_registration(const apps_entry_t *e)
+{
+    return e->registration_checked?(e->registered?1:2):e->registration_error?4:3;
+}
+static void apps_refresh(void)
+{
+    int previous=apps_visible && apps_selected<apps_visible?apps_map[apps_selected]:-1;
+    apps_total=apps_snapshot(apps_rows,APPS_MAX,&apps_summary);
+    if(apps_total<0)apps_total=0;
+    apps_visible=0;
+    for(int i=0;i<apps_total;i++)if((!apps_storage || apps_rows[i].source==apps_storage-1) &&
+       (!apps_status || apps_registration(&apps_rows[i])==apps_status))apps_map[apps_visible++]=i;
+    if(previous>=0)for(int i=0;i<apps_visible;i++)if(apps_map[i]==previous){apps_selected=i;break;}
+    if(apps_selected>=apps_visible)apps_selected=apps_visible?apps_visible-1:0;
+    if(apps_selected<apps_first)apps_first=apps_selected;
+    if(apps_selected>=apps_first+5)apps_first=apps_selected-4;
+}
+#ifdef PS4DM_TEST_NATIVE_UI
+void native_ui_test_apps(int *storage,int *status,int *count,int *selected_index,int *detail)
+{
+    apps_refresh();*storage=apps_storage;*status=apps_status;*count=apps_visible;
+    *selected_index=apps_visible?apps_map[apps_selected]:-1;*detail=apps_details;
+}
+#endif
 static void source_focus(void)
 {
     page=0;content=1;selected=0;
@@ -321,6 +351,7 @@ int native_ui_init(const char *path, const char *url)
     snprintf(root, sizeof(root), "%s", path);
     snprintf(download_root,sizeof(download_root),"%s",path);destination_selected=0;
     pkg_filter = 0;
+    apps_first=apps_selected=apps_storage=apps_status=apps_visible=0;apps_details=-1;
     snprintf(address, sizeof(address), "%s", url);
     notice[0] = 0;
     memset(&download_actions,0,sizeof(download_actions));
@@ -336,11 +367,22 @@ int native_ui_page(void)
 }
 void native_ui_input(uint32_t b)
 {
+    if(modal==16){
+        if(b&UI_CIRCLE){modal=15;apps_details=-1;notice[0]=0;}
+        return;
+    }
     if(modal==15){
-        if(b&UI_SQUARE){char error[192]="";if(!apps_query_start(error,sizeof(error)))snprintf(notice,sizeof(notice),"%s",error);else notice[0]=0;}
         if(b&UI_CIRCLE){modal=0;notice[0]=0;return;}
-        if((b&UI_UP) && apps_first)apps_first--;
-        if((b&UI_DOWN) && apps_first+5<apps_count())apps_first++;
+        apps_refresh();
+        if(b&(UI_LEFT|UI_RIGHT)){
+            apps_storage=(apps_storage+((b&UI_LEFT)?3:1))%4;
+            apps_selected=apps_first=apps_visible=0;notice[0]=0;apps_refresh();return;
+        }
+        if(b&UI_TRIANGLE){apps_status=(apps_status+1)%5;apps_selected=apps_first=apps_visible=0;notice[0]=0;apps_refresh();return;}
+        if(b&UI_SQUARE){char error[192]="";if(!apps_query_start(error,sizeof(error)))snprintf(notice,sizeof(notice),"%s",error);else notice[0]=0;return;}
+        if((b&UI_UP) && apps_selected)apps_selected--;
+        if((b&UI_DOWN) && apps_selected+1<apps_visible)apps_selected++;
+        if((b&UI_CROSS) && apps_visible){apps_details=apps_map[apps_selected];modal=16;notice[0]=0;}
         return;
     }
     if(modal==14){
@@ -662,7 +704,7 @@ void native_ui_input(uint32_t b)
                     diagnostics_collect(&diagnostic_snapshot);diagnostic_page=0;modal=14;
                     log_line("diagnostics: local preview opened");
                 }else{
-                    apps_first=0;modal=15;log_line("apps: initial inventory view opened count=%d",apps_count());
+                    apps_first=apps_selected=apps_storage=apps_status=apps_visible=0;apps_details=-1;modal=15;notice[0]=0;log_line("apps: read-only catalog opened count=%d",apps_count());
                 }
             }
         }
@@ -811,7 +853,7 @@ static void files(void)
 static void settings(void)
 {
     text(96,180,48,WHITE,"Configurações",1500);
-    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links","Relatório de diagnóstico","Inventário de aplicativos"};
+    const char *names[]={"Armazenamento","Adicionar link de PKG","PKGs Baixados","Gerenciar links","Importar lista de links","Relatório de diagnóstico","Catálogo de aplicativos"};
     const char *descriptions[]={"Consultar espaço interno e HD estendido","Salvar um link no catálogo do Início","Abrir ações dos pacotes concluídos","Editar nome, URL ou remover fontes do catálogo","Consultar lista JSON e revisar antes de salvar","Revisar estados e baixar pela página web","Consulta inicial dos pacotes encontrados"};
     for(int i=0;i<7;i++){
         int y=282+i*84;
@@ -831,25 +873,66 @@ static void settings(void)
     text(815,761,22,MUTED,"Excluir um PKG baixado preserva o aplicativo instalado.",960);
     text(96,930,22,MUTED,"Cima/baixo: escolher / X: abrir / O: voltar ao menu",1700);
 }
+/* Wrap full UTF-8 package names using the renderer's glyph advances. */
+static void apps_title(const char *name)
+{
+    const unsigned char *p=(const unsigned char *)name;
+    for(int row=0;row<5 && *p;row++){
+        const unsigned char *start=p;int width=0;
+        while(*p){const unsigned char *next=p;unsigned index=cp_next(&next)-32;
+            int step=(int)(data[4+index*2]|((unsigned)data[5+index*2]<<8))*24/40;
+            if(width+step>1400)break;
+            width+=step;p=next;
+        }
+        char line[256];size_t len=(size_t)(p-start);if(len>=sizeof(line))len=sizeof(line)-1;
+        memcpy(line,start,len);line[len]=0;text(225,250+row*30,24,WHITE,line,1400);
+    }
+}
+static void apps_details_screen(void)
+{
+    apps_refresh();char line[256],size[48];
+    text(225,185,38,WHITE,"Detalhes do aplicativo",1400);
+    if(apps_details<0 || apps_details>=apps_total){text(225,280,27,MUTED,"Candidato indisponível. O: voltar ao catálogo.",1400);return;}
+    const apps_entry_t *e=&apps_rows[apps_details];
+    apps_title(e->metadata_ok?e->package.title:e->title_id);
+    snprintf(line,sizeof(line),"TITLE_ID: %.9s     Origem: %s",e->title_id,e->source>=0 && e->source<3?apps_storage_names[e->source+1]:"Desconhecida");text(225,410,26,FOCUS,line,1400);
+    snprintf(line,sizeof(line),"Registro: %s",apps_status_names[apps_registration(e)]);text(225,463,26,WHITE,line,1400);
+    if(e->metadata_ok){
+        size_text(size,sizeof(size),(long long)e->package.size);
+        snprintf(line,sizeof(line),"Versão: %.15s     Tamanho do pacote: %s",e->package.app_version,size);text(225,516,25,WHITE,line,1400);
+        snprintf(line,sizeof(line),"Categoria: %.7s     Conteúdo: %.36s",e->package.category,e->package.content_id);text(225,569,23,MUTED,line,1400);
+    }else{snprintf(line,sizeof(line),"Metadados indisponíveis (errno %d). Isso não comprova corrupção.",e->error);text(225,516,24,MUTED,line,1400);}
+    snprintf(line,sizeof(line),"Consulta: 0x%08x     TITLE_ID duplicado: %s",(unsigned)e->registration_error,e->duplicate?"sim, em mais de uma origem":"não");text(225,632,23,MUTED,line,1400);
+    text(225,712,22,MUTED,"Captura de diretórios/metadados feita ao abrir o Caramelo.",1400);
+    text(225,754,22,MUTED,"Tamanho do pacote não representa todo o espaço instalado.",1400);
+    text(225,796,22,MUTED,"Registro não comprova integridade, licença ou abertura.",1400);
+    text(225,883,23,FOCUS,"Somente leitura / O: voltar ao catálogo com os mesmos filtros",1400);
+}
 static void apps_screen(void)
 {
-    char line[256];int count=apps_count(),opened=0;
-    text(225,185,40,WHITE,"Inventário inicial de aplicativos",1400);
+    apps_refresh();char line[256];int opened=0;
+    text(225,185,38,WHITE,"Catálogo de aplicativos",1400);
     for(int i=0;i<APPS_ROOTS;i++){apps_root_t root;apps_root(i,&root);opened+=root.opened;}
-    snprintf(line,sizeof(line),"%d candidatos / %d de 3 diretórios consultados",count,opened);text(225,255,26,FOCUS,line,1400);
-    apps_query_t query;apps_query_snapshot(&query);
-    if(!strcmp(query.state,"idle"))text(225,307,23,MUTED,"Registro ainda não consultado. Quadrado: consultar o PS4.",1400);
-    else{snprintf(line,sizeof(line),"Registro: %d reconhecidos / %d não reconhecidos / %d erros%s",query.recognized,query.absent,query.errors,query.busy?" / consultando":"");text(225,307,23,FOCUS,line,1400);}
-    if(!count){text(225,410,27,WHITE,opened?"Nenhum pacote candidato encontrado.":"Não foi possível consultar os diretórios de aplicativos.",1400);}
-    for(int i=0;i<5 && apps_first+i<count;i++){
-        apps_entry_t e;apps_get(apps_first+i,&e);int y=365+i*88;char size[48];
-        text(225,y,26,WHITE,e.metadata_ok?e.package.title:e.title_id,1400);
-        size_text(size,sizeof(size),e.metadata_ok?(long long)e.package.size:-1);
-        snprintf(line,sizeof(line),"%.9s / %s / v%.15s / %s%s%s",e.title_id,!e.source?"Interno":e.source==1?"HD1":"HD2",e.metadata_ok?e.package.app_version:"?",size,e.metadata_ok?"":" / metadados indisponíveis",e.duplicate?" / ID duplicado":"");text(225,y+37,20,MUTED,line,1050);
-        text(1310,y+37,19,e.registration_checked?FOCUS:MUTED,e.registration_checked?(e.registered?"Reconhecido":"Não reconhecido"):e.registration_error?"Consulta falhou":"Não consultado",390);
+    snprintf(line,sizeof(line),"%d de %d candidatos / %d de 3 diretórios consultados",apps_visible,apps_total,opened);text(225,245,25,FOCUS,line,1400);
+    snprintf(line,sizeof(line),"Armazenamento: %s     Registro: %s",apps_storage_names[apps_storage],apps_status_names[apps_status]);text(225,291,24,WHITE,line,1400);
+    if(!strcmp(apps_summary.state,"idle"))snprintf(line,sizeof(line),"Registro ainda não consultado. Quadrado: consultar todos os candidatos.");
+    else snprintf(line,sizeof(line),"Registro: %d reconhecidos / %d não reconhecidos / %d erros%s",apps_summary.recognized,apps_summary.absent,apps_summary.errors,apps_summary.busy?" / consultando":"");
+    text(225,335,21,MUTED,line,1400);
+    if(!apps_visible){
+        const char *empty=!apps_total?"Nenhum candidato disponível nos diretórios consultados.":"Nenhum candidato corresponde aos filtros. Altere os filtros para continuar.";
+        text(225,465,25,WHITE,empty,1400);
     }
-    text(225,842,22,MUTED,!strcmp(query.state,"idle")?"Registro não comprova integridade, licença ou abertura.":query.message,1400);
-    text(225,884,22,FOCUS,"Cima/baixo: percorrer / Quadrado: consultar registro / O: voltar",1400);
+    for(int i=0;i<5 && apps_first+i<apps_visible;i++){
+        int at=apps_first+i,y=391+i*76;const apps_entry_t *e=&apps_rows[apps_map[at]];char size[48];
+        if(at==apps_selected){rect(212,y-6,1505,72,PANEL);border(212,y-6,1505,72,FOCUS);}
+        text(230,y,25,WHITE,e->metadata_ok?e->package.title:e->title_id,1410);
+        size_text(size,sizeof(size),e->metadata_ok?(long long)e->package.size:-1);
+        snprintf(line,sizeof(line),"%.9s / %s / v%.15s / %s%s%s",e->title_id,e->source>=0 && e->source<3?apps_storage_names[e->source+1]:"?",e->metadata_ok?e->package.app_version:"?",size,e->metadata_ok?"":" / sem metadados",e->duplicate?" / ID duplicado":"");text(230,y+34,19,MUTED,line,1040);
+        text(1310,y+34,19,e->registration_checked?FOCUS:MUTED,apps_status_names[apps_registration(e)],390);
+    }
+    snprintf(line,sizeof(line),"Seleção %d/%d. Registro não comprova integridade, licença ou abertura.",apps_visible?apps_selected+1:0,apps_visible);text(225,807,20,MUTED,line,1400);
+    text(225,847,21,FOCUS,"Esquerda/direita: armazenamento / Triângulo: reconhecimento",1400);
+    text(225,887,21,FOCUS,"Cima/baixo: escolher / X: detalhes / Quadrado: consultar todos / O: voltar",1400);
 }
 static void diagnostic_screen(void)
 {
@@ -1101,7 +1184,8 @@ void native_ui_draw(uint32_t *pixels)
     {
         rect(175, 155, 1570, 800, 0x0c1018);
         border(175, 155, 1570, 800, FOCUS);
-        if(modal==15)apps_screen();
+        if(modal==16)apps_details_screen();
+        else if(modal==15)apps_screen();
         else if(modal==14)diagnostic_screen();
         else if(modal==11){
             list_import_view_t view;list_import_snapshot(&view,import_first);

@@ -71,6 +71,13 @@ int apps_count(void){return count;}
 int apps_get(int i,apps_entry_t *out){if(i<0||i>=count)return 0;pthread_mutex_lock(&query_lock);*out=entries[i];pthread_mutex_unlock(&query_lock);return 1;}
 int apps_root(int i,apps_root_t *out){if(i<0||i>=APPS_ROOTS)return 0;*out=roots_state[i];return 1;}
 void apps_query_snapshot(apps_query_t *out){pthread_mutex_lock(&query_lock);*out=query;pthread_mutex_unlock(&query_lock);}
+int apps_snapshot(apps_entry_t *out,int capacity,apps_query_t *summary)
+{
+    if(!out || !summary || capacity<APPS_MAX)return -1;
+    pthread_mutex_lock(&query_lock);
+    int n=count;memcpy(out,entries,(size_t)n*sizeof(*out));*summary=query;
+    pthread_mutex_unlock(&query_lock);return n;
+}
 static void *query_run(void *unused)
 {
     (void)unused;char ids[APPS_MAX][10];int map[APPS_MAX],present[APPS_MAX],errors[APPS_MAX],unique=0;

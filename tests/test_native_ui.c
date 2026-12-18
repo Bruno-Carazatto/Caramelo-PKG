@@ -18,11 +18,29 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-static int app_query_calls;
+static int app_query_calls,app_fixture_count=8,app_fixture_mixed;
 int apps_query_start(char *err,size_t n){(void)err;(void)n;app_query_calls++;return 1;}
 void apps_query_snapshot(apps_query_t *out){memset(out,0,sizeof(*out));snprintf(out->state,sizeof(out->state),"%s",app_query_calls?"done":"idle");if(app_query_calls){out->total=out->checked=8;out->recognized=5;out->absent=3;snprintf(out->message,sizeof(out->message),"Registro consultado; abertura não confirmada.");}}
-int apps_count(void){return 8;}
-int apps_get(int i,apps_entry_t *e){if(i<0||i>=8)return 0;memset(e,0,sizeof(*e));snprintf(e->title_id,sizeof(e->title_id),"CRML%05d",i);e->source=i%3;e->metadata_ok=i%2;snprintf(e->package.title,sizeof(e->package.title),"Homebrew próprio %d",i);snprintf(e->package.app_version,sizeof(e->package.app_version),"1.00");e->package.size=5375524864ULL;if(app_query_calls){e->registration_checked=1;e->registered=i%3!=0;}return 1;}
+int apps_count(void){return app_fixture_count;}
+int apps_get(int i,apps_entry_t *e){
+    if(i<0||i>=app_fixture_count||i>=APPS_MAX)return 0;
+    memset(e,0,sizeof(*e));snprintf(e->title_id,sizeof(e->title_id),"CRML%05d",i);
+    e->source=i%3;e->metadata_ok=i%2;e->error=e->metadata_ok?0:2;e->duplicate=i==1;
+    snprintf(e->package.title,sizeof(e->package.title),"Homebrew próprio %d",i);
+    if(i==7)memset(e->package.title,'A',sizeof(e->package.title)-1);
+    snprintf(e->package.app_version,sizeof(e->package.app_version),"1.00");snprintf(e->package.category,sizeof(e->package.category),"gd");
+    snprintf(e->package.content_id,sizeof(e->package.content_id),"IV0000-CRML00001_00-TEST000000000000");
+    e->package.size=5375524864ULL;
+    if(app_query_calls){e->registration_checked=1;e->registered=i%3!=0;}
+    if(app_fixture_mixed && i==6){e->registration_checked=0;e->registration_error=-17;}
+    if(app_fixture_mixed && i==7){e->registration_checked=0;e->registered=0;}
+    return 1;
+}
+int apps_snapshot(apps_entry_t *out,int capacity,apps_query_t *summary){
+    assert(capacity>=APPS_MAX);apps_query_snapshot(summary);
+    for(int i=0;i<app_fixture_count;i++)assert(apps_get(i,&out[i]));
+    return app_fixture_count;
+}
 int apps_root(int i,apps_root_t *out){memset(out,0,sizeof(*out));out->opened=i!=2;return 1;}
 static int diagnostic_calls;
 int diagnostics_collect(diagnostic_t *d){
@@ -540,10 +558,55 @@ int main(void)
     {
         int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count();
         assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
-        draw("b51-configuracoes-inventario");native_ui_input(UI_CROSS);draw("b51-inventario-inicial");draw("b52-registro-antes");int query_before=app_query_calls;
-        native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);assert(app_query_calls==query_before+1);draw("b52-registro-consultado");
-        for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}draw("b51-inventario-rolagem");
-        native_ui_input(UI_UP);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        draw("b53-configuracoes-catalogo");native_ui_input(UI_CROSS);draw("b53-catalogo-inicial");int query_before=app_query_calls;
+        int storage,filter,visible,index,detail;
+#define APPS_EXPECT(s,f,n,at,d) do {native_ui_test_apps(&storage,&filter,&visible,&index,&detail);assert(storage==(s) && filter==(f) && visible==(n) && index==(at) && detail==(d));} while(0)
+        APPS_EXPECT(0,0,8,0,-1);
+        native_ui_input(UI_CROSS);APPS_EXPECT(0,0,8,0,0);draw("b53-detalhes-sem-metadados");
+        native_ui_input(UI_SQUARE|UI_TRIANGLE|UI_RIGHT|UI_DOWN|UI_CROSS|UI_OPTIONS);APPS_EXPECT(0,0,8,0,0);assert(app_query_calls==query_before);
+        native_ui_input(UI_CIRCLE);APPS_EXPECT(0,0,8,0,-1);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,1,0,-1,-1);draw("b53-filtro-vazio");
+        native_ui_input(UI_CROSS);native_ui_input(UI_DOWN);native_ui_input(UI_OPTIONS);APPS_EXPECT(0,1,0,-1,-1);assert(app_query_calls==query_before);
+        /* Query still covers the whole captured inventory even with an empty filter. */
+        native_ui_input(UI_SQUARE);assert(app_query_calls==query_before+1);APPS_EXPECT(0,1,5,1,-1);draw("b53-reconhecidos");native_ui_input(UI_CROSS);APPS_EXPECT(0,1,5,1,1);draw("b53-detalhes-duplicado");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_RIGHT);APPS_EXPECT(1,1,0,-1,-1);
+        native_ui_input(UI_RIGHT);APPS_EXPECT(2,1,3,1,-1);draw("b53-hd1-reconhecidos");
+        native_ui_input(UI_DOWN);APPS_EXPECT(2,1,3,4,-1);
+        native_ui_input(UI_CROSS);APPS_EXPECT(2,1,3,4,4);draw("b53-detalhes-metadados");
+        native_ui_input(UI_CIRCLE);APPS_EXPECT(2,1,3,4,-1);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(2,2,0,-1,-1);
+        native_ui_input(UI_LEFT);APPS_EXPECT(1,2,3,0,-1);
+        native_ui_input(UI_LEFT);APPS_EXPECT(0,2,3,0,-1);draw("b53-nao-reconhecidos");
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,3,0,-1,-1);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,4,0,-1,-1);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,0,8,0,-1);
+        app_fixture_mixed=1;
+        for(int i=0;i<3;i++)native_ui_input(UI_TRIANGLE);
+        APPS_EXPECT(0,3,1,7,-1);native_ui_input(UI_CROSS);draw("b53-detalhes-nome-longo");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,4,1,6,-1);native_ui_input(UI_CROSS);draw("b53-detalhes-erro-consulta");native_ui_input(UI_CIRCLE);
+        native_ui_input(UI_TRIANGLE);APPS_EXPECT(0,0,8,0,-1);
+        for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
+        APPS_EXPECT(0,0,8,7,-1);draw("b53-catalogo-rolagem");
+        native_ui_input(UI_UP);native_ui_input(UI_CROSS);APPS_EXPECT(0,0,8,6,6);native_ui_input(UI_CIRCLE);APPS_EXPECT(0,0,8,6,-1);
+        /* Every storage/status combination, including an absent/empty view. */
+        for(int s=0;s<4;s++){
+            for(int f=0;f<5;f++){
+                int expected=0;for(int i=0;i<8;i++){
+                    int status=i==6?4:i==7?3:i%3?1:2;
+                    if((!s || i%3==s-1) && (!f || status==f))expected++;
+                }
+                native_ui_test_apps(&storage,&filter,&visible,&index,&detail);assert(storage==s && filter==f && visible==expected);
+                native_ui_input(UI_TRIANGLE);
+            }
+            native_ui_input(UI_RIGHT);
+        }
+        app_fixture_count=0;APPS_EXPECT(0,0,0,-1,-1);native_ui_input(UI_CROSS);APPS_EXPECT(0,0,0,-1,-1);draw("b53-catalogo-vazio");
+        app_fixture_count=APPS_MAX;for(int i=0;i<140;i++)native_ui_input(UI_DOWN);
+        APPS_EXPECT(0,0,APPS_MAX,127,-1);draw("b53-catalogo-limite");native_ui_input(UI_CROSS);APPS_EXPECT(0,0,APPS_MAX,127,127);native_ui_input(UI_CIRCLE);
+        assert(app_query_calls==query_before+1);
+        native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
+        app_fixture_count=8;app_fixture_mixed=0;
+#undef APPS_EXPECT
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);
     }
     free(memory);

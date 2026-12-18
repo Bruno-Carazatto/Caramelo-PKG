@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**B53/0.1.52 aprovado para Git em18/12/2026, sem Release**, APP_VER0.62/TITLE_ID PSDM00004. Catálogo somente leitura, filtros/detalhes/retorno preservando seleção confirmados pelo usuário.2 fontes/16 linhas/47 candidatos e metadados preservados após reabrir, consulta reiniciada corretamente. [Evidências e limites](versoes/b53.md). Última Release:b50.
+
 **B52/0.1.51 aprovado para Git em18/12/2026, sem Release**, APP_VER0.61/TITLE_ID PSDM00004. Consulta pelo controle:47 candidatos,46 reconhecidos/1 não reconhecido,0 erros. Reabertura preservou2 fontes/16 tarefas/metadados;47 candidatos não consultados, contadores zerados e nenhuma consulta automática. [Evidências e limites](versoes/b52.md). Última Release:b50; não inferir integridade/licença/abertura.
 
 

@@ -1,0 +1,49 @@
+{
+  "observed_at_utc": "2026-12-18T05:05:10.831817+00:00",
+  "phase": "b53 after controller filter/detail tests",
+  "user_report": {
+    "registry_queries_started_with_Square": true,
+    "filters_and_details_tested": true,
+    "return_with_O_preserved_filters_and_selection": true
+  },
+  "checks": {
+    "b53_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "inventory_exact": true,
+    "registry_done_without_errors": true,
+    "installer_exact_and_idle": true,
+    "native_no_errors": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "candidates": 47,
+  "registration_query": {
+    "state": "done",
+    "busy": false,
+    "total": 47,
+    "unique_titles": 47,
+    "checked": 47,
+    "recognized": 46,
+    "absent": 1,
+    "errors": 0,
+    "termination_error": "0x00000000",
+    "message": "Registro consultado. Nao comprova integridade, licenca ou abertura."
+  },
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 571,
+    "buttons": 0,
+    "page": 3
+  },
+  "agent_actions": "GET only; no registry query, transfer, installation, deletion or write test",
+  "limits": "Controller filter and selection behavior confirmed by user, not observable through existing API. No full physical file/app hashes reread. Reopening after b53 UI test not yet checked. No b53 publication or Release approval.",
+  "record_context": "Historical test observation; subsequent Git-only approval recorded in versoes/b53.md."
+}

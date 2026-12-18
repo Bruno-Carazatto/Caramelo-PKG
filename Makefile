@@ -75,7 +75,7 @@ test: host $(GEN)/native_assets.h
 
 	$(CC_HOST) $(HOST_FLAGS) src/catalog.c src/json.c src/http.c src/log.c tests/test_catalog.c -pthread -o $(BUILD)/test_catalog
 	$(BUILD)/test_catalog
-	$(CC_HOST) $(HOST_FLAGS) src/native_ui.c src/native_install.c src/native_cleanup.c src/drives.c src/drive_boot.c src/drive_runtime.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -Wl,--wrap=drives_verify -o $(BUILD)/test_native_ui
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_NATIVE_UI src/native_ui.c src/native_install.c src/native_cleanup.c src/drives.c src/drive_boot.c src/drive_runtime.c src/catalog.c src/util.c src/log.c src/json.c src/path.c src/fs.c src/http.c tests/test_native_ui.c -pthread -Wl,--wrap=drives_verify -o $(BUILD)/test_native_ui
 	$(BUILD)/test_native_ui
 	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_NATIVE_DISPLAY src/native_display.c src/json.c tests/test_native_display.c -pthread -o $(BUILD)/test_native_display
 	$(BUILD)/test_native_display

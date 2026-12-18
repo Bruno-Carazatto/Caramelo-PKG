@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B53 aprovado para Git sem Release: filtros/detalhes/retorno confirmados pelo usuário; preservação de2 fontes/16 tarefas após reabrir. Primeiro preflight encontrou consulta já concluída; usuário confirmou Quadrado, sem inferir consulta automática. Reabertura posterior sem Quadrado confirmou47 não consultados/contadores zerados. Fixtures corrigiram truncamento de TitleID/content ID; execução de binário antigo descartada e testes finais recompilados. Socket bloqueado no sandbox, repetição loopback autorizada passou. Pixelização/limites históricos permanecem. [B53](versoes/b53.md).
+
 B52 aprovado para Git sem Release:47 consultas físicas,46 reconhecidos/1 não reconhecido(NPXS39041),0 erros; não reconhecimento não prova corrupção. Após reabrir, fontes/fila/metadados preservados e consulta zerada, sem ação automática. Possível truncamento de cópia de TITLE_ID corrigido antes do build/testes; falhas de término/concorrência só exercitadas por mocks no computador. Pixelização permanece. [B52](versoes/b52.md).
 
 B51 aprovado para Git, sem Release:44 candidatos/captura/navegação/reabertura e privacidade preservados. Um app.pkg indisponível na captura com errno2 não comprova corrupção/remoção. Registro/licença/abertura ainda não consultados. EXDEV da fixture e retorno booleano indevido do leitor corrigidos no preparo e mantidos no histórico. [Registro](versoes/b51.md).
