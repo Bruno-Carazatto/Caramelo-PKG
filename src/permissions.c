@@ -1,3 +1,4 @@
+#include "folder_fixture.h"
 #include "file_browser.h"
 #include "permissions.h"
 #include "log.h"
@@ -264,6 +265,7 @@ int permissions_init(void)
         if (identities_ok) {
             drive_boot_prepare();
 #ifdef PS4DM_ORBIS
+            folder_fixture_extended();
             file_browser_capture_extended(); /* Read-only snapshot before restoring view/workers. */
 #endif
         }

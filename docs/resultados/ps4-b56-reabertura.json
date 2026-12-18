@@ -1,0 +1,125 @@
+{
+  "observed_at_utc": "2026-12-18T06:15:29.786345+00:00",
+  "phase": "b56 reopened with same HD, no other user actions reported",
+  "checks": {
+    "b56_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "app_inventory_exact": true,
+    "registry_not_consulted": true,
+    "registry_counters_zero": true,
+    "installer_idle": true,
+    "native_no_errors": true,
+    "fixture_enabled": true,
+    "both_roots_verified_without_creation": true,
+    "fixture_paths_metadata_groups_exact": true,
+    "fourteen_existing_links_preserved": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "fixture_status": {
+    "enabled": true,
+    "name": "Caramelo-Teste-Pastas-b56-8c2f",
+    "startup_only": true,
+    "roots": [
+      {
+        "slot": 0,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 0,
+        "files_created": 0,
+        "files_checked": 4,
+        "stage": "complete"
+      },
+      {
+        "slot": 1,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 0,
+        "files_created": 0,
+        "files_checked": 4,
+        "stage": "complete"
+      }
+    ]
+  },
+  "browser_roots": [
+    {
+      "slot": 0,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "nodes": 20,
+      "groups": {
+        "0": 5,
+        "1": 11,
+        "3": 4
+      },
+      "fixture_tree_metadata_exact": true,
+      "fixture_nodes": 8,
+      "added_entries": 0,
+      "absent_previous_entries": 0,
+      "changed_previous_metadata": 0,
+      "added_groups": {},
+      "added_sizes": {}
+    },
+    {
+      "slot": 1,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "nodes": 599,
+      "groups": {
+        "0": 5,
+        "2": 587,
+        "1": 3,
+        "3": 4
+      },
+      "fixture_tree_metadata_exact": true,
+      "fixture_nodes": 8,
+      "added_entries": 9,
+      "absent_previous_entries": 0,
+      "changed_previous_metadata": 0,
+      "added_groups": {
+        "2": 9
+      },
+      "added_sizes": {
+        "0": 9
+      }
+    },
+    {
+      "slot": 2,
+      "available": false,
+      "errno": 2,
+      "limited": false,
+      "nodes": 0,
+      "groups": {},
+      "fixture_tree_metadata_exact": true,
+      "fixture_nodes": 0,
+      "added_entries": 0,
+      "absent_previous_entries": 0,
+      "changed_previous_metadata": 0,
+      "added_groups": {},
+      "added_sizes": {}
+    }
+  ],
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 75,
+    "buttons": 0,
+    "page": 0
+  },
+  "uptime": 37,
+  "actions_by_agent": "GET only; startup fixture helper reported zero creations and four exact readback checks per root",
+  "limits": "No independent FTP/hash confirmation: private roots returned550 in preflight. No-rewrite conclusion follows instrumented startup path/counters and exact payload readback,not OS write tracing. Capture metadata equality does not establish full package integrity. No new controller navigation in this observation;no b56 publication or Release approval.",
+  "record_context": "Historical test observation; later Git-only approval recorded in versoes/b56.md."
+}

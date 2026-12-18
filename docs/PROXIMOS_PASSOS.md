@@ -1,5 +1,13 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b56 — 18/12/2026
+
+Subpastas reais/detalhes/pasta vazia e retorno com seleção validados no interno/HD1;fixtures verificadas sem novas criações após reabrir. Próximo passo recomendado:renomear um arquivo próprio de teste pelo controle,começando no armazenamento interno,com revisão/confirmação,checagem de identidade/caminho e persistência após reabrir. Não atuar sobre nomes da fila,PKGs originais ou apps.
+
+Antes dessa implementação,desativar a criação automática da fixture no build seguinte:se o b56 especial continuar ativo,nomes faltantes conhecidos podem ser recriados ao abrir. Manter árvore/manifesto como base de teste,selecionar um único arquivo próprio sem vínculo com fila e verificar seu conteúdo/identidade antes e depois;cancelar revisão não deve escrever. Testes futuros ficam locais até teste/aprovação. Não implementar escrita no HD por inferência do sucesso de bootstrap;o contexto durante uso é distinto.
+
+Depois:copiar/mover e operações externas com identidade,vínculos,confirmação e limites,limpeza separada da fixture somente após desativação/validação;acúmulo de auxiliares continua pendente sem exclusão por prefixo. TV/USB/destinos/robustez/consolidação final continuam pendentes;extração excluída. Preservar2 fontes/16 tarefas,arquivos/apps e origens21/23. Cada Release exige pergunta/autorização específica.
+
 ## Prioridade vigente após b55 — 18/12/2026
 
 Captura ampliada/grupos e preservação de2 fontes/16 tarefas/14 vínculos após reabrir validados no alcance registrado. Próximo passo recomendado: validar navegação em subpastas reais,com estrutura própria pequena e isolada no interno e HD estendido,sem modificar arquivos da fila/apps. Ciclos b54/b55 tinham somente arquivos na raiz;entrar/subir pastas continua testado apenas no computador. Definir nomes/conteúdo,limites,manifesto/hashes e limpeza separada antes de criar qualquer fixture no console. Criação de fixture é etapa futura,nenhuma foi criada nesta publicação.

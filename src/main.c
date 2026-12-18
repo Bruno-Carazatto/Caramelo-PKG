@@ -1,3 +1,4 @@
+#include "folder_fixture.h"
 #include "file_browser.h"
 #include "dl.h"
 #include "drives.h"
@@ -121,6 +122,7 @@ int main(void)
 #ifndef PS4DM_ORBIS
     apps_capture();
 #endif
+    folder_fixture_internal(roots[0]);
     file_browser_capture_internal(roots[0]);
     http_log_trust_context("after storage permissions");
     fs_set_roots(roots, 1);

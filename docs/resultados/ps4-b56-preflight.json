@@ -1,0 +1,107 @@
+{
+  "observed_at_utc": "2026-12-18T06:11:38.404850+00:00",
+  "phase": "b56 preflight before controller subfolder navigation",
+  "checks": {
+    "b56_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "other_apps_exact": true,
+    "registry_not_consulted": true,
+    "installer_idle": true,
+    "native_no_errors": true,
+    "fixture_build_enabled": true,
+    "both_fixture_roots_passed": true,
+    "fourteen_existing_links_preserved": true,
+    "both_fixture_trees_captured": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "self_versions": [
+    "0.65"
+  ],
+  "fixture_status": {
+    "enabled": true,
+    "name": "Caramelo-Teste-Pastas-b56-8c2f",
+    "startup_only": true,
+    "roots": [
+      {
+        "slot": 0,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 4,
+        "files_created": 4,
+        "files_checked": 4,
+        "stage": "complete"
+      },
+      {
+        "slot": 1,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 4,
+        "files_created": 4,
+        "files_checked": 4,
+        "stage": "complete"
+      }
+    ]
+  },
+  "browser_roots": [
+    {
+      "slot": 0,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "nodes": 20,
+      "types": {
+        "1": 5,
+        "2": 15
+      },
+      "fixture_entries": 8,
+      "manifest_file_names_sizes_exact": true,
+      "expected_directories_scanned": true,
+      "fixture_entries_unlinked_to_queue": true
+    },
+    {
+      "slot": 1,
+      "available": true,
+      "errno": 0,
+      "limited": false,
+      "nodes": 590,
+      "types": {
+        "1": 5,
+        "2": 585
+      },
+      "fixture_entries": 8,
+      "manifest_file_names_sizes_exact": true,
+      "expected_directories_scanned": true,
+      "fixture_entries_unlinked_to_queue": true
+    },
+    {
+      "slot": 2,
+      "available": false,
+      "errno": 2,
+      "limited": false,
+      "nodes": 0,
+      "types": {},
+      "fixture_entries": 0,
+      "manifest_file_names_sizes_exact": false,
+      "expected_directories_scanned": false,
+      "fixture_entries_unlinked_to_queue": true
+    }
+  ],
+  "actions_by_agent": "GET only; preparation is the explicit fixture build startup behavior already authorized by user",
+  "limits": "Content verification is application startup readback,not independent FTP/hash reread. Physical controller subfolder navigation not yet tested;no b56 publication or Release approval.",
+  "independent_FTP_verification": {
+    "attempted": true,
+    "files_read": 0,
+    "result": "Both private fixture directories returned FTP550; no independent hash confirmation. Application startup compared all four files in both roots byte-for-byte."
+  },
+  "record_context": "Historical test observation; later Git-only approval recorded in versoes/b56.md."
+}

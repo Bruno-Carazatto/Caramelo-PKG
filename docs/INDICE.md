@@ -1,5 +1,7 @@
 # Memória do Caramelo PKG
 
+- [B56 aprovado para Git sem Release — subpastas reais e verificação sem recriação após reabrir](versoes/b56.md)
+
 - [B55 aprovado para Git sem Release — captura ampliada/grupos e preservação após reabrir](versoes/b55.md)
 
 - [B54 aprovado para Git sem Release — arquivos/detalhes pelo controle e preservação após reabrir](versoes/b54.md)

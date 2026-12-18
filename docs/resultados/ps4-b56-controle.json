@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-12-18T06:14:18.489080+00:00",
+  "phase": "b56 after real internal and HD1 subfolder navigation",
+  "user_report": {
+    "nested_folders_both_storages_tested": true,
+    "details_both_storages_tested": true,
+    "empty_folder_both_storages_tested": true,
+    "O_return_preserved_selection": true
+  },
+  "checks": {
+    "b56_confirmed": true,
+    "two_sources_exact": true,
+    "sixteen_tasks_exact": true,
+    "app_inventory_exact": true,
+    "file_capture_and_links_exact": true,
+    "fixture_status_exact": true,
+    "fixture_roots_passed": true,
+    "installer_unchanged_and_idle": true,
+    "registry_not_consulted": true,
+    "native_no_errors": true
+  },
+  "all_checks_passed": true,
+  "sources": 2,
+  "tasks": 16,
+  "tasks_by_state": {
+    "done": 14,
+    "failed": 2
+  },
+  "app_candidates": 47,
+  "fixture_status": {
+    "enabled": true,
+    "name": "Caramelo-Teste-Pastas-b56-8c2f",
+    "startup_only": true,
+    "roots": [
+      {
+        "slot": 0,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 4,
+        "files_created": 4,
+        "files_checked": 4,
+        "stage": "complete"
+      },
+      {
+        "slot": 1,
+        "attempted": true,
+        "passed": true,
+        "errno": 0,
+        "directories_created": 4,
+        "files_created": 4,
+        "files_checked": 4,
+        "stage": "complete"
+      }
+    ]
+  },
+  "native_ui": {
+    "available": true,
+    "video_error": 0,
+    "pad_error": 0,
+    "frames": 453,
+    "buttons": 0,
+    "page": 3
+  },
+  "actions_by_agent": "GET only; no new preparation,query,transfer,install,deletion or write test",
+  "limits": "Controller navigation/return selection confirmed by user,not observable through existing API. Snapshot/status equality does not independently reread physical contents;FTP could not access private fixture roots at preflight. Reopening/idempotence after this test not yet verified on PS4. No b56 publication or Release approval.",
+  "record_context": "Historical test observation; later Git-only approval recorded in versoes/b56.md."
+}

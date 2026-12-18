@@ -1,5 +1,7 @@
 # Estado atual e próximos passos
 
+**B56/0.1.55 aprovado para Git em18/12/2026,sem Release**,APP_VER0.65/TITLE_ID PSDM00004. Usuário testou subpastas/detalhes/pasta vazia/O preservando seleção no interno/HD1. Após reabrir:helper0 criações/4 arquivos comparados por raiz,fixtures/metadados/grupos e2 fontes/16 tarefas/14 vínculos preservados. FTP550 nas raízes privadas;sem hash independente. [Evidências/efeitos da flag de fixture](versoes/b56.md). Última Release:b50.
+
 **B55/0.1.54 aprovado para Git em18/12/2026, sem Release**,APP_VER0.64/TITLE_ID PSDM00004. Grupos/detalhes e retorno confirmados pelo usuário;2 fontes/16 linhas/inventário e14 vínculos preservados após reabrir.11 arquivos internos eHD1 de563 para572 por9 entradas vazias auxiliares novas,sem erros/limites/perda de entradas anteriores. Registro não consultado,instalador ocioso/vídeo/controle sem erros. [Evidências e limites](versoes/b55.md). Última Release:b50.
 
 **B54/0.1.53 aprovado para Git em18/12/2026, sem Release**,APP_VER0.63/TITLE_ID PSDM00004. Navegação/detalhes/retorno com seleção confirmados pelo usuário;2 fontes/16 tarefas/inventário e captura idênticos após reabrir.11 arquivos internos/255 no HD1,parcial pelo limite de nós;HD2 ausente. Registro não consultado e nenhum erro de vídeo/controle. [Evidências e limites](versoes/b54.md). Última Release:b50.

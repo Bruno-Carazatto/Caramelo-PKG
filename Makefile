@@ -1,7 +1,7 @@
 CC_HOST ?= cc
 BUILD := build/host
 GEN := build/gen
-CORE := src/file_browser.c src/apps.c src/diagnostics.c src/native_cleanup.c src/native_install.c src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/list_import.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
+CORE := src/folder_fixture.c src/file_browser.c src/apps.c src/diagnostics.c src/native_cleanup.c src/native_install.c src/installer.c src/install_backend.c src/pkg_http.c src/pkg_info.c src/install_probe.c src/util.c src/log.c src/json.c src/path.c src/ui_text.c src/http.c src/fs.c src/history.c src/settings.c src/resolve.c src/dl.c src/catalog.c src/list_import.c src/native_display.c src/drives.c src/drive_boot.c src/drive_runtime.c
 HOST_FLAGS := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Werror -O1 -g -Isrc -I$(GEN)
 
 .PHONY: all host test ps4 clean
@@ -29,6 +29,8 @@ $(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(w
 	$(CC_HOST) $(HOST_FLAGS) $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $@
 
 test: host $(GEN)/native_assets.h
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_FOLDER_NAV_FIXTURE -DPS4DM_TEST_FOLDER_FIXTURE src/folder_fixture.c src/json.c src/log.c tests/test_folder_fixture.c -pthread -Wl,--wrap=open,--wrap=write -o $(BUILD)/test_folder_fixture
+	python3 tests/test_folder_fixture.py
 	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_FILE_BROWSER src/file_browser.c src/path.c src/util.c src/log.c src/json.c tests/test_file_browser.c -pthread -Wl,--wrap=open,--wrap=now_ms -o $(BUILD)/test_file_browser
 	python3 tests/test_file_browser.py
 	python3 tests/test_file_browser_api.py

@@ -1,0 +1,40 @@
+{
+  "fixture_name": "Caramelo-Teste-Pastas-b56-8c2f",
+  "purpose": "Own inert fixture for native subfolder navigation; no PKGs or executables",
+  "directories": [
+    "",
+    "01-Pasta",
+    "01-Pasta/02-Subpasta",
+    "03-Vazia"
+  ],
+  "files": [
+    {
+      "relative": ".caramelo-fixture",
+      "bytes": 55,
+      "sha256": "3f13c4231c2da4278cb2af1f2f1efdd890bd008150b8c9d83301c454bbc900d9"
+    },
+    {
+      "relative": "LEIA-ME.txt",
+      "bytes": 95,
+      "sha256": "6443a0ae00c4a35f4a4c2d09c476faaed0d7818fca1fff36bf20e63056f6615e"
+    },
+    {
+      "relative": "01-Pasta/arquivo.txt",
+      "bytes": 41,
+      "sha256": "7f5d0ea1a170e938b213bd0c4d90997b1a5e272bb1b4e15042413dce226e3e34"
+    },
+    {
+      "relative": "01-Pasta/02-Subpasta/detalhes.txt",
+      "bytes": 40,
+      "sha256": "51e7568dc82e277701d844f80bf0879192725e1794f36f0520db40a8bc87d29b"
+    }
+  ],
+  "bytes_per_storage": 231,
+  "target_parent_roots": [
+    "/data/ps4dm/downloads",
+    "/mnt/ext0/ps4dm/downloads"
+  ],
+  "creation": "Explicit folder-navigation-fixture build only, at startup; existing exact marker required for reuse; no overwrite or deletion",
+  "runtime_browser": "Read-only metadata capture after fixture preparation; GET status cannot create or repair",
+  "cleanup": "No cleanup in this build. Disable fixture build flag before separate guarded cleanup; deleting the whole fixture while enabled causes recreation next startup."
+}

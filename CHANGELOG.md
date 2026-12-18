@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.1.55/b56 — aprovado para Git em18/12/2026, sem Release
+
+- Build explícito de fixture de subpastas próprias,com marcador,criação exclusiva,readback exato e GET de status;versão normal sem flag não cria. Navegação continua somente leitura.
+- Usuário testou subpastas/detalhes/pasta vazia/O preservando seleção no interno/HD1. Reabertura:4 arquivos comparados por raiz,0 arquivos/diretórios criados;2 fontes/16 linhas/inventário/14 vínculos preservados.
+- FTP não leu as raízes privadas(550);readback é confirmação do helper,sem hash FTP/trace independente.9 auxiliares vazios novos no HD1 separados das fixtures. [B56](docs/versoes/b56.md). Sem Release/upload de PKG.
+
 ## 0.1.54/b55 — aprovado para Git em18/12/2026, sem Release
 
 - Captura ampliada a2048 nós/8192 examinados/4000ms cooperativos por raiz,grupos de fila/padrões auxiliares/outros/ambíguos e detalhes com ID da tarefa. Vínculo apenas por caminho ao abrir,não autorização de escrita/limpeza.

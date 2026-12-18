@@ -1,0 +1,18 @@
+{
+  "operation": "FTP read-only, own four small fixture files only",
+  "roots": [
+    {
+      "slot": 0,
+      "files": [],
+      "error": "550 Requested action not taken. File unavailable.",
+      "all_verified": false
+    },
+    {
+      "slot": 1,
+      "files": [],
+      "error": "550 Requested action not taken. File unavailable.",
+      "all_verified": false
+    }
+  ],
+  "record_context": "Historical test observation; later Git-only approval recorded in versoes/b56.md."
+}

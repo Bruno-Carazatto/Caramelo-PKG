@@ -1,5 +1,7 @@
 # Histórico de versões
 
+**Atual:b56/0.1.55**,aprovado para Git em18/12/2026 sem Release:subpastas reais nos dois armazenamentos,helper com0 criações/4 verificações por raiz na reabertura e2 fontes/16 tarefas preservadas. [Evidências e limites](b56.md).
+
 **Atual:b55/0.1.54**,aprovado para Git em18/12/2026 sem Release:grupos/detalhes,ampliação da captura,2 fontes/16 tarefas/14 vínculos preservados após reabrir;9 auxiliares vazios novos no HD1 registrados. [Evidências e limites](b55.md).
 
 **Atual:b54/0.1.53**, aprovado para Git em18/12/2026 sem Release:navegação/detalhes de arquivos,captura limitada no HD1 e2 fontes/16 tarefas preservadas após reabrir. [Evidências e limites](b54.md).

@@ -31,6 +31,7 @@ def main():
     modes.add_argument("--cancel-install-fixture",action="store_true",help="Build a distinct notification-only cancellation fixture with 512 MiB of inert data")
     modes.add_argument("--large-install-fixture",action="store_true",help="Build a distinct notification-only installation fixture with 5 GiB of inert data")
     modes.add_argument("--diagnostic", action="store_true", help="Build only the launch notification probe")
+    modes.add_argument("--folder-navigation-fixture",action="store_true",help="Build full app with explicit startup creation of isolated own subfolder fixture")
     args = parser.parse_args()
     fixture=args.install_fixture or args.native_install_fixture or args.cancel_install_fixture or args.large_install_fixture
     minimal=args.diagnostic or fixture
@@ -67,7 +68,8 @@ def main():
     if args.native_install_fixture:label="Caramelo - Teste do controle"
     if args.cancel_install_fixture:label="Caramelo - Teste de cancelamento"
     if args.large_install_fixture:label="Caramelo - Teste PKG 5 GiB"
-    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.64"
+    if args.folder_navigation_fixture:label=f"Caramelo PKG Test b{build_number} - Pastas"
+    sfo_version = "1.00" if fixture else "0.02" if args.diagnostic else "0.65"
     if not (SDK / "lib/crt1.o").is_file():
         sys.exit("OpenOrbis ausente. Defina OO_PS4_TOOLCHAIN para a toolchain extraida.")
     cc = os.environ.get("CC_PS4", "clang")
@@ -80,9 +82,10 @@ def main():
     STAGE.mkdir(parents=True, exist_ok=True)
     (STAGE / "sce_sys").mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
-    sources = ["boot_probe"] if minimal else "file_browser apps diagnostics native_cleanup native_install installer install_backend pkg_http pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog list_import native_ui native_display drives drive_boot drive_runtime".split()
+    sources = ["boot_probe"] if minimal else "folder_fixture file_browser apps diagnostics native_cleanup native_install installer install_backend pkg_http pkg_info install_probe util log json ui_text http path fs history settings resolve dl web main permissions storage catalog list_import native_ui native_display drives drive_boot drive_runtime".split()
     objects = []
     abi_flags = [] if minimal else ["-include", ROOT / "src/orbis_abi.h"]
+    if args.folder_navigation_fixture:abi_flags += ["-DPS4DM_FOLDER_NAV_FIXTURE"]
     if fixture:abi_flags += ["-DPS4DM_INSTALL_FIXTURE"]
     if args.native_install_fixture:abi_flags += ["-DPS4DM_NATIVE_INSTALL_FIXTURE"]
     if args.cancel_install_fixture:abi_flags += ["-DPS4DM_CANCEL_INSTALL_FIXTURE"]

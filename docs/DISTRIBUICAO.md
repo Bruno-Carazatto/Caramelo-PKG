@@ -1,5 +1,7 @@
 # Distribuição e retenção local
 
+B56/0.1.55 aprovado somente para Git em18/12/2026,expressamente sem publicar PKG em Releases. PKG local é o build especial --folder-navigation-fixture;reprodução exige essa flag. Conservar artefatos locais b55/b56,última Release b50. Cada futura Release depende de autorização específica.
+
 B55/0.1.54 aprovado somente para Git em18/12/2026,expressamente sem PKG em Releases. Conservar artefatos locais b54/b55;última Release continua b50. Cada futura Release exige autorização específica,independente de aprovação de código.
 
 B54/0.1.53 aprovado somente para Git em18/12/2026,expressamente sem publicar PKG em Releases. Conservar PKG/fonte/checksums locais;última Release continua b50. Cada futura Release exige autorização específica,independente de aprovação de código.
