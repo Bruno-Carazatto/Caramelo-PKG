@@ -1,0 +1,13 @@
+{
+  "date_local": "2026-12-18",
+  "code_commit": "f845814fc227409f50141a992fd9527364eb25a8",
+  "repository": "https://github.com/Bruno-Carazatto/Caramelo-PKG",
+  "commit_url": "https://github.com/Bruno-Carazatto/Caramelo-PKG/commit/f845814fc227409f50141a992fd9527364eb25a8",
+  "approved": true,
+  "published": true,
+  "release_authorized": false,
+  "release_created": false,
+  "PKG_uploaded": false,
+  "latest_release_unchanged": "v0.1.49-b50",
+  "scope": "b51 runtime/evidence, user-requested reference study, extraction removed from scope and explicit Release authorization policy; no future runtime changes."
+}

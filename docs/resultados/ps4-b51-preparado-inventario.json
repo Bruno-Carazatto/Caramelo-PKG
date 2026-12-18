@@ -34,7 +34,7 @@
   "user_inventory_UI_tested": false,
   "system_registration_checked": false,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "scope": "Read-only preflight GETs. No /api/apps query yet, registry checks, catalog writes, downloads, installs, cleanup, write verification or FTP/full-file hash reread.",
   "raw_evidence_sha256": {
     "ready-state.json": "4a3d95dcce12067ad6748e3e80571440216776ebcce5c2fddddcbe36e3789e30",
@@ -44,6 +44,8 @@
     "ready-catalog.json": "1765c7f99c6e0720f58809ae746dcabf0839c34ebe871520363f001f1bdd259a"
   },
   "approval_date_local": "2026-12-18",
-  "publication_status": "approved_prepared_locally",
-  "release_authorized": false
+  "publication_status": "published_Git_only",
+  "release_authorized": false,
+  "code_commit": "f845814fc227409f50141a992fd9527364eb25a8",
+  "release_created": false
 }

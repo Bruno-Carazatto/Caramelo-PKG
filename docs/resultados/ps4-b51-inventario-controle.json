@@ -103,7 +103,7 @@
   "console_startup_capture_observed": true,
   "reopen_inventory_preservation_tested": false,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "limits": [
     "Candidates are not confirmed installations; registry/license/launch not checked.",
     "One candidate package unavailable at capture with errno2; not proof of corruption or removal.",
@@ -125,6 +125,8 @@
     "report-after-inventory-headers.json": "5f40628fd36be33e55d4cf900ca68efadb2155e675160af6ffef14a7c0e3e5ff"
   },
   "approval_date_local": "2026-12-18",
-  "publication_status": "approved_prepared_locally",
-  "release_authorized": false
+  "publication_status": "published_Git_only",
+  "release_authorized": false,
+  "code_commit": "f845814fc227409f50141a992fd9527364eb25a8",
+  "release_created": false
 }

@@ -8,7 +8,7 @@
   "console_validated": true,
   "user_tested": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "physical_scope": "Initial fixed-root package candidate capture; user inventory navigation/Back; agent API snapshot, privacy and queue/catalog checks; user reopen and new capture. Not system-confirmed installed catalog.",
   "steps": {
     "preflight": "passed;2 sources/16 exact queue rows",
@@ -48,6 +48,8 @@
   "official_release_unchanged": "v0.1.49-b50",
   "no_agent_PS4_mutation": true,
   "approval_date_local": "2026-12-18",
-  "publication_status": "approved_prepared_locally",
-  "release_authorized": false
+  "publication_status": "published_Git_only",
+  "release_authorized": false,
+  "code_commit": "f845814fc227409f50141a992fd9527364eb25a8",
+  "release_created": false
 }

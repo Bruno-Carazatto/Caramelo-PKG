@@ -86,7 +86,7 @@
   "user_reopen_tested": true,
   "new_inventory_capture_observed": true,
   "publication_approved": true,
-  "published": false,
+  "published": true,
   "limits": [
     "Candidates remain unconfirmed by system registry/license/launch.",
     "Metadata errno2 candidate unchanged; not proof of corruption or removal.",
@@ -108,6 +108,8 @@
     "report-after-inventory-reopen.json": "c8c362065f6ac1fc9b5b016dcd71a3fbdfd0fc2ec923fa18b8c8fd96909c782f"
   },
   "approval_date_local": "2026-12-18",
-  "publication_status": "approved_prepared_locally",
-  "release_authorized": false
+  "publication_status": "published_Git_only",
+  "release_authorized": false,
+  "code_commit": "f845814fc227409f50141a992fd9527364eb25a8",
+  "release_created": false
 }
