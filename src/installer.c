@@ -1,5 +1,6 @@
 #include "installer.h"
 #include "install_backend.h"
+#include "install_probe.h"
 #include "dl.h"
 #include "pkg_http.h"
 #include "util.h"
@@ -222,6 +223,18 @@ int installer_acknowledge(void)
  log_line("installer: user acknowledged checking previous task=%d title=%s in PS4 system UI",job.task,job.info.title_id);
  release_source();job.interrupted=0;job.task=-1;job.error[0]=0;snprintf(job.state,sizeof(job.state),"idle");
  pthread_mutex_unlock(&lock);return 1;
+}
+int installer_query_titles(const char titles[][10],int count,int *present,int *errors,int *term_error,char *err,size_t n)
+{
+ if(pthread_mutex_trylock(&lock)!=0){snprintf(err,n,"Instalador ocupado; tente novamente depois.");return 0;}
+ int ok=0;
+ if(!installer_available() || job.busy || job.source || job.thread_started || job.registered || job.interrupted || test_cleanup.review || test_cleanup.running){
+  snprintf(err,n,"Consulta indisponivel com instalacao/revisao pendente; volte ou reabra o Caramelo.");
+ }else{
+  ok=install_probe_query_titles(titles,count,present,errors,term_error);
+  if(!ok)snprintf(err,n,"Nao foi possivel consultar AppInstUtil nesta abertura.");
+ }
+ pthread_mutex_unlock(&lock);return ok;
 }
 int installer_busy(void){pthread_mutex_lock(&lock);int busy=job.busy;pthread_mutex_unlock(&lock);return busy;}
 int installer_test_cleanup_prepare(int id,jb_t *out,char *err,size_t n)

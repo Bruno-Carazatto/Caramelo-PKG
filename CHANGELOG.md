@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.1.51/b52 — aprovado para Git em18/12/2026, sem Release
+
+- Consulta explícita AppInstUtil pelo controle/API, serializada com o instalador, sem BGFT/registro de tarefas; erros distintos de ausência.
+- Usuário consultou pelo Quadrado e voltou com O:47 candidatos,46 reconhecidos/1 não reconhecido,0 erros. Após reabrir,2 fontes/16 linhas/metadados preservados e47 candidatos não consultados, contadores zerados/sem consulta automática.
+- Testes direcionados no computador e PKG concluídos; limites físicos/serviço/concorrência e histórico preservados. [B52](docs/versoes/b52.md). Publicação de PKG expressamente dispensada.
+
 ## 0.1.50/b51 — aprovado para Git em18/12/2026, sem Release
 
 - Inventário inicial somente leitura antes dos workers, metadados/origem/duplicação e consulta pelo controle/API. Registro do sistema não consultado.

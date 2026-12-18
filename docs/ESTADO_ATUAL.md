@@ -1,5 +1,8 @@
 # Estado atual e próximos passos
 
+**B52/0.1.51 aprovado para Git em18/12/2026, sem Release**, APP_VER0.61/TITLE_ID PSDM00004. Consulta pelo controle:47 candidatos,46 reconhecidos/1 não reconhecido,0 erros. Reabertura preservou2 fontes/16 tarefas/metadados;47 candidatos não consultados, contadores zerados e nenhuma consulta automática. [Evidências e limites](versoes/b52.md). Última Release:b50; não inferir integridade/licença/abertura.
+
+
 **B51/0.1.50 aprovado para Git em18/12/2026, sem Release**, APP_VER0.60/TITLE_ID PSDM00004.44 candidatos(13 internos/31 HD1),43 metadados válidos/1 indisponível, navegação e captura idêntica após reabrir;2 fontes/16 tarefas preservadas e relatório privado. Registro do sistema ainda não consultado. [Evidências e limites](versoes/b51.md). PKG local preservado; última Release b50.
 
 **Escopo vigente:** extração de compactados excluída. Código aprovado e Release de PKG têm autorizações separadas; perguntar antes de criar/publicar cada futura Release. [Referência Kelvin Ries](ESTUDO_PS4DM_KELVINRIES.md). Próximo foco: consulta somente leitura ao registro do PS4, serializada com o instalador.

@@ -12,6 +12,8 @@ void installer_json(jb_t *out);
 int installer_try_json(jb_t *out);
 int installer_cancel_if(int download_id,int task_id,char *err,size_t n);
 int installer_busy(void);
+/* Read-only batch; refuses busy/prepared/interrupted/previous task contexts. */
+int installer_query_titles(const char titles[][10],int count,int *present,int *errors,int *term_error,char *err,size_t n);
 int installer_acknowledge(void);
 /* Explicit native-only review and confirmation for the fixed own fixture.
  * No title/path arguments, no HTTP mutation endpoint, never deletes the PKG. */

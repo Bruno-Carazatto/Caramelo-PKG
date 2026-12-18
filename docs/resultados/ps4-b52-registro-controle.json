@@ -1,0 +1,36 @@
+{
+  "observed_at_utc": "2026-12-18T04:44:54.020609+00:00",
+  "phase": "b52 registry query requested by controller, user returned with O",
+  "checks": {
+    "version_b52": true,
+    "catalog_exact": true,
+    "queue_exact": true,
+    "inventory_metadata_exact": true,
+    "registry_finished": true,
+    "registry_all_checked": true,
+    "registry_errors_zero": true,
+    "installer_unchanged": true,
+    "native_no_errors": true
+  },
+  "registry": {
+    "state": "done",
+    "busy": false,
+    "total": 47,
+    "unique_titles": 47,
+    "checked": 47,
+    "recognized": 46,
+    "absent": 1,
+    "errors": 0,
+    "termination_error": "0x00000000",
+    "message": "Registro consultado. Nao comprova integridade, licenca ou abertura."
+  },
+  "registration_counts": {
+    "recognized": 46,
+    "not_recognized": 1
+  },
+  "sources": 2,
+  "tasks": 16,
+  "actions_by_agent": "GET only; no query started by API, install/download/delete or storage write test",
+  "limits": "AppExists recognition does not prove package integrity, license or launch; full physical hashes not reread; persistence after reopening not tested this phase; b52 publication not approved.",
+  "record_context": "Historical observation before publication approval; later approval recorded in versoes/b52.md."
+}

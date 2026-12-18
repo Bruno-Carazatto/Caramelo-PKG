@@ -1,4 +1,8 @@
 #include "apps.h"
+#include "installer.h"
+#include "util.h"
+#include "log.h"
+#include <pthread.h>
 #include <ctype.h>
 #include <dirent.h>
 #include <errno.h>
@@ -10,6 +14,10 @@
 static apps_entry_t entries[APPS_MAX];
 static apps_root_t roots_state[APPS_ROOTS];
 static int count,captured;
+static pthread_mutex_t query_lock=PTHREAD_MUTEX_INITIALIZER;
+static apps_query_t query={.state="idle"};
+static pthread_t query_thread;
+static int query_started;
 static const char *const roots[]={"/user/app","/mnt/ext0/user/app","/mnt/ext1/user/app"};
 static int title_ok(const char *s){
     if(strlen(s)!=9)return 0;
@@ -60,14 +68,60 @@ static void capture(const char *const paths[APPS_ROOTS]){
 }
 void apps_capture(void){if(!captured)capture(roots);}
 int apps_count(void){return count;}
-int apps_get(int i,apps_entry_t *out){if(i<0||i>=count)return 0;*out=entries[i];return 1;}
+int apps_get(int i,apps_entry_t *out){if(i<0||i>=count)return 0;pthread_mutex_lock(&query_lock);*out=entries[i];pthread_mutex_unlock(&query_lock);return 1;}
 int apps_root(int i,apps_root_t *out){if(i<0||i>=APPS_ROOTS)return 0;*out=roots_state[i];return 1;}
+void apps_query_snapshot(apps_query_t *out){pthread_mutex_lock(&query_lock);*out=query;pthread_mutex_unlock(&query_lock);}
+static void *query_run(void *unused)
+{
+    (void)unused;char ids[APPS_MAX][10];int map[APPS_MAX],present[APPS_MAX],errors[APPS_MAX],unique=0;
+    for(int i=0;i<count;i++){
+        int at=0;while(at<unique && strcmp(ids[at],entries[i].title_id))at++;
+        if(at==unique){memcpy(ids[unique],entries[i].title_id,sizeof(ids[unique]));unique++;}
+        map[i]=at;
+    }
+    for(int i=0;i<unique;i++){present[i]=-1;errors[i]=-1;}
+    char error[192]="";int term_error=0;
+    int ok=installer_query_titles((const char (*)[10])ids,unique,present,errors,&term_error,error,sizeof(error));
+    pthread_mutex_lock(&query_lock);query.unique=unique;query.term_error=term_error;
+    for(int i=0;i<count;i++){
+        apps_entry_t *e=&entries[i];int at=map[i];e->registration_checked=ok && !errors[at] && present[at]>=0;
+        e->registered=e->registration_checked && !!present[at];e->registration_error=e->registration_checked?0:errors[at];
+        if(e->registration_checked){query.checked++;if(e->registered)query.recognized++;else query.absent++;}else query.errors++;
+    }
+    snprintf(query.state,sizeof(query.state),"%s",!ok?"failed":query.errors||term_error?"partial":"done");
+    snprintf(query.message,sizeof(query.message),"%s",!ok?(error[0]?error:"Consulta indisponivel."):term_error?"Consulta terminou; encerramento do servico falhou. Reabra o Caramelo.":"Registro consultado. Nao comprova integridade, licenca ou abertura.");
+    query.busy=0;log_line("apps-registry: query finished state=%s checked=%d recognized=%d absent=%d errors=%d term=0x%08x",query.state,query.checked,query.recognized,query.absent,query.errors,(unsigned)term_error);
+    pthread_mutex_unlock(&query_lock);return NULL;
+}
+int apps_query_start(char *err,size_t n)
+{
+    pthread_mutex_lock(&query_lock);
+    if(query.busy){snprintf(err,n,"Consulta ja em andamento.");pthread_mutex_unlock(&query_lock);return 0;}
+    if(!captured || !count){snprintf(err,n,"Nenhum candidato capturado para consultar.");pthread_mutex_unlock(&query_lock);return 0;}
+    if(query_started){pthread_join(query_thread,NULL);query_started=0;}
+    memset(&query,0,sizeof(query));query.busy=1;query.total=count;snprintf(query.state,sizeof(query.state),"running");
+    snprintf(query.message,sizeof(query.message),"Consultando registro do PS4; nenhum aplicativo sera alterado.");
+    for(int i=0;i<count;i++)entries[i].registration_checked=entries[i].registered=entries[i].registration_error=0;
+    if(!thread_start(&query_thread,query_run,NULL,"apps registry")){
+        query.busy=0;snprintf(query.state,sizeof(query.state),"failed");snprintf(query.message,sizeof(query.message),"Nao foi possivel iniciar a consulta.");snprintf(err,n,"%s",query.message);pthread_mutex_unlock(&query_lock);return 0;
+    }
+    query_started=1;log_line("apps-registry: query requested count=%d",count);pthread_mutex_unlock(&query_lock);return 1;
+}
+void apps_query_stop(void)
+{
+    pthread_mutex_lock(&query_lock);int join=query_started;pthread_t thread=query_thread;pthread_mutex_unlock(&query_lock);
+    if(join)pthread_join(thread,NULL);
+    pthread_mutex_lock(&query_lock);query_started=0;pthread_mutex_unlock(&query_lock);
+}
 void apps_json(jb_t *b){
-    jb_printf(b,"{\"scope\":\"initial_package_inventory\",\"captured\":%s,\"system_registration_checked\":false,\"candidate_count\":%d,\"roots\":[",captured?"true":"false",count);
+    pthread_mutex_lock(&query_lock);
+    jb_printf(b,"{\"scope\":\"initial_package_inventory\",\"captured\":%s,\"system_registration_checked\":%s,\"candidate_count\":%d,\"registration_query\":{\"state\":",captured?"true":"false",!query.busy && query.checked==count && count>0 && !query.term_error?"true":"false",count);
+    jb_str(b,query.state);jb_printf(b,",\"busy\":%s,\"total\":%d,\"unique_titles\":%d,\"checked\":%d,\"recognized\":%d,\"absent\":%d,\"errors\":%d,\"termination_error\":\"0x%08x\",\"message\":",query.busy?"true":"false",query.total,query.unique,query.checked,query.recognized,query.absent,query.errors,(unsigned)query.term_error);jb_str(b,query.message);jb_printf(b,"},\"roots\":[");
     for(int i=0;i<APPS_ROOTS;i++){apps_root_t *s=&roots_state[i];jb_printf(b,"%s{\"slot\":%d,\"opened\":%s,\"errno\":%d,\"entries\":%d,\"limited\":%s}",i?",":"",i,s->opened?"true":"false",s->error,s->entries,s->limited?"true":"false");}
     jb_printf(b,"],\"items\":[");
-    for(int i=0;i<count;i++){apps_entry_t *e=&entries[i];jb_printf(b,"%s{\"title_id\":",i?",":"");jb_str(b,e->title_id);jb_printf(b,",\"slot\":%d,\"metadata_valid\":%s,\"errno\":%d,\"duplicate_title_id\":%s,\"registration\":\"not_checked\",\"package\":",e->source,e->metadata_ok?"true":"false",e->error,e->duplicate?"true":"false");if(e->metadata_ok)pkg_info_json(&e->package,b);else jb_printf(b,"null");jb_printf(b,"}");}
-    jb_printf(b,"],\"limits\":[\"Read-only startup inventory, not proof of system registration or launch.\",\"At most128 candidates and512 entries per root; metadata read bounded to128KiB/256 calls per package.\",\"Reopen with drives connected to capture a new list. No install or removal actions.\"]}");
+    for(int i=0;i<count;i++){apps_entry_t *e=&entries[i];jb_printf(b,"%s{\"title_id\":",i?",":"");jb_str(b,e->title_id);jb_printf(b,",\"slot\":%d,\"metadata_valid\":%s,\"errno\":%d,\"duplicate_title_id\":%s,\"registration\":\"%s\",\"registration_error\":\"0x%08x\",\"package\":",e->source,e->metadata_ok?"true":"false",e->error,e->duplicate?"true":"false",e->registration_checked?(e->registered?"recognized":"not_recognized"):e->registration_error?"query_error":"not_checked",(unsigned)e->registration_error);if(e->metadata_ok)pkg_info_json(&e->package,b);else jb_printf(b,"null");jb_printf(b,"}");}
+    jb_printf(b,"],\"limits\":[\"Read-only startup inventory, not proof of system registration or launch.\",\"At most128 candidates and512 entries per root; metadata read bounded to128KiB/256 calls per package.\",\"Reopen with drives connected to capture a new list. Registry checks require explicit request; no install/removal actions.\"]}");
+    pthread_mutex_unlock(&query_lock);
 }
 #ifdef PS4DM_TEST_APPS
 void apps_test_capture(const char *const paths[APPS_ROOTS]){capture(paths);}

@@ -1,5 +1,7 @@
 # Erros e regressões
 
+B52 aprovado para Git sem Release:47 consultas físicas,46 reconhecidos/1 não reconhecido(NPXS39041),0 erros; não reconhecimento não prova corrupção. Após reabrir, fontes/fila/metadados preservados e consulta zerada, sem ação automática. Possível truncamento de cópia de TITLE_ID corrigido antes do build/testes; falhas de término/concorrência só exercitadas por mocks no computador. Pixelização permanece. [B52](versoes/b52.md).
+
 B51 aprovado para Git, sem Release:44 candidatos/captura/navegação/reabertura e privacidade preservados. Um app.pkg indisponível na captura com errno2 não comprova corrupção/remoção. Registro/licença/abertura ainda não consultados. EXDEV da fixture e retorno booleano indevido do leitor corrigidos no preparo e mantidos no histórico. [Registro](versoes/b51.md).
 
 B50 aprovado: relatório/JSON/privacidade e16 tarefas preservadas após reabrir no alcance registrado. Durante preparo, GCC acusou possível truncamento no texto; limitado antes do build final. Teste antigo que selecionava a última opção foi ajustado para Importar após adicionar Relatório como sexta linha. Indicadores de acesso externo distinguidos do interno/HD ausente. Capacidade ao vivo muda SHA do JSON sem indicar regressão. Log bruto não integra relatório; campos permitidos são validados separadamente. [Registro](versoes/b50.md).

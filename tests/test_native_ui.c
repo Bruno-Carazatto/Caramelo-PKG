@@ -18,8 +18,11 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+static int app_query_calls;
+int apps_query_start(char *err,size_t n){(void)err;(void)n;app_query_calls++;return 1;}
+void apps_query_snapshot(apps_query_t *out){memset(out,0,sizeof(*out));snprintf(out->state,sizeof(out->state),"%s",app_query_calls?"done":"idle");if(app_query_calls){out->total=out->checked=8;out->recognized=5;out->absent=3;snprintf(out->message,sizeof(out->message),"Registro consultado; abertura não confirmada.");}}
 int apps_count(void){return 8;}
-int apps_get(int i,apps_entry_t *e){if(i<0||i>=8)return 0;memset(e,0,sizeof(*e));snprintf(e->title_id,sizeof(e->title_id),"CRML%05d",i);e->source=i%3;e->metadata_ok=i%2;snprintf(e->package.title,sizeof(e->package.title),"Homebrew próprio %d",i);snprintf(e->package.app_version,sizeof(e->package.app_version),"1.00");e->package.size=5375524864ULL;return 1;}
+int apps_get(int i,apps_entry_t *e){if(i<0||i>=8)return 0;memset(e,0,sizeof(*e));snprintf(e->title_id,sizeof(e->title_id),"CRML%05d",i);e->source=i%3;e->metadata_ok=i%2;snprintf(e->package.title,sizeof(e->package.title),"Homebrew próprio %d",i);snprintf(e->package.app_version,sizeof(e->package.app_version),"1.00");e->package.size=5375524864ULL;if(app_query_calls){e->registration_checked=1;e->registered=i%3!=0;}return 1;}
 int apps_root(int i,apps_root_t *out){memset(out,0,sizeof(*out));out->opened=i!=2;return 1;}
 static int diagnostic_calls;
 int diagnostics_collect(diagnostic_t *d){
@@ -537,8 +540,8 @@ int main(void)
     {
         int old_adds=adds,old_deletes=clean_deletes,old_installs=install_confirms,old_verifies=clean_verifies,count=catalog_count();
         assert(native_ui_init(path,"http://192.0.2.10:8130"));native_ui_input(UI_L1);for(int i=0;i<20;i++)native_ui_input(UI_DOWN);
-        draw("b51-configuracoes-inventario");native_ui_input(UI_CROSS);draw("b51-inventario-inicial");
-        native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);
+        draw("b51-configuracoes-inventario");native_ui_input(UI_CROSS);draw("b51-inventario-inicial");draw("b52-registro-antes");int query_before=app_query_calls;
+        native_ui_input(UI_CROSS);native_ui_input(UI_SQUARE);native_ui_input(UI_TRIANGLE);native_ui_input(UI_OPTIONS);assert(app_query_calls==query_before+1);draw("b52-registro-consultado");
         for(int i=0;i<20;i++){native_ui_input(UI_DOWN);}draw("b51-inventario-rolagem");
         native_ui_input(UI_UP);native_ui_input(UI_CIRCLE);assert(native_ui_page()==3);
         assert(catalog_count()==count && adds==old_adds && clean_deletes==old_deletes && install_confirms==old_installs && clean_verifies==old_verifies);

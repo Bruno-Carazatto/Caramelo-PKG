@@ -1,5 +1,7 @@
 # Caramelo PKG
 
+**Atualização vigente:0.1.51/b52 aprovada em18/12/2026, somente Git, sem Release.** Consulta ao registro pelo controle:47 candidatos,46 reconhecidos/1 não reconhecido, zero erros. Após reabrir:2 fontes/16 tarefas e metadados preservados,47 candidatos voltam a não consultado, sem consulta automática. [Evidências e limites](docs/versoes/b52.md). Último PKG publicado:b50.
+
 **Atualização vigente:0.1.50/b51 aprovada em18/12/2026, somente Git, sem Release.** Inventário inicial com44 candidatos,43 metadados legíveis/1 indisponível, navegação e captura idêntica após reabrir;2 fontes/16 tarefas preservadas e relatório privado. Registro do sistema ainda não consultado. [B51 e limites](docs/versoes/b51.md). Último PKG publicado: b50.
 
 **Escopo e distribuição:** extração de compactados retirada do projeto por decisão do usuário. Futuras Releases de PKG exigem pergunta e autorização específica; aprovação de Git não autoriza binários. [Referência adicional estudada](docs/ESTUDO_PS4DM_KELVINRIES.md). Estados antigos abaixo são históricos.

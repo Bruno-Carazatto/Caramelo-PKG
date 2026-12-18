@@ -7,6 +7,8 @@
 #include <pthread.h>
 #include <stddef.h>
 static pthread_mutex_t lock=PTHREAD_MUTEX_INITIALIZER;
+static int registry_retained;
+static int (*registry_term)(void);
 static struct {int probed,app_module,bgft_module,app_symbols,bgft_symbols,app_called,bgft_called,app_init,app_exists,app_term,bgft_init,bgft_term,user_query,user,exists,heap_retained;} status;
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_INSTALL_PROBE)
 #ifdef PS4DM_TEST_INSTALL_PROBE
@@ -46,6 +48,7 @@ static int symbol(int module,const char *name,void *target,size_t n)
 void install_probe_run(void)
 {
     pthread_mutex_lock(&lock);
+    if(registry_retained){pthread_mutex_unlock(&lock);return;}
     if(status.probed){pthread_mutex_unlock(&lock);return;}
     memset(&status,0,sizeof(status));status.probed=1;status.user=-1;
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_INSTALL_PROBE)
@@ -83,6 +86,35 @@ void install_probe_run(void)
 #endif
     pthread_mutex_unlock(&lock);
 }
+int install_probe_query_titles(const char titles[][10],int count,int *present,int *errors,int *term_error)
+{
+    if(!titles || !present || !errors || !term_error || count<1 || count>128)return 0;
+    *term_error=0;
+    for(int i=0;i<count;i++){
+        present[i]=-1;errors[i]=-1;
+        if(strnlen(titles[i],10)!=9)return 0;
+        for(int j=0;j<9;j++)if(j<4?(titles[i][j]<'A'||titles[i][j]>'Z'):(titles[i][j]<'0'||titles[i][j]>'9'))return 0;
+    }
+    pthread_mutex_lock(&lock);int ok=0;
+#if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_INSTALL_PROBE)
+    if(registry_retained || (status.app_called && !status.app_init && status.app_term))goto done;
+    int load=(int)sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_APP_INST_UTIL);
+    int module=module_handle("libSceAppInstUtil");
+    if(module<0 && load){for(int i=0;i<count;i++)errors[i]=load;goto done;}
+    int (*init)(void)=NULL,(*term)(void)=NULL,(*exists)(const char *,int *)=NULL;
+    if(!symbol(module,"sceAppInstUtilInitialize",&init,sizeof(init)) ||
+       !symbol(module,"sceAppInstUtilTerminate",&term,sizeof(term)) ||
+       !symbol(module,"sceAppInstUtilAppExists",&exists,sizeof(exists)))goto done;
+    int result=init();if(result){for(int i=0;i<count;i++)errors[i]=result;goto done;}
+    for(int i=0;i<count;i++){int value=0;errors[i]=exists(titles[i],&value);if(!errors[i])present[i]=!!value;}
+    *term_error=term();if(*term_error){registry_retained=1;registry_term=term;}
+    ok=1;
+done:
+#else
+    (void)registry_term;
+#endif
+    pthread_mutex_unlock(&lock);return ok;
+}
 void install_probe_json(jb_t *b)
 {
     pthread_mutex_lock(&lock);
@@ -102,6 +134,7 @@ void install_probe_stop(void)
 {
 #if defined(PS4DM_ORBIS) || defined(PS4DM_TEST_INSTALL_PROBE)
     pthread_mutex_lock(&lock);
+    if(registry_retained && registry_term){int r=registry_term();if(!r){registry_retained=0;registry_term=NULL;}}
     if(heap && status.heap_retained && bgft_term) {
         int result=bgft_term();log_line("install-probe: final term=0x%08x",(unsigned)result);
         if(!result){free(heap);heap=NULL;status.heap_retained=0;}
@@ -114,7 +147,7 @@ void install_probe_stop(void)
 int install_probe_ready(void)
 {
     pthread_mutex_lock(&lock);
-    int ready=status.probed && status.app_called && status.bgft_called && !status.app_init && !status.app_exists && status.exists && !status.app_term && !status.bgft_init && !status.bgft_term && !status.heap_retained;
+    int ready=!registry_retained && status.probed && status.app_called && status.bgft_called && !status.app_init && !status.app_exists && status.exists && !status.app_term && !status.bgft_init && !status.bgft_term && !status.heap_retained;
     pthread_mutex_unlock(&lock);return ready;
 }
 int install_probe_symbol(const char *module,const char *name,void *target,size_t n)

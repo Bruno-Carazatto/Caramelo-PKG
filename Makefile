@@ -29,7 +29,7 @@ $(BUILD)/ps4dm: $(CORE) src/web.c src/main.c src/permissions.c src/storage.c $(w
 	$(CC_HOST) $(HOST_FLAGS) $(CORE) src/web.c src/main.c src/permissions.c src/storage.c -pthread -o $@
 
 test: host $(GEN)/native_assets.h
-	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_APPS src/apps.c src/pkg_info.c src/json.c tests/test_apps.c -o $(BUILD)/test_apps
+	$(CC_HOST) $(HOST_FLAGS) -DPS4DM_TEST_APPS src/apps.c src/pkg_info.c src/json.c src/util.c src/log.c tests/test_apps.c -pthread -o $(BUILD)/test_apps
 	python3 tests/test_apps.py
 	$(CC_HOST) $(HOST_FLAGS) src/diagnostics.c src/json.c tests/test_diagnostics.c -o $(BUILD)/test_diagnostics
 	$(BUILD)/test_diagnostics > $(BUILD)/test_diagnostics.log
@@ -38,6 +38,10 @@ test: host $(GEN)/native_assets.h
 	python3 tests/test_pkg_info.py
 	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_INSTALL_PROBE src/install_probe.c src/json.c src/log.c tests/test_install_probe.c -pthread -o $(BUILD)/test_install_probe
 	python3 tests/test_install_probe.py
+	$(CC_HOST) $(HOST_FLAGS) -Itests -DPS4DM_TEST_INSTALL_PROBE src/install_probe.c src/json.c src/log.c tests/test_registry_probe.c -pthread -o $(BUILD)/test_registry_probe
+	@for mode in normal query init missing load already_loaded term; do $(BUILD)/test_registry_probe $$mode || exit 1; done
+	$(CC_HOST) $(HOST_FLAGS) -ffunction-sections -fdata-sections tests/test_installer_registry.c -pthread -Wl,--gc-sections -o $(BUILD)/test_installer_registry
+	$(BUILD)/test_installer_registry
 	$(CC_HOST) $(HOST_FLAGS) src/json.c src/http.c src/log.c tests/test_parse.c -pthread -o $(BUILD)/test_parse
 	$(BUILD)/test_parse
 	$(CC_HOST) $(HOST_FLAGS) src/http.c src/log.c src/resolve.c tests/test_resolve.c -pthread -o $(BUILD)/test_resolve

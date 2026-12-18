@@ -171,6 +171,7 @@ int main(void)
     }
     native_display_stop();
     web_cleanup();
+    apps_query_stop();
     installer_shutdown();
     install_probe_stop();
     dl_stop();

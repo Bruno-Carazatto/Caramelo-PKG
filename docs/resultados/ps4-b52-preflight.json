@@ -1,0 +1,24 @@
+{
+  "observed_at_utc": "2026-12-18T04:42:47.410723+00:00",
+  "phase": "b52 preflight before controller registry query",
+  "checks": {
+    "build_b52": true,
+    "two_sources_unchanged": true,
+    "sixteen_tasks_exactly_preserved": true,
+    "stable_during_GETs": true,
+    "registry_not_started": true,
+    "installer_idle": true,
+    "native_no_errors": true
+  },
+  "candidate_count": 47,
+  "internal_candidates": 13,
+  "extended_candidates": 34,
+  "previous_b51_candidates": 44,
+  "inventory_delta": "Three additional directory candidates on extended drive; no removed candidates. Not evidence of automatic installation by Caramelo.",
+  "metadata_valid": 46,
+  "metadata_unavailable": 1,
+  "actions": "GET only; no registry POST, transfer, install, delete or storage write test invoked by agent",
+  "scope_limits": "No full file/app hashes reread; controller query not yet tested; no publication authorization for b52",
+  "ready_for_controller_test": true,
+  "record_context": "Historical observation before publication approval; later approval recorded in versoes/b52.md."
+}

@@ -48,6 +48,11 @@ def main():
                     api('/api/downloads',{'url':url,'dir':str(root/'downloads'),'connections':1})
                     wait(lambda:any(x['state']=='done' for x in api('/api/state')['downloads']))
                     inventory=api('/api/apps');assert inventory['scope']=='initial_package_inventory' and inventory['captured'] and not inventory['system_registration_checked'] and len(inventory['roots'])==3
+                    assert inventory['registration_query']['state']=='idle'
+                    # Fixed host roots have no candidates: supplied title IDs must not create a query.
+                    try:api('/api/apps/check',{'title_id':'PSDM00004'})
+                    except HTTPError as e:assert e.code in (400,409)
+                    else:raise AssertionError('No-candidate query unexpectedly accepted')
                     before=api('/api/state')['downloads'];catalog_before=(state/'catalog.json').read_bytes();queue_before=(state/'queue.json').read_bytes() if (state/'queue.json').exists() else None
                     output=root/'downloads'/'SECRET-DOWNLOAD.pkg';assert output.read_bytes()==DATA
                     for _ in range(3):

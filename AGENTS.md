@@ -75,6 +75,10 @@ Usuário autorizou atualizar GitHub com b51 e expressamente dispensou publicaç�
 
 A partir desta instrução, perguntar ao usuário se autoriza criar/publicar cada nova Release de PKG, identificando versão/artefatos concretos preparados. Aprovar atualização do GitHub não autoriza Release nem upload de PKG; inclusive rascunho remoto/Packages depende da autorização específica. B51 deve ficar sem Release e seu PKG local deve ser preservado. Extração de compactados está fora do escopo; manter somente referências históricas/sinalizadores desabilitados necessários à compatibilidade. Próximo desenvolvimento continua local até teste e nova aprovação, preservando fontes/16 tarefas/arquivos/apps e permissões/TLS.
 
+## Aprovação b52 — 18/12/2026
+
+Usuário autorizou atualizar GitHub com b52, consulta ao registro e preservação após reabrir, expressamente sem publicar PKG em Releases. Cobre0.1.51/b52/APP_VER0.61 e evidências: usuário acionou Quadrado/voltou O,47 consultas/46 reconhecidos/1 não reconhecido(NPXS39041),0 erros de consulta/término; duas fontes/16 linhas e metadados preservados. Após reabrir com mesmo HD,47 candidatos idênticos e todos não consultados, contadores zerados, sem consulta automática, instalador ocioso e vídeo/controle sem erros. Não comprova integridade/licença/abertura, hashes integrais, falhas físicas do serviço ou concorrência com instalação. Não foi repetida a consulta após reabrir. Publicar código/docs/evidências sanitizadas; preservar fontes/tarefas/arquivos/apps/PKG local e Release b50. Alterações futuras exigem teste/aprovação próprios e cada Release continua dependente de pergunta/autorização específica.
+
 ## Cópia pública
 
 Este checkout contém a linha de base e as evidências sanitizadas. Mantenha rascunhos e dados locais fora do histórico oficial até teste e aprovação do usuário. O preparador de snapshots não executa Git ou publicação.

@@ -1,5 +1,11 @@
 # Próximos passos após o b43
 
+## Prioridade vigente após b52 — 18/12/2026
+
+Consulta explícita ao registro validada pelo controle e reinício do estado/preservação após reabrir confirmados. Próximo passo recomendado: transformar o inventário em catálogo somente leitura, com filtros por origem e reconhecimento e uma tela de detalhes com nome, TITLE_ID, versão e tamanho do pacote quando disponíveis. Manter a aba PKGs Baixados como biblioteca de arquivos; não confundir reconhecimento com integridade/licença/abertura, nem tamanho do PKG com espaço total instalado. Nenhuma remoção/instalação pelo catálogo nesta primeira etapa. Desenvolvimento futuro depende de escopo e teste/aprovação próprios.
+
+Depois: operações gerais de arquivos pelo controle; resolução/foco/rolagem; USB exFAT/FAT32 e destinos suportados; rede/disco cheio/recuperação/uso prolongado; consolidação final de docs/testes. Segundo plano é etapa própria ainda não validada. Extração excluída; atualizações/DLC/substituição não entram no fluxo validado. Não criar Release sem autorização específica.
+
 ## Prioridade vigente após b51 — 18/12/2026
 
 B51 aprovado para Git sem Release. Extração de compactados retirada do escopo; itens antigos abaixo preservam planejamento histórico e não são requisitos atuais. Release de PKG exige pergunta/autorização específica, independente da publicação de código.

@@ -337,6 +337,7 @@ int native_ui_page(void)
 void native_ui_input(uint32_t b)
 {
     if(modal==15){
+        if(b&UI_SQUARE){char error[192]="";if(!apps_query_start(error,sizeof(error)))snprintf(notice,sizeof(notice),"%s",error);else notice[0]=0;}
         if(b&UI_CIRCLE){modal=0;notice[0]=0;return;}
         if((b&UI_UP) && apps_first)apps_first--;
         if((b&UI_DOWN) && apps_first+5<apps_count())apps_first++;
@@ -836,16 +837,19 @@ static void apps_screen(void)
     text(225,185,40,WHITE,"Inventário inicial de aplicativos",1400);
     for(int i=0;i<APPS_ROOTS;i++){apps_root_t root;apps_root(i,&root);opened+=root.opened;}
     snprintf(line,sizeof(line),"%d candidatos / %d de 3 diretórios consultados",count,opened);text(225,255,26,FOCUS,line,1400);
-    text(225,307,23,MUTED,"Arquivos encontrados ao abrir. Registro no sistema ainda não consultado.",1400);
+    apps_query_t query;apps_query_snapshot(&query);
+    if(!strcmp(query.state,"idle"))text(225,307,23,MUTED,"Registro ainda não consultado. Quadrado: consultar o PS4.",1400);
+    else{snprintf(line,sizeof(line),"Registro: %d reconhecidos / %d não reconhecidos / %d erros%s",query.recognized,query.absent,query.errors,query.busy?" / consultando":"");text(225,307,23,FOCUS,line,1400);}
     if(!count){text(225,410,27,WHITE,opened?"Nenhum pacote candidato encontrado.":"Não foi possível consultar os diretórios de aplicativos.",1400);}
     for(int i=0;i<5 && apps_first+i<count;i++){
         apps_entry_t e;apps_get(apps_first+i,&e);int y=365+i*88;char size[48];
         text(225,y,26,WHITE,e.metadata_ok?e.package.title:e.title_id,1400);
         size_text(size,sizeof(size),e.metadata_ok?(long long)e.package.size:-1);
-        snprintf(line,sizeof(line),"%.9s / %s / v%.15s / %s%s%s",e.title_id,!e.source?"Interno":e.source==1?"HD1":"HD2",e.metadata_ok?e.package.app_version:"?",size,e.metadata_ok?"":" / metadados indisponíveis",e.duplicate?" / ID duplicado":"");text(225,y+37,20,MUTED,line,1400);
+        snprintf(line,sizeof(line),"%.9s / %s / v%.15s / %s%s%s",e.title_id,!e.source?"Interno":e.source==1?"HD1":"HD2",e.metadata_ok?e.package.app_version:"?",size,e.metadata_ok?"":" / metadados indisponíveis",e.duplicate?" / ID duplicado":"");text(225,y+37,20,MUTED,line,1050);
+        text(1310,y+37,19,e.registration_checked?FOCUS:MUTED,e.registration_checked?(e.registered?"Reconhecido":"Não reconhecido"):e.registration_error?"Consulta falhou":"Não consultado",390);
     }
-    text(225,842,22,MUTED,"Não confirma instalação/abertura e não oferece exclusão ou instalação.",1400);
-    text(225,884,22,FOCUS,"Cima/baixo: percorrer / O: voltar / Reabra com o HD para nova consulta",1400);
+    text(225,842,22,MUTED,!strcmp(query.state,"idle")?"Registro não comprova integridade, licença ou abertura.":query.message,1400);
+    text(225,884,22,FOCUS,"Cima/baixo: percorrer / Quadrado: consultar registro / O: voltar",1400);
 }
 static void diagnostic_screen(void)
 {
